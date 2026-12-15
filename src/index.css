@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  html:not(.dark) { color-scheme: light; }
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased dark:bg-cockpit-bg dark:text-slate-100;
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+  }
+  :focus-visible { @apply outline-none ring-2 ring-sky-500 ring-offset-2 ring-offset-white dark:ring-offset-cockpit-bg; }
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-cockpit-line dark:bg-cockpit-surface dark:shadow-none; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-sky-600 text-white hover:bg-sky-500; }
+  .btn-ghost { @apply btn border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-cockpit-line dark:text-slate-200 dark:hover:bg-cockpit-raised; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium; }
+  .kbd { @apply rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300; }
+  .label-caps { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400; }
+}
+
+@layer utilities {
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .rotate-y-180 { transform: rotateY(180deg); }
+  .perspective { perspective: 1400px; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
