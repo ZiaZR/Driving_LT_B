@@ -3,8 +3,10 @@
 @tailwind utilities;
 
 /* Šviesa design system v1 — tokens live in tailwind.config.js
- * - Typeface: Plus Jakarta Sans (bundled, works offline), 16 px root, 14 px text floor
- * - Colour roles: brand green (primary), flag yellow (streak, highlight), flag red (wrong, danger)
+ * - Typeface: Nunito (bundled, works offline; Lithuanian + Cyrillic), 16 px root, 14 px text floor, body weight 500
+ * - Colour roles: brand green (primary), flag yellow (streak, highlight), flag red (wrong, danger);
+ *   each topic has its own vivid tint (components/topicIcons.ts); secondary text is a strong green-grey
+ * - Motion: screens rise in, lists stagger, bars grow, rings fill, flame flickers (all off with reduced motion)
  * - Radii 8 / 12 / 16 / 24 / full; elevation e1–e3; tap targets 48 px (44 px hard floor)
  * - Light theme by default; dark theme kept as an option
  */
@@ -12,11 +14,10 @@
   html { font-size: 100%; color-scheme: light; -webkit-tap-highlight-color: transparent; }
   html.dark { color-scheme: dark; }
   body {
-    @apply bg-app text-ink antialiased dark:bg-cockpit-bg dark:text-slate-100;
-    font-feature-settings: 'cv11' 1, 'ss01' 1;
+    @apply bg-app font-medium text-ink antialiased dark:bg-cockpit-bg dark:text-slate-100;
   }
   :focus-visible { @apply outline-none ring-2 ring-brand-green ring-offset-2 ring-offset-white dark:ring-offset-cockpit-bg; }
-  h1, h2, h3 { letter-spacing: -0.015em; }
+  h1, h2, h3 { letter-spacing: -0.01em; }
 }
 
 @layer components {
@@ -60,6 +61,43 @@
 .animate-fade-in { animation: fade-in 0.15s ease-out both; }
 @keyframes confetti-fall { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; } }
 .confetti-piece { position: fixed; top: 0; width: 8px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 60; animation: confetti-fall 1.8s cubic-bezier(0.3, 0.6, 0.5, 1) forwards; }
+
+/* Screens rise in when you switch tabs or open a sub-screen. */
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.screen-in { animation: screen-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+/* Children of .stagger enter one after another. */
+.stagger > * { animation: screen-in 0.36s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(6) { animation-delay: 200ms; }
+.stagger > *:nth-child(7) { animation-delay: 240ms; }
+.stagger > *:nth-child(8) { animation-delay: 280ms; }
+.stagger > *:nth-child(n + 9) { animation-delay: 320ms; }
+
+/* Progress bars grow from the left; rings fill from empty (set --c to the circumference). */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.bar-grow { transform-origin: left center; animation: bar-grow 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes ring-fill { from { stroke-dashoffset: var(--c); } }
+.ring-fill { animation: ring-fill 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+
+/* A live streak flame flickers gently. */
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.08, 0.95) rotate(-3deg); } 60% { transform: scale(0.96, 1.06) rotate(2deg); } }
+.flame-live { transform-origin: 50% 90%; animation: flicker 1.6s ease-in-out infinite; }
+
+/* A light sweep across a progress bar after a correct answer. */
+@keyframes glint { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+.glint::after { content: ''; position: absolute; inset: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent); animation: glint 0.8s ease-out both; }
+
+/* The active tab icon bounces once. */
+@keyframes tab-bounce { 0% { transform: scale(1); } 40% { transform: scale(1.18) translateY(-2px); } 100% { transform: scale(1); } }
+.tab-bounce { animation: tab-bounce 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+
+/* Toasts drop in from the top. */
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.toast-in { animation: toast-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 
 /* Native search fields add their own clear button; we draw our own. */
 input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }

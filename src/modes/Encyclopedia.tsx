@@ -5,6 +5,7 @@ import { SpeakButton } from '../components/GlossaryText'
 import { DashLight, RoadSign } from '../components/TrafficSceneRenderer'
 import { DASH_COLORS } from '../components/dashColors'
 import { Sheet } from '../components/Sheet'
+import { SearchEmptyArt } from '../components/Illustrations'
 
 const TABS = [
   ['all', 'All'],
@@ -104,8 +105,9 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
       {tab === 'glossary' && <Glossary query={query} termHints={termHints} onTermHints={onTermHints} />}
 
       {tab !== 'glossary' && groups.length === 0 && (
-        <div className="card p-8 text-center">
-          <p className="text-title3 font-bold">No matches for “{query}”</p>
+        <div className="card flex flex-col items-center p-8 text-center">
+          <SearchEmptyArt />
+          <p className="mt-3 text-title3 font-bold">No matches for “{query}”</p>
           <p className="mt-1 text-callout text-slate-500 dark:text-slate-400">Try a sign number (e.g. 332) or a word like “parking”.</p>
           <button type="button" onClick={() => setQuery('')} className="btn-ghost mt-4">
             Clear search
@@ -116,7 +118,7 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
       {groups.map(([title, list]) => (
         <section key={title}>
           <h2 className="mb-3 text-title3 font-bold">{title.replace('Signs · ', '').replace('Dashboard · ', 'Dashboard: ')}</h2>
-          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          <ul className="stagger grid grid-cols-3 gap-2 sm:grid-cols-4">
             {list.map((it) => (
               <li key={it.id}>
                 <button type="button" onClick={() => setOpen(it)} className="card flex h-full w-full flex-col items-center gap-2 px-1.5 pb-3 pt-3 text-center transition active:scale-[0.97]">

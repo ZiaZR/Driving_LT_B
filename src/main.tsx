@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/plus-jakarta-sans'
+// Nunito: rounded, friendly and highly legible; covers Lithuanian and Cyrillic (RU glossary).
+import '@fontsource-variable/nunito'
 import './index.css'
 import App from './App'
 import { migrateLegacyStorage } from './lib/migrate'

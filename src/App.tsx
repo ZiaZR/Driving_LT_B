@@ -6,7 +6,8 @@ import { usePwa } from './hooks/usePwa'
 import { questionProbability } from './lib/readiness'
 import { gradeForAnswer, review, type Grade, type SrsStore } from './lib/srs'
 import type { ExamResult, ExamSummary, LearnFilter, Mode } from './lib/types'
-import { bump, type Activity } from './lib/activity'
+import { bump, DAILY_GOAL, dayKey, type Activity } from './lib/activity'
+import { feedback } from './lib/feedback'
 import Dashboard from './modes/Dashboard'
 import { TermHintsContext } from './components/termHints'
 import { LogoMark } from './components/Logo'
@@ -89,12 +90,24 @@ export default function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0E1116' : '#F4F5F7')
   }, [theme])
 
+  const [toast, setToast] = useState<string | null>(null)
+  useEffect(() => {
+    if (!toast) return
+    const t = window.setTimeout(() => setToast(null), 2600)
+    return () => window.clearTimeout(t)
+  }, [toast])
+
   const recordAnswer = useCallback(
     (id: string, correct: boolean, guessed: boolean) => {
       setQuestionStore((s) => ({ ...s, [id]: review(s[id], gradeForAnswer(correct, guessed)) }))
       setActivity((a) => bump(a))
+      // Celebrate the moment the daily goal is reached.
+      if ((activity[dayKey()] ?? 0) + 1 === DAILY_GOAL) {
+        setToast(`Daily goal reached — ${DAILY_GOAL} answers today!`)
+        feedback.celebrate()
+      }
     },
-    [setQuestionStore, setActivity],
+    [setQuestionStore, setActivity, activity],
   )
 
   const finishExam = useCallback(
@@ -181,6 +194,7 @@ export default function App() {
       <TermHintsContext.Provider value={termHints}>
         <main className={`mx-auto px-4 ${focus ? 'max-w-xl pb-6 pt-3' : `${WIDTH[mode]} pb-32 pt-5`}`}>
           <Suspense fallback={<ScreenSkeleton />}>
+            <div key={mode} className="screen-in">
             {mode === 'home' && (
               <Dashboard
                 questionStore={questionStore}
@@ -221,6 +235,7 @@ export default function App() {
                 onReset={() => setConfirmReset(true)}
               />
             )}
+            </div>
           </Suspense>
         </main>
       </TermHintsContext.Provider>
@@ -245,7 +260,7 @@ export default function App() {
                   }`}
                 >
                   <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ${active ? 'bg-brand-greenSoft dark:bg-brand-green/25' : ''}`}>
-                    <Icon size={22} strokeWidth={active ? 2.5 : 2} />
+                    <Icon key={active ? 'on' : 'off'} size={22} strokeWidth={active ? 2.5 : 2} className={active ? 'tab-bounce' : ''} />
                   </span>
                   {t.label}
                 </button>
@@ -253,6 +268,13 @@ export default function App() {
             })}
           </div>
         </nav>
+      )}
+
+      {toast && (
+        <div role="status" className="toast-in fixed left-1/2 top-4 z-[70] flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-callout font-bold text-white shadow-e2 dark:bg-white dark:text-ink">
+          <span aria-hidden="true">🏁</span>
+          {toast}
+        </div>
       )}
 
       <ConfirmSheet

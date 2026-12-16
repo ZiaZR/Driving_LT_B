@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ArrowRight, ChevronDown, ChevronRight, CircleCheck, CircleX, Clock, Flame, HelpCircle, Library, PartyPopper, Sparkles, Target, TriangleAlert, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronRight, CircleCheck, CircleX, Clock, Flame, HelpCircle, Library, Sparkles, Target, TriangleAlert, X } from 'lucide-react'
 import { CATEGORIES, QUESTION_BY_ID, QUESTIONS, type Question } from '../content'
 import { checkAnswer, emptyAnswer, isAnswerComplete, shuffleSession, toggleOption, type Answer } from '../lib/quiz'
 import { dueIds, formatInterval, mastery, type SrsStore } from '../lib/srs'
@@ -8,7 +8,8 @@ import { useHotkeys, useNow } from '../hooks/useLocalStorage'
 import { feedback } from '../lib/feedback'
 import QuestionCard, { Explanation } from '../components/QuestionCard'
 import { ConfirmSheet } from '../components/Sheet'
-import { TOPIC_ICON } from '../components/topicIcons'
+import { TrophyArt } from '../components/Illustrations'
+import { TOPIC_FILL, TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
 
 interface Props {
   store: SrsStore
@@ -93,8 +94,8 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
       : { f: 'new', title: Object.keys(store).length ? 'Learn something new' : 'Start learning', text: `${Math.min(SESSION_SIZE, c.fresh)} new questions, about 5 minutes.` }
 
   return (
-    <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-brand-green p-5 text-white shadow-e2 dark:bg-[#0F3B28]">
+    <div className="stagger space-y-8">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0A7D4F] via-[#0B8B57] to-[#17A86D] dark:from-[#0E3D29] dark:via-[#0F4A31] dark:to-[#15603F] p-5 text-white shadow-e2">
         <p className="text-caption font-bold uppercase tracking-wide text-white/75">Up next</p>
         <h2 className="mt-1 text-title2 font-extrabold">{next.title}</h2>
         <p className="mt-1 text-callout text-white/85">{next.text}</p>
@@ -105,17 +106,17 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
 
       <section>
         <h2 className="mb-3 text-title3 font-bold">Practice sets</h2>
-        <ul className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
-          <SetRow icon={<Clock size={22} />} title="Review" text={c.due ? `${c.due} due now` : 'All caught up — come back tomorrow'} done={!c.due} onClick={() => onStart('due')} />
-          <SetRow icon={<TriangleAlert size={22} />} title="Mistakes" text={c.mistakes ? `${c.mistakes} to fix` : 'No mistakes yet — they collect here'} done={!c.mistakes} onClick={() => onStart('mistakes')} />
-          {drillIds.length > 0 && <SetRow icon={<Target size={22} />} title="Exam drill" text={`${drillIds.length} missed in your last exam`} onClick={() => onStart('drill')} />}
-          <SetRow icon={<Sparkles size={22} />} title="New questions" text={c.fresh ? `${c.fresh} not seen yet` : 'You have seen every question'} done={!c.fresh} onClick={() => onStart('new')} />
+        <ul className="card stagger divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
+          <SetRow tint={TOPIC_TINT[3]} icon={<Clock size={22} />} title="Review" text={c.due ? `${c.due} due now` : 'All caught up — come back tomorrow'} done={!c.due} onClick={() => onStart('due')} />
+          <SetRow tint={TOPIC_TINT[6]} icon={<TriangleAlert size={22} />} title="Mistakes" text={c.mistakes ? `${c.mistakes} to fix` : 'No mistakes yet — they collect here'} done={!c.mistakes} onClick={() => onStart('mistakes')} />
+          {drillIds.length > 0 && <SetRow tint={TOPIC_TINT[4]} icon={<Target size={22} />} title="Exam drill" text={`${drillIds.length} missed in your last exam`} onClick={() => onStart('drill')} />}
+          <SetRow tint={TOPIC_TINT[8]} icon={<Sparkles size={22} />} title="New questions" text={c.fresh ? `${c.fresh} not seen yet` : 'You have seen every question'} done={!c.fresh} onClick={() => onStart('new')} />
         </ul>
       </section>
 
       <section>
         <h2 className="mb-3 text-title3 font-bold">Topics</h2>
-        <ul className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
+        <ul className="card stagger divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
           {CATEGORIES.map((cat) => {
             const ids = QUESTIONS.filter((q) => q.category === cat.id).map((q) => q.id)
             const mastered = ids.filter((id) => mastery(store[id]) === 'mastered').length
@@ -124,8 +125,8 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
             return (
               <li key={cat.id}>
                 <button type="button" onClick={() => onStart(cat.id)} className="flex min-h-[64px] w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-cockpit-raised">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright">
-                    <Icon size={20} />
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${TOPIC_TINT[cat.id]}`}>
+                    <Icon size={22} strokeWidth={2.25} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-2">
@@ -136,7 +137,7 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
                         {seen}/{ids.length}
                       </span>
                     </span>
-                    <MasteryBar seen={seen / ids.length} mastered={mastered / ids.length} />
+                    <MasteryBar seen={seen / ids.length} mastered={mastered / ids.length} fill={TOPIC_FILL[cat.id]} />
                   </span>
                   <ChevronRight size={20} className="shrink-0 text-slate-400" />
                 </button>
@@ -158,7 +159,7 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
   )
 }
 
-function SetRow({ icon, title, text, onClick, done }: { icon: ReactNode; title: string; text: string; onClick: () => void; done?: boolean }) {
+function SetRow({ icon, tint, title, text, onClick, done }: { icon: ReactNode; tint: string; title: string; text: string; onClick: () => void; done?: boolean }) {
   return (
     <li>
       <button
@@ -168,7 +169,7 @@ function SetRow({ icon, title, text, onClick, done }: { icon: ReactNode; title: 
         className="flex min-h-[64px] w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-cockpit-raised"
       >
         <span
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${done ? 'bg-slate-100 text-slate-400 dark:bg-cockpit-raised dark:text-slate-500' : 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright'}`}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${done ? 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright' : tint}`}
         >
           {done ? <CircleCheck size={22} /> : icon}
         </span>
@@ -183,11 +184,12 @@ function SetRow({ icon, title, text, onClick, done }: { icon: ReactNode; title: 
 }
 
 /** Seen share in light green, mastered share in full green. */
-function MasteryBar({ seen, mastered }: { seen: number; mastered: number }) {
+function MasteryBar({ seen, mastered, fill }: { seen: number; mastered: number; fill: string }) {
   return (
-    <span className="mt-2 block h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line" aria-hidden="true">
-      <span className="relative block h-full rounded-full bg-brand-green/30 dark:bg-brand-greenBright/30" style={{ width: `${seen * 100}%` }}>
-        <span className="absolute inset-y-0 left-0 rounded-full bg-brand-green dark:bg-brand-greenBright" style={{ width: seen ? `${(mastered / seen) * 100}%` : 0 }} />
+    <span className="mt-2 block h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line" aria-hidden="true">
+      <span className="bar-grow relative block h-full overflow-hidden rounded-full" style={{ width: `${Math.max(seen * 100, seen ? 4 : 0)}%` }}>
+        <span className={`absolute inset-0 opacity-35 ${fill}`} />
+        <span className={`absolute inset-y-0 left-0 rounded-full ${fill}`} style={{ width: seen ? `${(mastered / seen) * 100}%` : 0 }} />
       </span>
     </span>
   )
@@ -288,13 +290,14 @@ function Session({
         </button>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={`${title} progress`}>
           <div
-            className={`h-full rounded-full transition-[width,background-color] duration-500 ease-enter ${combo ? 'bg-brand-yellow' : 'bg-brand-green dark:bg-brand-greenBright'}`}
+            key={results.length}
+            className={`relative h-full overflow-hidden rounded-full transition-[width,background-color] duration-500 ease-enter ${combo ? 'bg-brand-yellow' : 'bg-brand-green dark:bg-brand-greenBright'} ${results[results.length - 1] ? 'glint' : ''}`}
             style={{ width: `${Math.max(progress * 100, 3)}%` }}
           />
         </div>
         {combo ? (
           <span className="animate-pop flex min-w-[3.25rem] items-center justify-end gap-1 pr-2 text-callout font-extrabold tabular-nums text-amber-600 dark:text-amber-300" aria-label={`${streak} in a row`}>
-            <Flame size={18} className="fill-brand-yellow text-amber-500" />
+            <Flame size={20} className="flame-live fill-brand-yellow text-amber-500" />
             {streak}
           </span>
         ) : (
@@ -422,10 +425,8 @@ function Summary({ results, title, onClose, onAgain }: { results: boolean[]; tit
   return (
     <div className="flex min-h-[calc(100dvh-1rem)] flex-col pb-safe">
       <div className="animate-pop flex flex-1 flex-col items-center justify-center pt-10 text-center">
-        <span className={`flex h-24 w-24 items-center justify-center rounded-full ${pct >= 80 ? 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright' : 'bg-brand-yellowSoft text-amber-600 dark:bg-amber-500/15 dark:text-amber-300'}`}>
-          <PartyPopper size={48} />
-        </span>
-        <h2 className="mt-6 text-title1 font-extrabold">{pct >= 80 ? 'Great session!' : pct >= 50 ? 'Good work' : 'Keep practising'}</h2>
+        <TrophyArt size={150} />
+        <h2 className="mt-4 text-display font-black">{pct >= 80 ? 'Great session!' : pct >= 50 ? 'Good work' : 'Keep practising'}</h2>
         <p className="mt-1 text-callout text-slate-500 dark:text-slate-400">{title}</p>
 
         <div className="mt-8 grid w-full max-w-sm grid-cols-3 gap-3">

@@ -3,6 +3,7 @@ import { ChevronRight, Download, Eye, Info, Keyboard, Languages, Layers, Moon, S
 import type { Mode } from '../lib/types'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { LogoMark } from '../components/Logo'
+import { TOPIC_TINT } from '../components/topicIcons'
 
 interface Props {
   onOpen: (m: Mode) => void
@@ -14,16 +15,16 @@ interface Props {
   onReset: () => void
 }
 
-const PRACTICE: { id: Mode; title: string; text: string; icon: typeof Eye }[] = [
-  { id: 'junctions', title: 'Junction trainer', text: 'Who goes first? Unlimited puzzles with replays.', icon: Split },
-  { id: 'hazards', title: 'Hazard perception', text: 'Spot danger early in animated clips.', icon: Eye },
-  { id: 'cards', title: 'Flip cards', text: 'Numbers, distances and dates to know cold.', icon: Layers },
+const PRACTICE: { id: Mode; title: string; text: string; icon: typeof Eye; tint: string }[] = [
+  { id: 'junctions', title: 'Junction trainer', text: 'Who goes first? Unlimited puzzles with replays.', icon: Split, tint: TOPIC_TINT[4] },
+  { id: 'hazards', title: 'Hazard perception', text: 'Spot danger early in animated clips.', icon: Eye, tint: TOPIC_TINT[1] },
+  { id: 'cards', title: 'Flip cards', text: 'Numbers, distances and dates to know cold.', icon: Layers, tint: TOPIC_TINT[8] },
 ]
 
 export default function More({ onOpen, theme, onTheme, termHints, onTermHints, install, onReset }: Props) {
   const [sound, setSound] = useLocalStorage<boolean>('sound', true)
   return (
-    <div className="space-y-7">
+    <div className="stagger space-y-7">
       <section>
         <h2 className="mb-3 text-title3 font-bold">More practice</h2>
         <div className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
@@ -31,7 +32,7 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
             const Icon = p.icon
             return (
               <button key={p.id} type="button" onClick={() => onOpen(p.id)} className="flex min-h-[72px] w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-cockpit-raised">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright">
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${p.tint}`}>
                   <Icon size={24} />
                 </span>
                 <span className="min-w-0 flex-1">

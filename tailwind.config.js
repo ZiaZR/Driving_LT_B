@@ -13,10 +13,10 @@ const neutral = {
   100: '#EEF0ED',
   200: '#E3E6E2',
   300: '#CBD1CD',
-  400: '#8E9893',
-  500: '#5F6A65',
-  600: '#4B5551',
-  700: '#333C38',
+  400: '#93A39B',
+  500: '#4E5F57',
+  600: '#3B4A43',
+  700: '#27332D',
   800: '#1E2522',
   900: '#141A17',
   950: '#0D1110',
@@ -104,8 +104,8 @@ export default {
           raised: '#1E2522',
           line: '#2C3532',
         },
-        app: '#F5F6F4',
-        ink: '#141A17',
+        app: '#F3F6F2',
+        ink: '#0F1A14',
         brand: {
           green: '#0A7D4F',
           greenDark: '#08663F',
@@ -118,9 +118,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans Variable"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Nunito Variable"', 'ui-rounded', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
         // numbers use the same typeface with tabular figures (see index.css), not a code font
-        mono: ['"Plus Jakarta Sans Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Nunito Variable"', 'ui-rounded', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       // Type scale (16 px root). 14 px is the floor for text; micro (12 px) is for badges only.
       fontSize: {

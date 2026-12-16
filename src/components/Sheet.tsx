@@ -1,7 +1,10 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 
-/** Bottom sheet with a scrim. Replaces window.confirm and hosts detail views. */
+/** Bottom sheet with a scrim. Drag it down (or tap outside) to close. Replaces window.confirm and hosts detail views. */
 export function Sheet({ open, onClose, title, children, label }: { open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; label?: string }) {
+  const panel = useRef<HTMLDivElement>(null)
+  const start = useRef<number | null>(null)
+  const [drag, setDrag] = useState(0)
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -9,12 +12,38 @@ export function Sheet({ open, onClose, title, children, label }: { open: boolean
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
   if (!open) return null
+
+  // Swipe down to dismiss, but only when the sheet is scrolled to the top.
+  const down = (e: PointerEvent) => {
+    if ((panel.current?.scrollTop ?? 0) > 0 || (e.target as HTMLElement).closest('button, a, input, select')) return
+    start.current = e.clientY
+  }
+  const move = (e: PointerEvent) => {
+    if (start.current === null) return
+    setDrag(Math.max(0, e.clientY - start.current))
+  }
+  const up = () => {
+    if (start.current === null) return
+    start.current = null
+    const dismiss = drag > 90
+    setDrag(0)
+    if (dismiss) onClose()
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label={label ?? (typeof title === 'string' ? title : undefined)}>
-      <button type="button" aria-label="Close" className="animate-fade-in absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="animate-sheet-up relative max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-white px-5 pb-safe shadow-e3 dark:bg-cockpit-raised">
-        <div className="sticky top-0 -mx-5 flex justify-center bg-inherit pb-2 pt-3">
-          <span className="h-1 w-9 rounded-full bg-slate-300 dark:bg-slate-600" />
+      <button type="button" aria-label="Close" className="animate-fade-in absolute inset-0 bg-black/40" style={{ opacity: 1 - Math.min(drag / 400, 0.6) }} onClick={onClose} />
+      <div
+        ref={panel}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+        style={{ transform: drag ? `translateY(${drag}px)` : undefined, transition: drag ? 'none' : 'transform 0.25s cubic-bezier(.2,.9,.3,1)' }}
+        className="animate-sheet-up relative max-h-[88dvh] w-full max-w-xl touch-pan-y overflow-y-auto rounded-t-2xl bg-white px-5 pb-safe shadow-e3 dark:bg-cockpit-raised"
+      >
+        <div className="sticky top-0 z-10 -mx-5 flex cursor-grab justify-center bg-inherit pb-2 pt-3">
+          <span className="h-1.5 w-10 rounded-full bg-slate-300 dark:bg-slate-600" />
         </div>
         {title && <h2 className="mb-3 text-title3 font-bold">{title}</h2>}
         <div className="pb-5">{children}</div>

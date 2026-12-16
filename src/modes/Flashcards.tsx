@@ -6,6 +6,7 @@ import { dueIds, mastery, previewIntervals, type Grade, type SrsStore } from '..
 import { useHotkeys } from '../hooks/useLocalStorage'
 import { feedback } from '../lib/feedback'
 import MasteryPill from '../components/MasteryPill'
+import { CaughtUpArt } from '../components/Illustrations'
 
 /** Three plain-language grades instead of Anki's four. */
 const GRADE_UI: { grade: Grade; label: string; cls: string }[] = [
@@ -102,8 +103,9 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
       </div>
 
       {!card ? (
-        <div className="card p-10 text-center">
-          <p className="text-title3 font-bold">{deck === 'Due' ? 'All caught up' : 'No cards here'}</p>
+        <div className="card flex flex-col items-center p-8 text-center">
+          <CaughtUpArt />
+          <p className="mt-3 text-title3 font-bold">{deck === 'Due' ? 'All caught up' : 'No cards here'}</p>
           <p className="mt-1 text-callout text-slate-500 dark:text-slate-400">{deck === 'Due' ? 'No cards are due. Pick a deck to browse, or come back tomorrow.' : 'Pick another deck.'}</p>
           {deck === 'Due' && (
             <button type="button" onClick={() => chooseDeck('All')} className="btn-ghost mt-4">

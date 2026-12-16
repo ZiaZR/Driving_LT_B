@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Flag, Grid3x3, Send, Sparkles, Target, Timer, TrendingDown, TrendingUp, TriangleAlert, X } from 'lucide-react'
 import { CATEGORIES, CHOICE_BY_ID as QUESTION_BY_ID, EXAM_CONFIG, type ChoiceQuestion } from '../content'
 import { formatClock, generateExam, isAnswerCorrect, shuffleSession, toggleOption, toOriginalIndexes } from '../lib/quiz'
@@ -6,6 +6,7 @@ import type { ExamResult, ExamSummary } from '../lib/types'
 import { useHotkeys } from '../hooks/useLocalStorage'
 import QuestionCard from '../components/QuestionCard'
 import { Sheet } from '../components/Sheet'
+import { ExamArt, TrophyArt } from '../components/Illustrations'
 import { feedback } from '../lib/feedback'
 
 interface Props {
@@ -293,10 +294,10 @@ function Intro({ history, onStart }: { history: ExamSummary[]; onStart: (mode: '
   return (
     <div className="space-y-5">
       <section className="card p-6 text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright">
-          <ClipboardCheck size={32} />
+        <span className="flex justify-center">
+          <ExamArt size={120} />
         </span>
-        <h2 className="mt-4 text-title1 font-extrabold leading-tight">Mock theory exam</h2>
+        <h2 className="mt-3 text-title1 font-black leading-tight">Mock theory exam</h2>
         <p className="mt-2 text-body text-slate-600 dark:text-slate-300">Like the real Regitra test: no feedback until you finish. Some questions have more than one correct answer.</p>
         <div className="mt-5 grid grid-cols-3 gap-2">
           <Fact value="30" label="questions" />
@@ -375,6 +376,11 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
   return (
     <div className="space-y-6">
       <section className="card animate-pop overflow-hidden p-6 text-center">
+        {result.passed && (
+          <span className="-mt-2 mb-2 flex justify-center">
+            <TrophyArt size={96} />
+          </span>
+        )}
         <ScoreRing value={pct} passed={result.passed}>
           <span className="text-display font-extrabold tabular-nums">{result.score}</span>
           <span className="text-callout font-bold text-slate-500 dark:text-slate-400">of {result.total}</span>
@@ -426,7 +432,7 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
                   </span>
                 </div>
                 <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
-                  <div className={`h-full rounded-full ${bar}`} style={{ width: `${Math.max(3, pct)}%` }} />
+                  <div className={`bar-grow h-full rounded-full ${bar}`} style={{ width: `${Math.max(3, pct)}%` }} />
                 </div>
               </li>
             )
@@ -484,7 +490,7 @@ function ScoreRing({ value, passed, children }: { value: number; passed: boolean
     <div className="relative mx-auto h-36 w-36">
       <svg viewBox="0 0 128 128" className="absolute inset-0 -rotate-90" aria-hidden="true">
         <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" className="stroke-slate-100 dark:stroke-cockpit-line" />
-        <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" strokeLinecap="round" className={passed ? 'stroke-brand-green dark:stroke-brand-greenBright' : 'stroke-brand-red dark:stroke-rose-400'} strokeDasharray={`${c * Math.max(value, 0.01)} ${c}`} style={{ transition: 'stroke-dasharray 0.8s cubic-bezier(.2,.9,.3,1)' }} />
+        <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" strokeLinecap="round" className={`ring-fill ${passed ? 'stroke-brand-green dark:stroke-brand-greenBright' : 'stroke-brand-red dark:stroke-rose-400'}`} strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(value, 0.01))} style={{ '--c': c } as CSSProperties} />
         {/* pass mark tick */}
         <line x1={64 + (r - 9) * Math.cos(2 * Math.PI * pass)} y1={64 + (r - 9) * Math.sin(2 * Math.PI * pass)} x2={64 + (r + 9) * Math.cos(2 * Math.PI * pass)} y2={64 + (r + 9) * Math.sin(2 * Math.PI * pass)} strokeWidth="3" className="stroke-slate-500 dark:stroke-slate-300" />
       </svg>

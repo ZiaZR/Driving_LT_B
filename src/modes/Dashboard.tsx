@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react'
+import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import { ArrowRight, ChevronRight, ClipboardCheck, Eye, Flame, Layers, Lock, Split } from 'lucide-react'
 import { CATEGORIES, FLASHCARDS, QUESTIONS } from '../content'
 import { examReadiness } from '../lib/readiness'
@@ -6,7 +6,7 @@ import { dueIds, type SrsStore } from '../lib/srs'
 import { DAILY_GOAL, dayKey, streak, type Activity } from '../lib/activity'
 import type { ExamSummary, LearnFilter, Mode } from '../lib/types'
 import { useNow } from '../hooks/useLocalStorage'
-import { TOPIC_ICON } from '../components/topicIcons'
+import { TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
 
 interface Props {
   questionStore: SrsStore
@@ -66,12 +66,12 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
         : { title: 'Take a mock exam', text: '30 questions, 30 minutes, like the real test.', cta: 'Start exam', go: onExam }
 
   return (
-    <div className="space-y-8">
+    <div className="stagger space-y-8">
       {/* header strip: streak · daily goal · readiness */}
       <section className="card p-4">
         <div className="grid grid-cols-3 divide-x divide-slate-100 dark:divide-cockpit-line">
           <div className="flex flex-col items-center gap-1 px-1 text-center">
-            <Flame size={28} className={d.streak ? 'fill-brand-yellow text-amber-500' : 'text-slate-300 dark:text-slate-600'} />
+            <Flame size={30} className={d.streak ? 'flame-live fill-brand-yellow text-amber-500' : 'text-slate-300 dark:text-slate-600'} />
             <p className="text-title2 font-extrabold leading-none tabular-nums">{d.streak}</p>
             <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">day streak</p>
           </div>
@@ -114,7 +114,7 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
       </section>
 
       {/* hero: the one next step */}
-      <section className="relative overflow-hidden rounded-2xl bg-brand-green p-6 text-white shadow-e2 dark:bg-[#0F3B28]">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0A7D4F] via-[#0B8B57] to-[#17A86D] dark:from-[#0E3D29] dark:via-[#0F4A31] dark:to-[#15603F] p-6 text-white shadow-e2">
         <RoadArt />
         <p className="relative text-caption font-bold uppercase tracking-wide text-white/75">Next up</p>
         <h2 className="relative mt-1 pr-20 text-title2 font-extrabold leading-snug">{next.title}</h2>
@@ -127,11 +127,11 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
       {/* tools that are not tabs */}
       <section>
         <h2 className="mb-3 text-title3 font-bold">Practice tools</h2>
-        <div className="grid grid-cols-2 gap-3">
-          <Tile icon={<ClipboardCheck size={22} />} title="Mock exam" text={history.length ? `Last ${history[0].score}/30` : '30 questions, 30 min'} onClick={onExam} />
-          <Tile icon={<Split size={22} />} title="Junctions" text="Who goes first?" onClick={() => onOpen('junctions')} />
-          <Tile icon={<Eye size={22} />} title="Hazards" text="Spot danger early" onClick={() => onOpen('hazards')} />
-          <Tile icon={<Layers size={22} />} title="Flip cards" text={`${d.cardsDue} to review`} onClick={onCards} />
+        <div className="stagger grid grid-cols-2 gap-3">
+          <Tile tint={TOPIC_TINT[2]} icon={<ClipboardCheck size={24} />} title="Mock exam" text={history.length ? `Last ${history[0].score}/30` : '30 questions, 30 min'} onClick={onExam} />
+          <Tile tint={TOPIC_TINT[4]} icon={<Split size={24} />} title="Junctions" text="Who goes first?" onClick={() => onOpen('junctions')} />
+          <Tile tint={TOPIC_TINT[1]} icon={<Eye size={24} />} title="Hazards" text="Spot danger early" onClick={() => onOpen('hazards')} />
+          <Tile tint={TOPIC_TINT[8]} icon={<Layers size={24} />} title="Flip cards" text={`${d.cardsDue} to review`} onClick={onCards} />
         </div>
       </section>
 
@@ -141,7 +141,7 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
           <h2 className="text-title3 font-bold">Your topics</h2>
           {unlocked && <span className="text-caption font-semibold text-slate-500 dark:text-slate-400">expected {d.expectedScore.toFixed(0)}/30 · need 24</span>}
         </div>
-        <ul className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
+        <ul className="card stagger divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
           {d.categories.map((c) => {
             const pct = Math.round(c.readiness * 100)
             const bar = pct >= 80 ? 'bg-brand-green dark:bg-brand-greenBright' : pct >= 50 ? 'bg-amber-500' : 'bg-brand-red'
@@ -149,13 +149,13 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
             return (
               <li key={c.category.id}>
                 <button type="button" onClick={() => onLearn(c.category.id)} className="flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-cockpit-raised">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright">
-                    <Icon size={20} />
+                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md ${TOPIC_TINT[c.category.id]}`}>
+                    <Icon size={22} strokeWidth={2.25} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-body font-bold">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
                     <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
-                      <span className={`block h-full rounded-full ${d.seen ? bar : ''}`} style={{ width: d.seen ? `${Math.max(3, pct)}%` : 0 }} />
+                      <span className={`bar-grow block h-full rounded-full ${d.seen ? bar : ''}`} style={{ width: d.seen ? `${Math.max(3, pct)}%` : 0 }} />
                     </span>
                   </span>
                   <span className="w-11 text-right text-callout font-bold tabular-nums text-slate-600 dark:text-slate-300">{d.seen ? `${pct}%` : ''}</span>
@@ -170,10 +170,10 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
   )
 }
 
-function Tile({ icon, title, text, onClick }: { icon: ReactNode; title: string; text: string; onClick: () => void }) {
+function Tile({ icon, tint, title, text, onClick }: { icon: ReactNode; tint: string; title: string; text: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="card flex min-h-[112px] flex-col items-start justify-between gap-3 p-4 text-left transition active:scale-[0.98]">
-      <span className="flex h-10 w-10 items-center justify-center rounded-md bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright">{icon}</span>
+      <span className={`flex h-12 w-12 items-center justify-center rounded-md ${tint}`}>{icon}</span>
       <span>
         <span className="block font-bold">{title}</span>
         <span className="block text-caption text-slate-500 dark:text-slate-400">{text}</span>
@@ -190,7 +190,9 @@ function Ring({ value, label }: { value: number; label: string }) {
     <span className="relative flex h-12 w-12 items-center justify-center">
       <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" role="img" aria-label={`Daily goal ${Math.round(value * 100)}% done`}>
         <circle cx="24" cy="24" r={r} fill="none" strokeWidth="5" className="stroke-slate-100 dark:stroke-cockpit-line" />
-        {value > 0 && <circle cx="24" cy="24" r={r} fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${c * value} ${c}`} className="stroke-brand-green transition-[stroke-dasharray] duration-700 dark:stroke-brand-greenBright" />}
+        {value > 0 && (
+          <circle cx="24" cy="24" r={r} fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value)} style={{ '--c': c } as CSSProperties} className="ring-fill stroke-brand-green dark:stroke-brand-greenBright" />
+        )}
       </svg>
       <span className="text-title3 font-extrabold tabular-nums">{label}</span>
     </span>
