@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { GLOSSARY, REFERENCE, SIGN_CATALOG, type GlossaryEntry, type ReferenceItem } from '../content'
+import { GLOSSARY, QUESTION_BY_ID, REFERENCE, SIGN_CATALOG, type GlossaryEntry, type ReferenceItem } from '../content'
 import { SpeakButton } from '../components/GlossaryText'
 import { DashLight, RoadSign } from '../components/TrafficSceneRenderer'
 import { DASH_COLORS } from '../components/dashColors'
+import { Sheet } from '../components/Sheet'
 
 const TABS = [
   ['all', 'All'],
@@ -36,9 +37,10 @@ const ALL_ITEMS: ReferenceItem[] = [
   ...REFERENCE,
 ]
 
-export default function Encyclopedia({ termHints, onTermHints }: { termHints: boolean; onTermHints: (v: boolean) => void }) {
+export default function Encyclopedia({ termHints, onTermHints, onPractise }: { termHints: boolean; onTermHints: (v: boolean) => void; onPractise?: (ids: string[]) => void }) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<'all' | 'sign' | 'dash' | 'glossary'>('all')
+  const [open, setOpen] = useState<ReferenceItem | null>(null)
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -59,72 +61,128 @@ export default function Encyclopedia({ termHints, onTermHints }: { termHints: bo
     return [...m.entries()]
   }, [items])
 
+  const related = open ? ALL_ITEMS.filter((it) => it.kind === open.kind && it.group === open.group && it.id !== open.id).slice(0, 4) : []
+  const practiceId = open?.kind === 'sign' && open.render.startsWith('n') ? `S3-${open.render.slice(1)}` : null
+  const canPractise = !!practiceId && !!QUESTION_BY_ID[practiceId] && !!onPractise
+
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end gap-4">
-        <div>
-          <p className="text-[0.95rem] text-slate-600 dark:text-slate-300">{tab === 'glossary' ? 'Key traffic terms in English, Lithuanian and Russian.' : 'Every sign shown with its official KET number.'}</p>
-        </div>
-        <div className="ml-auto flex w-full flex-wrap gap-2 sm:w-auto">
-          <label className="relative flex-1 sm:w-72 sm:flex-none">
-            <span className="sr-only">Search</span>
-            <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search: priority, oil, winter…"
-              className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-8 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-white"
-            />
-            {query && (
-              <button type="button" onClick={() => setQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" aria-label="Clear search">
-                <X size={14} />
-              </button>
-            )}
-          </label>
-          <div className="flex gap-1 rounded-lg border border-slate-200 p-0.5 dark:border-cockpit-line">
-            {TABS.map(([k, l]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setTab(k)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold ${tab === k ? 'bg-slate-200 text-slate-900 dark:bg-cockpit-raised dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
+    <div className="space-y-6">
+      {/* search and filters stay in reach while scrolling */}
+      <div className="sticky top-14 z-20 -mx-4 space-y-3 bg-app/95 px-4 pb-3 pt-1 backdrop-blur dark:bg-cockpit-bg/95">
+        <label className="relative block">
+          <span className="sr-only">Search signs, lights and terms</span>
+          <Search size={20} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search: priority, parking, oil…"
+            className="min-h-[48px] w-full rounded-md border border-slate-200 bg-white pl-12 pr-12 text-body text-slate-900 shadow-e1 placeholder:text-slate-400 focus:border-brand-green focus:outline-none dark:border-cockpit-line dark:bg-cockpit-surface dark:text-white"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery('')} className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-cockpit-raised" aria-label="Clear search">
+              <X size={20} />
+            </button>
+          )}
+        </label>
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4" role="tablist">
+          {TABS.map(([k, l]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={tab === k}
+              onClick={() => setTab(k)}
+              className={`chip-tap ${tab === k ? 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]' : 'border-slate-200 bg-white text-slate-600 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-300'}`}
+            >
+              {l}
+            </button>
+          ))}
         </div>
       </div>
 
       {tab === 'glossary' && <Glossary query={query} termHints={termHints} onTermHints={onTermHints} />}
 
-      {tab !== 'glossary' && groups.length === 0 && <p className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">No matches for “{query}”.</p>}
+      {tab !== 'glossary' && groups.length === 0 && (
+        <div className="card p-8 text-center">
+          <p className="text-title3 font-bold">No matches for “{query}”</p>
+          <p className="mt-1 text-callout text-slate-500 dark:text-slate-400">Try a sign number (e.g. 332) or a word like “parking”.</p>
+          <button type="button" onClick={() => setQuery('')} className="btn-ghost mt-4">
+            Clear search
+          </button>
+        </div>
+      )}
 
       {groups.map(([title, list]) => (
         <section key={title}>
-          <h2 className="mb-3 text-[1rem] font-bold">{title.replace('Signs · ', '').replace('Dashboard · ', 'Dashboard: ')}</h2>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <h2 className="mb-3 text-title3 font-bold">{title.replace('Signs · ', '').replace('Dashboard · ', 'Dashboard: ')}</h2>
+          <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {list.map((it) => (
-              <li key={it.id} className="card flex flex-col items-center p-4 text-center">
-                <div className={`flex h-24 w-24 items-center justify-center rounded-2xl ${it.kind === 'sign' ? 'bg-slate-50 dark:bg-cockpit-raised' : 'bg-[#05070c]'}`}>
-                  {it.kind === 'sign' ? <RoadSign type={it.render} size={76} title={it.name} /> : <DashLight type={it.render} size={80} />}
-                </div>
-                <p className="mt-3 text-[0.95rem] font-bold leading-snug">{it.name}</p>
-                {it.kind === 'dash' && (
-                  <span className="mt-1 inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400">
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: DASH_COLORS[it.render] }} />
-                    {it.group}
+              <li key={it.id}>
+                <button type="button" onClick={() => setOpen(it)} className="card flex h-full w-full flex-col items-center gap-2 px-1.5 pb-3 pt-3 text-center transition active:scale-[0.97]">
+                  <span className={`flex h-[72px] w-[72px] items-center justify-center rounded-md ${it.kind === 'sign' ? '' : 'bg-[#05070c]'}`}>
+                    {it.kind === 'sign' ? <RoadSign type={it.render} size={64} title={it.name} /> : <DashLight type={it.render} size={68} />}
                   </span>
-                )}
-                <p className="mt-1.5 text-[0.85rem] leading-snug text-slate-600 dark:text-slate-400">{it.description}</p>
+                  <span className="line-clamp-2 text-caption font-semibold leading-tight">{shortName(it.name)}</span>
+                </button>
               </li>
             ))}
           </ul>
         </section>
       ))}
+
+      <Sheet open={!!open} onClose={() => setOpen(null)} label={open?.name}>
+        {open && (
+          <div>
+            <div className={`mx-auto flex h-44 w-44 items-center justify-center rounded-2xl ${open.kind === 'sign' ? 'bg-slate-50 dark:bg-cockpit-surface' : 'bg-[#05070c]'}`}>
+              {open.kind === 'sign' ? <RoadSign type={open.render} size={150} title={open.name} /> : <DashLight type={open.render} size={150} />}
+            </div>
+            <p className="mt-5 text-caption font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{open.group}</p>
+            <h2 className="mt-1 text-title2 font-extrabold leading-snug">{open.name}</h2>
+            {open.kind === 'dash' && (
+              <span className="mt-2 inline-flex items-center gap-1.5 text-caption font-semibold text-slate-500 dark:text-slate-400">
+                <span className="h-3 w-3 rounded-full" style={{ background: DASH_COLORS[open.render] }} />
+                Colour tells you how urgent it is
+              </span>
+            )}
+            <p className="mt-3 text-body leading-relaxed text-slate-700 dark:text-slate-200">{open.description}</p>
+            {open.kind === 'sign' && open.render.startsWith('n') && <p className="mt-2 text-caption font-semibold text-slate-500 dark:text-slate-400">KET Annex 1, sign No {open.render.slice(1)}</p>}
+            {canPractise && (
+              <button
+                type="button"
+                className="btn-primary btn-lg mt-5 w-full"
+                onClick={() => {
+                  setOpen(null)
+                  onPractise!([practiceId!])
+                }}
+              >
+                Practise this sign
+              </button>
+            )}
+            {related.length > 0 && (
+              <>
+                <h3 className="mt-6 text-callout font-bold text-slate-600 dark:text-slate-300">Similar {open.kind === 'sign' ? 'signs' : 'lights'}</h3>
+                <ul className="mt-2 grid grid-cols-4 gap-2">
+                  {related.map((r) => (
+                    <li key={r.id}>
+                      <button type="button" onClick={() => setOpen(r)} className="flex w-full flex-col items-center gap-1 rounded-md p-1.5 text-center hover:bg-slate-50 dark:hover:bg-cockpit-surface" aria-label={r.name}>
+                        {r.kind === 'sign' ? <RoadSign type={r.render} size={52} title={r.name} /> : <DashLight type={r.render} size={52} />}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        )}
+      </Sheet>
     </div>
   )
+}
+
+/** Grid labels drop the "(No 123)" suffix; the number is in the detail sheet. */
+function shortName(name: string): string {
+  return name.replace(/\s*\(No \d+\)$/, '')
 }
 
 function Glossary({ query, termHints, onTermHints }: { query: string; termHints: boolean; onTermHints: (v: boolean) => void }) {
@@ -134,20 +192,20 @@ function Glossary({ query, termHints, onTermHints }: { query: string; termHints:
   for (const g of list) groups.set(g.group, [...(groups.get(g.group) ?? []), g])
   return (
     <div className="space-y-5">
-      <label className="card flex cursor-pointer items-center gap-3 p-4 text-sm">
-        <input type="checkbox" checked={termHints} onChange={(e) => onTermHints(e.target.checked)} className="h-4 w-4 accent-sky-500" />
+      <label className="card flex min-h-[64px] cursor-pointer items-center gap-3 p-4 text-callout">
+        <input type="checkbox" checked={termHints} onChange={(e) => onTermHints(e.target.checked)} className="h-5 w-5 accent-[#0A7D4F]" />
         <span>
           <span className="font-semibold text-slate-900 dark:text-white">Show term hints in questions</span>
-          <span className="block text-xs text-slate-500 dark:text-slate-400">Key terms get a dotted underline; hover or tap to see the Lithuanian and Russian words you will meet on signs and from instructors.</span>
+          <span className="block text-caption text-slate-500 dark:text-slate-400">Key terms get a dotted underline; hover or tap to see the Lithuanian and Russian words you will meet on signs and from instructors.</span>
         </span>
       </label>
-      {list.length === 0 && <p className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">No terms match “{query}”.</p>}
+      {list.length === 0 && <p className="card p-8 text-center text-callout text-slate-500 dark:text-slate-400">No terms match “{query}”.</p>}
       {[...groups.entries()].map(([group, entries]) => (
         <section key={group}>
           <h2 className="label-caps mb-2">{group}</h2>
           <div className="card overflow-hidden">
-            <table className="w-full text-left text-sm">
-              <thead className="hidden bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 sm:table-header-group dark:bg-cockpit-raised/60 dark:text-slate-400">
+            <table className="w-full text-left text-callout">
+              <thead className="hidden bg-slate-50 text-micro uppercase tracking-wider text-slate-500 sm:table-header-group dark:bg-cockpit-raised/60 dark:text-slate-400">
                 <tr>
                   <th className="px-4 py-2 font-semibold">English</th>
                   <th className="px-4 py-2 font-semibold">Lietuviškai</th>
@@ -159,14 +217,14 @@ function Glossary({ query, termHints, onTermHints }: { query: string; termHints:
                   <tr key={g.id} className="grid grid-cols-1 gap-0.5 px-4 py-2.5 sm:table-row sm:p-0">
                     <td className="font-semibold text-slate-900 sm:px-4 sm:py-2.5 dark:text-white">
                       {g.en}
-                      {g.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{g.note}</span>}
+                      {g.note && <span className="block text-caption font-normal text-slate-500 dark:text-slate-400">{g.note}</span>}
                     </td>
                     <td className="text-slate-700 sm:px-4 sm:py-2.5 dark:text-slate-300">
-                      <span className="mr-1 font-mono text-[10px] font-bold text-slate-400 sm:hidden">LT</span>
+                      <span className="mr-1 font-mono text-micro font-bold text-slate-400 sm:hidden">LT</span>
                       {g.lt} <SpeakButton text={g.lt} lang="lt" />
                     </td>
                     <td className="text-slate-700 sm:px-4 sm:py-2.5 dark:text-slate-300">
-                      <span className="mr-1 font-mono text-[10px] font-bold text-slate-400 sm:hidden">RU</span>
+                      <span className="mr-1 font-mono text-micro font-bold text-slate-400 sm:hidden">RU</span>
                       {g.ru} <SpeakButton text={g.ru} lang="ru" />
                     </td>
                   </tr>
@@ -176,7 +234,7 @@ function Glossary({ query, termHints, onTermHints }: { query: string; termHints:
           </div>
         </section>
       ))}
-      <p className="text-xs text-slate-500 dark:text-slate-400">Translations are study aids. The legally binding wording is the Lithuanian text of the KET.</p>
+      <p className="text-caption text-slate-500 dark:text-slate-400">Translations are study aids. The legally binding wording is the Lithuanian text of the KET.</p>
     </div>
   )
 }

@@ -1,15 +1,16 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { Check, Lightbulb, Play, Undo2, X } from 'lucide-react'
+import { Check, CheckCheck, Lightbulb, Play, Undo2, X } from 'lucide-react'
 import { junctionFromScene, solve } from '../lib/priority'
 import { getCategory, type ChoiceQuestion, type NumericQuestion, type OrderQuestion, type Question } from '../content'
 import { checkAnswer, OPTION_KEYS, parseNumber, toggleOption, type Answer } from '../lib/quiz'
 import TrafficSceneRenderer from './TrafficSceneRenderer'
 import GlossaryText from './GlossaryText'
+import { feedback } from '../lib/feedback'
 
 /**
  * Renders any question type with its answer controls.
  * `revealed` switches to feedback mode. For choice questions:
- *   selected & correct → emerald · selected & wrong → crimson · missed correct → amber
+ *   selected & correct → green fill · selected & wrong → red outline · missed correct → green outline
  */
 interface Props {
   question: Question
@@ -27,13 +28,15 @@ interface Props {
 
 const TYPE_CHIP: Record<Question['type'], { label: string; cls: string }> = {
   single: { label: 'Single choice', cls: 'border-slate-300 text-slate-500 dark:border-cockpit-line dark:text-slate-400' },
-  multi: { label: 'Multi-select · all correct required', cls: 'border-violet-400/60 text-violet-600 dark:text-violet-300' },
-  numeric: { label: 'Type the number', cls: 'border-cyan-400/60 text-cyan-700 dark:text-cyan-300' },
-  order: { label: 'Tap the passing order', cls: 'border-orange-400/60 text-orange-700 dark:text-orange-300' },
+  multi: { label: 'Select all that apply', cls: 'border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300' },
+  numeric: { label: 'Type the number', cls: 'border-slate-300 text-slate-500 dark:border-cockpit-line dark:text-slate-400' },
+  order: { label: 'Tap the passing order', cls: 'border-slate-300 text-slate-500 dark:border-cockpit-line dark:text-slate-400' },
 }
 
 export default function QuestionCard({ question, answer, onChange, revealed = false, number, total, headerRight, bare = false, hideExplanation = false }: Props) {
   const cat = getCategory(question.category)
+  // The multi-select hint is shown as its own badge, so drop it from the question text.
+  const stem = question.type === 'multi' ? question.question.replace(/\s*Select (ALL|all) that apply\.?/, '') : question.question
   const [replays, setReplays] = useState(0)
   const stages = useMemo(() => {
     if (question.type === 'order') return question.answer
@@ -69,8 +72,8 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
       <div className={`relative ${bare ? 'overflow-hidden rounded-2xl' : ''}`}>
         <TrafficSceneRenderer scene={question.scene} revealed={revealed} interaction={interaction} />
         {canReplay && (
-          <button type="button" onClick={() => setReplays((r) => r + 1)} className="btn absolute bottom-2 right-2 bg-black/60 px-3 py-1.5 text-xs text-white backdrop-blur hover:bg-black/75">
-            <Play size={13} /> Replay
+          <button type="button" onClick={() => setReplays((r) => r + 1)} className="btn absolute bottom-2 right-2 min-h-[44px] bg-black/65 px-4 text-caption text-white backdrop-blur hover:bg-black/75">
+            <Play size={16} /> Replay
           </button>
         )}
       </div>
@@ -78,10 +81,10 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
   )
   const body = (
     <div className="order-2 min-w-0">
-      <h2 className={bare ? 'text-[1.3rem] font-bold leading-snug' : 'text-[1.15rem] font-bold leading-snug text-slate-900 dark:text-white'}>
-        <GlossaryText text={question.question} />
+      <h2 className={bare ? 'text-title2 font-bold leading-snug' : 'text-title3 font-bold leading-snug text-slate-900 dark:text-white'}>
+        <GlossaryText text={stem} />
       </h2>
-      {question.type === 'multi' && !revealed && <p className="mt-1 text-[0.9rem] font-semibold text-violet-600 dark:text-violet-300">Select all that apply</p>}
+      {question.type === 'multi' && <MultiHint />}
       {question.type === 'numeric' ? (
         <NumericInput question={question} answer={answer} onChange={onChange} revealed={revealed} />
       ) : question.type === 'order' ? (
@@ -113,7 +116,7 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
         <span className="chip border-slate-300 text-slate-600 dark:border-cockpit-line dark:text-slate-300">
           {cat.id}. {cat.short}
         </span>
-        <span className={`chip ${TYPE_CHIP[question.type].cls}`}>{TYPE_CHIP[question.type].label}</span>
+        {question.type !== 'single' && question.type !== 'multi' && <span className={`chip ${TYPE_CHIP[question.type].cls}`}>{TYPE_CHIP[question.type].label}</span>}
         <span className="ml-auto">{headerRight}</span>
       </header>
 
@@ -124,7 +127,7 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
       </div>
 
       {revealed && !hideExplanation && (
-        <div className="rounded-b-2xl border-t border-slate-200 bg-slate-50 px-5 py-4 dark:border-cockpit-line dark:bg-cockpit-raised/50">
+        <div className="rounded-b-lg border-t border-slate-200 bg-slate-50 px-5 py-4 dark:border-cockpit-line dark:bg-cockpit-raised/50">
           <Explanation question={question} />
         </div>
       )}
@@ -138,18 +141,18 @@ export function Explanation({ question }: { question: Question }) {
     <div className="flex items-start gap-3">
       <Lightbulb size={20} className="mt-0.5 shrink-0 text-amber-500" />
       <div className="min-w-0">
-        <p className="flex flex-wrap items-center gap-2 text-[0.85rem] font-bold text-slate-600 dark:text-slate-300">
+        <p className="flex flex-wrap items-center gap-2 text-caption font-bold text-slate-600 dark:text-slate-300">
           {question.rule}
           {question.ketRef && (
-            <span className="rounded-md bg-slate-900/5 px-1.5 py-0.5 font-mono text-[0.72rem] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300" title="Point of the official Road Traffic Rules (consolidated version from 1 January 2026)">
+            <span className="rounded-md bg-slate-900/5 px-1.5 py-0.5 font-mono text-micro font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300" title="Point of the official Road Traffic Rules (consolidated version from 1 January 2026)">
               KET {question.ketRef}
             </span>
           )}
         </p>
-        <p className="mt-1 text-[0.97rem] leading-relaxed text-slate-700 dark:text-slate-200">
+        <p className="mt-1 text-body leading-relaxed text-slate-700 dark:text-slate-200">
           <GlossaryText text={question.explanation} />
         </p>
-        {question.source && <p className="mt-2 text-[0.8rem] text-slate-500 dark:text-slate-400">Source: {question.source}</p>}
+        {question.source && <p className="mt-2 text-caption text-slate-500 dark:text-slate-400">Source: {question.source}</p>}
       </div>
     </div>
   )
@@ -161,21 +164,31 @@ type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'missed'
 
 const OPTION_STYLE: Record<OptionState, string> = {
   idle: 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-cockpit-line dark:bg-cockpit-surface dark:hover:border-slate-600',
-  selected: 'border-brand-green bg-brand-greenSoft ring-1 ring-brand-green dark:bg-brand-green/15 dark:border-brand-greenBright dark:ring-brand-greenBright',
-  correct: 'border-brand-green bg-brand-greenSoft ring-1 ring-brand-green dark:bg-brand-green/20 dark:border-brand-greenBright dark:ring-brand-greenBright',
-  wrong: 'border-brand-red bg-brand-redSoft ring-1 ring-brand-red dark:bg-rose-500/15 dark:border-rose-400 dark:ring-rose-400',
-  missed: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500 dark:bg-amber-500/10',
+  selected: 'border-brand-green bg-brand-greenSoft dark:border-brand-greenBright dark:bg-brand-green/15',
+  correct: 'border-brand-green bg-brand-greenSoft dark:border-brand-greenBright dark:bg-brand-green/20',
+  wrong: 'animate-shake border-brand-red bg-white dark:border-rose-400 dark:bg-cockpit-surface',
+  missed: 'border-brand-green bg-white dark:border-brand-greenBright dark:bg-cockpit-surface',
 }
 const OPTION_BADGE: Record<OptionState, string> = {
   idle: 'border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400',
   selected: 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]',
-  correct: 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]',
+  correct: 'animate-check-pop border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]',
   wrong: 'border-brand-red bg-brand-red text-white',
-  missed: 'border-amber-500 bg-amber-500 text-slate-900',
+  missed: 'border-brand-green text-brand-green dark:border-brand-greenBright dark:text-brand-greenBright',
+}
+
+/** Unmistakable multi-select hint: the real exam has questions with more than one correct answer. */
+function MultiHint() {
+  return (
+    <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-caption font-bold text-amber-800 ring-1 ring-amber-400 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/50">
+      <CheckCheck size={16} /> Select all that apply — more than one answer is correct
+    </p>
+  )
 }
 
 function ChoiceList({ question, selected, onToggle, revealed }: { question: ChoiceQuestion; selected: number[]; onToggle: (i: number) => void; revealed: boolean }) {
   const correct = new Set(question.correct)
+  const multi = question.type === 'multi'
   const state = (i: number): OptionState => {
     const isSel = selected.includes(i)
     if (!revealed) return isSel ? 'selected' : 'idle'
@@ -183,27 +196,40 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
     return correct.has(i) ? 'missed' : 'idle'
   }
   return (
-    <ul className="mt-5 space-y-3" role={question.type === 'multi' ? 'group' : 'radiogroup'}>
+    <ul className="mt-5 space-y-3" role={multi ? 'group' : 'radiogroup'}>
       {question.options.map((opt, i) => {
         const st = state(i)
+        const isSel = selected.includes(i)
         return (
           <li key={i}>
             <button
               type="button"
-              role={question.type === 'multi' ? 'checkbox' : 'radio'}
-              aria-checked={selected.includes(i)}
+              role={multi ? 'checkbox' : 'radio'}
+              aria-checked={isSel}
               disabled={revealed}
-              onClick={() => onToggle(i)}
-              className={`flex min-h-[3.5rem] w-full items-center gap-3.5 rounded-2xl border-2 px-4 py-3 text-left text-[1rem] font-medium leading-snug transition active:scale-[0.99] disabled:cursor-default ${OPTION_STYLE[st]}`}
+              onClick={() => {
+                feedback.tap()
+                onToggle(i)
+              }}
+              className={`flex min-h-[56px] w-full items-center gap-3.5 rounded-lg border-2 px-4 py-3 text-left text-body font-medium leading-snug transition duration-150 ease-state active:scale-[0.98] disabled:cursor-default ${OPTION_STYLE[st]}`}
             >
-              <span className={`flex h-8 w-8 shrink-0 items-center justify-center border-2 text-[0.85rem] font-bold ${question.type === 'multi' ? 'rounded-lg' : 'rounded-full'} ${OPTION_BADGE[st]}`}>
-                {st === 'correct' ? <Check size={17} strokeWidth={3} /> : st === 'wrong' ? <X size={17} strokeWidth={3} /> : OPTION_KEYS[i]}
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center border-2 text-caption font-bold ${multi ? 'rounded-md' : 'rounded-full'} ${OPTION_BADGE[st]}`}>
+                {st === 'correct' || st === 'missed' ? (
+                  <Check size={18} strokeWidth={3} />
+                ) : st === 'wrong' ? (
+                  <X size={18} strokeWidth={3} />
+                ) : multi ? (
+                  isSel ? <Check size={18} strokeWidth={3} /> : null
+                ) : (
+                  OPTION_KEYS[i]
+                )}
               </span>
-              <span className="flex-1 text-slate-800 dark:text-slate-200">
+              <span className="min-w-0 flex-1 text-slate-800 dark:text-slate-100">
                 {opt}
-                {revealed && question.optionNotes?.[i] && <span className="mt-1 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>}
+                {st === 'missed' && <span className="mt-1 block text-caption font-bold text-brand-green dark:text-brand-greenBright">Correct answer</span>}
+                {st === 'wrong' && <span className="mt-1 block text-caption font-bold text-brand-red dark:text-rose-300">Your answer</span>}
+                {revealed && question.optionNotes?.[i] && <span className="mt-1 block text-caption leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>}
               </span>
-              {st === 'missed' && <span className="shrink-0 text-[0.8rem] font-bold text-amber-700 dark:text-amber-400">correct answer</span>}
             </button>
           </li>
         )
@@ -218,7 +244,7 @@ function NumericInput({ question, answer, onChange, revealed }: { question: Nume
   const tone = !revealed ? 'border-slate-300 focus-within:border-brand-green dark:border-cockpit-line' : ok ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-500 ring-1 ring-rose-500'
   return (
     <div className="mt-4">
-      <label className={`flex max-w-xs items-center overflow-hidden rounded-2xl border-2 bg-white dark:bg-cockpit-surface ${tone}`}>
+      <label className={`flex max-w-xs items-center overflow-hidden rounded-lg border-2 bg-white dark:bg-cockpit-surface ${tone}`}>
         <span className="sr-only">Your answer in {question.unit}</span>
         <input
           type="text"
@@ -230,17 +256,12 @@ function NumericInput({ question, answer, onChange, revealed }: { question: Nume
           onChange={(e) => onChange({ kind: 'numeric', value: e.target.value })}
           placeholder="Type a number"
           data-enter-submits
-          className="w-full bg-transparent px-4 py-3 font-mono text-xl font-semibold text-slate-900 outline-none placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
+          className="min-h-[64px] w-full bg-transparent px-4 font-mono text-title1 font-bold text-slate-900 outline-none placeholder:font-sans placeholder:text-body placeholder:font-medium placeholder:text-slate-400 dark:text-white"
         />
-        <span className="border-l border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 dark:border-cockpit-line dark:text-slate-400">{question.unit}</span>
+        <span className="flex min-h-[64px] items-center border-l border-slate-200 bg-slate-50 px-5 text-title3 font-bold text-slate-600 dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300">{question.unit}</span>
       </label>
-      {!revealed && value && Number.isNaN(parseNumber(value)) && <p className="mt-2 text-xs text-rose-500">Enter a number, e.g. 15 or 0.4</p>}
-      {revealed && !ok && (
-        <p className="mt-2 text-sm font-semibold text-amber-600 dark:text-amber-400">
-          Correct answer: {question.answer} {question.unit}
-        </p>
-      )}
-      {!revealed && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Press Enter to check. Decimal comma or point both work.</p>}
+      {!revealed && value && Number.isNaN(parseNumber(value)) && <p className="mt-2 text-caption font-semibold text-brand-red dark:text-rose-300">Enter a number, e.g. 15 or 0.4</p>}
+      {!revealed && <p className="desktop-only mt-2 text-caption text-slate-500 dark:text-slate-400">Press Enter to check. Decimal comma or point both work.</p>}
     </div>
   )
 }
@@ -249,26 +270,28 @@ function OrderStrip({ question, sequence, revealed, onUndo }: { question: OrderQ
   const n = question.scene.type === 'junction' ? (question.scene.vehicles ?? []).length : 0
   return (
     <div className="mt-4">
-      <p className="text-sm text-slate-600 dark:text-slate-400">Tap the vehicles in the diagram (or press their letters) in the order they pass. Vehicles that can go together may be tapped in either order.</p>
+      <p className="text-callout text-slate-600 dark:text-slate-400">
+        Tap the vehicles in the picture in the order they pass<span className="desktop-only"> (or press their letters)</span>. Vehicles that can go together may be tapped in either order.
+      </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {Array.from({ length: n }, (_, i) => (
           <span
             key={i}
-            className={`flex h-10 w-10 items-center justify-center rounded-lg border-2 font-mono text-base font-bold ${
-              sequence[i] ? 'border-sky-500 bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'border-dashed border-slate-300 text-slate-300 dark:border-cockpit-line dark:text-slate-600'
+            className={`flex h-12 w-12 items-center justify-center rounded-md border-2 font-mono text-title3 font-bold ${
+              sequence[i] ? 'border-brand-green bg-brand-greenSoft text-brand-green dark:border-brand-greenBright dark:bg-brand-green/15 dark:text-brand-greenBright' : 'border-dashed border-slate-300 text-slate-400 dark:border-cockpit-line dark:text-slate-500'
             }`}
           >
             {sequence[i] ?? i + 1}
           </span>
         ))}
         {!revealed && sequence.length > 0 && (
-          <button type="button" className="btn-ghost px-2.5" onClick={onUndo} aria-label="Undo last tap">
-            <Undo2 size={15} />
+          <button type="button" className="btn-ghost h-12 w-12 px-0" onClick={onUndo} aria-label="Undo last tap">
+            <Undo2 size={20} />
           </button>
         )}
       </div>
       {revealed && (
-        <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">
+        <p className="mt-3 text-callout text-slate-700 dark:text-slate-300">
           Correct order: <span className="font-mono font-bold">{question.answer.map((s) => s.join(' + ')).join('  →  ')}</span>
         </p>
       )}

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
-import { ChevronRight, Download, Eye, Info, Keyboard, Languages, Layers, Moon, Split, Trash2 } from 'lucide-react'
+import { ChevronRight, Download, Eye, Info, Keyboard, Languages, Layers, Moon, Split, Trash2, Volume2 } from 'lucide-react'
 import type { Mode } from '../lib/types'
+import { useLocalStorage } from '../hooks/useLocalStorage'
+import { LogoMark } from '../components/Logo'
 
 interface Props {
   onOpen: (m: Mode) => void
@@ -12,28 +14,29 @@ interface Props {
   onReset: () => void
 }
 
-const PRACTICE: { id: Mode; title: string; text: string; icon: typeof Eye; tint: string }[] = [
-  { id: 'junctions', title: 'Junction trainer', text: 'Who goes first? Unlimited puzzles with replays.', icon: Split, tint: 'bg-brand-yellowSoft text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' },
-  { id: 'hazards', title: 'Hazard perception', text: 'Spot danger early in animated clips.', icon: Eye, tint: 'bg-brand-redSoft text-brand-red dark:bg-rose-500/15 dark:text-rose-300' },
-  { id: 'cards', title: 'Flip cards', text: 'Numbers, distances and dates to know cold.', icon: Layers, tint: 'bg-brand-greenSoft text-brand-green dark:bg-emerald-500/15 dark:text-emerald-300' },
+const PRACTICE: { id: Mode; title: string; text: string; icon: typeof Eye }[] = [
+  { id: 'junctions', title: 'Junction trainer', text: 'Who goes first? Unlimited puzzles with replays.', icon: Split },
+  { id: 'hazards', title: 'Hazard perception', text: 'Spot danger early in animated clips.', icon: Eye },
+  { id: 'cards', title: 'Flip cards', text: 'Numbers, distances and dates to know cold.', icon: Layers },
 ]
 
 export default function More({ onOpen, theme, onTheme, termHints, onTermHints, install, onReset }: Props) {
+  const [sound, setSound] = useLocalStorage<boolean>('sound', true)
   return (
     <div className="space-y-7">
       <section>
-        <h2 className="mb-3 text-[1.05rem] font-bold">More practice</h2>
-        <div className="space-y-3">
+        <h2 className="mb-3 text-title3 font-bold">More practice</h2>
+        <div className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
           {PRACTICE.map((p) => {
             const Icon = p.icon
             return (
-              <button key={p.id} type="button" onClick={() => onOpen(p.id)} className="card flex w-full items-center gap-4 p-4 text-left transition hover:border-slate-300 active:scale-[0.99] dark:hover:border-slate-600">
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${p.tint}`}>
+              <button key={p.id} type="button" onClick={() => onOpen(p.id)} className="flex min-h-[72px] w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-cockpit-raised">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright">
                   <Icon size={24} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold">{p.title}</span>
-                  <span className="block text-[0.9rem] text-slate-500 dark:text-slate-400">{p.text}</span>
+                  <span className="block text-callout text-slate-500 dark:text-slate-400">{p.text}</span>
                 </span>
                 <ChevronRight size={20} className="text-slate-400" />
               </button>
@@ -43,9 +46,10 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
       </section>
 
       <section>
-        <h2 className="mb-3 text-[1.05rem] font-bold">Settings</h2>
+        <h2 className="mb-3 text-title3 font-bold">Settings</h2>
         <div className="card divide-y divide-slate-100 dark:divide-cockpit-line">
           <Toggle icon={<Moon size={20} />} title="Dark theme" checked={theme === 'dark'} onChange={(v) => onTheme(v ? 'dark' : 'light')} />
+          <Toggle icon={<Volume2 size={20} />} title="Sounds" text="A short sound for right and wrong answers." checked={sound} onChange={setSound} />
           <Toggle
             icon={<Languages size={20} />}
             title="Lithuanian and Russian term hints"
@@ -57,13 +61,13 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
         </div>
       </section>
 
-      <section>
-        <h2 className="mb-3 text-[1.05rem] font-bold">On a computer</h2>
+      <section className="desktop-only">
+        <h2 className="mb-3 text-title3 font-bold">On a computer</h2>
         <div className="card p-4">
           <p className="mb-3 flex items-center gap-2 font-semibold">
             <Keyboard size={20} className="text-slate-500" /> Keyboard shortcuts
           </p>
-          <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[0.9rem] text-slate-600 dark:text-slate-300">
+          <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-callout text-slate-600 dark:text-slate-300">
             <Shortcut keys="1–4">Choose an answer</Shortcut>
             <Shortcut keys="Enter">Check / continue</Shortcut>
             <Shortcut keys="← →">Previous / next question</Shortcut>
@@ -74,17 +78,23 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
         </div>
       </section>
 
-      <section className="space-y-3">
-        <div className="card flex gap-3 p-4 text-[0.9rem] text-slate-600 dark:text-slate-300">
-          <Info size={20} className="mt-0.5 shrink-0 text-slate-400" />
-          <p>
-            Independent study aid, not affiliated with Regitra. Questions are checked against the Lithuanian Road Traffic Rules (KET), consolidated version
-            from 1 January 2026. Always check the current official text.
-          </p>
+      <section>
+        <h2 className="mb-3 text-title3 font-bold">Danger zone</h2>
+        <div className="card overflow-hidden">
+          <button type="button" onClick={onReset} className="flex min-h-[64px] w-full items-center gap-4 px-4 text-left text-brand-red hover:bg-brand-redSoft dark:text-rose-300 dark:hover:bg-rose-500/10">
+            <Trash2 size={20} />
+            <span className="flex-1 font-bold">Reset all progress</span>
+          </button>
         </div>
-        <button type="button" onClick={onReset} className="btn w-full text-brand-red hover:bg-brand-redSoft dark:hover:bg-rose-500/10">
-          <Trash2 size={18} /> Reset all progress
-        </button>
+      </section>
+
+      <section className="flex flex-col items-center gap-2 pb-4 text-center">
+        <LogoMark size={44} />
+        <p className="font-extrabold">Šviesa</p>
+        <p className="flex max-w-sm items-start gap-2 text-caption text-slate-500 dark:text-slate-400">
+          <Info size={16} className="mt-0.5 shrink-0" />
+          Independent study aid, not affiliated with Regitra. Questions are checked against the Lithuanian Road Traffic Rules (KET), consolidated version from 1 January 2026.
+        </p>
       </section>
     </div>
   )
@@ -92,11 +102,11 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
 
 function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; text?: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="flex w-full items-center gap-4 p-4 text-left">
+    <button type="button" onClick={onClick} className="flex min-h-[64px] w-full items-center gap-4 px-4 py-3 text-left">
       <span className="text-slate-500">{icon}</span>
       <span className="flex-1">
         <span className="block font-semibold">{title}</span>
-        {text && <span className="block text-[0.85rem] text-slate-500 dark:text-slate-400">{text}</span>}
+        {text && <span className="block text-caption text-slate-500 dark:text-slate-400">{text}</span>}
       </span>
       <ChevronRight size={20} className="text-slate-400" />
     </button>
@@ -105,11 +115,11 @@ function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; t
 
 function Toggle({ icon, title, text, checked, onChange }: { icon: ReactNode; title: string; text?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className="flex cursor-pointer items-center gap-4 p-4">
+    <label className="flex min-h-[64px] cursor-pointer items-center gap-4 px-4 py-3">
       <span className="text-slate-500">{icon}</span>
       <span className="flex-1">
         <span className="block font-semibold">{title}</span>
-        {text && <span className="block text-[0.85rem] text-slate-500 dark:text-slate-400">{text}</span>}
+        {text && <span className="block text-caption text-slate-500 dark:text-slate-400">{text}</span>}
       </span>
       <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span className="relative h-7 w-12 shrink-0 rounded-full bg-slate-300 transition-colors after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-brand-green peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-green dark:bg-slate-600" />
@@ -121,7 +131,7 @@ function Shortcut({ keys, children }: { keys: string; children: ReactNode }) {
   return (
     <>
       <li className="list-none">
-        <span className="kbd text-[11px]">{keys}</span>
+        <span className="kbd text-micro">{keys}</span>
       </li>
       <li className="list-none">{children}</li>
     </>

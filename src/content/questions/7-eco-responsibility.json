@@ -146,21 +146,6 @@
     "ketRef": "206"
   },
   {
-    "id": "G7-09",
-    "category": 7,
-    "type": "numeric",
-    "question": "At speeds above 50 km/h, what minimum lateral gap must you leave when passing a cyclist?",
-    "answer": 1.5,
-    "unit": "m",
-    "tags": [
-      "cyclists",
-      "distances"
-    ],
-    "explanation": "Leave at least 1.5 m at speeds above 50 km/h and at least 1.0 m at up to 50 km/h when passing pedestrians, cyclists or micromobility riders.",
-    "rule": "KET — lateral distance",
-    "ketRef": "126"
-  },
-  {
     "id": "G7-10",
     "category": 7,
     "type": "multi",

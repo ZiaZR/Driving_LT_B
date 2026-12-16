@@ -52,24 +52,6 @@
     "ketRef": "175, 176"
   },
   {
-    "id": "M5-03",
-    "category": 5,
-    "type": "single",
-    "question": "The red lights at a level crossing start flashing. There is no barrier and no stop line. Where must you stop?",
-    "options": [
-      "Directly in front of the rails",
-      "No closer than 10 m to the nearest rail",
-      "No closer than 50 m to the crossing",
-      "You may continue if no train is visible"
-    ],
-    "correct": [
-      1
-    ],
-    "explanation": "When crossing is prohibited, stop at the stop line, the \"Stop\" sign, the traffic light or the barrier; where there is none, at least 10 m before the first rail. Never cross while the signals forbid it.",
-    "rule": "KET — level crossings",
-    "ketRef": "170"
-  },
-  {
     "id": "M5-05",
     "category": 5,
     "type": "single",
@@ -113,44 +95,6 @@
       "highlight": 1
     },
     "ketRef": "12.2"
-  },
-  {
-    "id": "M5-07",
-    "category": 5,
-    "type": "numeric",
-    "question": "What is the maximum speed in a residential area?",
-    "answer": 20,
-    "unit": "km/h",
-    "explanation": "In a residential area the limit is 20 km/h; pedestrians may use the whole carriageway and have priority.",
-    "rule": "KET — residential area",
-    "tags": [
-      "speed"
-    ],
-    "scene": {
-      "type": "sign",
-      "signs": [
-        "residential"
-      ]
-    },
-    "ketRef": "176.1"
-  },
-  {
-    "id": "M5-04",
-    "category": 5,
-    "type": "single",
-    "question": "A school bus has stopped with its flashing orange lights on. What must you do?",
-    "options": [
-      "Pass at normal speed",
-      "Slow down and stop if necessary to let the children pass",
-      "Overtake quickly",
-      "Sound the horn"
-    ],
-    "correct": [
-      1
-    ],
-    "explanation": "When approaching a stationary school bus with flashing orange lights, or a vehicle marked for transporting children with hazard lights on, slow down and stop if necessary to let the children and their companion pass.",
-    "rule": "KET — children and school buses",
-    "ketRef": "34"
   },
   {
     "id": "M5-08",
@@ -198,24 +142,6 @@
     "explanation": "Road users are prohibited from bypassing other vehicles stopped in front of a level crossing to let a rail vehicle pass.",
     "rule": "KET — level crossings",
     "ketRef": "173.2"
-  },
-  {
-    "id": "M5-11",
-    "category": 5,
-    "type": "single",
-    "question": "On a road with ONE lane in your direction, an ambulance with blue lights and siren approaches from behind. What do you do?",
-    "options": [
-      "Move left",
-      "Stop on the right side of the road (or at the right edge of the carriageway)",
-      "Speed up",
-      "Stop in the middle of the lane"
-    ],
-    "correct": [
-      1
-    ],
-    "explanation": "On a road with one lane in one direction, drivers must stop on the right side of the road, or at the right edge of the carriageway if there is no shoulder.",
-    "rule": "KET — giving way to special vehicles",
-    "ketRef": "12.1"
   },
   {
     "id": "M5-12",

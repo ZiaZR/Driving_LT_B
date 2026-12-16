@@ -2,13 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Šviesa design system
- * - Typeface: Plus Jakarta Sans (bundled, works offline), 17px base
- * - Brand accents from the logo / Lithuanian flag: green (primary action), yellow, red
+/* Šviesa design system v1 — tokens live in tailwind.config.js
+ * - Typeface: Plus Jakarta Sans (bundled, works offline), 16 px root, 14 px text floor
+ * - Colour roles: brand green (primary), flag yellow (streak, highlight), flag red (wrong, danger)
+ * - Radii 8 / 12 / 16 / 24 / full; elevation e1–e3; tap targets 48 px (44 px hard floor)
  * - Light theme by default; dark theme kept as an option
  */
 @layer base {
-  html { font-size: 106.25%; color-scheme: light; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 100%; color-scheme: light; -webkit-tap-highlight-color: transparent; }
   html.dark { color-scheme: dark; }
   body {
     @apply bg-app text-ink antialiased dark:bg-cockpit-bg dark:text-slate-100;
@@ -19,14 +20,18 @@
 }
 
 @layer components {
-  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-cockpit-line dark:bg-cockpit-surface dark:shadow-none; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[0.95rem] font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40; }
-  .btn-primary { @apply btn bg-brand-green text-white hover:bg-brand-greenDark dark:bg-brand-greenBright dark:text-[#04150d] dark:hover:bg-brand-green dark:hover:text-white; }
+  .card { @apply rounded-lg border border-slate-200 bg-white shadow-e1 dark:border-cockpit-line dark:bg-cockpit-surface dark:shadow-none; }
+  .btn { @apply inline-flex min-h-[48px] select-none items-center justify-center gap-2 rounded-lg px-5 text-body font-bold transition duration-150 ease-state active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40; }
+  /* Tactile primary button: a solid bottom edge that presses in. */
+  .btn-primary { @apply btn bg-brand-green text-white shadow-[0_4px_0_#08663F] hover:bg-[#0B8A57] active:translate-y-[2px] active:scale-100 active:shadow-[0_2px_0_#08663F] disabled:shadow-none dark:bg-brand-greenBright dark:text-[#04150d] dark:shadow-[0_4px_0_#1F8F5E] dark:active:shadow-[0_2px_0_#1F8F5E]; }
   .btn-ghost { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-200 dark:hover:bg-cockpit-raised; }
-  .btn-lg { @apply rounded-2xl px-6 py-4 text-[1.05rem]; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold; }
-  .kbd { @apply rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300; }
-  .label-caps { @apply text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400; }
+  .btn-lg { @apply min-h-[56px] px-6 text-title3; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-micro font-bold; }
+  /* Tappable chips (filters, difficulty): 44 px tall at least. */
+  .chip-tap { @apply inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-caption font-bold transition-colors; }
+  .kbd { @apply rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-micro text-slate-600 dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300; }
+  .label-caps { @apply text-caption font-semibold text-slate-500 dark:text-slate-400; }
+  .skeleton { @apply rounded-lg bg-slate-200/70 dark:bg-cockpit-raised; animation: shimmer 1.2s ease-in-out infinite; }
 }
 
 @layer utilities {
@@ -43,13 +48,28 @@
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-.animate-sheet-up { animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.animate-sheet-up { animation: sheet-up 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .animate-pop { animation: pop 0.25s ease-out both; }
 .animate-shake { animation: shake 0.3s ease-in-out; }
+@keyframes check-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.animate-check-pop { animation: check-pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes banner-up { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.animate-banner-up { animation: banner-up 0.22s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fade-in 0.15s ease-out both; }
+@keyframes confetti-fall { 0% { transform: translateY(-20px) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; } }
+.confetti-piece { position: fixed; top: 0; width: 8px; height: 14px; border-radius: 2px; pointer-events: none; z-index: 60; animation: confetti-fall 1.8s cubic-bezier(0.3, 0.6, 0.5, 1) forwards; }
 
-/* keyboard hints are noise on touch screens */
+/* Native search fields add their own clear button; we draw our own. */
+input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* Keyboard hints and desktop-only wording are noise on touch screens. */
 @media (hover: none) {
-  .kbd { display: none; }
+  .kbd, .desktop-only { display: none !important; }
+}
+@media (hover: hover) {
+  .touch-only { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,13 +5,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A side road joins the main road on the left.",
-      "Warns of a level crossing with a barrier ahead.",
-      "The carriageway narrows on the right.",
-      "A speed bump or similar device is installed on the road."
+      "A level crossing with a barrier is ahead.",
+      "A level crossing without a barrier is ahead.",
+      "A drawbridge is ahead.",
+      "Traffic ahead is controlled by a traffic light."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -19,7 +19,7 @@
         "n101"
       ]
     },
-    "explanation": "Sign No 101 “Level crossing with a barrier”: Warns of a level crossing with a barrier ahead. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a level crossing with a barrier. Sign 102 is the look-alike for a crossing without a barrier. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 101",
     "tags": [
@@ -32,13 +32,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "You are on the main road and it is crossed by a side road.",
-      "The carriageway narrows on the left.",
-      "Warns of a level crossing without a barrier ahead.",
-      "A pedestrian crossing is ahead."
+      "A level crossing without a barrier is ahead.",
+      "A level crossing with a barrier is ahead.",
+      "A drawbridge is ahead.",
+      "The road ends at an embankment or riverside."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -46,7 +46,7 @@
         "n102"
       ]
     },
-    "explanation": "Sign No 102 “Level crossing without a barrier”: Warns of a level crossing without a barrier ahead. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a level crossing with no barrier, so nothing closes the road for you. Sign 101 is the look-alike with a barrier. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 102",
     "tags": [
@@ -59,13 +59,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A section of sharp bends, the first one to the right.",
-      "The carriageway narrows on the right.",
-      "The road ahead is difficult to drive because of congestion.",
-      "Children may be on the carriageway — near kindergartens, schools or playgrounds."
+      "Children may be on the carriageway ahead.",
+      "Pedestrians walk across or along the road here.",
+      "Cyclists and e-scooter riders often cross the road here.",
+      "Riders on horseback or led horses use the road here."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -73,7 +73,7 @@
         "n105"
       ]
     },
-    "explanation": "Sign No 105 “Children”: Children may be on the carriageway — near kindergartens, schools or playgrounds. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a section where children may be on the carriageway, for example near kindergartens, schools or playgrounds. Signs 128 (pedestrians), 129 (cyclists) and 152 (horse riders) warn about other road users.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 105",
     "tags": [
@@ -86,13 +86,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The carriageway is more slippery than before.",
-      "Pedestrians walk across or along the road here.",
-      "A road section where work is being done.",
-      "Warns of a level crossing with a barrier ahead."
+      "Road works are being carried out on this section.",
+      "The carriageway narrows on both sides.",
+      "Waves, potholes or rough joints affect the carriageway.",
+      "Traffic ahead is controlled by a traffic light."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -100,7 +100,7 @@
         "n106"
       ]
     },
-    "explanation": "Sign No 106 “Road works”: A road section where work is being done. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Marks a road section where work is being done. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 106",
     "tags": [
@@ -113,10 +113,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "An intersection of equal roads ahead: the right-hand rule applies.",
-      "The carriageway narrows on the left.",
-      "An intersection with circular traffic ahead.",
-      "The carriageway narrows on the right."
+      "An intersection of equivalent roads is ahead.",
+      "The main road is crossed by a side road.",
+      "A side road joins the main road on the right.",
+      "An intersection with circular traffic is ahead."
     ],
     "correct": [
       0
@@ -127,7 +127,7 @@
         "n107"
       ]
     },
-    "explanation": "Sign No 107 “Intersection of equivalent roads”: An intersection of equal roads ahead: the right-hand rule applies. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "At an intersection of equivalent roads you must give way to vehicles approaching from the right if your paths cross. Sign 108 differs: there the main road is crossed by a side road.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 107",
     "tags": [
@@ -140,13 +140,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A hazard not covered by other warning signs.",
-      "An intersection of equal roads ahead: the right-hand rule applies.",
-      "Pedestrians walk across or along the road here.",
-      "You are on the main road and it is crossed by a side road."
+      "The main road is crossed by a side road.",
+      "An intersection of equivalent roads is ahead.",
+      "A side road joins the main road on the right.",
+      "A side road joins the main road on the left."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -154,7 +154,7 @@
         "n108"
       ]
     },
-    "explanation": "Sign No 108 “Intersection with a side road”: You are on the main road and it is crossed by a side road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "You are on the main road and a side road crosses it. Signs 109 and 110 show a side road joining from only one side; sign 107 shows roads of equal rank.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 108",
     "tags": [
@@ -167,13 +167,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Traffic ahead is controlled by a traffic light.",
       "A side road joins the main road on the right.",
-      "An intersection with circular traffic ahead.",
-      "A steep uphill section ahead."
+      "A side road joins the main road on the left.",
+      "The main road is crossed by a side road.",
+      "There is a sharp or low-visibility bend to the right."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -181,7 +181,7 @@
         "n109"
       ]
     },
-    "explanation": "Sign No 109 “Side road on the right”: A side road joins the main road on the right. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A side road joins the main road on the right: look at which side the thin branch is drawn. Sign 110 is the mirror image for the left, and 108 shows a side road crossing from both sides.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 109",
     "tags": [
@@ -195,9 +195,9 @@
     "question": "What does this sign mean?",
     "options": [
       "A side road joins the main road on the left.",
-      "The road ahead is difficult to drive because of congestion.",
-      "A hazard not covered by other warning signs.",
-      "A section of sharp bends, the first one to the left."
+      "A side road joins the main road on the right.",
+      "The main road is crossed by a side road.",
+      "There is a sharp or low-visibility bend to the left."
     ],
     "correct": [
       0
@@ -208,7 +208,7 @@
         "n110"
       ]
     },
-    "explanation": "Sign No 110 “Side road on the left”: A side road joins the main road on the left. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A side road joins the main road on the left: look at which side the thin branch is drawn. Sign 109 is the mirror image for the right, and 108 shows a side road crossing from both sides.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 110",
     "tags": [
@@ -221,13 +221,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A side road joins the main road on the right.",
-      "A hazard not covered by other warning signs.",
-      "An intersection with circular traffic ahead.",
-      "A sharp or low-visibility bend to the left."
+      "An intersection with circular traffic is ahead.",
+      "An intersection of equivalent roads is ahead.",
+      "The main road is crossed by a side road.",
+      "Traffic ahead is controlled by a traffic light."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -235,7 +235,7 @@
         "n111"
       ]
     },
-    "explanation": "Sign No 111 “Roundabout”: An intersection with circular traffic ahead. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of an intersection where circular driving is mandatory. This is the red-bordered warning triangle; the blue round sign 410 is the one that orders you to follow the arrows.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 111",
     "tags": [
@@ -249,9 +249,9 @@
     "question": "What does this sign mean?",
     "options": [
       "Traffic ahead is controlled by a traffic light.",
-      "The carriageway is more slippery than before.",
-      "A pedestrian crossing is ahead.",
-      "A hazard not covered by other warning signs."
+      "An intersection of equivalent roads is ahead.",
+      "An intersection with circular traffic is ahead.",
+      "Road works are being carried out on this section."
     ],
     "correct": [
       0
@@ -262,7 +262,7 @@
         "n112"
       ]
     },
-    "explanation": "Sign No 112 “Traffic light”: Traffic ahead is controlled by a traffic light. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of an intersection, pedestrian crossing or road section where traffic is controlled by a traffic light. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 112",
     "tags": [
@@ -275,13 +275,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A speed bump or similar device is installed on the road.",
-      "Warns of a level crossing with a barrier ahead.",
-      "A sharp or low-visibility bend to the right.",
-      "A section with oncoming traffic begins."
+      "There is a sharp or low-visibility bend to the right.",
+      "There is a sharp or low-visibility bend to the left.",
+      "A section of bends begins, the first to the right.",
+      "The carriageway narrows on the right."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -289,7 +289,7 @@
         "n113"
       ]
     },
-    "explanation": "Sign No 113 “Right bend”: A sharp or low-visibility bend to the right. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A single low-radius or low-visibility bend to the right. Sign 114 is its left-hand mirror image, and 115 warns of a series of bends.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 113",
     "tags": [
@@ -302,13 +302,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A side road joins the main road on the left.",
-      "A sharp or low-visibility bend to the left.",
-      "A road section where work is being done.",
-      "The carriageway narrows on the right."
+      "There is a sharp or low-visibility bend to the left.",
+      "There is a sharp or low-visibility bend to the right.",
+      "A section of bends begins, the first to the left.",
+      "The carriageway narrows on the left."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -316,7 +316,7 @@
         "n114"
       ]
     },
-    "explanation": "Sign No 114 “Left bend”: A sharp or low-visibility bend to the left. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A single low-radius or low-visibility bend to the left. Sign 113 is its right-hand mirror image, and 116 warns of a series of bends.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 114",
     "tags": [
@@ -329,13 +329,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Traffic ahead is controlled by a traffic light.",
-      "Wild animals are likely to cross the road.",
-      "A side road joins the main road on the right.",
-      "A section of sharp bends, the first one to the right."
+      "A section of bends begins, the first one to the right.",
+      "A section of bends begins, the first one to the left.",
+      "There is a single sharp bend to the right.",
+      "There is a single sharp bend to the left."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -343,7 +343,7 @@
         "n115"
       ]
     },
-    "explanation": "Sign No 115 “Bends, first to the right”: A section of sharp bends, the first one to the right. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a road section with several low-radius or low-visibility bends, the first one to the right. A single bend is sign 113 or 114.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 115",
     "tags": [
@@ -356,13 +356,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A hazard not covered by other warning signs.",
-      "The carriageway narrows on the left.",
-      "A section of sharp bends, the first one to the left.",
-      "Cyclists and e-scooter riders often enter or cross the road here."
+      "A section of bends begins, the first one to the left.",
+      "A section of bends begins, the first one to the right.",
+      "There is a single sharp bend to the left.",
+      "There is a single sharp bend to the right."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -370,7 +370,7 @@
         "n116"
       ]
     },
-    "explanation": "Sign No 116 “Bends, first to the left”: A section of sharp bends, the first one to the left. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a road section with several low-radius or low-visibility bends, the first one to the left. A single bend is sign 113 or 114.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 116",
     "tags": [
@@ -383,13 +383,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "You are on the main road and it is crossed by a side road.",
-      "A side road joins the main road on the left.",
-      "A steep downhill section ahead.",
-      "A side road joins the main road on the right."
+      "A steep downhill section is ahead.",
+      "A steep uphill section is ahead.",
+      "The carriageway is more slippery than before.",
+      "Waves, potholes or rough joints affect the carriageway."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -397,7 +397,7 @@
         "n117"
       ]
     },
-    "explanation": "Sign No 117 “Steep descent”: A steep downhill section ahead. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Steep descent. Check the direction of the slope in the triangle: sign 118 is the steep ascent. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 117",
     "tags": [
@@ -410,13 +410,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "You are on the main road and it is crossed by a side road.",
-      "Pedestrians walk across or along the road here.",
-      "A steep uphill section ahead.",
-      "A section with oncoming traffic begins."
+      "A steep uphill section is ahead.",
+      "A steep downhill section is ahead.",
+      "The carriageway is more slippery than before.",
+      "Waves, potholes or rough joints affect the carriageway."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -424,7 +424,7 @@
         "n118"
       ]
     },
-    "explanation": "Sign No 118 “Steep ascent”: A steep uphill section ahead. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Steep ascent. Check the direction of the slope in the triangle: sign 117 is the steep descent. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 118",
     "tags": [
@@ -437,13 +437,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Traffic ahead is controlled by a traffic light.",
-      "You are on the main road and it is crossed by a side road.",
       "The carriageway is more slippery than before.",
-      "Cyclists and e-scooter riders often enter or cross the road here."
+      "Waves, potholes or rough joints affect the carriageway.",
+      "Gravel may be thrown from under the wheels.",
+      "The shoulder is unstable and pitted."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -451,7 +451,7 @@
         "n119"
       ]
     },
-    "explanation": "Sign No 119 “Slippery road”: The carriageway is more slippery than before. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a section more slippery than the previous one. Do not confuse it with 120 (uneven road) or 121 (loose gravel thrown up by wheels).",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 119",
     "tags": [
@@ -464,13 +464,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A side road joins the main road on the left.",
+      "Waves, potholes or rough joints affect the carriageway.",
       "The carriageway is more slippery than before.",
-      "Waves, potholes or rough joints in the carriageway.",
-      "A side road joins the main road on the right."
+      "Gravel may be thrown from under the wheels.",
+      "A speed bump or similar device is on the road."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -478,7 +478,7 @@
         "n120"
       ]
     },
-    "explanation": "Sign No 120 “Uneven road”: Waves, potholes or rough joints in the carriageway. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of unevenness in the carriageway, such as waves, potholes or rough junctions with bridges. A deliberate speed bump has its own sign, 151.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 120",
     "tags": [
@@ -491,13 +491,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "An intersection with circular traffic ahead.",
       "The carriageway narrows on both sides.",
-      "Warns of a level crossing without a barrier ahead.",
-      "Children may be on the carriageway — near kindergartens, schools or playgrounds."
+      "The carriageway narrows on the right.",
+      "The carriageway narrows on the left.",
+      "A section with oncoming traffic begins."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -505,7 +505,7 @@
         "n123"
       ]
     },
-    "explanation": "Sign No 123 “Narrowing”: The carriageway narrows on both sides. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Narrowing of the carriageway on both sides (symmetrical). Signs 124 and 125 narrow on one side only, so check which side the lines bend in.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 123",
     "tags": [
@@ -518,13 +518,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Waves, potholes or rough joints in the carriageway.",
-      "Warns of a level crossing with a barrier ahead.",
       "The carriageway narrows on the right.",
-      "An intersection with circular traffic ahead."
+      "The carriageway narrows on the left.",
+      "The carriageway narrows on both sides.",
+      "A section with oncoming traffic begins."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -532,7 +532,7 @@
         "n124"
       ]
     },
-    "explanation": "Sign No 124 “Narrowing on the right”: The carriageway narrows on the right. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Narrowing of the carriageway on the right only. Sign 125 is the left-hand mirror image and 123 narrows on both sides.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 124",
     "tags": [
@@ -545,13 +545,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A side road joins the main road on the left.",
       "The carriageway narrows on the left.",
-      "The road ahead is difficult to drive because of congestion.",
-      "A hazard not covered by other warning signs."
+      "The carriageway narrows on the right.",
+      "The carriageway narrows on both sides.",
+      "A section with oncoming traffic begins."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -559,7 +559,7 @@
         "n125"
       ]
     },
-    "explanation": "Sign No 125 “Narrowing on the left”: The carriageway narrows on the left. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Narrowing of the carriageway on the left only. Sign 124 is the right-hand mirror image and 123 narrows on both sides.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 125",
     "tags": [
@@ -572,13 +572,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The carriageway narrows on both sides.",
-      "Warns of a level crossing without a barrier ahead.",
       "A section with oncoming traffic begins.",
-      "The carriageway narrows on the right."
+      "The carriageway narrows on both sides.",
+      "The carriageway narrows on the right.",
+      "Pedestrians walk across or along the road here."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -586,7 +586,7 @@
         "n126"
       ]
     },
-    "explanation": "Sign No 126 “Two-way traffic”: A section with oncoming traffic begins. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Marks the beginning of a carriageway section with oncoming traffic. The carriageway does not narrow, which separates it from signs 123 to 125.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 126",
     "tags": [
@@ -599,13 +599,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Warns of a level crossing without a barrier ahead.",
-      "The carriageway narrows on the right.",
-      "The carriageway narrows on both sides.",
-      "A pedestrian crossing is ahead."
+      "A pedestrian crossing is ahead.",
+      "Pedestrians walk across or along the road here.",
+      "Children may be on the carriageway ahead.",
+      "Cyclists and e-scooter riders often cross the road here."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -613,7 +613,7 @@
         "n127"
       ]
     },
-    "explanation": "Sign No 127 “Pedestrian crossing”: A pedestrian crossing is ahead. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a marked pedestrian crossing ahead. Sign 128 is different: it warns of a stretch where pedestrians walk across or along the road in general. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 127",
     "tags": [
@@ -626,13 +626,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A section of sharp bends, the first one to the right.",
-      "A speed bump or similar device is installed on the road.",
       "Pedestrians walk across or along the road here.",
-      "A side road joins the main road on the left."
+      "A pedestrian crossing is ahead.",
+      "Children may be on the carriageway ahead.",
+      "Cyclists and e-scooter riders often cross the road here."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -640,7 +640,7 @@
         "n128"
       ]
     },
-    "explanation": "Sign No 128 “Pedestrians”: Pedestrians walk across or along the road here. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Marks a road section where pedestrians walk on the carriageway or shoulder, across or along it. Unlike 127, it does not announce a marked crossing.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 128",
     "tags": [
@@ -653,13 +653,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The road ahead is difficult to drive because of congestion.",
-      "The carriageway narrows on both sides.",
-      "Cyclists and e-scooter riders often enter or cross the road here.",
-      "A speed bump or similar device is installed on the road."
+      "Cyclists and e-scooter riders often cross the road here.",
+      "Pedestrians walk across or along the road here.",
+      "Children may be on the carriageway ahead.",
+      "Riders on horseback or led horses use the road here."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -667,7 +667,7 @@
         "n129"
       ]
     },
-    "explanation": "Sign No 129 “Cyclists”: Cyclists and e-scooter riders often enter or cross the road here. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a stretch frequently entered or crossed by cyclists and electric micromobility (e-scooter) riders. Do not mix it up with 128 (pedestrians) or 105 (children).",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 129",
     "tags": [
@@ -680,13 +680,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Cyclists and e-scooter riders often enter or cross the road here.",
-      "A sharp or low-visibility bend to the left.",
-      "A sharp or low-visibility bend to the right.",
-      "Wild animals are likely to cross the road."
+      "Wild animals are likely to cross the road.",
+      "Riders on horseback or led horses use the road here.",
+      "Rocks may fall or a landslide may occur.",
+      "Aircraft take off or land above the road here."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -694,7 +694,7 @@
         "n131"
       ]
     },
-    "explanation": "Sign No 131 “Wild animals”: Wild animals are likely to cross the road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a road section where there is a high probability that wild animals will cross. Danger warning signs apply from 50–100 m ahead in built-up areas and 150–300 m ahead outside them.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 131",
     "tags": [
@@ -707,10 +707,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The road ahead is difficult to drive because of congestion.",
-      "The carriageway narrows on the left.",
-      "A section with oncoming traffic begins.",
-      "A sharp or low-visibility bend to the left."
+      "The road is hard to drive because of vehicle congestion.",
+      "Many accidents occur on this road section.",
+      "There is a hazard not covered by other warning signs.",
+      "Road works are being carried out on this section."
     ],
     "correct": [
       0
@@ -721,7 +721,7 @@
         "n135"
       ]
     },
-    "explanation": "Sign No 135 “Vehicle congestion”: The road ahead is difficult to drive because of congestion. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a section difficult to drive because of congestion. Sign 136 marks an accident black spot and 137 a hazard that no other warning sign covers.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 135",
     "tags": [
@@ -734,13 +734,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Children may be on the carriageway — near kindergartens, schools or playgrounds.",
-      "A section of sharp bends, the first one to the left.",
-      "A hazard not covered by other warning signs.",
-      "You are on the main road and it is crossed by a side road."
+      "There is a hazard not covered by other warning signs.",
+      "The road is hard to drive because of vehicle congestion.",
+      "Many accidents occur on this road section.",
+      "Road works are being carried out on this section."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -748,7 +748,7 @@
         "n137"
       ]
     },
-    "explanation": "Sign No 137 “Other dangers”: A hazard not covered by other warning signs. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Other dangers: the section has a hazard that no other danger warning sign provides for. Congestion is 135 and an accident black spot is 136.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 137",
     "tags": [
@@ -761,10 +761,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A speed bump or similar device is installed on the road.",
-      "A section of sharp bends, the first one to the left.",
-      "A hazard not covered by other warning signs.",
-      "A pedestrian crossing is ahead."
+      "A speed bump or similar device is on the road.",
+      "Waves, potholes or rough joints affect the carriageway.",
+      "The carriageway is more slippery than before.",
+      "Gravel may be thrown from under the wheels."
     ],
     "correct": [
       0
@@ -775,7 +775,7 @@
         "n151"
       ]
     },
-    "explanation": "Sign No 151 “Speed reduction device”: A speed bump or similar device is installed on the road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Warns of a speed reduction device (a hill or other) installed on the road. It is built on purpose, unlike the damage warned about by sign 120.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 151",
     "tags": [
@@ -788,13 +788,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Stop at the stop line (or the sign) and give way to traffic on the crossing road.",
-      "Give way to vehicles on the road you are crossing or joining.",
-      "The main road ends.",
-      "You are on the main road: you have priority at uncontrolled intersections."
+      "Main road: priority through uncontrolled intersections.",
+      "The main road ends here.",
+      "Give way to vehicles on the road you cross or join.",
+      "Stop at the line, then give way to crossing traffic."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -802,7 +802,7 @@
         "n201"
       ]
     },
-    "explanation": "Sign No 201 “Main road”: You are on the main road: you have priority at uncontrolled intersections. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A main road gives priority when driving through uncontrolled intersections. Sign 202 marks where the main road ends.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 201",
     "tags": [
@@ -815,13 +815,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Stop at the stop line (or the sign) and give way to traffic on the crossing road.",
-      "You are on the main road: you have priority at uncontrolled intersections.",
-      "The main road ends.",
-      "Give way to vehicles on the road you are crossing or joining."
+      "End of the road marked as the main road.",
+      "Main road: priority through uncontrolled intersections.",
+      "Give way to vehicles on the road you cross or join.",
+      "You have priority over oncoming traffic on a narrow section."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -829,7 +829,7 @@
         "n202"
       ]
     },
-    "explanation": "Sign No 202 “End of the main road”: The main road ends. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "End of the road marked with the 'Main road' sign (201). From here the road is no longer shown as a main road.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 202",
     "tags": [
@@ -842,13 +842,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Stop at the stop line (or the sign) and give way to traffic on the crossing road.",
-      "The main road ends.",
-      "Give way to vehicles on the road you are crossing or joining.",
-      "You are on the main road: you have priority at uncontrolled intersections."
+      "Give way to traffic on the road you cross or join.",
+      "Stop at the line, then give way to crossing traffic.",
+      "You are on the main road and have priority.",
+      "Give way to oncoming traffic in a narrow section."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -856,7 +856,7 @@
         "n203"
       ]
     },
-    "explanation": "Sign No 203 “Give way”: Give way to vehicles on the road you are crossing or joining. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "You must give way to vehicles on the road being crossed or joined. With additional panel 843 (direction of the main road), you give way to vehicles on the main road. Unlike 204, you are not required to stop.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 203",
     "tags": [
@@ -869,10 +869,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Stop at the stop line (or the sign) and give way to traffic on the crossing road.",
-      "You are on the main road: you have priority at uncontrolled intersections.",
-      "Give way to vehicles on the road you are crossing or joining.",
-      "The main road ends."
+      "Stop at the line, then give way to crossing traffic.",
+      "Give way to vehicles on the road you cross or join.",
+      "You are on the main road and have priority.",
+      "Entry is prohibited for all vehicles."
     ],
     "correct": [
       0
@@ -883,7 +883,7 @@
         "n204"
       ]
     },
-    "explanation": "Sign No 204 “Stop”: Stop at the stop line (or the sign) and give way to traffic on the crossing road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "You may not drive past without stopping in front of the 'Stop' line, or the sign if there is no line. Then give way. Sign 203 (give way) does not require a full stop.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 204",
     "tags": [
@@ -896,13 +896,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Driving faster than the speed shown is prohibited.",
-      "Entry is prohibited for all vehicles except regular service vehicles.",
-      "Stopping and parking are prohibited on this side of the road.",
-      "No parking on odd days of the month on this side."
+      "No entry, except for service vehicles.",
+      "You are entering a one-way road.",
+      "Cycling is prohibited.",
+      "Only driving straight ahead is allowed."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -910,7 +910,7 @@
         "n301"
       ]
     },
-    "explanation": "Sign No 301 “No entry”: Entry is prohibited for all vehicles except regular service vehicles. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "No entry: all vehicles are prohibited from entering except regular service vehicles. Sign 505, not this one, marks the entry to a one-way road.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 301",
     "tags": [
@@ -923,13 +923,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end.",
-      "No vehicles may drive here (with a few listed exceptions).",
-      "No parking on odd days of the month on this side.",
-      "No parking on even days of the month on this side."
+      "Closed to all vehicles in both directions.",
+      "Traffic on the whole road moves in one direction.",
+      "You are entering a one-way road.",
+      "Stop at the line, then give way to crossing traffic."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -937,7 +937,7 @@
         "n302"
       ]
     },
-    "explanation": "Sign No 302 “Closed to all vehicles in both directions”: No vehicles may drive here (with a few listed exceptions). (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Closed to all vehicles in both directions. Exceptions: service vehicle buses and vehicles marked with the 'Persons with disabilities' sign or a disability parking card.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 302",
     "tags": [
@@ -950,13 +950,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Vehicles higher than shown (with load) are prohibited.",
-      "No vehicles may drive here (with a few listed exceptions).",
-      "Turning right at the next crossing is prohibited.",
-      "Motor vehicles, tractors and self-propelled machines are prohibited (mopeds and motorcycles excepted)."
+      "Motor vehicles and tractors are prohibited.",
+      "Goods vehicles over 3.5 t are prohibited.",
+      "Motorcycles are prohibited, except service vehicles.",
+      "Cyclists may not use this road."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -964,7 +964,7 @@
         "n303"
       ]
     },
-    "explanation": "Sign No 303 \"No entry for any power driven vehicles\" bans motor vehicles, tractors and self-propelled machines. Mopeds, motorcycles without trailers, service vehicles and vehicles with the disabled badge are exempt.",
+    "explanation": "No entry for power-driven vehicles. Mopeds, motorcycles without trailers, service vehicles and vehicles with the disability sign or card are excepted.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 303",
     "tags": [
@@ -977,13 +977,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Pedestrians may not walk on this side of the road.",
-      "Vehicles higher than shown (with load) are prohibited.",
       "Goods vehicles over 3.5 t (or the mass shown) are prohibited.",
-      "The speed limit shown on the sign ends."
+      "Motor vehicles, tractors and self-propelled machines are prohibited.",
+      "Motorcycles are prohibited.",
+      "Vehicles carrying dangerous goods are prohibited."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -991,7 +991,7 @@
         "n304"
       ]
     },
-    "explanation": "Sign No 304 “No entry for goods vehicles”: Goods vehicles over 3.5 t (or the mass shown) are prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Prohibits goods vehicles and combinations with a permissible maximum mass above 3.5 t (or the figure shown), and tractors and self-propelled machines. Service vehicles are excepted.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 304",
     "tags": [
@@ -1004,13 +1004,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Entry is prohibited for all vehicles except regular service vehicles.",
-      "Turning around is prohibited; turning left is still allowed.",
-      "Cycling is prohibited.",
-      "Motor vehicles, tractors and self-propelled machines are prohibited."
+      "Cycling is prohibited on this road.",
+      "Pedestrians may not walk on this side of the road.",
+      "Cycles and e-scooters are allowed here.",
+      "Riding electric micromobility devices is prohibited."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1018,7 +1018,7 @@
         "n309"
       ]
     },
-    "explanation": "Sign No 309 “No entry for cyclists”: Cycling is prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "No entry for cyclists. Sign 310 is the pedestrian version, 340 bans electric micromobility devices, and the blue 411 allows cycles.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 309",
     "tags": [
@@ -1031,13 +1031,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Vehicles higher than shown (with load) are prohibited.",
-      "No parking on odd days of the month on this side.",
-      "Pedestrians may not walk on this side of the road.",
-      "Motor vehicles, tractors and self-propelled machines are prohibited."
+      "No pedestrians on this side of the road.",
+      "Cycling is prohibited on this road.",
+      "This path is for pedestrians only.",
+      "Pedestrians walk across or along the road here."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1045,7 +1045,7 @@
         "n310"
       ]
     },
-    "explanation": "Sign No 310 “No entry for pedestrians”: Pedestrians may not walk on this side of the road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Pedestrians are prohibited from moving on the side of the road where the sign stands. Blue 412 is the opposite: a path for pedestrians only.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 310",
     "tags": [
@@ -1058,13 +1058,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Using the horn is prohibited, except to avoid an accident.",
-      "Goods vehicles over 3.5 t (or the mass shown) are prohibited.",
       "Vehicles heavier than the mass shown are prohibited.",
-      "Vehicles higher than shown (with load) are prohibited."
+      "Vehicles with an axle load above the figure are prohibited.",
+      "Vehicles higher than the figure are prohibited.",
+      "Goods vehicles over 3.5 t are prohibited."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1072,7 +1072,7 @@
         "n314"
       ]
     },
-    "explanation": "Sign No 314 “Limited mass”: Vehicles heavier than the mass shown are prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Limited mass: vehicles and combinations whose mass, with or without load, exceeds the figure shown. Sign 315 limits the load on a single axle instead.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 314",
     "tags": [
@@ -1085,13 +1085,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Entry is prohibited for all vehicles except regular service vehicles.",
-      "All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end.",
-      "Overtaking is prohibited, except single vehicles slower than 30 km/h.",
-      "Vehicles higher than shown (with load) are prohibited."
+      "Vehicles higher than shown are prohibited.",
+      "Vehicles wider than the figure are prohibited.",
+      "Vehicles longer than the figure are prohibited.",
+      "Vehicles heavier than the figure are prohibited."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1099,7 +1099,7 @@
         "n316"
       ]
     },
-    "explanation": "Sign No 316 “Limited height”: Vehicles higher than shown (with load) are prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Limited height: vehicles whose height, with or without the load, is greater than the figure shown. Width is sign 317 and length is 318.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 316",
     "tags": [
@@ -1112,10 +1112,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Turning right at the next crossing is prohibited.",
-      "Cycling is prohibited.",
-      "Motor vehicles, tractors and self-propelled machines are prohibited.",
-      "The speed limit shown on the sign ends."
+      "Turning right is prohibited.",
+      "Turning left is prohibited.",
+      "Turning around is prohibited.",
+      "Only turning right is allowed."
     ],
     "correct": [
       0
@@ -1126,7 +1126,7 @@
         "n322"
       ]
     },
-    "explanation": "Sign No 322 “Prohibition of turning to the right”: Turning right at the next crossing is prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Valid at the intersection of carriageways in front of which it stands; not valid for regular service vehicles. Blue 402 is different: it orders you to turn right.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 322",
     "tags": [
@@ -1139,13 +1139,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Turning around is prohibited; turning left is still allowed.",
-      "Goods vehicles over 3.5 t (or the mass shown) are prohibited.",
-      "Cycling is prohibited.",
-      "Turning left is prohibited; turning around is still allowed."
+      "Turning left is prohibited, but turning around is allowed.",
+      "Turning right is prohibited, but turning around is allowed.",
+      "Turning around is prohibited, but turning right is allowed.",
+      "Turning left and turning around are both prohibited."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1153,7 +1153,7 @@
         "n323"
       ]
     },
-    "explanation": "Sign No 323 “Prohibition of turning to the left”: Turning left is prohibited; turning around is still allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Valid at the intersection in front of which it stands; not valid for regular service vehicles, and it does not prohibit turning around. Sign 324 is the reverse.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 323",
     "tags": [
@@ -1166,13 +1166,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Stopping and parking are prohibited on this side of the road.",
-      "No parking on even days of the month on this side.",
-      "Pedestrians may not walk on this side of the road.",
-      "Turning around is prohibited; turning left is still allowed."
+      "Turning around is prohibited, but turning left is allowed.",
+      "Turning left is prohibited, but turning around is allowed.",
+      "Turning right is prohibited, but turning around is allowed.",
+      "Turning around and turning left are both prohibited."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1180,7 +1180,7 @@
         "n324"
       ]
     },
-    "explanation": "Sign No 324 “Prohibition of U-turns”: Turning around is prohibited; turning left is still allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Not valid for regular service vehicles, and it does not prohibit turning left. Sign 323 is the reverse: left banned, turning around allowed.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 324",
     "tags": [
@@ -1193,13 +1193,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Cycling is prohibited.",
-      "No parking on odd days of the month on this side.",
-      "Goods vehicles over 3.5 t (or the mass shown) are prohibited.",
-      "Overtaking is prohibited, except single vehicles slower than 30 km/h."
+      "Overtaking is prohibited, except single vehicles slower than 30 km/h.",
+      "The overtaking ban ends here.",
+      "Overtaking by goods vehicles over 3.5 t is prohibited.",
+      "Driving closer to the vehicle ahead than shown is prohibited."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1207,7 +1207,7 @@
         "n325"
       ]
     },
-    "explanation": "Sign No 325 “Prohibition of overtaking”: Overtaking is prohibited, except single vehicles slower than 30 km/h. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "You may not overtake, except single vehicles (or single combinations) travelling under 30 km/h. Sign 327 bans only heavy goods vehicles. The ban applies from the sign to the nearest intersection (or, in built-up areas with none, to the end-of-built-up-area sign).",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 325",
     "tags": [
@@ -1220,13 +1220,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Turning left is prohibited; turning around is still allowed.",
-      "Stopping and parking are prohibited on this side of the road.",
-      "Goods vehicles over 3.5 t (or the mass shown) are prohibited.",
-      "The overtaking ban ends."
+      "The overtaking ban ends here.",
+      "Overtaking is prohibited, except single slow vehicles.",
+      "The speed limit shown ends here.",
+      "The overtaking ban for goods vehicles ends here."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1234,7 +1234,7 @@
         "n326"
       ]
     },
-    "explanation": "Sign No 326 “End of overtaking prohibition”: The overtaking ban ends. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "End of the overtaking prohibition set by sign 325. Sign 328 ends only the ban for goods vehicles.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 326",
     "tags": [
@@ -1247,13 +1247,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Parking is prohibited on this side of the road; stopping is allowed.",
-      "Stopping and parking are prohibited on this side of the road.",
       "Driving faster than the speed shown is prohibited.",
-      "Turning left is prohibited; turning around is still allowed."
+      "Driving slower than the speed shown is prohibited.",
+      "The speed shown is only a recommendation.",
+      "The speed limit shown ends here."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1261,7 +1261,7 @@
         "n329"
       ]
     },
-    "explanation": "Sign No 329 “Limited speed”: Driving faster than the speed shown is prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A maximum speed. The ban applies from the sign to the nearest intersection (or, in built-up areas with none, to the end-of-built-up-area sign). Blue 414 sets a minimum speed and 539 is merely a recommendation.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 329",
     "tags": [
@@ -1274,13 +1274,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end.",
-      "The speed limit shown on the sign ends.",
-      "Motor vehicles, tractors and self-propelled machines are prohibited.",
-      "No vehicles may drive here (with a few listed exceptions)."
+      "The speed limit shown on the sign ends here.",
+      "Driving faster than the speed shown is prohibited.",
+      "The minimum speed requirement ends here.",
+      "The overtaking ban ends here."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1288,7 +1288,7 @@
         "n330"
       ]
     },
-    "explanation": "Sign No 330 “End of the speed limit”: The speed limit shown on the sign ends. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "End of the speed limit. Do not confuse it with 415, which ends the blue compulsory minimum speed.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 330",
     "tags": [
@@ -1301,13 +1301,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Vehicles higher than shown (with load) are prohibited.",
-      "Turning around is prohibited; turning left is still allowed.",
-      "Pedestrians may not walk on this side of the road.",
-      "Using the horn is prohibited, except to avoid an accident."
+      "The horn may not be used, except to avoid an accident.",
+      "Overtaking is prohibited, except for single slow vehicles.",
+      "Stopping and parking are prohibited on this side.",
+      "Driving faster than the speed shown is prohibited."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1315,7 +1315,7 @@
         "n331"
       ]
     },
-    "explanation": "Sign No 331 “No sounding horn”: Using the horn is prohibited, except to avoid an accident. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Audible signals are prohibited unless the aim is to avoid a road accident. The ban applies from the sign to the nearest intersection (or, in built-up areas with none, to the end-of-built-up-area sign).",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 331",
     "tags": [
@@ -1329,8 +1329,8 @@
     "question": "What does this sign mean?",
     "options": [
       "Stopping and parking are prohibited on this side of the road.",
-      "Vehicles higher than shown (with load) are prohibited.",
-      "Parking is prohibited on this side of the road; stopping is allowed.",
+      "Parking is prohibited on this side, but stopping is allowed.",
+      "No parking on odd days of the month on this side.",
       "No parking on even days of the month on this side."
     ],
     "correct": [
@@ -1342,7 +1342,7 @@
         "n332"
       ]
     },
-    "explanation": "Sign No 332 “Stopping and parking prohibited”: Stopping and parking are prohibited on this side of the road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Stopping and parking are prohibited on the side where the sign stands, except stopping at service vehicle bus stops and for vehicles with the disability sign or card. Sign 333 bans only parking.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 332",
     "tags": [
@@ -1355,13 +1355,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Overtaking is prohibited, except single vehicles slower than 30 km/h.",
-      "Parking is prohibited on this side of the road; stopping is allowed.",
-      "No parking on even days of the month on this side.",
-      "No parking on odd days of the month on this side."
+      "Parking is prohibited on this side, but stopping is allowed.",
+      "Stopping and parking are prohibited on this side.",
+      "No parking on odd days of the month on this side.",
+      "Parking is allowed for no longer than the time shown."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1369,7 +1369,7 @@
         "n333"
       ]
     },
-    "explanation": "Sign No 333 “Parking prohibited”: Parking is prohibited on this side of the road; stopping is allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Vehicles may not park on the side where the sign stands, but may still stop; that is the difference from 332. Vehicles with the disability sign or card, and taxis with the meter on, are excepted.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 333",
     "tags": [
@@ -1382,13 +1382,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Parking is prohibited on this side of the road; stopping is allowed.",
-      "Vehicles higher than shown (with load) are prohibited.",
       "No parking on odd days of the month on this side.",
-      "The overtaking ban ends."
+      "No parking on even days of the month on this side.",
+      "Parking is prohibited on this side every day.",
+      "Stopping and parking are prohibited on this side."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1396,7 +1396,7 @@
         "n334"
       ]
     },
-    "explanation": "Sign No 334 “Parking prohibited on odd days”: No parking on odd days of the month on this side. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Parking is prohibited on odd days on the side with the sign. Where 334 and 335 face each other, vehicles move to the other side between 19:00 and 24:00 and may use either side then.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 334",
     "tags": [
@@ -1409,13 +1409,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Cycling is prohibited.",
-      "Entry is prohibited for all vehicles except regular service vehicles.",
       "No parking on even days of the month on this side.",
-      "The speed limit shown on the sign ends."
+      "No parking on odd days of the month on this side.",
+      "Parking is prohibited on this side every day.",
+      "Stopping and parking are prohibited on this side."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1423,7 +1423,7 @@
         "n335"
       ]
     },
-    "explanation": "Sign No 335 “Parking prohibited on even days”: No parking on even days of the month on this side. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Parking is prohibited on even days on the side with the sign. Where 334 and 335 face each other, vehicles move to the other side between 19:00 and 24:00 and may use either side then.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 335",
     "tags": [
@@ -1436,10 +1436,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The zones of earlier speed, overtaking, distance, horn and stopping/parking signs end",
-      "Vehicles heavier than the mass shown are prohibited.",
-      "Parking is prohibited on this side of the road; stopping is allowed.",
-      "Entry is prohibited for all vehicles except regular service vehicles."
+      "Ends the validity of earlier prohibitions.",
+      "Marks the end of the main road.",
+      "Marks the end of the built-up area.",
+      "Marks the end of the residential area."
     ],
     "correct": [
       0
@@ -1450,7 +1450,7 @@
         "n336"
       ]
     },
-    "explanation": "Sign No 336 \"End of restriction\" ends the zones of signs No 319 (limited distance), 325 and 327 (no overtaking), 329 (speed limit), 331 (no horn) and 332–335 (stopping and parking). It does not end other prohibitions such as \"No entry\".",
+    "explanation": "Marks the place where the zone of validity of signs 319, 325, 327, 329 and 331 to 335 ends. Without it they run to the next intersection or the end of the built-up area.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 336",
     "tags": [
@@ -1463,10 +1463,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Only driving straight is allowed.",
-      "Pass the obstacle on either side.",
-      "Pass the obstacle only on the left.",
-      "Only turning left is allowed (turning around too)."
+      "Only driving straight ahead is allowed.",
+      "Only turning right is allowed.",
+      "Only turning left is allowed.",
+      "Only straight on or right is allowed."
     ],
     "correct": [
       0
@@ -1477,7 +1477,7 @@
         "n401"
       ]
     },
-    "explanation": "Sign No 401 “Proceed straight”: Only driving straight is allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "At the start of a road section it is valid to the nearest intersection; in front of an intersection it applies only there. It does not apply to regular service vehicles.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 401",
     "tags": [
@@ -1491,9 +1491,9 @@
     "question": "What does this sign mean?",
     "options": [
       "Only turning right is allowed.",
-      "Only turning left is allowed (turning around too).",
-      "Pass the obstacle on either side.",
-      "The path is for pedestrians only."
+      "Only driving straight ahead is allowed.",
+      "Only turning left is allowed.",
+      "Only straight on or right is allowed."
     ],
     "correct": [
       0
@@ -1504,7 +1504,7 @@
         "n402"
       ]
     },
-    "explanation": "Sign No 402 “Proceed right”: Only turning right is allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Valid at the intersection in front of which it stands; regular service vehicles are exempt. It is a blue order sign, unlike the red-ringed 322, which bans a right turn.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 402",
     "tags": [
@@ -1517,13 +1517,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Only cycles and e-scooters are allowed.",
-      "Only straight on or left is allowed.",
-      "Pass the obstacle only on the right.",
-      "Only turning left is allowed (turning around too)."
+      "Only turning left is allowed.",
+      "Only driving straight ahead is allowed.",
+      "Only turning right is allowed.",
+      "Only straight on or left is allowed."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1531,7 +1531,7 @@
         "n403"
       ]
     },
-    "explanation": "Sign No 403 “Proceed left”: Only turning left is allowed (turning around too). (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Only driving in the direction of the arrow is permitted, at the intersection in front of which it stands. Regular service vehicles are exempt.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 403",
     "tags": [
@@ -1544,13 +1544,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
+      "Only straight on or right is allowed.",
+      "Only driving straight ahead is allowed.",
       "Only turning right is allowed.",
-      "Only driving straight is allowed.",
-      "Pass the obstacle only on the left.",
-      "Only straight on or right is allowed."
+      "Only straight on or left is allowed."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1558,7 +1558,7 @@
         "n404"
       ]
     },
-    "explanation": "Sign No 404 “Proceed straight or right”: Only straight on or right is allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Only driving in the directions of the arrows is permitted at the intersection in front of which it stands. Sign 405 is the left-hand version.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 404",
     "tags": [
@@ -1571,13 +1571,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Only driving straight is allowed.",
-      "Pass the obstacle on either side.",
-      "Only turning left is allowed (turning around too).",
-      "Only straight on or left is allowed."
+      "Only straight on or left is allowed.",
+      "Only driving straight ahead is allowed.",
+      "Only turning left is allowed.",
+      "Only straight on or right is allowed."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1585,7 +1585,7 @@
         "n405"
       ]
     },
-    "explanation": "Sign No 405 “Proceed straight or left”: Only straight on or left is allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Only driving in the directions of the arrows is permitted at the intersection in front of which it stands. Sign 404 is the right-hand version.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 405",
     "tags": [
@@ -1598,13 +1598,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Pass the obstacle only on the left.",
       "Only right, left or turning around is allowed.",
-      "Drive at no less than the speed shown.",
-      "The minimum speed requirement ends."
+      "Only straight on or right is allowed.",
+      "Only straight on or left is allowed.",
+      "Only turning left is allowed."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1612,7 +1612,7 @@
         "n406"
       ]
     },
-    "explanation": "Sign No 406 “Proceed right or left”: Only right, left or turning around is allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Only driving in the directions of the arrows and turning around is permitted, at the intersection in front of which it stands. Going straight is not allowed.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 406",
     "tags": [
@@ -1626,9 +1626,9 @@
     "question": "What does this sign mean?",
     "options": [
       "Pass the obstacle only on the right.",
-      "Only turning right is allowed.",
-      "The path is for pedestrians only.",
-      "Only straight on or left is allowed."
+      "Pass the obstacle only on the left.",
+      "Pass the obstacle on either side.",
+      "Only turning right is allowed."
     ],
     "correct": [
       0
@@ -1639,7 +1639,7 @@
         "n407"
       ]
     },
-    "explanation": "Sign No 407 “Pass on the right side”: Pass the obstacle only on the right. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Bypassing an obstacle is allowed only on the right. 408 is the left-hand version and 409 allows both sides.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 407",
     "tags": [
@@ -1652,13 +1652,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The minimum speed requirement ends.",
       "Pass the obstacle only on the left.",
+      "Pass the obstacle only on the right.",
       "Pass the obstacle on either side.",
-      "Drive at no less than the speed shown."
+      "Only turning left is allowed."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1666,7 +1666,7 @@
         "n408"
       ]
     },
-    "explanation": "Sign No 408 “Pass on the left side”: Pass the obstacle only on the left. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Bypassing an obstacle is allowed only on the left. 407 is the right-hand version and 409 allows both sides.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 408",
     "tags": [
@@ -1680,8 +1680,8 @@
     "question": "What does this sign mean?",
     "options": [
       "Pass the obstacle on either side.",
+      "Pass the obstacle only on the right.",
       "Pass the obstacle only on the left.",
-      "The minimum speed requirement ends.",
       "Drive only in the direction of the arrows."
     ],
     "correct": [
@@ -1693,7 +1693,7 @@
         "n409"
       ]
     },
-    "explanation": "Sign No 409 “Pass on the right or left side”: Pass the obstacle on either side. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Bypassing an obstacle is allowed on the right or on the left. Signs 407 and 408 allow only one side.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 409",
     "tags": [
@@ -1706,13 +1706,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Only straight on or left is allowed.",
-      "Only turning left is allowed (turning around too).",
-      "The path is for pedestrians only.",
-      "Drive only in the direction of the arrows."
+      "Drive only in the direction of the arrows.",
+      "An intersection with circular traffic is ahead.",
+      "Pass the obstacle on either side.",
+      "Traffic on the whole road moves in one direction."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1720,7 +1720,7 @@
         "n410"
       ]
     },
-    "explanation": "Sign No 410 “Compulsory roundabout”: Drive only in the direction of the arrows. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Compulsory roundabout: driving is allowed only in the direction of the arrows. The red warning triangle 111 only warns of the roundabout.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 410",
     "tags": [
@@ -1733,13 +1733,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Only right, left or turning around is allowed.",
-      "Only cycles and e-scooters are allowed.",
-      "Only driving straight is allowed.",
-      "Only straight on or right is allowed."
+      "Cycles and e-scooters are allowed.",
+      "Pedestrians, cycles and e-scooters are allowed.",
+      "This path is for pedestrians only.",
+      "Cycling is prohibited."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1747,7 +1747,7 @@
         "n411"
       ]
     },
-    "explanation": "Sign No 411 “Cycle track”: Only cycles and e-scooters are allowed. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "A cycle track for cycles and electric micromobility devices. Sign 413 also admits pedestrians, 412 is for pedestrians only, and red 309 bans cycling.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 411",
     "tags": [
@@ -1760,13 +1760,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Only straight on or left is allowed.",
-      "Drive at no less than the speed shown.",
-      "Only driving straight is allowed.",
-      "The path is for pedestrians only."
+      "This path is for pedestrians only.",
+      "Cycles and e-scooters are allowed.",
+      "Pedestrians, cycles and e-scooters are allowed.",
+      "Pedestrians may not walk on this side of the road."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1774,7 +1774,7 @@
         "n412"
       ]
     },
-    "explanation": "Sign No 412 “Compulsory footpath”: The path is for pedestrians only. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Compulsory footpath: pedestrians only, and where the path runs along the road they must walk only on it. Red 310 is the opposite, banning pedestrians.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 412",
     "tags": [
@@ -1788,9 +1788,9 @@
     "question": "What does this sign mean?",
     "options": [
       "Drive at no less than the speed shown.",
-      "Drive only in the direction of the arrows.",
-      "Only right, left or turning around is allowed.",
-      "Pass the obstacle only on the right."
+      "Driving faster than the speed shown is prohibited.",
+      "The speed shown is only a recommendation.",
+      "The minimum speed requirement ends here."
     ],
     "correct": [
       0
@@ -1801,7 +1801,7 @@
         "n414"
       ]
     },
-    "explanation": "Sign No 414 “Compulsory minimum speed”: Drive at no less than the speed shown. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Compulsory minimum speed: only driving at the specified speed or faster is allowed. Do not confuse it with red-ringed 329 (maximum) or 539 (recommended).",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 414",
     "tags": [
@@ -1814,13 +1814,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
+      "The minimum speed requirement ends here.",
+      "The speed limit shown ends here.",
       "Drive at no less than the speed shown.",
-      "Only straight on or right is allowed.",
-      "The minimum speed requirement ends.",
-      "Only right, left or turning around is allowed."
+      "The overtaking ban ends here."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1828,7 +1828,7 @@
         "n415"
       ]
     },
-    "explanation": "Sign No 415 “End of compulsory minimum speed limit”: The minimum speed requirement ends. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "End of the compulsory minimum speed. Sign 330, with a red ring, ends a maximum speed limit instead.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 415",
     "tags": [
@@ -1841,10 +1841,10 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Traffic on the whole road moves in one direction.",
-      "Residential area rules end; give way when leaving.",
-      "The recommended speed to the nearest intersection.",
-      "A parking space."
+      "All traffic on this road goes one way.",
+      "You are entering a one-way road.",
+      "The motorway traffic order begins here.",
+      "Entry is prohibited for all vehicles."
     ],
     "correct": [
       0
@@ -1855,7 +1855,7 @@
         "n503"
       ]
     },
-    "explanation": "Sign No 503 “One-way street”: Traffic on the whole road moves in one direction. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "One-way street: over the entire width, vehicles move in one direction. Sign 505 marks the entry to such a road, and red 301 is the no-entry sign.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 503",
     "tags": [
@@ -1869,9 +1869,9 @@
     "question": "What does this sign mean?",
     "options": [
       "You are entering a one-way road.",
-      "Residential area rules apply: 20 km/h, pedestrians have priority.",
-      "A parking space.",
-      "The place where pedestrians cross the road."
+      "Traffic on the whole road moves in one direction.",
+      "The motorway traffic order begins here.",
+      "Entry is prohibited for all vehicles."
     ],
     "correct": [
       0
@@ -1882,7 +1882,7 @@
         "n505"
       ]
     },
-    "explanation": "Sign No 505 “Entering a one-way road”: You are entering a one-way road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Marks entry into a one-way road or carriageway. Sign 503 marks the one-way street itself, and red 301 is the no-entry sign.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 505",
     "tags": [
@@ -1895,13 +1895,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A parking space.",
-      "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops.",
-      "A place to turn around away from an intersection.",
-      "The recommended speed to the nearest intersection."
+      "A place for turning around.",
+      "Turning around is prohibited.",
+      "A vehicle parking space.",
+      "The road has no exit at one end."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1909,7 +1909,7 @@
         "n527"
       ]
     },
-    "explanation": "Sign No 527 “Turnaround place”: A place to turn around away from an intersection. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Turnaround place: a place to turn around other than at an intersection. Red 324 is different, as it prohibits turning around.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 527",
     "tags": [
@@ -1922,13 +1922,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The place where pedestrians cross the road.",
-      "Residential area rules apply: 20 km/h, pedestrians have priority.",
-      "Traffic on the whole road moves in one direction.",
-      "A parking space."
+      "A vehicle parking space.",
+      "Parking is prohibited on this side, but stopping is allowed.",
+      "Parking is allowed for no longer than the time shown.",
+      "Parking is allowed only at the times shown."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1936,7 +1936,7 @@
         "n528"
       ]
     },
-    "explanation": "Sign No 528 “Parking”: A parking space. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Parking space. Its order runs to the nearest intersection, or to other signs 528–532 or 332–335; in built-up areas to the end-of-built-up-area sign if none. Red 333 bans parking.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 528",
     "tags": [
@@ -1949,13 +1949,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Residential area rules end; give way when leaving.",
-      "Parking is allowed for no longer than shown.",
-      "A place to turn around away from an intersection.",
-      "A parking space."
+      "Parking is allowed for no longer than the time shown.",
+      "A vehicle parking space with no time limit.",
+      "Parking is allowed only at the times shown.",
+      "Parking is allowed only with a special permit."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1963,7 +1963,7 @@
         "n529"
       ]
     },
-    "explanation": "Sign No 529 “Time-limited parking”: Parking is allowed for no longer than shown. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Time-limited parking: vehicles may park for no longer than indicated. Sign 528 has no limit, 530 restricts parking to set times and 531 needs a permit.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 529",
     "tags": [
@@ -1976,13 +1976,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "The recommended speed to the nearest intersection.",
       "The place where pedestrians cross the road.",
-      "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops.",
-      "A place to turn around away from an intersection."
+      "Pedestrians walk across or along the road here.",
+      "The way leads through a pedestrian underpass.",
+      "This path is for pedestrians only."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -1990,7 +1990,7 @@
         "n533"
       ]
     },
-    "explanation": "Sign No 533 “Pedestrian crossing”: The place where pedestrians cross the road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Marks a place of crossing the road. It is not the warning triangle 127 or 128, and not the underpass or overpass signs 535 to 538.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 533",
     "tags": [
@@ -2003,13 +2003,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A parking space.",
-      "Parking is allowed for no longer than shown.",
-      "Built-up area rules end here.",
-      "The recommended speed to the nearest intersection."
+      "The recommended speed to the nearest intersection.",
+      "Driving faster than the speed shown is prohibited.",
+      "Drive at no less than the speed shown.",
+      "The speed shown applies on all roads in the area."
     ],
     "correct": [
-      3
+      0
     ],
     "scene": {
       "type": "sign",
@@ -2017,7 +2017,7 @@
         "n539"
       ]
     },
-    "explanation": "Sign No 539 “Recommended speed”: The recommended speed to the nearest intersection. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Recommended speed to the nearest intersection; with a danger warning sign it applies in the dangerous section. It is advice, unlike limit 329 or minimum 414.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 539",
     "tags": [
@@ -2030,13 +2030,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Parking is allowed for no longer than shown.",
-      "Traffic on the whole road moves in one direction.",
-      "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops.",
-      "The recommended speed to the nearest intersection."
+      "No reversing, turning around, stopping or parking.",
+      "Tunnel ends: its rules stop applying here.",
+      "A low emission zone: motor vehicles restricted.",
+      "Dead end: the road has no exit at one end."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -2044,7 +2044,7 @@
         "n546"
       ]
     },
-    "explanation": "Sign No 546 “Tunnel”: No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Tunnel: reversing, turning around, stopping and parking are prohibited, and when traffic stops the driver must switch off the engine. Sign 547 marks where these rules end.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 546",
     "tags": [
@@ -2057,13 +2057,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops.",
-      "A parking space.",
-      "Built-up area rules (e.g. 50 km/h) apply from here.",
-      "Residential area rules end; give way when leaving."
+      "Built-up area traffic rules apply from here.",
+      "Built-up area traffic rules stop applying here.",
+      "Residential area traffic rules apply from here.",
+      "The built-up area ends and another is named."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -2071,7 +2071,7 @@
         "n550"
       ]
     },
-    "explanation": "Sign No 550 “Beginning of the built-up area”: Built-up area rules (e.g. 50 km/h) apply from here. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Beginning of the built-up area. A speed limit placed before the built-up area stays valid up to this sign. Sign 551 ends the built-up area and 552 begins a residential area.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 550",
     "tags": [
@@ -2084,13 +2084,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "A parking space.",
-      "Traffic on the whole road moves in one direction.",
-      "Built-up area rules end here.",
-      "Built-up area rules (e.g. 50 km/h) apply from here."
+      "Built-up area traffic rules stop applying here.",
+      "Built-up area traffic rules apply from here.",
+      "Residential area traffic rules stop applying here.",
+      "The beginning and name of the built-up area."
     ],
     "correct": [
-      2
+      0
     ],
     "scene": {
       "type": "sign",
@@ -2098,7 +2098,7 @@
         "n551"
       ]
     },
-    "explanation": "Sign No 551 “End of the built-up area”: Built-up area rules end here. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "End of the built-up area. In built-up areas, bans with a zone of validity can run to this sign when no intersection comes first.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 551",
     "tags": [
@@ -2111,13 +2111,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Traffic on the whole road moves in one direction.",
-      "Residential area rules apply: 20 km/h, pedestrians have priority.",
-      "You are entering a one-way road.",
-      "Built-up area rules (e.g. 50 km/h) apply from here."
+      "Residential area traffic rules apply from here.",
+      "Residential area traffic rules stop applying here.",
+      "Built-up area traffic rules apply from here.",
+      "Cycle street traffic rules apply from here."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -2125,7 +2125,7 @@
         "n552"
       ]
     },
-    "explanation": "Sign No 552 “Residential area”: Residential area rules apply: 20 km/h, pedestrians have priority. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Residential area: pedestrians may use the carriageway and have priority over vehicles, and driving faster than 20 km/h or overtaking is prohibited. Sign 550 only begins a built-up area.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 552",
     "tags": [
@@ -2138,13 +2138,13 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "Traffic on the whole road moves in one direction.",
-      "Residential area rules end; give way when leaving.",
-      "Residential area rules apply: 20 km/h, pedestrians have priority.",
-      "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops."
+      "Residential area traffic rules stop applying here.",
+      "Residential area traffic rules apply from here.",
+      "Built-up area traffic rules stop applying here.",
+      "Cycle street traffic rules stop applying here."
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "sign",
@@ -2152,7 +2152,7 @@
         "n553"
       ]
     },
-    "explanation": "Sign No 553 “End of residential area”: Residential area rules end; give way when leaving. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "End of the residential area. When entering a road from a residential area, you must give way to approaching vehicles and to pedestrians whose path you cross.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 553",
     "tags": [

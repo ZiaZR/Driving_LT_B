@@ -87,24 +87,6 @@
     "ketRef": "73.9, 167"
   },
   {
-    "id": "S3-05",
-    "category": 3,
-    "type": "single",
-    "question": "The main traffic light is red, but a green arrow plate pointing right is mounted next to it. What do you do?",
-    "options": [
-      "Turn right without stopping",
-      "Wait for green — the plate only applies to buses",
-      "Stop at the stop line, then turn right while giving way to all traffic and pedestrians",
-      "Turn right only if no car is behind you"
-    ],
-    "correct": [
-      2
-    ],
-    "explanation": "The green-arrow plate allows a right turn on red, but you must first stop at the stop line (or before the light) and then give way to vehicles and pedestrians moving on their green signals.",
-    "rule": "KET — green arrow plate (turn on red)",
-    "ketRef": "76"
-  },
-  {
     "id": "S3-06",
     "category": 3,
     "type": "single",
@@ -545,34 +527,6 @@
     "ketRef": "Annex 1 No 546",
     "tags": [
       "signs"
-    ]
-  },
-  {
-    "id": "S3-25",
-    "category": 3,
-    "type": "single",
-    "question": "What does this blue square sign with a number mean?",
-    "options": [
-      "A compulsory minimum speed",
-      "A recommended speed, to the nearest intersection",
-      "A strict maximum speed",
-      "A parking time limit in minutes"
-    ],
-    "correct": [
-      1
-    ],
-    "scene": {
-      "type": "sign",
-      "signs": [
-        "n539"
-      ]
-    },
-    "explanation": "Sign No 539 shows the recommended speed on that section up to the nearest intersection. With a warning sign, the recommendation applies to the dangerous section.",
-    "rule": "KET Annex 1 — recommended speed",
-    "ketRef": "Annex 1 No 539",
-    "tags": [
-      "signs",
-      "speed"
     ]
   },
   {

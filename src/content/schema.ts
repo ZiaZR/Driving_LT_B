@@ -27,6 +27,8 @@ export const SIGN_TYPES = [
   'ped-crossing',
   'residential',
   'children',
+  'novice',
+  'studs',
 ] as const
 
 export const DASH_TYPES = [

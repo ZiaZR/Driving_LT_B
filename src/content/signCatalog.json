@@ -339,7 +339,7 @@
   "no": "403",
   "group": "mandatory",
   "name": "Proceed left",
-  "meaning": "Only turning left is allowed (turning around too)."
+  "meaning": "Only turning left is allowed."
  },
  {
   "no": "404",

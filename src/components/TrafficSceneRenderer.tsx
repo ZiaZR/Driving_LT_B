@@ -198,6 +198,25 @@ export function SignGlyph({ type }: { type: string }) {
           <circle cx="86" cy="72" r="3" fill="#111" />
         </g>
       )
+    // KET Annex 4 point 18: white square, green rim (1/10 of the side), green maple leaf.
+    case 'novice':
+      return (
+        <g>
+          <rect x="7" y="7" width="86" height="86" fill="#fff" stroke="#15803d" strokeWidth="9" />
+          <path
+            d="M50 20 L55 33 L64 29 L61 43 L74 38 L69 50 L78 54 L62 62 L64 70 L52 67 L52 82 L48 82 L48 67 L36 70 L38 62 L22 54 L31 50 L26 38 L39 43 L36 29 L45 33 Z"
+            fill="#15803d"
+          />
+        </g>
+      )
+    // KET Annex 4 point 5: white triangle, red rim, tyre-stud symbol in the middle.
+    case 'studs':
+      return (
+        <WarningTriangle>
+          <circle cx="50" cy="62" r="13" fill="none" stroke="#111" strokeWidth="5" />
+          <circle cx="50" cy="62" r="4.5" fill="#111" />
+        </WarningTriangle>
+      )
     case 'children':
       return (
         <WarningTriangle>
@@ -470,8 +489,8 @@ export function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, em
 function VehicleLabel({ label, you, counterRotate }: { label: string; you?: boolean; counterRotate: number }) {
   return (
     <g transform={`rotate(${counterRotate})`}>
-      <circle r="10" fill={you ? YOU : '#0b1220'} stroke="#fff" strokeWidth="2" />
-      <text dominantBaseline="central" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="Inter, Arial, sans-serif">
+      <circle r="13" fill={you ? YOU : '#0b1220'} stroke="#fff" strokeWidth="2.5" />
+      <text dominantBaseline="central" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="Inter, Arial, sans-serif">
         {label}
       </text>
     </g>
@@ -556,9 +575,9 @@ function VehicleNode({ v, progress, badge, badgeTone = 'neutral', onClick, hideA
         {onClick && <circle r={30} fill="transparent" />}
         <Car color={color} move={v.move} you={v.you} label={v.label} counterRotate={counter} emergency={v.emergency} />
         {badge !== undefined && (
-          <g transform={`rotate(${counter}) translate(17 -17)`}>
-            <circle r="10" fill={badgeFill} stroke="#fff" strokeWidth="2" />
-            <text dominantBaseline="central" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="Inter, Arial, sans-serif">
+          <g transform={`rotate(${counter}) translate(20 -20)`}>
+            <circle r="13" fill={badgeFill} stroke="#fff" strokeWidth="2.5" />
+            <text dominantBaseline="central" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="Inter, Arial, sans-serif">
               {badge}
             </text>
           </g>

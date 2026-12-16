@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
-import { BookOpen, ClipboardCheck, Ellipsis, Home, Signpost, WifiOff, type LucideIcon } from 'lucide-react'
+import { BookOpen, ChevronLeft, ClipboardCheck, Ellipsis, Home, Signpost, WifiOff, type LucideIcon } from 'lucide-react'
 import { type Question } from './content'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { usePwa } from './hooks/usePwa'
@@ -10,6 +10,7 @@ import { bump, type Activity } from './lib/activity'
 import Dashboard from './modes/Dashboard'
 import { TermHintsContext } from './components/termHints'
 import { LogoMark } from './components/Logo'
+import { ConfirmSheet } from './components/Sheet'
 
 // Each mode loads on first use, keeping the first page load small.
 const ExamSimulator = lazy(() => import('./modes/ExamSimulator'))
@@ -100,11 +101,13 @@ export default function App() {
     (result: ExamResult) => {
       const { items, ...summary } = result
       setHistory((h) => [summary, ...h].slice(0, 50))
-      setActivity((a) => bump(a, items.length))
+      // Only questions you actually answered count towards the daily goal and the review schedule.
+      const answered = items.filter((it) => it.selected.length > 0)
+      if (answered.length) setActivity((a) => bump(a, answered.length))
       setQuestionStore((s) => {
         const next = { ...s }
         const now = new Date()
-        for (const it of items) next[it.id] = review(next[it.id], gradeForAnswer(it.correct), now)
+        for (const it of answered) next[it.id] = review(next[it.id], gradeForAnswer(it.correct), now)
         return next
       })
     },
@@ -138,8 +141,9 @@ export default function App() {
     openLearn('drill')
   }
 
+  const [confirmReset, setConfirmReset] = useState(false)
   const resetAll = () => {
-    if (!window.confirm('Reset all progress, review schedule, flashcards and exam history?')) return
+    setConfirmReset(false)
     setQuestionStore({})
     setCardStore({})
     setHistory([])
@@ -147,20 +151,27 @@ export default function App() {
     setLearnFilter('due')
   }
 
-  const tabActive = (id: Mode) => mode === id || (id === 'more' && ['junctions', 'hazards', 'cards'].includes(mode))
+  const subScreen = ['junctions', 'hazards', 'cards'].includes(mode)
+  const tabActive = (id: Mode) => mode === id || (id === 'more' && subScreen)
 
   return (
     <div className="min-h-dvh">
       {!focus && (
         <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-app/90 backdrop-blur-md dark:border-cockpit-line dark:bg-cockpit-bg/90">
-          <div className={`mx-auto flex h-14 items-center gap-3 px-4 ${WIDTH[mode]}`}>
-            <button type="button" onClick={() => go('home')} aria-label="Šviesa home" className="shrink-0">
-              <LogoMark size={30} />
-            </button>
-            <h1 className="flex-1 truncate text-lg font-bold">{TITLES[mode]}</h1>
+          <div className={`mx-auto flex h-14 items-center gap-1 px-2 ${WIDTH[mode]}`}>
+            {subScreen ? (
+              <button type="button" onClick={() => go('more')} aria-label="Back to More" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200/60 dark:text-slate-300 dark:hover:bg-cockpit-raised">
+                <ChevronLeft size={26} />
+              </button>
+            ) : (
+              <button type="button" onClick={() => go('home')} aria-label="Šviesa home" className="flex h-12 w-12 shrink-0 items-center justify-center">
+                <LogoMark size={32} />
+              </button>
+            )}
+            <h1 className="flex-1 truncate pl-1 text-title3 font-extrabold">{TITLES[mode]}</h1>
             {!online && (
-              <span className="chip border-amber-500/50 text-amber-700 dark:text-amber-400" title="You are offline. Everything still works and your progress is saved on this device.">
-                <WifiOff size={12} /> Offline
+              <span className="chip mr-2 border-amber-500/60 bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" title="You are offline. Everything still works and your progress is saved on this device.">
+                <WifiOff size={14} /> Offline
               </span>
             )}
           </div>
@@ -169,7 +180,7 @@ export default function App() {
 
       <TermHintsContext.Provider value={termHints}>
         <main className={`mx-auto px-4 ${focus ? 'max-w-xl pb-6 pt-3' : `${WIDTH[mode]} pb-32 pt-5`}`}>
-          <Suspense fallback={<p className="py-24 text-center text-slate-500">Loading…</p>}>
+          <Suspense fallback={<ScreenSkeleton />}>
             {mode === 'home' && (
               <Dashboard
                 questionStore={questionStore}
@@ -197,8 +208,8 @@ export default function App() {
             )}
             {mode === 'junctions' && <JunctionTrainer />}
             {mode === 'hazards' && <HazardPerception />}
-            {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} onReset={() => setCardStore({})} />}
-            {mode === 'signs' && <Encyclopedia termHints={termHints} onTermHints={setTermHints} />}
+            {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} />}
+            {mode === 'signs' && <Encyclopedia termHints={termHints} onTermHints={setTermHints} onPractise={startDrill} />}
             {mode === 'more' && (
               <More
                 onOpen={go}
@@ -207,7 +218,7 @@ export default function App() {
                 termHints={termHints}
                 onTermHints={setTermHints}
                 install={install}
-                onReset={resetAll}
+                onReset={() => setConfirmReset(true)}
               />
             )}
           </Suspense>
@@ -229,12 +240,12 @@ export default function App() {
                   type="button"
                   onClick={() => go(t.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex flex-col items-center gap-1 pb-2 pt-2.5 text-xs font-semibold transition-colors ${
+                  className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 pb-1.5 pt-2 text-caption font-bold transition-colors ${
                     active ? 'text-brand-green dark:text-brand-greenBright' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
-                  <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors ${active ? 'bg-brand-greenSoft dark:bg-brand-green/25' : ''}`}>
-                    <Icon size={21} strokeWidth={active ? 2.4 : 2} />
+                  <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ${active ? 'bg-brand-greenSoft dark:bg-brand-green/25' : ''}`}>
+                    <Icon size={22} strokeWidth={active ? 2.5 : 2} />
                   </span>
                   {t.label}
                 </button>
@@ -243,6 +254,29 @@ export default function App() {
           </div>
         </nav>
       )}
+
+      <ConfirmSheet
+        open={confirmReset}
+        title="Reset all progress?"
+        text="This clears your review schedule, flip cards, mistakes and exam history on this device. It cannot be undone."
+        confirmLabel="Reset everything"
+        cancelLabel="Keep my progress"
+        danger
+        onConfirm={resetAll}
+        onCancel={() => setConfirmReset(false)}
+      />
+    </div>
+  )
+}
+
+/** Shown while a screen's code loads (only after a short delay, so it never flashes). */
+function ScreenSkeleton() {
+  return (
+    <div className="animate-fade-in space-y-4 [animation-delay:150ms]" aria-label="Loading" role="status">
+      <div className="skeleton h-28" />
+      <div className="skeleton h-16" />
+      <div className="skeleton h-16" />
+      <div className="skeleton h-16" />
     </div>
   )
 }

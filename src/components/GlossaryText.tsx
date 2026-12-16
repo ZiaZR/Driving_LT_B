@@ -14,10 +14,10 @@ export function SpeakButton({ text, lang }: { text: string; lang: 'lt' | 'ru' })
         e.stopPropagation()
         speak(text, lang)
       }}
-      className="rounded p-0.5 text-slate-400 hover:text-sky-500"
+      className="-m-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-400 hover:text-brand-green"
       aria-label={`Pronounce ${text}`}
     >
-      <Volume2 size={13} />
+      <Volume2 size={16} />
     </button>
   )
 }
@@ -34,23 +34,23 @@ function Term({ text, entry }: { text: string; entry: GlossaryEntry }) {
         }}
         onBlur={() => setOpen(false)}
         aria-expanded={open}
-        className="cursor-help underline decoration-sky-500/60 decoration-dotted decoration-2 underline-offset-4"
+        className="-my-2.5 cursor-help py-2.5 underline decoration-brand-green/60 decoration-dotted decoration-2 underline-offset-4 dark:decoration-brand-greenBright/60"
       >
         {text}
       </button>
       {open && (
         <span
           role="tooltip"
-          className="absolute bottom-full left-0 z-50 mb-2 w-64 max-w-[80vw] rounded-lg border border-slate-200 bg-white p-3 text-left text-xs font-normal leading-relaxed text-slate-700 shadow-xl dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300"
+          className="absolute bottom-full left-0 z-50 mb-2 w-64 max-w-[80vw] rounded-md border border-slate-200 bg-white p-3 text-left text-caption font-normal leading-relaxed text-slate-700 shadow-xl dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300"
         >
           <span className="block font-semibold text-slate-900 dark:text-white">{entry.en}</span>
           <span className="mt-1 flex items-center gap-1.5">
-            <span className="w-5 font-mono text-[10px] font-bold text-slate-400">LT</span>
+            <span className="w-5 font-mono text-micro font-bold text-slate-400">LT</span>
             <span className="flex-1">{entry.lt}</span>
             <SpeakButton text={entry.lt} lang="lt" />
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="w-5 font-mono text-[10px] font-bold text-slate-400">RU</span>
+            <span className="w-5 font-mono text-micro font-bold text-slate-400">RU</span>
             <span className="flex-1">{entry.ru}</span>
             <SpeakButton text={entry.ru} lang="ru" />
           </span>

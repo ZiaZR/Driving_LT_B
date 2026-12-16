@@ -8,7 +8,7 @@ const FLAG = { yellow: '#FDB913', green: '#006A44', red: '#C1272D' } as const
 export function LogoMark({ size = 32, compact = false, className = '' }: { size?: number; compact?: boolean; className?: string }) {
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="16" fill="#0E1116" />
+      <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.5" fill="#0E1116" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
       {compact ? (
         <>
           <circle cx="32" cy="17" r="8" fill={FLAG.yellow} />

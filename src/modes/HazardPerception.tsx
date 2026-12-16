@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, CircleAlert, Eye, Flag, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react'
+import { ChevronLeft, ChevronRight, CircleAlert, Eye, Flag, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react'
 import { Car, SceneDefs } from '../components/TrafficSceneRenderer'
 import { egoY, HAZARD_CLIPS, sample, scoreClip, type Actor, type HazardClip } from '../content/hazards'
 import { useHotkeys, useLocalStorage } from '../hooks/useLocalStorage'
@@ -49,6 +49,7 @@ export default function HazardPerception() {
     setClicks([])
     setT(0)
     setPhase('intro')
+    window.scrollTo({ top: 0 })
   }
   const start = () => {
     clicksRef.current = []
@@ -80,37 +81,37 @@ export default function HazardPerception() {
         <div className="flex flex-wrap items-end gap-4">
           <div>
             <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Spot developing hazards early</h1>
-            <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Watch each clip and click (or press <span className="kbd">Space</span>) as soon as you see a hazard starting to develop — something that would make you slow
-              down, steer or stop. The earlier you react, the more points you score, up to 5 per clip. Clicking constantly scores nothing.
+            <p className="mt-1 max-w-2xl text-callout text-slate-600 dark:text-slate-400">
+              Watch each clip and tap the scene<span className="desktop-only"> (or press Space)</span> as soon as you see a hazard starting to develop — something that would make you slow
+              down, steer or stop. The earlier you react, the more points you score, up to 5 per clip. Tapping constantly scores nothing.
             </p>
           </div>
           <div className="ml-auto text-right">
             <p className="label-caps">Best total</p>
             <p className="font-mono text-2xl font-bold text-slate-900 dark:text-white">
               {total}
-              <span className="text-base text-slate-400">/{HAZARD_CLIPS.length * 5}</span>
+              <span className="text-body text-slate-400">/{HAZARD_CLIPS.length * 5}</span>
             </p>
           </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {HAZARD_CLIPS.map((c, i) => (
             <li key={c.id}>
-              <button type="button" onClick={() => play(i)} className="card group flex w-full items-center gap-4 p-4 text-left transition-colors hover:border-sky-400 dark:hover:border-sky-500/60">
+              <button type="button" onClick={() => play(i)} className="card group flex w-full items-center gap-4 p-4 text-left transition-colors hover:border-brand-green/60">
                 <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#0d1320]">
                   <HazardScene clip={c} t={c.window.start} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold text-slate-900 dark:text-white">{c.title}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{c.setting}</p>
+                  <p className="text-caption text-slate-500 dark:text-slate-400">{c.setting}</p>
                   <Stars score={best[c.id]} />
                 </div>
-                <Play size={18} className="text-slate-400 group-hover:text-sky-500" />
+                <Play size={18} className="text-slate-400 group-hover:text-brand-green" />
               </button>
             </li>
           ))}
         </ul>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
+        <p className="text-caption text-slate-500 dark:text-slate-400">
           Practice skill: the Regitra theory exam itself uses written questions, but spotting hazards early is what the risk-perception questions (category 1) test.
         </p>
       </div>
@@ -120,35 +121,35 @@ export default function HazardPerception() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className="btn-ghost px-3" onClick={() => setPhase('list')} disabled={phase === 'playing'}>
-          All clips
+        <button type="button" className="btn-ghost pl-2 pr-4" onClick={() => { setPhase('list'); window.scrollTo({ top: 0 }) }} disabled={phase === 'playing'}>
+          <ChevronLeft size={20} /> All clips
         </button>
         <div>
           <p className="label-caps">
             Clip {clipIndex + 1} of {HAZARD_CLIPS.length}
           </p>
-          <h1 className="text-lg font-semibold text-slate-900 dark:text-white">{clip.title}</h1>
+          <h1 className="text-title3 font-extrabold text-slate-900 dark:text-white">{clip.title}</h1>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="relative select-none">
           <div
-            className={`aspect-square overflow-hidden rounded-xl border bg-[#0d1320] ${phase === 'playing' ? 'cursor-crosshair border-sky-500/60' : 'border-slate-200 dark:border-cockpit-line'}`}
+            className={`aspect-square overflow-hidden rounded-xl border bg-[#0d1320] ${phase === 'playing' ? 'cursor-crosshair border-brand-green' : 'border-slate-200 dark:border-cockpit-line'}`}
             onPointerDown={register}
             role={phase === 'playing' ? 'button' : undefined}
-            aria-label={phase === 'playing' ? 'Hazard! Click when you see a developing hazard' : undefined}
+            aria-label={phase === 'playing' ? 'Hazard! Tap when you see a developing hazard' : undefined}
           >
             <HazardScene clip={clip} t={phase === 'intro' ? 0 : t} highlight={phase === 'review'} />
           </div>
           {phase === 'intro' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-xl bg-black/60 p-6 text-center backdrop-blur-sm">
-              <p className="text-sm text-slate-200">{clip.setting}</p>
-              <button type="button" className="btn-primary px-6 py-3 text-base" onClick={start} autoFocus>
+              <p className="text-callout text-slate-200">{clip.setting}</p>
+              <button type="button" className="btn-primary px-6 py-3 text-body" onClick={start} autoFocus>
                 <Play size={18} /> Start clip
               </button>
-              <p className="text-xs text-slate-300">
-                Click the scene or press <span className="kbd">Space</span> when you see a hazard developing.
+              <p className="text-caption text-slate-300">
+                Tap the scene<span className="desktop-only"> or press Space</span> when you see a hazard developing.
               </p>
             </div>
           )}
@@ -166,7 +167,7 @@ export default function HazardPerception() {
             <p className="label-caps mb-2">Timeline</p>
             <Timeline clip={clip} t={t} clicks={clicks} showWindow={phase === 'result' || phase === 'review'} />
             {phase === 'playing' && (
-              <button type="button" className="btn mt-4 w-full border border-amber-500/60 py-3 text-base text-amber-700 hover:bg-amber-500/10 dark:text-amber-300" onClick={register}>
+              <button type="button" className="btn mt-4 w-full border border-amber-500/60 py-3 text-body text-amber-700 hover:bg-amber-500/10 dark:text-amber-300" onClick={register}>
                 <TriangleAlert size={18} /> Hazard! <span className="kbd">Space</span>
               </button>
             )}
@@ -179,28 +180,28 @@ export default function HazardPerception() {
                   {result.score}
                   <span className="text-xl text-slate-400">/5</span>
                 </div>
-                <div className="text-sm">
+                <div className="text-callout">
                   {result.cheating ? (
                     <p className="flex items-center gap-1.5 font-semibold text-rose-600 dark:text-rose-400">
-                      <CircleAlert size={15} /> Too many clicks — pattern clicking scores 0.
+                      <CircleAlert size={15} /> Too many taps — tapping in a pattern scores 0.
                     </p>
                   ) : result.hit !== undefined ? (
                     <p className="font-semibold text-emerald-600 dark:text-emerald-400">Hazard spotted {((result.hit - clip.window.start) / 1000).toFixed(1)} s after it began to develop.</p>
                   ) : (
-                    <p className="font-semibold text-rose-600 dark:text-rose-400">{clicks.length ? 'Your clicks were outside the hazard window.' : 'No click — the hazard was missed.'}</p>
+                    <p className="font-semibold text-rose-600 dark:text-rose-400">{clicks.length ? 'Your taps were outside the hazard window.' : 'No tap — the hazard was missed.'}</p>
                   )}
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Best: {best[clip.id] ?? 0}/5</p>
+                  <p className="text-caption text-slate-500 dark:text-slate-400">Best: {best[clip.id] ?? 0}/5</p>
                 </div>
               </div>
               <div className="space-y-3 px-5 py-4">
-                <p className="flex gap-2 text-sm text-slate-700 dark:text-slate-300">
-                  <Eye size={16} className="mt-0.5 shrink-0 text-sky-500" />
+                <p className="flex gap-2 text-callout text-slate-700 dark:text-slate-300">
+                  <Eye size={16} className="mt-0.5 shrink-0 text-brand-green dark:text-brand-greenBright" />
                   <span>
                     <span className="font-semibold">Early clue: </span>
                     {clip.clue}
                   </span>
                 </p>
-                <p className="flex gap-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="flex gap-2 text-callout leading-relaxed text-slate-700 dark:text-slate-300">
                   <Lightbulb size={16} className="mt-0.5 shrink-0 text-amber-500" />
                   {clip.debrief}
                 </p>
@@ -227,9 +228,9 @@ export default function HazardPerception() {
 }
 
 function Stars({ score }: { score?: number }) {
-  if (score === undefined) return <p className="mt-1 text-xs text-slate-400">Not attempted</p>
+  if (score === undefined) return <p className="mt-1 text-caption text-slate-400">Not attempted</p>
   return (
-    <p className="mt-1 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400" aria-label={`Best score ${score} of 5`}>
+    <p className="mt-1 flex items-center gap-1 text-caption text-slate-500 dark:text-slate-400" aria-label={`Best score ${score} of 5`}>
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i} className={`h-1.5 w-4 rounded-full ${i < score ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-cockpit-line'}`} />
       ))}
@@ -248,7 +249,7 @@ function Timeline({ clip, t, clicks, showWindow }: { clip: HazardClip; t: number
           [5, 4, 3, 2, 1].map((pts, i) => (
             <div
               key={pts}
-              className="absolute inset-y-0 flex items-center justify-center border-r border-white/30 text-[10px] font-bold text-white"
+              className="absolute inset-y-0 flex items-center justify-center border-r border-white/30 text-micro font-bold text-white"
               style={{ left: pct(clip.window.start + i * fifth), width: pct(fifth), background: `rgba(16,185,129,${0.85 - i * 0.14})` }}
             >
               {pts}
@@ -261,11 +262,11 @@ function Timeline({ clip, t, clicks, showWindow }: { clip: HazardClip; t: number
           </div>
         ))}
       </div>
-      <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+      <div className="mt-1 flex justify-between font-mono text-caption text-slate-500 dark:text-slate-400">
         <span>0 s</span>
         <span>{(clip.durationMs / 1000).toFixed(0)} s</span>
       </div>
-      {showWindow && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Green: the scoring window — earlier clicks score more. Amber flags: your clicks.</p>}
+      {showWindow && <p className="mt-2 text-caption text-slate-500 dark:text-slate-400">Green: the scoring window — earlier clicks score more. Amber flags: your clicks.</p>}
     </div>
   )
 }

@@ -75,24 +75,6 @@
     "ketRef": "20"
   },
   {
-    "id": "R1-05",
-    "category": 1,
-    "type": "single",
-    "question": "You are driving along a residential street lined with parked cars. A ball rolls out onto the road from between two cars ahead. What is the correct reaction?",
-    "options": [
-      "Steer around the ball and keep your speed",
-      "Sound the horn and continue",
-      "Brake and be ready to stop — a child may run out after the ball",
-      "Drive over the ball; it is harmless"
-    ],
-    "correct": [
-      2
-    ],
-    "explanation": "A ball is a classic hazard clue: a child is likely to follow it, hidden by the parked cars. Slow down immediately and be ready to stop. Drivers must take extra precautions when there are children on the road (KET 24), and the horn may not be used in built-up areas except to prevent an accident (KET 88).",
-    "rule": "Hazard perception — vulnerable road users",
-    "source": "Safe-driving technique (not a KET rule)"
-  },
-  {
     "id": "R1-06",
     "category": 1,
     "type": "single",

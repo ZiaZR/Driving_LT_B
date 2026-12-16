@@ -17,7 +17,7 @@
     ],
     "explanation": "Category B: maximum permissible mass up to 3,500 kg, no more than 8 passenger seats besides the driver; a trailer up to 750 kg (heavier only if the combination stays within 3,500 kg, or with code B96 up to 4,250 kg). A 12-seat minibus needs Category D1.",
     "rule": "Driving licence categories",
-    "source": "Driving licence categories (not in the KET text; not verified here)"
+    "source": "Law on Road Traffic Safety (No VIII-2043), driving licence categories, following EU Directive 2006/126/EC: B covers up to 3,500 kg and 8 passenger seats; a trailer up to 750 kg, or heavier if the combination stays within 3,500 kg; code 96 up to 4,250 kg"
   },
   {
     "id": "L8-02",
@@ -35,7 +35,7 @@
     ],
     "explanation": "You are a novice driver for 2 years from first obtaining a licence. In that period the KET limits you outside built-up areas to 100 km/h on motorways, 90 km/h on highways, 80 km/h on asphalt or concrete roads and 70 km/h on other roads (KET 131.2), and your car must show the novice sign (KET Annex 4, point 18). The 0.00 ‰ alcohol limit comes from the Law on Road Traffic Safety.",
     "rule": "KET — novice drivers (2-year rule)",
-    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
+    "source": "Law on Road Traffic Safety (No VIII-2043), Art. 2: a novice driver is one who has held a driving licence for less than 2 years"
   },
   {
     "id": "L8-03",
@@ -44,16 +44,16 @@
     "question": "What is the difference between \"stopping\" and \"parking\" under Lithuanian law?",
     "options": [
       "There is no difference",
-      "Stopping is a halt of up to 5 minutes (or longer to board passengers or load goods); parking is longer",
-      "Stopping is with the engine running, parking with it off",
-      "Parking is only in marked parking bays"
+      "Stopping lasts only as long as it takes to let people in or out or to load; a longer planned halt is parking",
+      "Stopping is with the engine running, parking is with it off",
+      "Parking is only possible in a marked parking bay"
     ],
     "correct": [
       1
     ],
-    "explanation": "Stopping: intentionally halting for up to 5 minutes, or longer if needed to board/alight passengers or load/unload goods. Any longer halt is parking. That is why a \"No parking\" sign still allows a short stop.",
+    "explanation": "The law defines the two by purpose, not by a time limit. Stopping is a halt only as long as it takes for passengers to get in or out, or to load or unload. A planned halt for longer than that is parking, even if it lasts two minutes while you pop into a shop. That is why a \"Parking prohibited\" sign still lets you drop a passenger off.",
     "rule": "KET — definitions",
-    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
+    "source": "Law on Road Traffic Safety (No VIII-2043), Art. 2(28), consolidated text on e-seimas.lrs.lt"
   },
   {
     "id": "L8-04",
@@ -261,5 +261,32 @@
     "explanation": "A vehicle with the “Persons with disabilities” sign or parking card may stop and park in the zone of sign No 332 and on yellow lines 1.4 and 1.9 at the edge of the carriageway, and may ignore time-limited parking signs.",
     "rule": "KET — vehicles of persons with disabilities",
     "ketRef": "184"
+  },
+  {
+    "id": "L8-15",
+    "category": 8,
+    "type": "single",
+    "question": "This sign is on the back of a car. What does it mean?",
+    "options": [
+      "The car has studded tyres",
+      "The car may brake suddenly",
+      "The driver is a novice driver",
+      "The car is towing a trailer"
+    ],
+    "correct": [
+      0
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "studs"
+      ]
+    },
+    "explanation": "A white equilateral triangle with a red rim and a tyre-stud symbol must be fixed to the rear of a car with studded tyres. Studded tyres are prohibited from April 10 to October 31 (KET 229).",
+    "rule": "KET Annex 4 — distinguishing signs",
+    "ketRef": "Annex 4 5",
+    "tags": [
+      "tyres"
+    ]
   }
 ]

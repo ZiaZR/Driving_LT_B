@@ -208,8 +208,8 @@ export function LtSignGlyph({ no }: { no: string }) {
       const m = no === '113' ? 1 : -1
       return (
         <Tri>
-          <Arrow d={`M ${50 - m * 6} 80 L ${50 - m * 6} 58 Q ${50 - m * 6} 46 ${50 + m * 8} 46`} color={INK} w={6} />
-          <Head x={50 + m * 12} y={46} rot={m * 90} color={INK} s={0.8} />
+          {/* A thick road band that bends, with no arrowhead (an arrow would read as a mandatory turn). */}
+          <path d={`M ${50 - m * 8} 80 L ${50 - m * 8} 62 Q ${50 - m * 8} 44 ${50 + m * 16} 40`} fill="none" stroke={INK} strokeWidth="9" strokeLinecap="butt" />
         </Tri>
       )
     }
@@ -218,8 +218,8 @@ export function LtSignGlyph({ no }: { no: string }) {
       const m = no === '115' ? 1 : -1
       return (
         <Tri>
-          <Arrow d={`M ${50 - m * 8} 82 L ${50 - m * 8} 72 Q ${50 - m * 8} 64 ${50 + m * 4} 62 Q ${50 + m * 12} 60 ${50 + m * 4} 52 Q ${50 - m * 4} 46 ${50 - m * 2} 40`} color={INK} w={5} />
-          <Head x={50 - m * 1} y={38} rot={-m * 10} color={INK} s={0.7} />
+          {/* Double bend: a thick S-shaped road band, first bend towards the sign's side, no arrowhead. */}
+          <path d={`M ${50 - m * 10} 82 L ${50 - m * 10} 74 Q ${50 - m * 10} 62 ${50 + m * 2} 60 Q ${50 + m * 14} 58 ${50 + m * 10} 48 Q ${50 + m * 6} 40 ${50 - m * 4} 36`} fill="none" stroke={INK} strokeWidth="8" strokeLinecap="butt" />
         </Tri>
       )
     }
@@ -261,10 +261,11 @@ export function LtSignGlyph({ no }: { no: string }) {
     case '126':
       return (
         <Tri>
-          <Arrow d="M 42 82 L 42 52" color={INK} w={6} />
-          <Head x={42} y={46} rot={0} color={INK} s={0.8} />
-          <Arrow d="M 58 40 L 58 70" color={INK} w={6} />
-          <Head x={58} y={76} rot={180} color={INK} s={0.8} />
+          {/* Official layout: left arrow points down (oncoming), right arrow points up (your direction). */}
+          <Arrow d="M 41 40 L 41 70" color={INK} w={6} />
+          <Head x={41} y={76} rot={180} color={INK} s={0.8} />
+          <Arrow d="M 59 82 L 59 52" color={INK} w={6} />
+          <Head x={59} y={46} rot={0} color={INK} s={0.8} />
         </Tri>
       )
     case '127':
@@ -494,8 +495,9 @@ export function LtSignGlyph({ no }: { no: string }) {
       const m = no === '402' ? 1 : -1
       return (
         <Blue>
-          <Arrow d={`M 50 80 L 50 50 Q 50 38 ${50 + m * 14} 38`} />
-          <Head x={50 + m * 22} y={38} rot={m * 90} />
+          {/* Official: one horizontal arrow (a turning arrow would read as 404/405). */}
+          <Arrow d={`M ${50 - m * 30} 50 L ${50 + m * 18} 50`} />
+          <Head x={50 + m * 26} y={50} rot={m * 90} />
         </Blue>
       )
     }
@@ -570,25 +572,27 @@ export function LtSignGlyph({ no }: { no: string }) {
       return (
         <Blue>
           <Num v="30" size={40} color="#fff" />
-          <Slash />
+          {/* Official: the red bar runs bottom-left to top-right. */}
+          <Slash flip />
         </Blue>
       )
     // ---------------- special regulation / information
     case '503':
       return (
         <BlueSq>
-          <rect x="30" y="16" width="40" height="68" fill="#fff" />
-          <Arrow d="M 50 76 L 50 34" color={BLUE} />
-          <Head x={50} y={28} rot={0} color={BLUE} />
+          {/* Official: a big white arrow straight on the blue field. */}
+          <Arrow d="M 50 84 L 50 30" w={12} />
+          <Head x={50} y={22} rot={0} s={1.5} />
         </BlueSq>
       )
     case '505':
+      // Official: a horizontal blue plate with a white side arrow.
       return (
-        <BlueSq>
-          <Arrow d="M 50 80 L 50 30" />
-          <Head x={50} y={24} rot={0} />
-          <Arrow d="M 22 56 L 78 56" color="#fff" w={4} />
-        </BlueSq>
+        <g>
+          <rect x="3" y="26" width="94" height="48" rx="5" fill={BLUE} />
+          <Arrow d="M 16 50 L 72 50" w={10} />
+          <Head x={80} y={50} rot={90} s={1.3} />
+        </g>
       )
     case '527':
       return (
@@ -651,11 +655,13 @@ export function LtSignGlyph({ no }: { no: string }) {
     case '553':
       return (
         <g>
+          {/* Official: white figures on a blue field (house, adult, child with a ball, car). */}
           <rect x="2" y="12" width="96" height="76" rx="6" fill={BLUE} />
-          <rect x="7" y="17" width="86" height="66" rx="3" fill="#fff" />
-          <path d="M 14 54 L 30 40 L 46 54 L 46 74 L 14 74 Z" fill={INK} />
-          <Person x={64} y={56} s={0.6} />
-          <circle cx="84" cy="72" r="3" fill={INK} />
+          <path d="M 10 50 L 24 38 L 38 50 L 38 66 L 10 66 Z" fill="#fff" />
+          <Person x={52} y={54} s={0.55} color="#fff" />
+          <Person x={64} y={60} s={0.4} color="#fff" />
+          <circle cx="72" cy="68" r="2.6" fill="#fff" />
+          <Car x={78} y={74} s={0.5} color="#fff" />
           {no === '553' && <line x1="10" y1="80" x2="90" y2="20" stroke={RED} strokeWidth="6" />}
         </g>
       )

@@ -3,6 +3,7 @@ import { CircleCheck, CircleX, Flame, Lightbulb, Play, RotateCcw, SkipForward, T
 import TrafficSceneRenderer, { RoadSign } from '../components/TrafficSceneRenderer'
 import { useHotkeys, useLocalStorage } from '../hooks/useLocalStorage'
 import { explain, generatePuzzle, isValidOrder, type Difficulty, type Puzzle } from '../lib/priority'
+import { feedback } from '../lib/feedback'
 
 interface Stats {
   played: number
@@ -43,6 +44,8 @@ export default function JunctionTrainer() {
   const check = () => {
     if (checked || sequence.length !== labels.length) return
     const ok = isValidOrder(sequence, puzzle.solution.stages)
+    if (ok) feedback.correct()
+    else feedback.wrong()
     setChecked(true)
     setReplay((r) => r + 1)
     setStats((s) => {
@@ -89,7 +92,7 @@ export default function JunctionTrainer() {
         </dl>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4">
         {DIFFICULTY.map((d) => (
           <button
             key={d.id}
@@ -99,12 +102,12 @@ export default function JunctionTrainer() {
               next(d.id)
             }}
             title={d.hint}
-            className={`chip px-3 py-1 text-[13px] transition-colors ${
-              difficulty === d.id ? 'border-sky-500 bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'border-slate-300 text-slate-600 hover:border-sky-400 dark:border-cockpit-line dark:text-slate-300'
+            className={`chip-tap ${
+              difficulty === d.id ? 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]' : 'border-slate-200 bg-white text-slate-600 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-300'
             }`}
           >
             {d.label}
-            <span className="hidden text-[11px] opacity-60 sm:inline">· {d.hint}</span>
+            <span className="hidden font-semibold opacity-70 sm:inline">· {d.hint}</span>
           </button>
         ))}
       </div>
@@ -116,14 +119,15 @@ export default function JunctionTrainer() {
             interaction={{ stages: puzzle.solution.stages, replayToken: replay, onVehicleClick: checked ? undefined : tap, badges, badgeTones: tones }}
           />
           {checked && (
-            <button type="button" onClick={() => setReplay((r) => r + 1)} className="btn absolute bottom-3 right-3 bg-black/60 text-white backdrop-blur hover:bg-black/75">
-              <Play size={14} /> Replay <span className="kbd border-white/30 bg-white/10 text-white">R</span>
+            <button type="button" onClick={() => setReplay((r) => r + 1)} className="btn absolute bottom-3 right-3 bg-black/65 text-white backdrop-blur hover:bg-black/75">
+              <Play size={16} /> Replay <span className="kbd border-white/30 bg-white/10 text-white">R</span>
             </button>
           )}
         </div>
 
         <div className="space-y-4">
-          <section className="card p-5">
+          {/* stays in reach above the tab bar on phones */}
+          <section className="card sticky bottom-[76px] z-10 p-4 shadow-e2 lg:static lg:shadow-e1">
             <p className="label-caps">Your order</p>
             <div className="mt-3 flex min-h-[44px] flex-wrap items-center gap-2">
               {labels.map((_, i) => {
@@ -131,8 +135,8 @@ export default function JunctionTrainer() {
                 return (
                   <span
                     key={i}
-                    className={`flex h-10 w-10 items-center justify-center rounded-lg border-2 font-mono text-base font-bold ${
-                      l ? 'border-sky-500 bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'border-dashed border-slate-300 text-slate-300 dark:border-cockpit-line dark:text-slate-600'
+                    className={`flex h-12 w-12 items-center justify-center rounded-md border-2 font-mono text-title3 font-bold ${
+                      l ? 'border-brand-green bg-brand-greenSoft text-brand-green dark:border-brand-greenBright dark:bg-brand-green/15 dark:text-brand-greenBright' : 'border-dashed border-slate-300 text-slate-400 dark:border-cockpit-line dark:text-slate-500'
                     }`}
                   >
                     {l ?? i + 1}
@@ -140,28 +144,28 @@ export default function JunctionTrainer() {
                 )
               })}
               {!checked && sequence.length > 0 && (
-                <button type="button" className="btn-ghost ml-auto px-2.5" onClick={() => setSequence((s) => s.slice(0, -1))} aria-label="Undo last tap">
-                  <Undo2 size={15} />
+                <button type="button" className="btn-ghost ml-auto h-12 w-12 px-0" onClick={() => setSequence((s) => s.slice(0, -1))} aria-label="Undo last tap">
+                  <Undo2 size={20} />
                 </button>
               )}
             </div>
             {!checked && (
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                Tap a vehicle (or press its letter). Tap again to remove it. Vehicles whose paths do not cross can go together — either order counts.
+              <p className="mt-3 text-caption text-slate-500 dark:text-slate-400">
+                Tap the vehicles in the order they pass<span className="desktop-only"> (or press their letters)</span>. Tap again to remove one. Vehicles whose paths do not cross can go together, in either order.
               </p>
             )}
             <div className="mt-4 flex gap-2">
               {checked ? (
-                <button type="button" className="btn-primary flex-1" onClick={() => next()}>
-                  <SkipForward size={16} /> Next puzzle <span className="kbd border-white/30 bg-white/10 text-white">Enter</span>
+                <button type="button" className="btn-primary btn-lg flex-1" onClick={() => next()}>
+                  <SkipForward size={18} /> Next puzzle <span className="kbd border-white/30 bg-white/10 text-white">Enter</span>
                 </button>
               ) : (
                 <>
-                  <button type="button" className="btn-primary flex-1" onClick={check} disabled={sequence.length !== labels.length}>
+                  <button type="button" className="btn-primary btn-lg flex-1" onClick={check} disabled={sequence.length !== labels.length}>
                     Check order <span className="kbd border-white/30 bg-white/10 text-white">Enter</span>
                   </button>
-                  <button type="button" className="btn-ghost" onClick={() => setSequence([])} disabled={!sequence.length}>
-                    <RotateCcw size={15} /> Clear
+                  <button type="button" className="btn-ghost min-h-[56px]" onClick={() => setSequence([])} disabled={!sequence.length}>
+                    <RotateCcw size={18} /> Clear
                   </button>
                 </>
               )}
@@ -170,17 +174,17 @@ export default function JunctionTrainer() {
 
           {checked && (
             <section className={`card overflow-hidden ${correct ? 'border-emerald-500/50' : 'border-rose-500/50'}`}>
-              <div className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold ${correct ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/10 text-rose-700 dark:text-rose-300'}`}>
-                {correct ? <CircleCheck size={18} /> : <CircleX size={18} />}
+              <div className={`flex items-center gap-2 px-5 py-3 text-title3 font-extrabold ${correct ? 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright' : 'bg-brand-redSoft text-brand-red dark:bg-rose-500/15 dark:text-rose-300'}`}>
+                {correct ? <CircleCheck size={22} className="animate-check-pop" /> : <CircleX size={22} />}
                 {correct ? 'Correct order!' : `Not quite — you tapped ${sequence.join(' → ')}`}
               </div>
               <div className="px-5 py-4">
                 <p className="label-caps">Correct order</p>
-                <p className="mt-1 font-mono text-lg font-bold text-slate-900 dark:text-white">{puzzle.solution.stages.map((s) => s.join(' + ')).join('  →  ')}</p>
+                <p className="mt-1 font-mono text-title3 font-bold text-slate-900 dark:text-white">{puzzle.solution.stages.map((s) => s.join(' + ')).join('  →  ')}</p>
                 <ul className="mt-3 space-y-2">
                   {reasons.map((r) => (
-                    <li key={r} className="flex gap-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                      <Lightbulb size={15} className="mt-0.5 shrink-0 text-amber-500" />
+                    <li key={r} className="flex gap-2 text-callout leading-relaxed text-slate-700 dark:text-slate-300">
+                      <Lightbulb size={18} className="mt-0.5 shrink-0 text-amber-500" />
                       {r}
                     </li>
                   ))}
@@ -191,7 +195,7 @@ export default function JunctionTrainer() {
 
           <section className="card p-4">
             <p className="label-caps mb-2">Reading the junction</p>
-            <ul className="grid grid-cols-1 gap-2 text-xs text-slate-600 sm:grid-cols-3 dark:text-slate-400">
+            <ul className="grid grid-cols-1 gap-2 text-caption text-slate-600 sm:grid-cols-3 dark:text-slate-400">
               <li className="flex items-center gap-2">
                 <RoadSign type="priority" size={26} /> Main road (the plate shows its shape)
               </li>
@@ -202,7 +206,7 @@ export default function JunctionTrainer() {
                 <RoadSign type="crossroads" size={26} /> Equal roads: right-hand rule
               </li>
             </ul>
-            <p className="mt-3 text-[11px] text-slate-500">Puzzles are generated and solved by a rules engine based on KET points 12 and 154–157. Arrows show each vehicle's intended path; blinking lights show turn signals.</p>
+            <p className="mt-3 text-caption text-slate-500 dark:text-slate-400">Puzzles are generated and solved by a rules engine based on KET points 12 and 154–157. Arrows show each vehicle's intended path; blinking lights show turn signals.</p>
           </section>
         </div>
       </div>
@@ -217,7 +221,7 @@ function Stat({ icon, label, value, sub }: { icon?: ReactNode; label: string; va
       <dd className="font-mono font-semibold text-slate-900 dark:text-white">{value}</dd>
       <dt className="text-slate-500 dark:text-slate-400">
         {label}
-        {sub && <span className="ml-1 text-[11px]">({sub})</span>}
+        {sub && <span className="ml-1">({sub})</span>}
       </dt>
     </div>
   )
