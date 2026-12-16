@@ -1,16 +1,19 @@
-// Renders the app icons (PNG) used by the web app manifest from inline SVG.
+// Renders the Šviesa app icons (PNG) used by the web app manifest from inline SVG.
 // Run with: node scripts/make-icons.mjs
 import { Resvg } from '@resvg/resvg-js'
 import { writeFileSync } from 'node:fs'
 
-const sign = (scale) => `
+// Šviesa: a traffic light whose lamps run yellow, green, red (the Lithuanian flag).
+const light = (scale) => `
   <g transform="translate(32 32) scale(${scale}) translate(-32 -32)">
-    <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" fill="#fff"/>
-    <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)" fill="#F5B301"/>
+    <rect x="23" y="9" width="18" height="46" rx="9" fill="#1C2129"/>
+    <circle cx="32" cy="19" r="5.5" fill="#FDB913"/>
+    <circle cx="32" cy="32" r="5.5" fill="#006A44"/>
+    <circle cx="32" cy="45" r="5.5" fill="#C1272D"/>
   </g>`
-const rounded = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#090D16"/>${sign(1)}</svg>`
+const rounded = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0E1116"/>${light(1)}</svg>`
 // maskable: full-bleed background, artwork inside the 80% safe zone
-const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#090D16"/>${sign(0.72)}</svg>`
+const maskable = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0E1116"/>${light(0.78)}</svg>`
 
 const out = [
   ['public/icons/icon-192.png', rounded, 192],

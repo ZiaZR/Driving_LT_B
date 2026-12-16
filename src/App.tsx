@@ -13,6 +13,7 @@ import Flashcards from './modes/Flashcards'
 import Encyclopedia from './modes/Encyclopedia'
 import JunctionTrainer from './modes/JunctionTrainer'
 import { TermHintsContext } from './components/termHints'
+import { LogoMark } from './components/Logo'
 import HazardPerception from './modes/HazardPerception'
 
 const MODES: { id: Mode; label: string; short: string; icon: typeof Gauge }[] = [
@@ -109,15 +110,11 @@ export default function App() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur-md dark:border-cockpit-line dark:bg-cockpit-bg/85">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-          <a href="#" onClick={(e) => (e.preventDefault(), go('home'))} className="flex items-center gap-2.5" aria-label="KET Master LT home">
-            <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
-              <rect width="64" height="64" rx="14" fill="#090D16" />
-              <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" fill="#fff" />
-              <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)" fill="#F5B301" />
-            </svg>
-            <div className="hidden leading-tight sm:block">
-              <p className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">KET Master LT</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">Category B · Regitra · EN</p>
+          <a href="#" onClick={(e) => (e.preventDefault(), go('home'))} className="flex items-center gap-2.5" aria-label="Šviesa home">
+            <LogoMark size={34} />
+            <div className="leading-tight">
+              <p className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">Šviesa</p>
+              <p className="hidden text-[11px] text-slate-500 sm:block dark:text-slate-400">LT driving theory · Cat. B · EN</p>
             </div>
           </a>
 

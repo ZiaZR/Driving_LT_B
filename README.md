@@ -1,4 +1,8 @@
-# KET Master LT — Lithuania Category B Theory Test (English)
+# Šviesa — Lithuanian Driving Theory in English
+
+<img src="public/icons/icon-192.png" alt="Šviesa logo: a traffic light with yellow, green and red lamps" width="72" />
+
+*Šviesa* means "light" in Lithuanian. The logo is a minimal traffic light whose lamps run yellow, green, red — the Lithuanian flag, top to bottom.
 
 A React + Vite + Tailwind CSS study app for the Lithuanian Category B driving theory exam (Regitra format), in English.
 

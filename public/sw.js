@@ -1,4 +1,4 @@
-/* KET Master LT service worker: offline app shell.
+/* Šviesa service worker: offline app shell.
  * - install: caches index.html and every asset it references
  * - navigations: network first (fresh deploys win), cached shell when offline
  * - other same-origin GETs: cache first, then network (and cache the result)
