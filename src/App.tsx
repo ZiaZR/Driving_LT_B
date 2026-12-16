@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { BookOpen, ClipboardCheck, Gauge, Keyboard, Layers, LayoutDashboard, Moon, Signpost, Sun, Trash2 } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Eye, Gauge, Keyboard, Layers, LayoutDashboard, Moon, Signpost, Split, Sun, Trash2 } from 'lucide-react'
 import { QUESTIONS, type Question } from './content'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { examReadiness, questionProbability } from './lib/readiness'
@@ -10,11 +10,15 @@ import ExamSimulator from './modes/ExamSimulator'
 import LearningMode from './modes/LearningMode'
 import Flashcards from './modes/Flashcards'
 import Encyclopedia from './modes/Encyclopedia'
+import JunctionTrainer from './modes/JunctionTrainer'
+import HazardPerception from './modes/HazardPerception'
 
 const MODES: { id: Mode; label: string; short: string; icon: typeof Gauge }[] = [
   { id: 'home', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
   { id: 'exam', label: 'Exam Simulator', short: 'Exam', icon: ClipboardCheck },
   { id: 'learn', label: 'Learning Mode', short: 'Learn', icon: BookOpen },
+  { id: 'junctions', label: 'Junctions', short: 'Junctions', icon: Split },
+  { id: 'hazards', label: 'Hazard Perception', short: 'Hazards', icon: Eye },
   { id: 'cards', label: 'Flip Cards', short: 'Cards', icon: Layers },
   { id: 'signs', label: 'Signs & Dashboard', short: 'Signs', icon: Signpost },
 ]
@@ -129,8 +133,8 @@ export default function App() {
                   }`}
                 >
                   <Icon size={16} />
-                  <span className="hidden xl:inline">{m.label}</span>
-                  <span className="xl:hidden">{m.short}</span>
+                  <span className="hidden 2xl:inline">{m.label}</span>
+                  <span className="2xl:hidden">{m.short}</span>
                 </button>
               )
             })}
@@ -187,6 +191,8 @@ export default function App() {
         {mode === 'learn' && (
           <LearningMode key={String(learnFilter)} store={questionStore} onAnswer={recordAnswer} filter={learnFilter} setFilter={setLearnFilter} drillIds={drillIds} />
         )}
+        {mode === 'junctions' && <JunctionTrainer />}
+        {mode === 'hazards' && <HazardPerception />}
         {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} onReset={() => setCardStore({})} />}
         {mode === 'signs' && <Encyclopedia />}
       </main>

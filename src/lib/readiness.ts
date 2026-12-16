@@ -7,19 +7,21 @@
  *     FSRS models forgetting over time. Right after a review its retrievability is ~1
  *     even if the answer was wrong, so the accuracy term caps a just-corrected mistake
  *     (1 wrong → 33%) while barely penalising a clean record (3 right → 100%).
- * A category's readiness is the mean p of its questions. The pass probability treats the
+ * A category's readiness is the mean p of its exam-type (single/multi) questions. The pass probability treats the
  * exam as `weight` independent draws per category with that mean and computes
  * P(score ≥ pass mark) exactly from the resulting score distribution.
  */
-import { CATEGORIES, EXAM_CONFIG, QUESTIONS, type Category, type Question } from '../content'
+import { CATEGORIES, CHOICE_QUESTIONS, EXAM_CONFIG, type Category, type Question } from '../content'
 import { mastery, retrievability, type SrsStore } from './srs'
 
 export const PRIOR_SINGLE = 0.3
 export const PRIOR_MULTI = 0.15
+export const PRIOR_ORDER = 0.2
+export const PRIOR_NUMERIC = 0.1
 
 export function questionProbability(q: Question, store: SrsStore, now: Date = new Date()): number {
   const rec = store[q.id]
-  if (!rec) return q.type === 'multi' ? PRIOR_MULTI : PRIOR_SINGLE
+  if (!rec) return q.type === 'multi' ? PRIOR_MULTI : q.type === 'single' ? PRIOR_SINGLE : q.type === 'order' ? PRIOR_ORDER : PRIOR_NUMERIC
   const accuracy = (rec.correct + 0.5) / (rec.attempts + 0.5)
   return Math.min(retrievability(rec, now), accuracy)
 }
@@ -34,7 +36,7 @@ export interface CategoryReadiness {
   mistakes: number
 }
 
-export function categoryReadiness(store: SrsStore, now: Date = new Date(), questions: Question[] = QUESTIONS): CategoryReadiness[] {
+export function categoryReadiness(store: SrsStore, now: Date = new Date(), questions: Question[] = CHOICE_QUESTIONS): CategoryReadiness[] {
   return CATEGORIES.map((category) => {
     const qs = questions.filter((q) => q.category === category.id)
     const ps = qs.map((q) => questionProbability(q, store, now))
@@ -72,7 +74,7 @@ export interface ExamReadiness {
   categories: CategoryReadiness[]
 }
 
-export function examReadiness(store: SrsStore, now: Date = new Date(), questions: Question[] = QUESTIONS): ExamReadiness {
+export function examReadiness(store: SrsStore, now: Date = new Date(), questions: Question[] = CHOICE_QUESTIONS): ExamReadiness {
   const categories = categoryReadiness(store, now, questions)
   const parts = categories.map((c) => ({ n: c.category.weight, p: c.readiness }))
   const dist = scoreDistribution(parts)

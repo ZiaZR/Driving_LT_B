@@ -136,5 +136,58 @@
     ],
     "explanation": "Stopping is prohibited closer than 5 m to a pedestrian crossing and to the edge of an intersecting carriageway, closer than 15 m from a public transport stop, and closer than 50 m from a level crossing. Also where less than 3 m would remain between your car and a solid line. \"25 m after an intersection\" is not a rule.",
     "rule": "KET — 5 m / 15 m / 50 m clearances"
+  },
+  {
+    "id": "C2-08",
+    "category": 2,
+    "type": "numeric",
+    "question": "Stopping is prohibited closer than how many metres before a pedestrian crossing?",
+    "answer": 5,
+    "unit": "m",
+    "explanation": "Stopping is prohibited closer than 5 m to a pedestrian crossing and to the edge of an intersecting carriageway, so that pedestrians and drivers can see each other.",
+    "rule": "KET — 5 m clearance",
+    "tags": [
+      "distances"
+    ]
+  },
+  {
+    "id": "C2-09",
+    "category": 2,
+    "type": "numeric",
+    "question": "Stopping is prohibited closer than how many metres from a public transport stop sign?",
+    "answer": 15,
+    "unit": "m",
+    "explanation": "Keep 15 m clear around a public transport stop so buses and trolleybuses can pull in and out.",
+    "rule": "KET — 15 m clearance",
+    "tags": [
+      "distances"
+    ]
+  },
+  {
+    "id": "C2-10",
+    "category": 2,
+    "type": "numeric",
+    "question": "Stopping is prohibited closer than how many metres from a railway level crossing?",
+    "answer": 50,
+    "unit": "m",
+    "explanation": "Stopping is prohibited closer than 50 m from a level crossing. Overtaking is prohibited on the crossing and within 100 m before it.",
+    "rule": "KET — 50 m clearance",
+    "tags": [
+      "distances",
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "C2-11",
+    "category": 2,
+    "type": "numeric",
+    "question": "Driving at night with high beam, at the latest how many metres before an oncoming vehicle must you switch to dipped beam?",
+    "answer": 150,
+    "unit": "m",
+    "explanation": "Switch from high to dipped beam no closer than 150 m from an oncoming vehicle, and earlier if the other driver flashes you.",
+    "rule": "KET — switching headlights, 150 m",
+    "tags": [
+      "lights"
+    ]
   }
 ]

@@ -199,5 +199,164 @@
         }
       ]
     }
+  },
+  {
+    "id": "P4-06",
+    "category": 4,
+    "type": "order",
+    "question": "Intersection of equal roads. Tap the vehicles in the order they pass.",
+    "answer": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C"
+      ]
+    ],
+    "explanation": "C turns left, so it gives way to oncoming A going straight. B turns right in front of A without crossing A's path, and nobody approaches from B's right, so A and B go together; then C.",
+    "rule": "KET — right-hand rule and turning left",
+    "tags": [
+      "right-hand-rule",
+      "left-turn"
+    ],
+    "scene": {
+      "type": "junction",
+      "signs": {
+        "N": "crossroads",
+        "E": "crossroads",
+        "S": "crossroads",
+        "W": "crossroads"
+      },
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "S",
+          "move": "straight",
+          "you": true
+        },
+        {
+          "label": "B",
+          "from": "W",
+          "move": "right",
+          "color": "#f59e0b"
+        },
+        {
+          "label": "C",
+          "from": "N",
+          "move": "left",
+          "color": "#a855f7"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P4-07",
+    "category": 4,
+    "type": "order",
+    "question": "The priority road runs north–south. Tap the vehicles in the order they pass.",
+    "answer": [
+      [
+        "C"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "explanation": "C and B are on the priority road, so A (secondary road) waits for both. Between the two priority-road vehicles, B turns left and gives way to oncoming C going straight. Order: C → B → A.",
+    "rule": "KET — priority road and turning left",
+    "tags": [
+      "priority-road",
+      "left-turn"
+    ],
+    "scene": {
+      "type": "junction",
+      "main": [
+        "N",
+        "S"
+      ],
+      "signs": {
+        "N": "priority",
+        "S": "priority",
+        "E": "giveway",
+        "W": "giveway"
+      },
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "E",
+          "move": "left",
+          "you": true
+        },
+        {
+          "label": "B",
+          "from": "N",
+          "move": "left",
+          "color": "#f59e0b"
+        },
+        {
+          "label": "C",
+          "from": "S",
+          "move": "straight",
+          "color": "#a855f7"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P4-08",
+    "category": 4,
+    "type": "order",
+    "question": "Intersection of equal roads with tram tracks. Tap the vehicles in the order they pass.",
+    "answer": [
+      [
+        "T"
+      ],
+      [
+        "B"
+      ],
+      [
+        "A"
+      ]
+    ],
+    "explanation": "On equal roads the tram T goes first, whatever its direction. Then the right-hand rule: B approaches from A's right, so A (turning left) waits for B. Order: T → B → A.",
+    "rule": "KET — tram priority and right-hand rule",
+    "tags": [
+      "tram",
+      "right-hand-rule"
+    ],
+    "scene": {
+      "type": "junction",
+      "tram": "NS",
+      "signs": {
+        "N": "crossroads",
+        "E": "crossroads",
+        "S": "crossroads",
+        "W": "crossroads"
+      },
+      "vehicles": [
+        {
+          "label": "T",
+          "from": "N",
+          "move": "straight",
+          "kind": "tram"
+        },
+        {
+          "label": "A",
+          "from": "S",
+          "move": "left",
+          "you": true
+        },
+        {
+          "label": "B",
+          "from": "E",
+          "move": "straight",
+          "color": "#f59e0b"
+        }
+      ]
+    }
   }
 ]

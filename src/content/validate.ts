@@ -1,5 +1,5 @@
 import { flashcardSchema, questionSchema, referenceSchema } from './schema'
-import { CATEGORIES, FLASHCARD_DECKS, FLASHCARDS, QUESTIONS, REFERENCE } from './index'
+import { CATEGORIES, CHOICE_QUESTIONS, FLASHCARD_DECKS, FLASHCARDS, QUESTIONS, REFERENCE } from './index'
 
 /** Returns a list of human-readable problems; empty means the content is valid. */
 export function validateContent(): string[] {
@@ -16,8 +16,8 @@ export function validateContent(): string[] {
     ids.add(q.id)
   }
   for (const c of CATEGORIES) {
-    const n = QUESTIONS.filter((q) => q.category === c.id).length
-    if (n < c.weight) problems.push(`category ${c.id}: has ${n} questions but the exam draws ${c.weight}`)
+    const n = CHOICE_QUESTIONS.filter((q) => q.category === c.id).length
+    if (n < c.weight) problems.push(`category ${c.id}: has ${n} choice questions but the exam draws ${c.weight}`)
   }
 
   const cardIds = new Set<string>()

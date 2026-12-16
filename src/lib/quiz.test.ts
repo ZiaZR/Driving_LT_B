@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { CATEGORIES, EXAM_CONFIG, QUESTION_BY_ID, QUESTIONS } from '../content'
-import { generateExam, isAnswerCorrect, toggleOption } from './quiz'
+import { CATEGORIES, CHOICE_QUESTIONS, EXAM_CONFIG, QUESTION_BY_ID, QUESTIONS } from '../content'
+import { checkAnswer, generateExam, isAnswerComplete, isAnswerCorrect, parseNumber, toggleOption } from './quiz'
 import { seeded } from './testUtils'
 
 const countByCategory = (ids: string[]) => {
@@ -10,6 +10,11 @@ const countByCategory = (ids: string[]) => {
 }
 
 describe('generateExam', () => {
+  it('never puts practice-only question types in an exam', () => {
+    for (let i = 0; i < 50; i++) for (const id of generateExam()) expect(['single', 'multi']).toContain(QUESTION_BY_ID[id].type)
+    expect(QUESTIONS.length).toBeGreaterThan(CHOICE_QUESTIONS.length)
+  })
+
   it.each([1, 2, 3, 4, 5])('builds 30 unique questions with the Regitra weighting (seed %i)', (seed) => {
     const ids = generateExam({ random: seeded(seed) })
     expect(ids).toHaveLength(EXAM_CONFIG.totalQuestions)
@@ -25,7 +30,7 @@ describe('generateExam', () => {
   })
 
   it('adaptive mode draws weak questions far more often', () => {
-    const weak = QUESTIONS.find((q) => q.category === 1)!.id
+    const weak = CHOICE_QUESTIONS.find((q) => q.category === 1)!.id
     const rnd = seeded(42)
     let adaptiveHits = 0
     let standardHits = 0
@@ -38,7 +43,7 @@ describe('generateExam', () => {
   })
 
   it('fills from other categories when a category is short', () => {
-    const few = QUESTIONS.filter((q) => q.category !== 1 || q.id === QUESTIONS[0].id)
+    const few = CHOICE_QUESTIONS.filter((q) => q.category !== 1 || q.id === CHOICE_QUESTIONS[0].id)
     const ids = generateExam({ questions: few, random: seeded(3) })
     expect(ids).toHaveLength(30)
     expect(new Set(ids).size).toBe(30)
@@ -46,8 +51,8 @@ describe('generateExam', () => {
 })
 
 describe('scoring', () => {
-  const multi = QUESTIONS.find((q) => q.type === 'multi')!
-  const single = QUESTIONS.find((q) => q.type === 'single')!
+  const multi = CHOICE_QUESTIONS.find((q) => q.type === 'multi')!
+  const single = CHOICE_QUESTIONS.find((q) => q.type === 'single')!
 
   it('scores a multi-select only when the sets match exactly', () => {
     expect(isAnswerCorrect(multi, multi.correct)).toBe(true)
@@ -64,5 +69,27 @@ describe('scoring', () => {
     expect(toggleOption(multi, [2], 0)).toEqual([0, 2])
     expect(toggleOption(multi, [0, 2], 0)).toEqual([2])
     expect(toggleOption(multi, [0], 9)).toEqual([0])
+  })
+})
+
+describe('numeric and order answers', () => {
+  it('parses decimal comma and units', () => {
+    expect(parseNumber('0,4')).toBe(0.4)
+    expect(parseNumber(' 15 m')).toBe(15)
+    expect(Number.isNaN(parseNumber('abc'))).toBe(true)
+  })
+
+  it('checks numeric answers', () => {
+    const q = QUESTION_BY_ID['L8-06']
+    expect(checkAnswer(q, { kind: 'numeric', value: '0,4' })).toBe(true)
+    expect(checkAnswer(q, { kind: 'numeric', value: '0.5' })).toBe(false)
+    expect(isAnswerComplete(q, { kind: 'numeric', value: '' })).toBe(false)
+  })
+
+  it('checks order answers, any order inside a stage', () => {
+    const q = QUESTION_BY_ID['P4-06']
+    expect(checkAnswer(q, { kind: 'order', sequence: ['B', 'A', 'C'] })).toBe(true)
+    expect(checkAnswer(q, { kind: 'order', sequence: ['C', 'A', 'B'] })).toBe(false)
+    expect(isAnswerComplete(q, { kind: 'order', sequence: ['A'] })).toBe(false)
   })
 })

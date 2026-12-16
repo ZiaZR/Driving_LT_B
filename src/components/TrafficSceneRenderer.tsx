@@ -15,6 +15,7 @@
 import { useId, type ReactNode } from 'react'
 import type { Approach, Move, Scene, SceneVehicle } from '../content/schema'
 import { DASH_COLORS } from './dashColors'
+import { pointOnPath, useReplay, type ReplayMove } from './replay'
 
 const C = 200 // centre of the 400×400 junction canvas
 const APPROACH_ANGLE: Record<Approach, number> = { S: 0, W: 90, N: 180, E: 270 }
@@ -454,15 +455,17 @@ interface CarProps {
   label?: string
   counterRotate?: number
   emergency?: boolean
+  /** Headlight beams; off for parked cars. */
+  beam?: boolean
 }
 
-function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, emergency }: CarProps) {
+export function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, emergency, beam = true }: CarProps) {
   const left = move === 'left'
   const right = move === 'right'
   return (
     <g>
       {/* headlight beams */}
-      <polygon points="-10,-23 10,-23 24,-66 -24,-66" fill="url(#beam)" />
+      {beam && <polygon points="-10,-23 10,-23 24,-66 -24,-66" fill="url(#beam)" />}
       <rect x="-14" y="-22" width="28" height="47" rx="7" fill="#000" opacity="0.35" transform="translate(2 3)" />
       <rect x="-13" y="-23" width="26" height="46" rx="7" fill={color} stroke={you ? '#fff' : 'rgba(0,0,0,0.35)'} strokeWidth={you ? 2 : 1} />
       <path d="M -10 -11 Q 0 -16 10 -11 L 9 -4 L -9 -4 Z" fill="#0b1220" opacity="0.85" />
@@ -527,7 +530,7 @@ function VehicleLabel({ label, you, counterRotate }: { label: string; you?: bool
   )
 }
 
-function Pedestrian({ x, y, ghost }: { x: number; y: number; ghost?: boolean }) {
+export function Pedestrian({ x, y, ghost }: { x: number; y: number; ghost?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`} opacity={ghost ? 0.55 : 1}>
       <ellipse rx="8" ry="5" fill="#f472b6" stroke={ghost ? '#fff' : 'none'} strokeDasharray="2 2" />
@@ -554,7 +557,7 @@ function MoveArrow({ move, color }: { move?: Move; color: string }) {
   )
 }
 
-function SceneDefs() {
+export function SceneDefs() {
   return (
     <defs>
       <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
@@ -574,16 +577,47 @@ function SceneDefs() {
 /*  Junction scene                                                    */
 /* ================================================================== */
 
-function placeVehicle(v: SceneVehicle, i: number) {
+interface VehicleNodeProps {
+  v: SceneVehicle
+  progress?: number
+  badge?: string | number
+  badgeTone?: 'neutral' | 'good' | 'bad'
+  onClick?: (label: string) => void
+  hideArrow?: boolean
+}
+
+function VehicleNode({ v, progress, badge, badgeTone = 'neutral', onClick, hideArrow }: VehicleNodeProps) {
   const angle = APPROACH_ANGLE[v.from] ?? 0
   const isTram = v.kind === 'tram'
   const y = 300 + (v.offset ?? (isTram ? 40 : 0))
   const color = v.you ? YOU : v.color || '#94a3b8'
+  const moving = progress !== undefined && v.move && v.move !== 'stop'
+  const pos = moving ? pointOnPath(v.move as ReplayMove, y, progress) : { x: 0, y: 0, heading: 0 }
+  if (moving && progress >= 1) return null
+  const counter = -(angle + pos.heading)
+  const badgeFill = badgeTone === 'good' ? '#10b981' : badgeTone === 'bad' ? '#f43f5e' : '#0ea5e9'
   return (
-    <g key={`${v.label}-${i}`} transform={`rotate(${angle} ${C} ${C}) translate(225 ${y})`}>
-      {!isTram && v.move !== 'stop' && <MoveArrow move={v.move} color={color} />}
-      {isTram && v.move === 'straight' && <MoveArrow move="straight" color="#f87171" />}
-      {isTram ? <Tram label={v.label} counterRotate={-angle} /> : <Car color={color} move={v.move} you={v.you} label={v.label} counterRotate={-angle} emergency={v.emergency} />}
+    <g transform={`rotate(${angle} ${C} ${C}) translate(225 ${y})`}>
+      {!hideArrow && !moving && !isTram && v.move !== 'stop' && <MoveArrow move={v.move} color={color} />}
+      {!hideArrow && !moving && isTram && v.move === 'straight' && <MoveArrow move="straight" color="#f87171" />}
+      <g
+        transform={`translate(${pos.x} ${pos.y}) rotate(${pos.heading})`}
+        onClick={onClick ? () => onClick(v.label) : undefined}
+        style={onClick ? { cursor: 'pointer' } : undefined}
+        role={onClick ? 'button' : undefined}
+        aria-label={onClick ? `Vehicle ${v.label}` : undefined}
+      >
+        {onClick && <circle r={isTram ? 40 : 30} fill="transparent" />}
+        {isTram ? <Tram label={v.label} counterRotate={counter} /> : <Car color={color} move={v.move} you={v.you} label={v.label} counterRotate={counter} emergency={v.emergency} />}
+        {badge !== undefined && (
+          <g transform={`rotate(${counter}) translate(17 -17)`}>
+            <circle r="10" fill={badgeFill} stroke="#fff" strokeWidth="2" />
+            <text dominantBaseline="central" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="Inter, Arial, sans-serif">
+              {badge}
+            </text>
+          </g>
+        )}
+      </g>
     </g>
   )
 }
@@ -600,9 +634,31 @@ function MainRoadPlate({ arms, main }: { arms: Approach[]; main: Approach[] }) {
   )
 }
 
-type JunctionProps = Omit<Extract<Scene, { type: 'junction' }>, 'type'>
+export interface JunctionInteraction {
+  /** Passing order to animate; replays whenever `replayToken` changes (0 = idle). */
+  stages?: string[][]
+  replayToken?: number
+  onVehicleClick?: (label: string) => void
+  badges?: Record<string, string | number>
+  badgeTones?: Record<string, 'neutral' | 'good' | 'bad'>
+}
 
-export function JunctionScene({ vehicles = [], signs = {}, main = [], tram, arms = ['N', 'E', 'S', 'W'], pedestrians = [] }: JunctionProps) {
+type JunctionProps = Omit<Extract<Scene, { type: 'junction' }>, 'type'> & JunctionInteraction
+
+export function JunctionScene({
+  vehicles = [],
+  signs = {},
+  main = [],
+  tram,
+  arms = ['N', 'E', 'S', 'W'],
+  pedestrians = [],
+  stages,
+  replayToken = 0,
+  onVehicleClick,
+  badges,
+  badgeTones,
+}: JunctionProps) {
+  const progress = useReplay(stages, replayToken)
   const armRects: Record<Approach, { x: number; y: number; w: number; h: number }> = {
     N: { x: 150, y: 0, w: 100, h: 150 },
     S: { x: 150, y: 250, w: 100, h: 150 },
@@ -666,7 +722,17 @@ export function JunctionScene({ vehicles = [], signs = {}, main = [], tram, arms
         <Pedestrian key={i} x={p.x} y={p.y} />
       ))}
       {/* vehicles */}
-      {vehicles.map(placeVehicle)}
+      {vehicles.map((v, i) => (
+        <VehicleNode
+          key={`${v.label}-${i}`}
+          v={v}
+          progress={progress ? (progress[v.label] ?? 0) : undefined}
+          badge={badges?.[v.label]}
+          badgeTone={badgeTones?.[v.label]}
+          onClick={onVehicleClick}
+          hideArrow={!!progress}
+        />
+      ))}
       {/* signs */}
       {Object.entries(signs).map(([a, type]) => {
         const [x, y] = rot(282, 286, APPROACH_ANGLE[a as Approach])
@@ -1050,13 +1116,23 @@ export function DashboardScene({ lights = [] }: { lights?: string[] }) {
 /*  Dispatcher                                                        */
 /* ================================================================== */
 
-export default function TrafficSceneRenderer({ scene, revealed = true, className = '' }: { scene?: Scene; revealed?: boolean; className?: string }) {
+export default function TrafficSceneRenderer({
+  scene,
+  revealed = true,
+  className = '',
+  interaction,
+}: {
+  scene?: Scene
+  revealed?: boolean
+  className?: string
+  interaction?: JunctionInteraction
+}) {
   if (!scene) return null
   let body = null
   let aspect = 'aspect-square'
   switch (scene.type) {
     case 'junction':
-      body = <JunctionScene {...scene} />
+      body = <JunctionScene {...scene} {...interaction} />
       break
     case 'roundabout':
       body = <RoundaboutScene {...scene} />

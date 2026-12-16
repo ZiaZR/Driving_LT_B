@@ -1,55 +1,63 @@
-import type { ReactNode } from 'react'
-import { Check, Lightbulb, X } from 'lucide-react'
-import { getCategory, type Question } from '../content'
-import { OPTION_KEYS } from '../lib/quiz'
+import { useMemo, useState, type ReactNode } from 'react'
+import { Check, Lightbulb, Play, Undo2, X } from 'lucide-react'
+import { junctionFromScene, solve } from '../lib/priority'
+import { getCategory, type ChoiceQuestion, type NumericQuestion, type OrderQuestion, type Question } from '../content'
+import { checkAnswer, OPTION_KEYS, parseNumber, toggleOption, type Answer } from '../lib/quiz'
 import TrafficSceneRenderer from './TrafficSceneRenderer'
 
 /**
- * Renders a question with its options.
- * `revealed` switches to feedback mode:
- *   selected & correct   → emerald
- *   selected & wrong     → crimson
- *   missed correct       → amber
+ * Renders any question type with its answer controls.
+ * `revealed` switches to feedback mode. For choice questions:
+ *   selected & correct → emerald · selected & wrong → crimson · missed correct → amber
  */
 interface Props {
   question: Question
-  selected: number[]
-  onToggle: (index: number) => void
+  answer: Answer
+  onChange: (answer: Answer) => void
   revealed?: boolean
   number?: number
   total?: number
   headerRight?: ReactNode
 }
 
-type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'missed'
+const TYPE_CHIP: Record<Question['type'], { label: string; cls: string }> = {
+  single: { label: 'Single choice', cls: 'border-slate-300 text-slate-500 dark:border-cockpit-line dark:text-slate-400' },
+  multi: { label: 'Multi-select · all correct required', cls: 'border-violet-400/60 text-violet-600 dark:text-violet-300' },
+  numeric: { label: 'Type the number', cls: 'border-cyan-400/60 text-cyan-700 dark:text-cyan-300' },
+  order: { label: 'Tap the passing order', cls: 'border-orange-400/60 text-orange-700 dark:text-orange-300' },
+}
 
-export default function QuestionCard({ question, selected, onToggle, revealed = false, number, total, headerRight }: Props) {
+export default function QuestionCard({ question, answer, onChange, revealed = false, number, total, headerRight }: Props) {
   const cat = getCategory(question.category)
-  const correct = new Set(question.correct)
+  const [replays, setReplays] = useState(0)
+  const stages = useMemo(() => {
+    if (question.type === 'order') return question.answer
+    return question.scene?.type === 'junction' ? solve(junctionFromScene(question.scene))?.stages : undefined
+  }, [question])
+  const canReplay = revealed && !!stages && stages.length > 1
 
-  const optionState = (i: number): OptionState => {
-    const isSel = selected.includes(i)
-    if (!revealed) return isSel ? 'selected' : 'idle'
-    if (isSel && correct.has(i)) return 'correct'
-    if (isSel && !correct.has(i)) return 'wrong'
-    if (!isSel && correct.has(i)) return 'missed'
-    return 'idle'
+  // order questions: tap vehicles in the scene
+  const sequence = answer.kind === 'order' ? answer.sequence : []
+  const tapVehicle = (label: string) => {
+    if (revealed || answer.kind !== 'order') return
+    onChange({ kind: 'order', sequence: sequence.includes(label) ? sequence.filter((l) => l !== label) : [...sequence, label] })
+  }
+  const badges: Record<string, number> = {}
+  const tones: Record<string, 'neutral' | 'good' | 'bad'> = {}
+  if (question.type === 'order') {
+    if (!revealed) sequence.forEach((l, i) => (badges[l] = i + 1))
+    else {
+      const ok = checkAnswer(question, answer)
+      question.answer.forEach((s, i) => s.forEach((l) => ((badges[l] = i + 1), (tones[l] = ok ? 'good' : 'neutral'))))
+    }
   }
 
-  const styles: Record<OptionState, string> = {
-    idle: 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50 dark:border-cockpit-line dark:bg-cockpit-bg/40 dark:hover:border-sky-500/60 dark:hover:bg-sky-500/5',
-    selected: 'border-sky-500 bg-sky-50 ring-1 ring-sky-500 dark:bg-sky-500/10',
-    correct: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500 dark:bg-emerald-500/10',
-    wrong: 'border-rose-500 bg-rose-50 ring-1 ring-rose-500 dark:bg-rose-500/10',
-    missed: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500 dark:bg-amber-500/10',
-  }
-  const badge: Record<OptionState, string> = {
-    idle: 'border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400',
-    selected: 'border-sky-500 bg-sky-500 text-white',
-    correct: 'border-emerald-500 bg-emerald-500 text-white',
-    wrong: 'border-rose-500 bg-rose-500 text-white',
-    missed: 'border-amber-500 bg-amber-500 text-slate-900',
-  }
+  const interaction =
+    question.type === 'order'
+      ? { stages, replayToken: canReplay ? replays + 1 : 0, onVehicleClick: revealed ? undefined : tapVehicle, badges, badgeTones: tones }
+      : canReplay
+        ? { stages, replayToken: replays + 1 }
+        : undefined
 
   return (
     <article className="card overflow-hidden">
@@ -63,52 +71,31 @@ export default function QuestionCard({ question, selected, onToggle, revealed = 
         <span className="chip border-slate-300 text-slate-600 dark:border-cockpit-line dark:text-slate-300">
           {cat.id}. {cat.short}
         </span>
-        <span
-          className={`chip ${question.type === 'multi' ? 'border-violet-400/60 text-violet-600 dark:text-violet-300' : 'border-slate-300 text-slate-500 dark:border-cockpit-line dark:text-slate-400'}`}
-        >
-          {question.type === 'multi' ? 'Multi-select · all correct required' : 'Single choice'}
-        </span>
+        <span className={`chip ${TYPE_CHIP[question.type].cls}`}>{TYPE_CHIP[question.type].label}</span>
         <span className="ml-auto">{headerRight}</span>
       </header>
 
       <div className={`grid gap-5 p-5 ${question.scene ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]' : ''}`}>
         <div className="min-w-0">
           <h2 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">{question.question}</h2>
-          <ul className="mt-4 space-y-2.5" role={question.type === 'multi' ? 'group' : 'radiogroup'}>
-            {question.options.map((opt, i) => {
-              const st = optionState(i)
-              return (
-                <li key={i}>
-                  <button
-                    type="button"
-                    role={question.type === 'multi' ? 'checkbox' : 'radio'}
-                    aria-checked={selected.includes(i)}
-                    disabled={revealed}
-                    onClick={() => onToggle(i)}
-                    className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-3 text-left text-sm transition-colors disabled:cursor-default ${styles[st]}`}
-                  >
-                    <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border font-mono text-xs font-bold ${question.type === 'multi' ? 'rounded-md' : 'rounded-full'} ${badge[st]}`}
-                    >
-                      {st === 'correct' ? <Check size={14} /> : st === 'wrong' ? <X size={14} /> : OPTION_KEYS[i]}
-                    </span>
-                    <span className="flex-1 text-slate-800 dark:text-slate-200">
-                      {opt}
-                      {revealed && question.optionNotes?.[i] && (
-                        <span className="mt-1 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>
-                      )}
-                    </span>
-                    {st === 'missed' && <span className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400">missed</span>}
-                    <span className="kbd hidden shrink-0 sm:inline">{i + 1}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+          {question.type === 'numeric' ? (
+            <NumericInput question={question} answer={answer} onChange={onChange} revealed={revealed} />
+          ) : question.type === 'order' ? (
+            <OrderStrip question={question} sequence={sequence} revealed={revealed} onUndo={() => onChange({ kind: 'order', sequence: sequence.slice(0, -1) })} />
+          ) : (
+            <ChoiceList question={question} selected={answer.kind === 'choice' ? answer.selected : []} onToggle={(i) => onChange({ kind: 'choice', selected: toggleOption(question, answer.kind === 'choice' ? answer.selected : [], i) })} revealed={revealed} />
+          )}
         </div>
         {question.scene && (
           <div className="min-w-0">
-            <TrafficSceneRenderer scene={question.scene} revealed={revealed} />
+            <div className="relative">
+              <TrafficSceneRenderer scene={question.scene} revealed={revealed} interaction={interaction} />
+              {canReplay && (
+                <button type="button" onClick={() => setReplays((r) => r + 1)} className="btn absolute bottom-2 right-2 bg-black/60 px-3 py-1.5 text-xs text-white backdrop-blur hover:bg-black/75">
+                  <Play size={13} /> Replay
+                </button>
+              )}
+            </div>
           </div>
         )}
       </div>
@@ -125,5 +112,127 @@ export default function QuestionCard({ question, selected, onToggle, revealed = 
         </div>
       )}
     </article>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+
+type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'missed'
+
+const OPTION_STYLE: Record<OptionState, string> = {
+  idle: 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50 dark:border-cockpit-line dark:bg-cockpit-bg/40 dark:hover:border-sky-500/60 dark:hover:bg-sky-500/5',
+  selected: 'border-sky-500 bg-sky-50 ring-1 ring-sky-500 dark:bg-sky-500/10',
+  correct: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500 dark:bg-emerald-500/10',
+  wrong: 'border-rose-500 bg-rose-50 ring-1 ring-rose-500 dark:bg-rose-500/10',
+  missed: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500 dark:bg-amber-500/10',
+}
+const OPTION_BADGE: Record<OptionState, string> = {
+  idle: 'border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400',
+  selected: 'border-sky-500 bg-sky-500 text-white',
+  correct: 'border-emerald-500 bg-emerald-500 text-white',
+  wrong: 'border-rose-500 bg-rose-500 text-white',
+  missed: 'border-amber-500 bg-amber-500 text-slate-900',
+}
+
+function ChoiceList({ question, selected, onToggle, revealed }: { question: ChoiceQuestion; selected: number[]; onToggle: (i: number) => void; revealed: boolean }) {
+  const correct = new Set(question.correct)
+  const state = (i: number): OptionState => {
+    const isSel = selected.includes(i)
+    if (!revealed) return isSel ? 'selected' : 'idle'
+    if (isSel) return correct.has(i) ? 'correct' : 'wrong'
+    return correct.has(i) ? 'missed' : 'idle'
+  }
+  return (
+    <ul className="mt-4 space-y-2.5" role={question.type === 'multi' ? 'group' : 'radiogroup'}>
+      {question.options.map((opt, i) => {
+        const st = state(i)
+        return (
+          <li key={i}>
+            <button
+              type="button"
+              role={question.type === 'multi' ? 'checkbox' : 'radio'}
+              aria-checked={selected.includes(i)}
+              disabled={revealed}
+              onClick={() => onToggle(i)}
+              className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-3 text-left text-sm transition-colors disabled:cursor-default ${OPTION_STYLE[st]}`}
+            >
+              <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border font-mono text-xs font-bold ${question.type === 'multi' ? 'rounded-md' : 'rounded-full'} ${OPTION_BADGE[st]}`}>
+                {st === 'correct' ? <Check size={14} /> : st === 'wrong' ? <X size={14} /> : OPTION_KEYS[i]}
+              </span>
+              <span className="flex-1 text-slate-800 dark:text-slate-200">
+                {opt}
+                {revealed && question.optionNotes?.[i] && <span className="mt-1 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>}
+              </span>
+              {st === 'missed' && <span className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400">missed</span>}
+              <span className="kbd hidden shrink-0 sm:inline">{i + 1}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+function NumericInput({ question, answer, onChange, revealed }: { question: NumericQuestion; answer: Answer; onChange: (a: Answer) => void; revealed: boolean }) {
+  const value = answer.kind === 'numeric' ? answer.value : ''
+  const ok = revealed && checkAnswer(question, answer)
+  const tone = !revealed ? 'border-slate-300 focus-within:border-sky-500 dark:border-cockpit-line' : ok ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-500 ring-1 ring-rose-500'
+  return (
+    <div className="mt-4">
+      <label className={`flex max-w-xs items-center overflow-hidden rounded-lg border bg-white dark:bg-cockpit-bg/40 ${tone}`}>
+        <span className="sr-only">Your answer in {question.unit}</span>
+        <input
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          autoFocus
+          value={value}
+          disabled={revealed}
+          onChange={(e) => onChange({ kind: 'numeric', value: e.target.value })}
+          placeholder="Type a number"
+          data-enter-submits
+          className="w-full bg-transparent px-4 py-3 font-mono text-xl font-semibold text-slate-900 outline-none placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:text-slate-400 dark:text-white"
+        />
+        <span className="border-l border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 dark:border-cockpit-line dark:text-slate-400">{question.unit}</span>
+      </label>
+      {!revealed && value && Number.isNaN(parseNumber(value)) && <p className="mt-2 text-xs text-rose-500">Enter a number, e.g. 15 or 0.4</p>}
+      {revealed && !ok && (
+        <p className="mt-2 text-sm font-semibold text-amber-600 dark:text-amber-400">
+          Correct answer: {question.answer} {question.unit}
+        </p>
+      )}
+      {!revealed && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Press Enter to check. Decimal comma or point both work.</p>}
+    </div>
+  )
+}
+
+function OrderStrip({ question, sequence, revealed, onUndo }: { question: OrderQuestion; sequence: string[]; revealed: boolean; onUndo: () => void }) {
+  const n = question.scene.type === 'junction' ? (question.scene.vehicles ?? []).length : 0
+  return (
+    <div className="mt-4">
+      <p className="text-sm text-slate-600 dark:text-slate-400">Tap the vehicles in the diagram (or press their letters) in the order they pass. Vehicles that can go together may be tapped in either order.</p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {Array.from({ length: n }, (_, i) => (
+          <span
+            key={i}
+            className={`flex h-10 w-10 items-center justify-center rounded-lg border-2 font-mono text-base font-bold ${
+              sequence[i] ? 'border-sky-500 bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'border-dashed border-slate-300 text-slate-300 dark:border-cockpit-line dark:text-slate-600'
+            }`}
+          >
+            {sequence[i] ?? i + 1}
+          </span>
+        ))}
+        {!revealed && sequence.length > 0 && (
+          <button type="button" className="btn-ghost px-2.5" onClick={onUndo} aria-label="Undo last tap">
+            <Undo2 size={15} />
+          </button>
+        )}
+      </div>
+      {revealed && (
+        <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">
+          Correct order: <span className="font-mono font-bold">{question.answer.map((s) => s.join(' + ')).join('  →  ')}</span>
+        </p>
+      )}
+    </div>
   )
 }

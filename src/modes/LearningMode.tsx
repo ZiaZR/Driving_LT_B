@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, CircleCheck, CircleX, Clock, HelpCircle, RotateCcw, Shuffle, Sparkles, Target, TriangleAlert } from 'lucide-react'
 import { CATEGORIES, QUESTION_BY_ID, QUESTIONS } from '../content'
-import { isAnswerCorrect, shuffle, toggleOption } from '../lib/quiz'
+import { checkAnswer, emptyAnswer, isAnswerComplete, shuffle, toggleOption, type Answer } from '../lib/quiz'
 import { dueIds, formatInterval, mastery, type SrsStore } from '../lib/srs'
 import type { LearnFilter } from '../lib/types'
 import { useHotkeys, useNow } from '../hooks/useLocalStorage'
@@ -32,15 +32,17 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
   // A study set is snapshotted when it is opened so it does not reshuffle while answering.
   const [ids, setIds] = useState<string[]>(() => buildSet(filter, store, drillIds))
   const [index, setIndex] = useState(0)
-  const [selected, setSelected] = useState<number[]>([])
+  const [answerState, setAnswer] = useState<Answer | null>(null)
   const [revealed, setRevealed] = useState(false)
   const [guessed, setGuessed] = useState(false)
 
   const safeIndex = Math.min(index, Math.max(0, ids.length - 1))
   const q = ids.length ? QUESTION_BY_ID[ids[safeIndex]] : null
+  const answer: Answer = answerState ?? (q ? emptyAnswer(q) : { kind: 'choice', selected: [] })
+  const complete = !!q && isAnswerComplete(q, answer)
 
   const resetCard = () => {
-    setSelected([])
+    setAnswer(null)
     setRevealed(false)
     setGuessed(false)
   }
@@ -56,19 +58,23 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
     resetCard()
   }
   const check = () => {
-    if (!q || !selected.length || revealed) return
+    if (!q || !complete || revealed) return
     setRevealed(true)
-    onAnswer(q.id, isAnswerCorrect(q, selected), guessed)
+    onAnswer(q.id, checkAnswer(q, answer), guessed)
   }
   const toggle = (i: number) => {
-    if (!revealed && q) setSelected((s) => toggleOption(q, s, i))
+    if (revealed || !q || answer.kind !== 'choice' || (q.type !== 'single' && q.type !== 'multi')) return
+    setAnswer({ kind: 'choice', selected: toggleOption(q, answer.selected, i) })
   }
 
   useHotkeys((e) => {
     if (!q) return
+    const k = e.key.toUpperCase()
     if (/^[1-9]$/.test(e.key)) {
       e.preventDefault()
       toggle(Number(e.key) - 1)
+    } else if (q.type === 'order' && answer.kind === 'order' && !revealed && q.scene.type === 'junction' && (q.scene.vehicles ?? []).some((v) => v.label === k)) {
+      setAnswer({ kind: 'order', sequence: answer.sequence.includes(k) ? answer.sequence.filter((l) => l !== k) : [...answer.sequence, k] })
     } else if (e.key === 'Enter') {
       e.preventDefault()
       if (revealed) go(safeIndex + 1)
@@ -92,7 +98,7 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
     return times.length ? Math.min(...times) : null
   }, [store])
 
-  const wasCorrect = revealed && q ? isAnswerCorrect(q, selected) : false
+  const wasCorrect = revealed && q ? checkAnswer(q, answer) : false
   const title =
     filter === 'all'
       ? 'All categories'
@@ -201,8 +207,8 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
             <QuestionCard
               key={q.id + safeIndex}
               question={q}
-              selected={selected}
-              onToggle={toggle}
+              answer={answer}
+              onChange={(a) => !revealed && setAnswer(a)}
               revealed={revealed}
               number={safeIndex + 1}
               total={ids.length}
@@ -221,7 +227,11 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
                       : 'Correct — point scored.'
                     : q.type === 'multi'
                       ? 'Not scored — multi-select needs every correct option and no wrong ones. Amber = missed, red = wrong.'
-                      : 'Incorrect — the right answer is highlighted in amber.'}
+                      : q.type === 'numeric'
+                        ? 'Incorrect — the correct value is shown under your answer.'
+                        : q.type === 'order'
+                          ? 'Not quite — the badges now show the correct passing order. Press Replay to watch it.'
+                          : 'Incorrect — the right answer is highlighted in amber.'}
                 </span>
                 {store[q.id] && (
                   <span className="shrink-0 text-xs font-medium opacity-80">next review in {formatInterval(new Date(store[q.id].card.dueAt).getTime() - store[q.id].lastAt)}</span>
@@ -254,7 +264,7 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
                     Next <ChevronRight size={16} />
                   </button>
                 ) : (
-                  <button type="button" className="btn-primary" onClick={check} disabled={!selected.length}>
+                  <button type="button" className="btn-primary" onClick={check} disabled={!complete}>
                     Check answer <span className="kbd border-white/30 bg-white/10 text-white">Enter</span>
                   </button>
                 )}

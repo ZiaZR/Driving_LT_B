@@ -103,5 +103,19 @@
         "snow"
       ]
     }
+  },
+  {
+    "id": "V9-06",
+    "category": 9,
+    "type": "numeric",
+    "question": "What is the minimum legal tread depth of winter tyres?",
+    "answer": 3,
+    "unit": "mm",
+    "explanation": "Winter tyres need at least 3 mm of tread; summer tyres at least 1.6 mm.",
+    "rule": "Vehicle — tyre tread depth",
+    "tags": [
+      "tyres",
+      "seasons"
+    ]
   }
 ]

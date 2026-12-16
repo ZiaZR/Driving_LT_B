@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Flag, History, Play, Send, Target, Timer, TriangleAlert } from 'lucide-react'
-import { CATEGORIES, EXAM_CONFIG, QUESTION_BY_ID, type Question } from '../content'
+import { CATEGORIES, CHOICE_BY_ID as QUESTION_BY_ID, EXAM_CONFIG, type ChoiceQuestion } from '../content'
 import { formatClock, generateExam, isAnswerCorrect, OPTION_KEYS, toggleOption } from '../lib/quiz'
 import type { ExamResult, ExamSummary } from '../lib/types'
 import { useHotkeys } from '../hooks/useLocalStorage'
@@ -11,7 +11,7 @@ interface Props {
   onFinish: (result: ExamResult) => void
   onDrill: (ids: string[]) => void
   /** Current probability of answering a question correctly (for adaptive exams). */
-  probability: (q: Question) => number
+  probability: (q: ChoiceQuestion) => number
 }
 
 export default function ExamSimulator({ history, onFinish, onDrill, probability }: Props) {
@@ -223,8 +223,8 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
       <div className="min-w-0 space-y-4">
         <QuestionCard
           question={q}
-          selected={selected}
-          onToggle={toggle}
+          answer={{ kind: 'choice', selected }}
+          onChange={(a) => a.kind === 'choice' && setAnswers((prev) => ({ ...prev, [q.id]: a.selected }))}
           number={current + 1}
           total={ids.length}
           headerRight={
@@ -438,8 +438,8 @@ function ExamResults({ result, onRetry, onDrill }: { result: ExamResult; onRetry
             <QuestionCard
               key={item.id}
               question={q}
-              selected={item.selected}
-              onToggle={() => {}}
+              answer={{ kind: 'choice', selected: item.selected }}
+              onChange={() => {}}
               revealed
               number={n}
               total={result.total}

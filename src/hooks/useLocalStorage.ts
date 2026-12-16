@@ -40,7 +40,9 @@ export function useHotkeys(handler: (e: KeyboardEvent) => void) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)
+      // inputs marked data-enter-submits still pass Enter through (e.g. numeric answers)
+      if (typing && !(e.key === 'Enter' && t.dataset.enterSubmits !== undefined)) return
       if (e.metaKey || e.ctrlKey || e.altKey) return
       ref.current(e)
     }

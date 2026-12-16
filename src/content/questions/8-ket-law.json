@@ -93,5 +93,19 @@
         "chains"
       ]
     }
+  },
+  {
+    "id": "L8-06",
+    "category": 8,
+    "type": "numeric",
+    "question": "What is the general blood alcohol limit for an experienced driver of an ordinary car?",
+    "answer": 0.4,
+    "unit": "‰",
+    "explanation": "The general limit is 0.4 ‰. Novice drivers (under 2 years of experience) and professional drivers are held to 0.00 ‰.",
+    "rule": "KET — alcohol limits",
+    "tags": [
+      "alcohol",
+      "novice"
+    ]
   }
 ]

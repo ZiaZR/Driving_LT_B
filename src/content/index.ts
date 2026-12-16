@@ -2,7 +2,7 @@
  * Content entry point. Questions live in one JSON file per KET category
  * (src/content/questions/<n>-<slug>.json); see schema.ts for the format.
  */
-import type { Flashcard, Question, ReferenceItem } from './schema'
+import type { ChoiceQuestion, Flashcard, Question, ReferenceItem } from './schema'
 import q1 from './questions/1-risks.json'
 import q2 from './questions/2-conduct.json'
 import q3 from './questions/3-signs-signals.json'
@@ -15,7 +15,7 @@ import q9 from './questions/9-vehicle.json'
 import flashcards from './flashcards.json'
 import reference from './reference.json'
 
-export type { Flashcard, Question, ReferenceItem, Scene, SceneVehicle } from './schema'
+export type { Approach, ChoiceQuestion, Flashcard, NumericQuestion, OrderQuestion, Question, ReferenceItem, Scene, SceneVehicle } from './schema'
 
 export interface Category {
   id: number
@@ -58,6 +58,11 @@ export const FLASHCARDS = flashcards as Flashcard[]
 export const REFERENCE = reference as ReferenceItem[]
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]))
+/** Single/multi-choice questions: the only kind used in Regitra-style mock exams. */
+export const isChoice = (q: Question): q is ChoiceQuestion => q.type === 'single' || q.type === 'multi'
+export const CHOICE_QUESTIONS: ChoiceQuestion[] = QUESTIONS.filter(isChoice)
+export const CHOICE_BY_ID: Record<string, ChoiceQuestion> = Object.fromEntries(CHOICE_QUESTIONS.map((q) => [q.id, q]))
+
 export const getCategory = (id: number): Category => CATEGORIES.find((c) => c.id === id) ?? CATEGORIES[0]
 
 // In development, validate content on load so editing mistakes show up immediately.

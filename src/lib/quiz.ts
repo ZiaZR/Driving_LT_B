@@ -1,4 +1,5 @@
-import { CATEGORIES, EXAM_CONFIG, QUESTIONS, type Question } from '../content'
+import { CATEGORIES, CHOICE_QUESTIONS, EXAM_CONFIG, type ChoiceQuestion, type Question } from '../content'
+import { isValidOrder } from './priority'
 
 export function shuffle<T>(list: readonly T[], random: () => number = Math.random): T[] {
   const a = [...list]
@@ -10,7 +11,7 @@ export function shuffle<T>(list: readonly T[], random: () => number = Math.rando
 }
 
 /** All-or-nothing scoring: the selected set must equal the correct set. */
-export function isAnswerCorrect(question: Question, selected: readonly number[] = []): boolean {
+export function isAnswerCorrect(question: ChoiceQuestion, selected: readonly number[] = []): boolean {
   if (!selected.length || selected.length !== question.correct.length) return false
   const s = new Set(selected)
   return question.correct.every((c) => s.has(c))
@@ -20,9 +21,9 @@ export interface ExamOptions {
   /** 'standard' draws uniformly; 'adaptive' prefers questions the learner is weakest on. */
   mode?: 'standard' | 'adaptive'
   /** Probability of a correct answer per question id (used by adaptive mode). */
-  probability?: (q: Question) => number
+  probability?: (q: ChoiceQuestion) => number
   random?: () => number
-  questions?: Question[]
+  questions?: ChoiceQuestion[]
 }
 
 /**
@@ -30,10 +31,10 @@ export interface ExamOptions {
  * If a category has fewer questions than its weight, the gap is filled from the
  * remaining pool so the exam always has 30 unique items.
  */
-export function generateExam({ mode = 'standard', probability, random = Math.random, questions = QUESTIONS }: ExamOptions = {}): string[] {
+export function generateExam({ mode = 'standard', probability, random = Math.random, questions = CHOICE_QUESTIONS }: ExamOptions = {}): string[] {
   const picked: string[] = []
   const used = new Set<string>()
-  const order = (pool: Question[]) => {
+  const order = (pool: ChoiceQuestion[]) => {
     if (mode !== 'adaptive' || !probability) return shuffle(pool, random)
     // Weighted sampling without replacement: weakness (1 - p) raises the chance of being drawn.
     return pool
@@ -57,7 +58,7 @@ export function generateExam({ mode = 'standard', probability, random = Math.ran
   return picked.slice(0, EXAM_CONFIG.totalQuestions)
 }
 
-export function toggleOption(question: Question, selected: number[], index: number): number[] {
+export function toggleOption(question: ChoiceQuestion, selected: number[], index: number): number[] {
   if (index < 0 || index >= question.options.length) return selected
   if (question.type === 'single') return selected[0] === index ? [] : [index]
   return selected.includes(index) ? selected.filter((i) => i !== index) : [...selected, index].sort()
@@ -70,3 +71,33 @@ export function formatClock(seconds: number): string {
 }
 
 export const OPTION_KEYS = ['A', 'B', 'C', 'D', 'E', 'F']
+
+/* ------------------------------------------------------------------ */
+/*  Answers for every question type                                    */
+/* ------------------------------------------------------------------ */
+
+export type Answer = { kind: 'choice'; selected: number[] } | { kind: 'numeric'; value: string } | { kind: 'order'; sequence: string[] }
+
+export function emptyAnswer(q: Question): Answer {
+  if (q.type === 'numeric') return { kind: 'numeric', value: '' }
+  if (q.type === 'order') return { kind: 'order', sequence: [] }
+  return { kind: 'choice', selected: [] }
+}
+
+/** Parses "0,4", "0.4", " 15 m" → number; NaN when not a number. */
+export function parseNumber(raw: string): number {
+  const m = raw.trim().replace(',', '.').match(/^-?\d+(\.\d+)?/)
+  return m ? Number(m[0]) : Number.NaN
+}
+
+export function isAnswerComplete(q: Question, a: Answer): boolean {
+  if (q.type === 'numeric') return a.kind === 'numeric' && !Number.isNaN(parseNumber(a.value))
+  if (q.type === 'order') return a.kind === 'order' && q.scene.type === 'junction' && a.sequence.length === (q.scene.vehicles ?? []).length
+  return a.kind === 'choice' && a.selected.length > 0
+}
+
+export function checkAnswer(q: Question, a: Answer): boolean {
+  if (q.type === 'numeric') return a.kind === 'numeric' && Math.abs(parseNumber(a.value) - q.answer) <= (q.tolerance ?? 0) + 1e-9
+  if (q.type === 'order') return a.kind === 'order' && isValidOrder(a.sequence, q.answer)
+  return a.kind === 'choice' && isAnswerCorrect(q, a.selected)
+}

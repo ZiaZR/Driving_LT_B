@@ -90,26 +90,31 @@ export const sceneSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('dashboard'), lights: z.array(dashTypeSchema).min(1) }),
 ])
 
-export const questionSchema = z
+const questionBase = {
+  /** Stable id, e.g. "P4-03". Never reuse or renumber: learner progress is keyed on it. */
+  id: z.string().regex(/^[A-Z]\d-\d{2,3}$/, 'id must look like P4-03'),
+  category: z.number().int().min(1).max(9),
+  question: z.string().min(10),
+  explanation: z.string().min(20),
+  /** Short rule label shown above the explanation. */
+  rule: z.string().min(3),
+  /** Trap tags for targeted drills, e.g. "novice", "tram". */
+  tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
+  /** Paragraph of the official KET text this question was checked against. */
+  ketRef: z.string().optional(),
+}
+
+/** Single choice or multi-select (all correct options required). Used in mock exams. */
+export const choiceQuestionSchema = z
   .strictObject({
-    /** Stable id, e.g. "P4-03". Never reuse or renumber: learner progress is keyed on it. */
-    id: z.string().regex(/^[A-Z]\d-\d{2,3}$/, 'id must look like P4-03'),
-    category: z.number().int().min(1).max(9),
+    ...questionBase,
     type: z.enum(['single', 'multi']),
-    question: z.string().min(10),
     options: z.array(z.string().min(1)).min(2).max(6),
     /** Indexes into `options`. */
     correct: z.array(z.number().int().min(0)).min(1),
-    explanation: z.string().min(20),
-    /** Short rule label shown above the explanation. */
-    rule: z.string().min(3),
     scene: sceneSchema.optional(),
-    /** Trap tags for targeted drills, e.g. "novice", "tram". */
-    tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
     /** Optional per-option notes explaining why each option is right or wrong. */
     optionNotes: z.array(z.string()).optional(),
-    /** Paragraph of the official KET text this question was checked against. */
-    ketRef: z.string().optional(),
   })
   .superRefine((q, ctx) => {
     const bad = q.correct.filter((i) => i >= q.options.length)
@@ -121,6 +126,35 @@ export const questionSchema = z
       ctx.addIssue({ code: 'custom', message: 'optionNotes must have one note per option', path: ['optionNotes'] })
     if (new Set(q.options).size !== q.options.length) ctx.addIssue({ code: 'custom', message: 'duplicate option text', path: ['options'] })
   })
+
+/** Type in a number, e.g. a distance or a limit. Practice only — not used in mock exams. */
+export const numericQuestionSchema = z.strictObject({
+  ...questionBase,
+  type: z.literal('numeric'),
+  answer: z.number(),
+  unit: z.string(),
+  /** Accepted absolute difference from `answer` (default 0). */
+  tolerance: z.number().min(0).optional(),
+  scene: sceneSchema.optional(),
+})
+
+/** Tap the vehicles in the order they pass. Practice only — not used in mock exams. */
+export const orderQuestionSchema = z
+  .strictObject({
+    ...questionBase,
+    type: z.literal('order'),
+    scene: sceneSchema.refine((s) => s.type === 'junction', 'order questions need a junction scene'),
+    /** Passing stages; vehicles in the same stage may go in either order. */
+    answer: z.array(z.array(z.string().min(1)).min(1)).min(2),
+  })
+  .superRefine((q, ctx) => {
+    const labels = q.scene.type === 'junction' ? (q.scene.vehicles ?? []).map((v) => v.label) : []
+    const flat = q.answer.flat()
+    if (flat.length !== labels.length || !labels.every((l) => flat.includes(l)))
+      ctx.addIssue({ code: 'custom', message: 'answer must list every vehicle exactly once', path: ['answer'] })
+  })
+
+export const questionSchema = z.union([choiceQuestionSchema, numericQuestionSchema, orderQuestionSchema])
 
 export const flashcardSchema = z.strictObject({
   id: z.string().regex(/^F-\d{2,3}$/),
@@ -158,6 +192,9 @@ export type DashType = (typeof DASH_TYPES)[number]
 export type ControllerPose = (typeof CONTROLLER_POSES)[number]
 export type Scene = z.infer<typeof sceneSchema>
 export type SceneVehicle = z.infer<typeof vehicleSchema>
-export type Question = z.infer<typeof questionSchema>
+export type ChoiceQuestion = z.infer<typeof choiceQuestionSchema>
+export type NumericQuestion = z.infer<typeof numericQuestionSchema>
+export type OrderQuestion = z.infer<typeof orderQuestionSchema>
+export type Question = ChoiceQuestion | NumericQuestion | OrderQuestion
 export type Flashcard = z.infer<typeof flashcardSchema>
 export type ReferenceItem = z.infer<typeof referenceSchema>

@@ -157,5 +157,24 @@
       "lanes": 3,
       "highlight": 1
     }
+  },
+  {
+    "id": "M5-07",
+    "category": 5,
+    "type": "numeric",
+    "question": "What is the maximum speed in a residential zone?",
+    "answer": 20,
+    "unit": "km/h",
+    "explanation": "In a residential zone the limit is 20 km/h; pedestrians may use the whole carriageway and have priority.",
+    "rule": "KET — residential zone",
+    "tags": [
+      "speed"
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "residential"
+      ]
+    }
   }
 ]
