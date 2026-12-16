@@ -1,14 +1,14 @@
 {
   "name": "Šviesa — Lithuanian Driving Theory in English",
   "short_name": "Šviesa",
-  "description": "Practise the Lithuanian Category B (Regitra) driving theory test in English: mock exams, spaced repetition, junction puzzles and hazard perception.",
+  "description": "Lithuanian Category B driving theory in English: mock exams, spaced repetition, real-life scenes, junction puzzles and hazard perception.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090D16",
-  "theme_color": "#090D16",
+  "background_color": "#F4F5F7",
+  "theme_color": "#F4F5F7",
   "categories": ["education"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

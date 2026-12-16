@@ -1,10 +1,12 @@
 /* Šviesa service worker: offline app shell.
  * - install: caches index.html and every asset it references
  * - navigations: network first (fresh deploys win), cached shell when offline
- * - other same-origin GETs: cache first, then network (and cache the result)
+ * - hashed build files (/assets/): cache first — their names change whenever they change
+ * - everything else (manifest, icons, favicon): network first, cached copy only when offline
  * - after each successful navigation, build files no longer referenced are pruned
  */
-const CACHE = 'ketm-shell-v1'
+// v2: v1 served the manifest and icons cache-first forever, so the old app name stuck
+const CACHE = 'sviesa-shell-v2'
 
 const assetsIn = (html) => [...html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)].map((m) => new URL(m[1], self.registration.scope).href)
 
@@ -51,17 +53,22 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
+  const store = (res) => {
+    if (res.ok && res.type === 'basic') {
+      const copy = res.clone()
+      event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)))
+    }
+    return res
+  }
+
+  if (new URL(req.url).pathname.includes('/assets/')) {
+    event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(store)))
+    return
+  }
+
   event.respondWith(
-    caches.match(req).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((res) => {
-          if (res.ok && res.type === 'basic') {
-            const copy = res.clone()
-            event.waitUntil(caches.open(CACHE).then((c) => c.put(req, copy)))
-          }
-          return res
-        }),
-    ),
+    fetch(req)
+      .then(store)
+      .catch(() => caches.match(req)),
   )
 })
