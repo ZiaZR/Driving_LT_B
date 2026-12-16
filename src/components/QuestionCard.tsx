@@ -141,7 +141,7 @@ export function Explanation({ question }: { question: Question }) {
     <div className="flex items-start gap-3">
       <Lightbulb size={20} className="mt-0.5 shrink-0 text-amber-500" />
       <div className="min-w-0">
-        <p className="flex flex-wrap items-center gap-2 text-caption font-bold text-slate-600 dark:text-slate-300">
+        <p className="flex flex-wrap items-center gap-2 text-callout font-bold text-ink dark:text-white">
           {question.rule}
           {question.ketRef && (
             <span className="rounded-md bg-slate-900/5 px-1.5 py-0.5 font-mono text-micro font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300" title="Point of the official Road Traffic Rules (consolidated version from 1 January 2026)">
@@ -152,7 +152,11 @@ export function Explanation({ question }: { question: Question }) {
         <p className="mt-1 text-body leading-relaxed text-slate-700 dark:text-slate-200">
           <GlossaryText text={question.explanation} />
         </p>
-        {question.source && <p className="mt-2 text-caption text-slate-500 dark:text-slate-400">Source: {question.source}</p>}
+        {question.source && (
+          <p className="mt-3">
+            <span className="inline-block rounded-md bg-slate-100 px-2 py-1 text-caption font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300">Source: {question.source}</span>
+          </p>
+        )}
       </div>
     </div>
   )
@@ -164,9 +168,9 @@ type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'missed'
 
 const OPTION_STYLE: Record<OptionState, string> = {
   idle: 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-cockpit-line dark:bg-cockpit-surface dark:hover:border-slate-600',
-  selected: 'border-brand-green bg-brand-greenSoft dark:border-brand-greenBright dark:bg-brand-green/15',
+  selected: '-translate-y-px border-brand-green bg-brand-greenSoft shadow-[0_3px_0_#0A7D4F] dark:border-brand-greenBright dark:bg-brand-green/15 dark:shadow-[0_3px_0_#34C486]',
   correct: 'border-brand-green bg-brand-greenSoft dark:border-brand-greenBright dark:bg-brand-green/20',
-  wrong: 'animate-shake border-brand-red bg-white dark:border-rose-400 dark:bg-cockpit-surface',
+  wrong: 'animate-shake border-brand-red bg-brand-redSoft dark:border-rose-400 dark:bg-rose-500/10',
   missed: 'border-brand-green bg-white dark:border-brand-greenBright dark:bg-cockpit-surface',
 }
 const OPTION_BADGE: Record<OptionState, string> = {
@@ -181,7 +185,7 @@ const OPTION_BADGE: Record<OptionState, string> = {
 function MultiHint() {
   return (
     <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1.5 text-caption font-bold text-amber-800 ring-1 ring-amber-400 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/50">
-      <CheckCheck size={16} /> Select all that apply — more than one answer is correct
+      <CheckCheck size={16} /> Select all that apply
     </p>
   )
 }
@@ -226,7 +230,7 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
               </span>
               <span className="min-w-0 flex-1 text-slate-800 dark:text-slate-100">
                 {opt}
-                {st === 'missed' && <span className="mt-1 block text-caption font-bold text-brand-green dark:text-brand-greenBright">Correct answer</span>}
+                {st === 'missed' && <span className="mt-1 block text-caption font-bold text-brand-green dark:text-brand-greenBright">{multi ? 'You missed this' : 'Correct answer'}</span>}
                 {st === 'wrong' && <span className="mt-1 block text-caption font-bold text-brand-red dark:text-rose-300">Your answer</span>}
                 {revealed && question.optionNotes?.[i] && <span className="mt-1 block text-caption leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>}
               </span>
@@ -238,30 +242,60 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
   )
 }
 
+/** Quick-pick values by unit, so answering on a phone is one tap (the field still accepts any number). */
+const QUICK_PICKS: Record<string, number[]> = {
+  m: [1, 3, 5, 10, 15, 20, 25, 50, 100, 150],
+  'km/h': [20, 30, 50, 60, 70, 80, 90, 100, 110, 130],
+  '‰': [0, 0.2, 0.4, 0.5, 0.8],
+  mm: [1.6, 3, 4],
+}
+
 function NumericInput({ question, answer, onChange, revealed }: { question: NumericQuestion; answer: Answer; onChange: (a: Answer) => void; revealed: boolean }) {
   const value = answer.kind === 'numeric' ? answer.value : ''
   const ok = revealed && checkAnswer(question, answer)
-  const tone = !revealed ? 'border-slate-300 focus-within:border-brand-green dark:border-cockpit-line' : ok ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-500 ring-1 ring-rose-500'
+  const tone = !revealed ? 'border-slate-300 focus-within:border-brand-green dark:border-cockpit-line' : ok ? 'border-brand-green bg-brand-greenSoft dark:bg-brand-green/15' : 'animate-shake border-brand-red bg-brand-redSoft dark:bg-rose-500/10'
+  const picks = QUICK_PICKS[question.unit] ?? []
   return (
-    <div className="mt-4">
-      <label className={`flex max-w-xs items-center overflow-hidden rounded-lg border-2 bg-white dark:bg-cockpit-surface ${tone}`}>
+    <div className="mt-5">
+      <label className={`flex w-full items-center gap-3 rounded-lg border-2 bg-white px-4 transition-colors dark:bg-cockpit-surface ${tone}`}>
         <span className="sr-only">Your answer in {question.unit}</span>
         <input
           type="text"
           inputMode="decimal"
           autoComplete="off"
-          autoFocus
           value={value}
           disabled={revealed}
           onChange={(e) => onChange({ kind: 'numeric', value: e.target.value })}
-          placeholder="Type a number"
+          placeholder="?"
           data-enter-submits
-          className="min-h-[64px] w-full bg-transparent px-4 font-mono text-title1 font-bold text-slate-900 outline-none placeholder:font-sans placeholder:text-body placeholder:font-medium placeholder:text-slate-400 dark:text-white"
+          className="min-h-[88px] w-full min-w-0 bg-transparent text-center font-mono text-display font-black text-slate-900 outline-none placeholder:text-slate-300 dark:text-white dark:placeholder:text-slate-600"
         />
-        <span className="flex min-h-[64px] items-center border-l border-slate-200 bg-slate-50 px-5 text-title3 font-bold text-slate-600 dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300">{question.unit}</span>
+        <span className="shrink-0 rounded-full bg-slate-100 px-4 py-2 text-title3 font-extrabold text-slate-700 dark:bg-cockpit-raised dark:text-slate-200">{question.unit}</span>
       </label>
-      {!revealed && value && Number.isNaN(parseNumber(value)) && <p className="mt-2 text-caption font-semibold text-brand-red dark:text-rose-300">Enter a number, e.g. 15 or 0.4</p>}
-      {!revealed && <p className="desktop-only mt-2 text-caption text-slate-500 dark:text-slate-400">Press Enter to check. Decimal comma or point both work.</p>}
+      {revealed && !ok && (
+        <p className="mt-3 text-center text-callout font-semibold text-slate-600 dark:text-slate-300">
+          Correct answer: <span className="text-title2 font-black text-brand-green dark:text-brand-greenBright">{question.answer} {question.unit}</span>
+        </p>
+      )}
+      {!revealed && picks.length > 0 && (
+        <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Quick picks">
+          {picks.map((n) => {
+            const on = parseNumber(value) === n
+            return (
+              <button
+                key={n}
+                type="button"
+                onClick={() => onChange({ kind: 'numeric', value: String(n) })}
+                className={`chip-tap min-w-[56px] justify-center ${on ? 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]' : 'border-slate-200 bg-white text-slate-700 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-200'}`}
+              >
+                {n}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      {!revealed && value && Number.isNaN(parseNumber(value)) && <p className="mt-2 text-center text-caption font-semibold text-brand-red dark:text-rose-300">Enter a number, e.g. 15 or 0.4</p>}
+      {!revealed && <p className="desktop-only mt-2 text-center text-caption text-slate-500 dark:text-slate-400">Press Enter to check. Decimal comma or point both work.</p>}
     </div>
   )
 }
@@ -270,8 +304,8 @@ function OrderStrip({ question, sequence, revealed, onUndo }: { question: OrderQ
   const n = question.scene.type === 'junction' ? (question.scene.vehicles ?? []).length : 0
   return (
     <div className="mt-4">
-      <p className="text-callout text-slate-600 dark:text-slate-400">
-        Tap the vehicles in the picture in the order they pass<span className="desktop-only"> (or press their letters)</span>. Vehicles that can go together may be tapped in either order.
+      <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">
+        Vehicles that can go together may be tapped in either order<span className="desktop-only"> (or press their letters)</span>.
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {Array.from({ length: n }, (_, i) => (

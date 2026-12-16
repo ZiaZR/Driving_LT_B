@@ -78,9 +78,32 @@ export function ExamArt({ size = 112 }: { size?: number }) {
       <path d="M78 54l5 5 9-10M78 74l5 5 9-10" fill="none" stroke={G} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M80 92l10 10M90 92l-10 10" stroke={R} strokeWidth="5" strokeLinecap="round" />
       <rect x="104" y="58" width="22" height="54" rx="9" fill={INK} />
-      <circle cx="115" cy="71" r="6" fill={Y} />
-      <circle cx="115" cy="85" r="6" fill={G2} />
-      <circle cx="115" cy="99" r="6" fill={R} />
+      <circle cx="115" cy="71" r="6" fill={R} />
+      <circle cx="115" cy="85" r="6" fill={Y} />
+      <circle cx="115" cy="99" r="6" fill={G2} />
+    </svg>
+  )
+}
+
+/** A car heading up a winding road towards a flag: keep going. */
+export function KeepGoingArt({ size = 132 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 160 150" width={size} height={size * 0.9375} aria-hidden="true">
+      <circle cx="80" cy="80" r="62" fill={G} opacity="0.12" />
+      <path d="M30 142 C 30 100, 120 108, 110 66 C 104 40, 70 44, 76 22" fill="none" stroke={INK} strokeOpacity="0.18" strokeWidth="18" strokeLinecap="round" />
+      <path d="M30 142 C 30 100, 120 108, 110 66 C 104 40, 70 44, 76 22" fill="none" stroke="#fff" strokeWidth="2.5" strokeDasharray="7 9" strokeLinecap="round" />
+      <path d="M76 22V2" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      <path d="M77 3h22l-6 7 6 7H77z" fill={Y} />
+      <g transform="translate(48 104) rotate(-28)">
+        <rect x="-18" y="-9" width="36" height="18" rx="7" fill={R} />
+        <rect x="-8" y="-15" width="18" height="10" rx="4" fill="#FFB4A0" />
+        <circle cx="-10" cy="9" r="5" fill={INK} />
+        <circle cx="10" cy="9" r="5" fill={INK} />
+      </g>
+      <g fill={Y}>
+        <path d="M132 30l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4z" />
+        <path d="M24 52l2 4.6 4.6 2-4.6 2-2 4.6-2-4.6-4.6-2 4.6-2z" />
+      </g>
     </svg>
   )
 }

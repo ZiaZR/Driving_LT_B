@@ -160,6 +160,7 @@ export default {
       transitionTimingFunction: {
         enter: 'cubic-bezier(.2,.9,.3,1)',
         state: 'cubic-bezier(.4,0,.2,1)',
+        spring: 'cubic-bezier(.34,1.56,.64,1)',
       },
       keyframes: {
         blink: { '0%, 49%': { opacity: '1' }, '50%, 100%': { opacity: '0.1' } },

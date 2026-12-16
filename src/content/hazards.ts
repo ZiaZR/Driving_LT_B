@@ -87,7 +87,7 @@ export const HAZARD_CLIPS: HazardClip[] = [
     ],
     clue: 'A ball appears from a gap between parked cars.',
     debrief:
-      'The hazard starts when the ball rolls out: a child is very likely to follow it, hidden by the parked cars. Clicking when the child appears is already late. Slow down as soon as you see the ball.',
+      'The hazard starts when the ball rolls out: a child is very likely to follow it, hidden by the parked cars. Tapping when the child appears is already late. Slow down as soon as you see the ball.',
   },
   {
     id: 'HP-02',

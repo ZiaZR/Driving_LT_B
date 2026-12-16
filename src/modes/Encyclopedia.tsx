@@ -100,6 +100,15 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
             </button>
           ))}
         </div>
+        {tab !== 'glossary' && groups.length > 1 && (
+          <div className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4" aria-label="Jump to group">
+            {groups.map(([title]) => (
+              <a key={title} href={`#${slug(title)}`} className="flex min-h-[44px] shrink-0 items-center rounded-full px-3 text-caption font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-cockpit-raised">
+                {shortGroup(title)}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       {tab === 'glossary' && <Glossary query={query} termHints={termHints} onTermHints={onTermHints} />}
@@ -116,8 +125,8 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
       )}
 
       {groups.map(([title, list]) => (
-        <section key={title}>
-          <h2 className="mb-3 text-title3 font-bold">{title.replace('Signs · ', '').replace('Dashboard · ', 'Dashboard: ')}</h2>
+        <section key={title} id={slug(title)} className="scroll-mt-56">
+          <h2 className="mb-3 text-title3 font-black">{title.replace('Signs · ', '').replace('Dashboard · ', 'Dashboard: ')}</h2>
           <ul className="stagger grid grid-cols-3 gap-2 sm:grid-cols-4">
             {list.map((it) => (
               <li key={it.id}>
@@ -125,7 +134,7 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
                   <span className={`flex h-[72px] w-[72px] items-center justify-center rounded-md ${it.kind === 'sign' ? '' : 'bg-[#05070c]'}`}>
                     {it.kind === 'sign' ? <RoadSign type={it.render} size={64} title={it.name} /> : <DashLight type={it.render} size={68} />}
                   </span>
-                  <span className="line-clamp-2 text-caption font-semibold leading-tight">{shortName(it.name)}</span>
+                  <span className="line-clamp-3 text-caption font-bold leading-tight">{shortName(it.name)}</span>
                 </button>
               </li>
             ))}
@@ -180,6 +189,13 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
       </Sheet>
     </div>
   )
+}
+
+function slug(title: string): string {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+}
+function shortGroup(title: string): string {
+  return title.replace('Signs · ', '').replace('Dashboard · ', '').replace(' (directional)', '').replace('Information and special regulation', 'Information').replace('Danger warning', 'Warning')
 }
 
 /** Grid labels drop the "(No 123)" suffix; the number is in the detail sheet. */

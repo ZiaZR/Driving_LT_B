@@ -168,7 +168,7 @@ export default function App() {
   const tabActive = (id: Mode) => mode === id || (id === 'more' && subScreen)
 
   return (
-    <div className="min-h-dvh">
+    <div className={`min-h-dvh ${focus ? '' : 'lg:pl-64'}`}>
       {!focus && (
         <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-app/90 backdrop-blur-md dark:border-cockpit-line dark:bg-cockpit-bg/90">
           <div className={`mx-auto flex h-14 items-center gap-1 px-2 ${WIDTH[mode]}`}>
@@ -218,10 +218,11 @@ export default function App() {
                 setFilter={setLearnFilter}
                 drillIds={drillIds}
                 onFocusChange={setFocus}
+                activity={activity}
               />
             )}
-            {mode === 'junctions' && <JunctionTrainer />}
-            {mode === 'hazards' && <HazardPerception />}
+            {mode === 'junctions' && <JunctionTrainer onFocusChange={setFocus} onClose={() => go('more')} />}
+            {mode === 'hazards' && <HazardPerception onFocusChange={setFocus} />}
             {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} />}
             {mode === 'signs' && <Encyclopedia termHints={termHints} onTermHints={setTermHints} onPractise={startDrill} />}
             {mode === 'more' && (
@@ -242,10 +243,15 @@ export default function App() {
 
       {!focus && (
         <nav
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 pb-safe backdrop-blur-md dark:border-cockpit-line dark:bg-cockpit-surface/95"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 pb-safe backdrop-blur-md lg:inset-y-0 lg:left-0 lg:right-auto lg:w-64 lg:border-r lg:border-t-0 lg:pb-0 dark:border-cockpit-line dark:bg-cockpit-surface/95"
           aria-label="Main"
         >
-          <div className="mx-auto grid max-w-xl grid-cols-5">
+          {/* On wide screens the tab bar becomes a left rail. */}
+          <div className="hidden items-center gap-3 px-6 pb-6 pt-6 lg:flex">
+            <LogoMark size={40} />
+            <span className="text-title2 font-black">Šviesa</span>
+          </div>
+          <div className="mx-auto grid max-w-xl grid-cols-5 lg:max-w-none lg:grid-cols-1 lg:gap-1 lg:px-3">
             {TABS.map((t) => {
               const Icon = t.icon
               const active = tabActive(t.id)
@@ -255,11 +261,11 @@ export default function App() {
                   type="button"
                   onClick={() => go(t.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 pb-1.5 pt-2 text-caption font-bold transition-colors ${
+                  className={`flex min-h-[60px] flex-col items-center justify-center gap-0.5 pb-1.5 pt-2 text-caption font-bold transition-colors lg:min-h-[52px] lg:flex-row lg:justify-start lg:gap-3 lg:rounded-xl lg:px-3 lg:py-0 lg:text-body ${active ? 'lg:bg-brand-greenSoft dark:lg:bg-brand-green/20' : 'lg:hover:bg-slate-100 dark:lg:hover:bg-cockpit-raised'} ${
                     active ? 'text-brand-green dark:text-brand-greenBright' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
-                  <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 ${active ? 'bg-brand-greenSoft dark:bg-brand-green/25' : ''}`}>
+                  <span className={`flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200 lg:w-8 lg:bg-transparent ${active ? 'bg-brand-greenSoft dark:bg-brand-green/25' : ''}`}>
                     <Icon key={active ? 'on' : 'off'} size={22} strokeWidth={active ? 2.5 : 2} className={active ? 'tab-bounce' : ''} />
                   </span>
                   {t.label}

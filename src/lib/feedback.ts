@@ -60,20 +60,31 @@ export const feedback = {
 const CONFETTI_COLOURS = ['#0A7D4F', '#34C486', '#FDB913', '#C1272D', '#FFFFFF']
 
 /** A short burst of confetti in the brand colours. */
-export function confetti(pieces = 70) {
+export function confetti(pieces = 110) {
   if (typeof document === 'undefined' || reducedMotion()) return
   const host = document.createElement('div')
   host.setAttribute('aria-hidden', 'true')
+  const shapes = ['', 'round', 'strip']
   for (let i = 0; i < pieces; i++) {
     const p = document.createElement('span')
-    p.className = 'confetti-piece'
-    p.style.left = `${Math.random() * 100}vw`
+    p.className = `confetti-piece ${shapes[i % 3]}`
+    // Two bursts: from the left and from the right, drifting towards the middle.
+    const fromLeft = i % 2 === 0
+    p.style.left = `${fromLeft ? Math.random() * 30 : 70 + Math.random() * 30}vw`
+    p.style.setProperty('--dx', `${(fromLeft ? 1 : -1) * (10 + Math.random() * 35)}vw`)
+    p.style.setProperty('--rx', `${360 + Math.random() * 720}deg`)
+    p.style.setProperty('--rz', `${(Math.random() - 0.5) * 900}deg`)
     p.style.background = CONFETTI_COLOURS[i % CONFETTI_COLOURS.length]
-    p.style.animationDelay = `${Math.random() * 0.35}s`
-    p.style.animationDuration = `${1.4 + Math.random() * 1}s`
-    p.style.transform = `rotate(${Math.random() * 360}deg)`
+    p.style.animationDelay = `${Math.floor(i / (pieces / 2)) * 0.25 + Math.random() * 0.3}s`
+    p.style.animationDuration = `${1.6 + Math.random() * 1.1}s`
     host.appendChild(p)
   }
   document.body.appendChild(host)
-  window.setTimeout(() => host.remove(), 3000)
+  window.setTimeout(() => host.remove(), 3600)
+}
+
+const PRAISE = ['Correct!', 'Nice!', 'Spot on!', 'Exactly right!', 'Well done!']
+/** A little variety in praise, stable for a given question number. */
+export function praise(n: number): string {
+  return PRAISE[n % PRAISE.length]
 }

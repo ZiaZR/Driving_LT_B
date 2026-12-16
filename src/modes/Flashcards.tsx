@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, Shuffle } from 'lucide-react'
 import { FLASHCARD_DECKS, FLASHCARDS, type Flashcard } from '../content'
 import { shuffle } from '../lib/quiz'
@@ -7,6 +7,17 @@ import { useHotkeys } from '../hooks/useLocalStorage'
 import { feedback } from '../lib/feedback'
 import MasteryPill from '../components/MasteryPill'
 import { CaughtUpArt } from '../components/Illustrations'
+import { TOPIC_TINT } from '../components/topicIcons'
+
+/** Each deck gets its own colour on the card front. */
+const DECK_TINT: Record<string, string> = {
+  'Speed Limits': TOPIC_TINT[3],
+  'Distances & Parking': TOPIC_TINT[5],
+  'Alcohol & Novice Rules': TOPIC_TINT[8],
+  'Seasons & Tires': TOPIC_TINT[1],
+  'Traffic Controller Signals': TOPIC_TINT[4],
+  'Vehicle Checks': TOPIC_TINT[9],
+}
 
 /** Three plain-language grades instead of Anki's four. */
 const GRADE_UI: { grade: Grade; label: string; cls: string }[] = [
@@ -32,6 +43,10 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
   const [cards, setCards] = useState<Flashcard[]>(() => buildDeck('Due', store))
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  // Swipe a flipped card: right = "Knew it", left = "Forgot".
+  const [dx, setDx] = useState(0)
+  const startX = useRef<number | null>(null)
+  const moved = useRef(false)
 
   const i = Math.min(index, Math.max(0, cards.length - 1))
   const card = cards[i]
@@ -115,21 +130,55 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
         </div>
       ) : (
         <div className="mx-auto max-w-2xl">
+          <div className="mb-4 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={cards.length} aria-label="Cards">
+            <div className="h-full rounded-full bg-brand-green transition-[width] duration-700 ease-spring dark:bg-brand-greenBright" style={{ width: `${((i + 1) / cards.length) * 100}%` }} />
+          </div>
           <div
             role="button"
             tabIndex={-1}
-            onClick={() => setFlipped((f) => !f)}
-            className="perspective block w-full cursor-pointer select-none text-left"
+            onClick={() => {
+              if (moved.current) return
+              setFlipped((f) => !f)
+            }}
+            onPointerDown={(e: PointerEvent) => {
+              moved.current = false
+              if (flipped) startX.current = e.clientX
+            }}
+            onPointerMove={(e: PointerEvent) => {
+              if (startX.current === null) return
+              const d = e.clientX - startX.current
+              if (Math.abs(d) > 6) moved.current = true
+              setDx(d)
+            }}
+            onPointerUp={() => {
+              if (startX.current === null) return
+              startX.current = null
+              const d = dx
+              setDx(0)
+              if (d > 90) grade('good')
+              else if (d < -90) grade('again')
+            }}
+            onPointerCancel={() => {
+              startX.current = null
+              setDx(0)
+            }}
+            style={{ transform: dx ? `translateX(${dx}px) rotate(${dx / 18}deg)` : undefined, transition: dx ? 'none' : 'transform 0.3s cubic-bezier(.34,1.56,.64,1)' }}
+            className="perspective relative block w-full cursor-pointer touch-pan-y select-none text-left"
             aria-label={flipped ? 'Show question side' : 'Show answer side'}
           >
+            {dx !== 0 && (
+              <span className={`pointer-events-none absolute top-4 z-10 rounded-full px-3 py-1 text-callout font-black text-white ${dx > 0 ? 'right-4 bg-brand-green' : 'left-4 bg-brand-red'}`} style={{ opacity: Math.min(Math.abs(dx) / 90, 1) }}>
+                {dx > 0 ? 'Knew it' : 'Forgot'}
+              </span>
+            )}
             <div className={`preserve-3d relative h-80 w-full transition-transform duration-500 ${flipped ? 'rotate-y-180' : ''}`}>
-              <Face>
+              <Face tint={DECK_TINT[card.deck]}>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2">
                     <span className="label-caps">{card.deck}</span>
                     <MasteryPill store={store} id={card.id} />
                   </div>
-                  <p className="my-auto text-center text-title2 font-bold leading-snug text-slate-900 dark:text-white">{card.front}</p>
+                  <p className="my-auto text-center text-title1 font-black leading-snug text-ink dark:text-white">{card.front}</p>
                   <p className="text-center text-caption font-semibold text-slate-500 dark:text-slate-400">
                     <span className="touch-only">Tap to flip</span>
                     <span className="desktop-only">
@@ -164,7 +213,7 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
               </button>
             )}
           </div>
-          {flipped && <p className="mt-3 text-center text-caption text-slate-500 dark:text-slate-400">The time under each button is when the card comes back.</p>}
+          {flipped && <p className="mt-3 text-center text-caption text-slate-500 dark:text-slate-400">Swipe right if you knew it, left if you forgot. The time under each button is when the card comes back.</p>}
           <div className="mt-4 flex items-center justify-between">
             <button type="button" className="flex h-12 w-12 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200/60 dark:text-slate-300 dark:hover:bg-cockpit-raised" onClick={() => go(i - 1)} aria-label="Previous card">
               <ChevronLeft size={24} />
@@ -193,10 +242,10 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
   )
 }
 
-function Face({ back, children }: { back?: boolean; children: ReactNode }) {
+function Face({ back, tint, children }: { back?: boolean; tint?: string; children: ReactNode }) {
   return (
     <div
-      className={`backface-hidden absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-slate-200 border-t-[6px] border-t-brand-green bg-white shadow-e2 dark:border-cockpit-line dark:border-t-brand-greenBright dark:bg-cockpit-surface dark:shadow-none ${back ? 'rotate-y-180' : ''}`}
+      className={`backface-hidden absolute inset-0 flex flex-col overflow-hidden rounded-2xl border-2 shadow-e2 dark:shadow-none ${back ? 'rotate-y-180 border-brand-green bg-white dark:border-brand-greenBright dark:bg-cockpit-surface' : `border-transparent ${tint ?? 'bg-white'}`}`}
     >
       {children}
     </div>

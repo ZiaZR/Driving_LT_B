@@ -6,7 +6,7 @@
 import type { ReactNode } from 'react'
 
 const RED = '#d32f2f'
-const BLUE = '#1d4ed8'
+const BLUE = '#0059B3'
 const INK = '#111'
 
 function Tri({ children }: { children?: ReactNode }) {

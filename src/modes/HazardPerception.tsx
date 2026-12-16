@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, CircleAlert, Eye, Flag, Lightbulb, Play, RotateCcw, TriangleAlert } from 'lucide-react'
+import { ChevronDown, Eye, Flag, Lightbulb, Play, RotateCcw, TriangleAlert, X } from 'lucide-react'
 import { Car, SceneDefs } from '../components/TrafficSceneRenderer'
 import { egoY, HAZARD_CLIPS, sample, scoreClip, type Actor, type HazardClip } from '../content/hazards'
 import { useHotkeys, useLocalStorage } from '../hooks/useLocalStorage'
+import { feedback } from '../lib/feedback'
+import FeedbackBanner from '../components/FeedbackBanner'
+import { TOPIC_TINT } from '../components/topicIcons'
 
 type Phase = 'list' | 'intro' | 'playing' | 'result' | 'review'
 
@@ -10,8 +13,9 @@ const EGO_SCREEN_Y = 320
 const ASPHALT = '#2b303b'
 const MARK = '#e5e7eb'
 
-export default function HazardPerception() {
+export default function HazardPerception({ onFocusChange }: { onFocusChange?: (focus: boolean) => void }) {
   const [best, setBest] = useLocalStorage<Record<string, number>>('hazard.best', {})
+  const [how, setHow] = useState(false)
   const [clipIndex, setClipIndex] = useState(0)
   const [phase, setPhase] = useState<Phase>('list')
   const [t, setT] = useState(0)
@@ -33,6 +37,9 @@ export default function HazardPerception() {
         if (phase === 'playing') {
           const { score } = scoreClip(clicksRef.current, clip.window)
           setBest((b) => (score > (b[clip.id] ?? -1) ? { ...b, [clip.id]: score } : b))
+          if (score === 5) feedback.celebrate()
+          else if (score >= 3) feedback.correct()
+          else feedback.wrong()
         }
         setPhase('result')
       }
@@ -74,68 +81,109 @@ export default function HazardPerception() {
   })
 
   const total = HAZARD_CLIPS.reduce((a, c) => a + (best[c.id] ?? 0), 0)
+  const inClip = phase !== 'list'
+
+  // A clip runs full screen, like a Learn session; the list keeps the app chrome.
+  useEffect(() => {
+    onFocusChange?.(inClip)
+  }, [inClip, onFocusChange])
+  useEffect(() => () => onFocusChange?.(false), [onFocusChange])
 
   if (phase === 'list') {
     return (
-      <div className="space-y-5">
-        <div className="flex flex-wrap items-end gap-4">
-          <div>
-            <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Spot developing hazards early</h1>
-            <p className="mt-1 max-w-2xl text-callout text-slate-600 dark:text-slate-400">
-              Watch each clip and tap the scene<span className="desktop-only"> (or press Space)</span> as soon as you see a hazard starting to develop — something that would make you slow
-              down, steer or stop. The earlier you react, the more points you score, up to 5 per clip. Tapping constantly scores nothing.
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-title1 font-black leading-tight">Spot hazards early</h1>
+          <p className="mt-1 text-callout text-slate-600 dark:text-slate-300">Tap the moment a hazard starts to develop. Earlier taps score more.</p>
+          <button type="button" onClick={() => setHow((v) => !v)} aria-expanded={how} className="mt-1 flex min-h-[44px] items-center gap-1 text-callout font-bold text-brand-green dark:text-brand-greenBright">
+            How scoring works <ChevronDown size={18} className={`transition-transform ${how ? 'rotate-180' : ''}`} />
+          </button>
+          {how && (
+            <p className="mt-1 rounded-lg bg-slate-100 p-4 text-callout text-slate-700 dark:bg-cockpit-raised dark:text-slate-200">
+              A hazard is something that would make you slow down, steer or stop. Each clip scores up to 5 points: the earlier you tap inside the hazard window, the more you get. Tapping constantly
+              scores nothing.
             </p>
-          </div>
-          <div className="ml-auto text-right">
-            <p className="label-caps">Best total</p>
-            <p className="font-mono text-2xl font-bold text-slate-900 dark:text-white">
-              {total}
-              <span className="text-body text-slate-400">/{HAZARD_CLIPS.length * 5}</span>
-            </p>
-          </div>
+          )}
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+        <section className="card flex items-center gap-4 p-4">
+          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-md ${TOPIC_TINT[1]}`}>
+            <Eye size={24} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="font-extrabold">
+              Best total <span className="tabular-nums">{total}</span>
+              <span className="text-slate-500 dark:text-slate-400">/{HAZARD_CLIPS.length * 5}</span>
+            </p>
+            <div className="mt-2 flex gap-1.5" aria-hidden="true">
+              {HAZARD_CLIPS.map((c) => {
+                const b = best[c.id]
+                return <span key={c.id} className={`h-2.5 flex-1 rounded-full ${b === undefined ? 'bg-slate-200 dark:bg-cockpit-line' : b >= 4 ? 'bg-brand-green dark:bg-brand-greenBright' : b >= 2 ? 'bg-brand-yellow' : 'bg-brand-red/70'}`} />
+              })}
+            </div>
+          </div>
+        </section>
+
+        <ul className="grid gap-3 sm:grid-cols-2">
           {HAZARD_CLIPS.map((c, i) => (
-            <li key={c.id}>
-              <button type="button" onClick={() => play(i)} className="card group flex w-full items-center gap-4 p-4 text-left transition-colors hover:border-brand-green/60">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-[#0d1320]">
+            <li key={c.id} className="stagger-item" style={{ animationDelay: `${i * 50}ms` }}>
+              <button type="button" onClick={() => play(i)} className="card group flex w-full items-center gap-4 p-3 text-left transition active:scale-[0.98]">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-[#0d1320]">
                   <HazardScene clip={c} t={c.window.start} />
+                  <span className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand-yellow text-amber-950 shadow-e1">
+                    <TriangleAlert size={16} strokeWidth={2.5} />
+                  </span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-slate-900 dark:text-white">{c.title}</p>
+                  <p className="font-extrabold text-slate-900 dark:text-white">{c.title}</p>
                   <p className="text-caption text-slate-500 dark:text-slate-400">{c.setting}</p>
                   <Stars score={best[c.id]} />
                 </div>
-                <Play size={18} className="text-slate-400 group-hover:text-brand-green" />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright">
+                  <Play size={18} className="fill-current" />
+                </span>
               </button>
             </li>
           ))}
         </ul>
         <p className="text-caption text-slate-500 dark:text-slate-400">
-          Practice skill: the Regitra theory exam itself uses written questions, but spotting hazards early is what the risk-perception questions (category 1) test.
+          Practice skill: the Regitra theory exam uses written questions, but spotting hazards early is what the risk-perception questions (topic 1) test.
         </p>
       </div>
     )
   }
 
+  const done = phase === 'result' || phase === 'review'
+  const last = clipIndex >= HAZARD_CLIPS.length - 1
+  const verdict = result.score === 5 ? 'Perfect! 5/5' : result.score >= 3 ? `${result.score}/5 — well spotted` : result.score > 0 ? `${result.score}/5 — a bit late` : 'Missed it — 0/5'
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <button type="button" className="btn-ghost pl-2 pr-4" onClick={() => { setPhase('list'); window.scrollTo({ top: 0 }) }} disabled={phase === 'playing'}>
-          <ChevronLeft size={20} /> All clips
+    <div className="flex min-h-[calc(100dvh-1rem)] flex-col">
+      <div className="sticky top-0 z-20 -mx-4 flex items-center gap-2 bg-app/95 px-2 py-2 backdrop-blur dark:bg-cockpit-bg/95">
+        <button
+          type="button"
+          onClick={() => {
+            setPhase('list')
+            window.scrollTo({ top: 0 })
+          }}
+          disabled={phase === 'playing'}
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200/60 disabled:opacity-40 dark:text-slate-400 dark:hover:bg-cockpit-raised"
+          aria-label="Back to all clips"
+        >
+          <X size={26} />
         </button>
-        <div>
-          <p className="label-caps">
+        <div className="min-w-0 flex-1">
+          <p className="text-caption font-bold text-slate-500 dark:text-slate-400">
             Clip {clipIndex + 1} of {HAZARD_CLIPS.length}
           </p>
-          <h1 className="text-title3 font-extrabold text-slate-900 dark:text-white">{clip.title}</h1>
+          <h1 className="truncate text-title3 font-black">{clip.title}</h1>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className={`flex-1 pt-2 ${done ? 'pb-64' : 'pb-8'}`}>
         <div className="relative select-none">
           <div
-            className={`aspect-square overflow-hidden rounded-xl border bg-[#0d1320] ${phase === 'playing' ? 'cursor-crosshair border-brand-green' : 'border-slate-200 dark:border-cockpit-line'}`}
+            className={`aspect-square overflow-hidden rounded-2xl border-2 bg-[#0d1320] ${phase === 'playing' ? 'cursor-crosshair border-brand-green' : 'border-transparent'}`}
             onPointerDown={register}
             role={phase === 'playing' ? 'button' : undefined}
             aria-label={phase === 'playing' ? 'Hazard! Tap when you see a developing hazard' : undefined}
@@ -143,12 +191,12 @@ export default function HazardPerception() {
             <HazardScene clip={clip} t={phase === 'intro' ? 0 : t} highlight={phase === 'review'} />
           </div>
           {phase === 'intro' && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-xl bg-black/60 p-6 text-center backdrop-blur-sm">
-              <p className="text-callout text-slate-200">{clip.setting}</p>
-              <button type="button" className="btn-primary px-6 py-3 text-body" onClick={start} autoFocus>
-                <Play size={18} /> Start clip
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl bg-black/60 p-6 text-center backdrop-blur-sm">
+              <p className="text-body font-semibold text-white">{clip.setting}</p>
+              <button type="button" className="btn-primary btn-lg px-8" onClick={start} autoFocus>
+                <Play size={20} className="fill-current" /> Start clip
               </button>
-              <p className="text-caption text-slate-300">
+              <p className="text-callout text-slate-200">
                 Tap the scene<span className="desktop-only"> or press Space</span> when you see a hazard developing.
               </p>
             </div>
@@ -156,73 +204,69 @@ export default function HazardPerception() {
           {phase === 'playing' && clicks.length > 0 && (
             <div className="pointer-events-none absolute right-3 top-3 flex gap-1">
               {clicks.map((c) => (
-                <Flag key={c} size={16} className="text-amber-400" />
+                <Flag key={c} size={18} className="animate-pop fill-brand-yellow text-amber-400" />
               ))}
             </div>
           )}
         </div>
 
-        <div className="space-y-4">
-          <section className="card p-5">
-            <p className="label-caps mb-2">Timeline</p>
-            <Timeline clip={clip} t={t} clicks={clicks} showWindow={phase === 'result' || phase === 'review'} />
-            {phase === 'playing' && (
-              <button type="button" className="btn mt-4 w-full border border-amber-500/60 py-3 text-body text-amber-700 hover:bg-amber-500/10 dark:text-amber-300" onClick={register}>
-                <TriangleAlert size={18} /> Hazard! <span className="kbd">Space</span>
-              </button>
-            )}
-          </section>
-
-          {(phase === 'result' || phase === 'review') && (
-            <section className="card overflow-hidden">
-              <div className="flex items-center gap-4 border-b border-slate-200 px-5 py-4 dark:border-cockpit-line">
-                <div className="font-mono text-4xl font-bold text-slate-900 dark:text-white">
-                  {result.score}
-                  <span className="text-xl text-slate-400">/5</span>
-                </div>
-                <div className="text-callout">
-                  {result.cheating ? (
-                    <p className="flex items-center gap-1.5 font-semibold text-rose-600 dark:text-rose-400">
-                      <CircleAlert size={15} /> Too many taps — tapping in a pattern scores 0.
-                    </p>
-                  ) : result.hit !== undefined ? (
-                    <p className="font-semibold text-emerald-600 dark:text-emerald-400">Hazard spotted {((result.hit - clip.window.start) / 1000).toFixed(1)} s after it began to develop.</p>
-                  ) : (
-                    <p className="font-semibold text-rose-600 dark:text-rose-400">{clicks.length ? 'Your taps were outside the hazard window.' : 'No tap — the hazard was missed.'}</p>
-                  )}
-                  <p className="text-caption text-slate-500 dark:text-slate-400">Best: {best[clip.id] ?? 0}/5</p>
-                </div>
-              </div>
-              <div className="space-y-3 px-5 py-4">
-                <p className="flex gap-2 text-callout text-slate-700 dark:text-slate-300">
-                  <Eye size={16} className="mt-0.5 shrink-0 text-brand-green dark:text-brand-greenBright" />
-                  <span>
-                    <span className="font-semibold">Early clue: </span>
-                    {clip.clue}
-                  </span>
-                </p>
-                <p className="flex gap-2 text-callout leading-relaxed text-slate-700 dark:text-slate-300">
-                  <Lightbulb size={16} className="mt-0.5 shrink-0 text-amber-500" />
-                  {clip.debrief}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2 border-t border-slate-200 px-5 py-4 dark:border-cockpit-line">
-                <button type="button" className="btn-ghost" onClick={() => setPhase('review')} disabled={phase === 'review'}>
-                  <Eye size={15} /> Watch with hazard marked
-                </button>
-                <button type="button" className="btn-ghost" onClick={() => play()}>
-                  <RotateCcw size={15} /> Try again
-                </button>
-                {clipIndex < HAZARD_CLIPS.length - 1 && (
-                  <button type="button" className="btn-primary ml-auto" onClick={() => play(clipIndex + 1)}>
-                    Next clip <ChevronRight size={15} />
-                  </button>
-                )}
-              </div>
-            </section>
+        <section className="card mt-4 p-4">
+          <p className="label-caps mb-2">Timeline</p>
+          <Timeline clip={clip} t={t} clicks={clicks} showWindow={done} />
+          {phase === 'playing' && (
+            <button type="button" className="btn btn-lg mt-4 w-full border-2 border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" onClick={register}>
+              <TriangleAlert size={20} /> Hazard!
+            </button>
           )}
-        </div>
+        </section>
+
+        {done && (
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            <button type="button" className="btn-ghost" onClick={() => setPhase('review')} disabled={phase === 'review'}>
+              <Eye size={18} /> Show hazard
+            </button>
+            <button type="button" className="btn-ghost" onClick={() => play()}>
+              <RotateCcw size={18} /> Try again
+            </button>
+          </div>
+        )}
       </div>
+
+      {done && (
+        <FeedbackBanner
+          key={`${clip.id}-${clicks.join()}`}
+          correct={result.score >= 3}
+          title={verdict}
+          detail={
+            <span className="text-callout">
+              {result.cheating
+                ? 'Too many taps — tapping in a pattern scores 0.'
+                : result.hit !== undefined
+                  ? `Spotted ${((result.hit - clip.window.start) / 1000).toFixed(1)} s after it began to develop. Best: ${best[clip.id] ?? 0}/5.`
+                  : clicks.length
+                    ? 'Your taps were outside the hazard window.'
+                    : 'No tap — the hazard was missed.'}
+            </span>
+          }
+          why={
+            <div className="space-y-3">
+              <p className="flex gap-2 text-callout text-slate-700 dark:text-slate-200">
+                <Eye size={18} className="mt-0.5 shrink-0 text-brand-green dark:text-brand-greenBright" />
+                <span>
+                  <span className="font-bold">Early clue: </span>
+                  {clip.clue}
+                </span>
+              </p>
+              <p className="flex gap-2 text-callout leading-relaxed text-slate-700 dark:text-slate-200">
+                <Lightbulb size={18} className="mt-0.5 shrink-0 text-amber-500" />
+                {clip.debrief}
+              </p>
+            </div>
+          }
+          onContinue={() => (last ? setPhase('list') : play(clipIndex + 1))}
+          continueLabel={last ? 'All clips' : 'Next clip'}
+        />
+      )}
     </div>
   )
 }
@@ -232,7 +276,7 @@ function Stars({ score }: { score?: number }) {
   return (
     <p className="mt-1 flex items-center gap-1 text-caption text-slate-500 dark:text-slate-400" aria-label={`Best score ${score} of 5`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <span key={i} className={`h-1.5 w-4 rounded-full ${i < score ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-cockpit-line'}`} />
+        <span key={i} className={`h-2 w-4 rounded-full ${i < score ? 'bg-brand-yellow' : 'bg-slate-200 dark:bg-cockpit-line'}`} />
       ))}
       <span className="ml-1 font-mono">{score}/5</span>
     </p>
@@ -249,7 +293,7 @@ function Timeline({ clip, t, clicks, showWindow }: { clip: HazardClip; t: number
           [5, 4, 3, 2, 1].map((pts, i) => (
             <div
               key={pts}
-              className="absolute inset-y-0 flex items-center justify-center border-r border-white/30 text-micro font-bold text-white"
+              className="absolute inset-y-0 flex items-center justify-center border-r border-white/30 text-caption font-black text-white"
               style={{ left: pct(clip.window.start + i * fifth), width: pct(fifth), background: `rgba(16,185,129,${0.85 - i * 0.14})` }}
             >
               {pts}
@@ -266,7 +310,7 @@ function Timeline({ clip, t, clicks, showWindow }: { clip: HazardClip; t: number
         <span>0 s</span>
         <span>{(clip.durationMs / 1000).toFixed(0)} s</span>
       </div>
-      {showWindow && <p className="mt-2 text-caption text-slate-500 dark:text-slate-400">Green: the scoring window — earlier clicks score more. Amber flags: your clicks.</p>}
+      {showWindow && <p className="mt-2 text-caption text-slate-500 dark:text-slate-400">Green: the scoring window — earlier taps score more. Yellow flags: your taps. The blue car is you.</p>}
     </div>
   )
 }
@@ -305,7 +349,7 @@ function HazardScene({ clip, t, highlight = false }: { clip: HazardClip; t: numb
       ))}
 
       <g transform={`translate(240 ${EGO_SCREEN_Y})`}>
-        <Car color="#0ea5e9" you label="You" />
+        <Car color="#0ea5e9" you />
       </g>
     </svg>
   )

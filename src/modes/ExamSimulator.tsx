@@ -4,7 +4,7 @@ import { CATEGORIES, CHOICE_BY_ID as QUESTION_BY_ID, EXAM_CONFIG, type ChoiceQue
 import { formatClock, generateExam, isAnswerCorrect, shuffleSession, toggleOption, toOriginalIndexes } from '../lib/quiz'
 import type { ExamResult, ExamSummary } from '../lib/types'
 import { useHotkeys } from '../hooks/useLocalStorage'
-import QuestionCard from '../components/QuestionCard'
+import QuestionCard, { Explanation } from '../components/QuestionCard'
 import { Sheet } from '../components/Sheet'
 import { ExamArt, TrophyArt } from '../components/Illustrations'
 import { feedback } from '../lib/feedback'
@@ -293,11 +293,12 @@ function Intro({ history, onStart }: { history: ExamSummary[]; onStart: (mode: '
   const best = history.length ? Math.max(...history.map((h) => h.score)) : null
   return (
     <div className="space-y-5">
-      <section className="card p-6 text-center">
-        <span className="flex justify-center">
-          <ExamArt size={120} />
-        </span>
-        <h2 className="mt-3 text-title1 font-black leading-tight">Mock theory exam</h2>
+      <section className="card overflow-hidden text-center">
+        <div className="flex justify-center bg-gradient-to-b from-brand-greenSoft to-white pt-5 dark:from-brand-green/20 dark:to-cockpit-surface">
+          <ExamArt size={124} />
+        </div>
+        <div className="px-6 pb-6">
+        <h2 className="mt-2 text-title1 font-black leading-tight">Mock theory exam</h2>
         <p className="mt-2 text-body text-slate-600 dark:text-slate-300">Like the real Regitra test: no feedback until you finish. Some questions have more than one correct answer.</p>
         <div className="mt-5 grid grid-cols-3 gap-2">
           <Fact value="30" label="questions" />
@@ -307,10 +308,15 @@ function Intro({ history, onStart }: { history: ExamSummary[]; onStart: (mode: '
         <button type="button" onClick={() => onStart('standard')} className="btn-primary btn-lg mt-6 w-full">
           Start exam
         </button>
-        <button type="button" onClick={() => onStart('adaptive')} className="btn btn-lg mt-2 w-full text-brand-green hover:bg-brand-greenSoft dark:text-brand-greenBright dark:hover:bg-brand-green/15">
-          <Sparkles size={19} /> Weak-spot exam
+        <button type="button" onClick={() => onStart('adaptive')} className="btn btn-lg mt-3 w-full flex-col gap-0 border-2 border-brand-green/30 text-brand-green hover:bg-brand-greenSoft dark:border-brand-greenBright/30 dark:text-brand-greenBright dark:hover:bg-brand-green/15">
+          <span className="flex items-center gap-2">
+            <Sparkles size={19} /> Weak-spot exam
+          </span>
+          <span className="text-caption font-semibold opacity-80">30 questions picked from your weakest topics</span>
         </button>
+        </div>
       </section>
+      {history.length > 1 && <Trend history={history} />}
 
       <section className="card">
         <button type="button" onClick={() => setShowTopics((v) => !v)} className="flex min-h-[56px] w-full items-center justify-between px-4 text-left font-bold" aria-expanded={showTopics}>
@@ -369,35 +375,74 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
   const delta = previous ? result.score - previous.score : null
   const pct = result.score / result.total
 
+  const [shownScore, setShownScore] = useState(0)
+  const toPass = EXAM_CONFIG.passMark - result.score
+  const nearMiss = !result.passed && toPass <= 4
+  const tone: 'pass' | 'near' | 'fail' = result.passed ? 'pass' : nearMiss ? 'near' : 'fail'
+
   useEffect(() => {
-    if (result.passed) feedback.celebrate()
+    if (result.passed) {
+      feedback.celebrate()
+      const again = window.setTimeout(() => feedback.celebrate(), 900)
+      return () => window.clearTimeout(again)
+    }
   }, [result])
+  useEffect(() => {
+    let n = 0
+    const t = window.setInterval(() => {
+      n++
+      setShownScore(Math.min(n, result.score))
+      if (n >= result.score) window.clearInterval(t)
+    }, Math.max(25, 700 / Math.max(result.score, 1)))
+    return () => window.clearInterval(t)
+  }, [result])
+
+  const meta = (
+    <>
+      {result.timedOut ? 'Time ran out · ' : ''}
+      {errors} mistake{errors === 1 ? '' : 's'} (max {EXAM_CONFIG.maxErrors}) · {formatClock(result.secondsUsed)} used
+    </>
+  )
+  const deltaChip = delta !== null && delta !== 0 && (
+    <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-caption font-bold ${tone === 'pass' ? 'bg-white/20 text-white' : delta > 0 ? 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright' : 'bg-slate-100 text-slate-600 dark:bg-cockpit-raised dark:text-slate-300'}`}>
+      {delta > 0 ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
+      {delta > 0 ? `+${delta}` : delta} since your last exam
+    </p>
+  )
 
   return (
     <div className="space-y-6">
-      <section className="card animate-pop overflow-hidden p-6 text-center">
-        {result.passed && (
-          <span className="-mt-2 mb-2 flex justify-center">
-            <TrophyArt size={96} />
+      {tone === 'pass' ? (
+        // The app's biggest moment gets a full hero.
+        <section className="hero-gradient animate-pop -mx-4 -mt-5 overflow-hidden px-6 pb-8 pt-6 text-center text-white">
+          <span className="flex justify-center">
+            <TrophyArt size={160} />
           </span>
-        )}
-        <ScoreRing value={pct} passed={result.passed}>
-          <span className="text-display font-extrabold tabular-nums">{result.score}</span>
-          <span className="text-callout font-bold text-slate-500 dark:text-slate-400">of {result.total}</span>
-        </ScoreRing>
-        <h2 className={`mt-4 text-title1 font-extrabold ${result.passed ? 'text-brand-green dark:text-brand-greenBright' : 'text-ink dark:text-white'}`}>{result.passed ? 'You passed!' : 'Not passed yet'}</h2>
-        <p className="mt-1 text-callout text-slate-600 dark:text-slate-300">
-          {result.timedOut ? 'Time ran out · ' : ''}
-          {errors} mistake{errors === 1 ? '' : 's'} (max {EXAM_CONFIG.maxErrors}) · {formatClock(result.secondsUsed)} used
-        </p>
-        {delta !== null && delta !== 0 && (
-          <p className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-caption font-bold ${delta > 0 ? 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright' : 'bg-slate-100 text-slate-600 dark:bg-cockpit-raised dark:text-slate-300'}`}>
-            {delta > 0 ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
-            {delta > 0 ? `+${delta}` : delta} since your last exam
+          <h2 className="mt-2 text-display font-black">You passed!</h2>
+          <p className="mt-1 text-hero font-black leading-none tabular-nums">
+            {shownScore}
+            <span className="text-title1 text-white/75">/{result.total}</span>
           </p>
-        )}
-        {!result.passed && <p className="mt-4 text-callout text-slate-600 dark:text-slate-300">You need {EXAM_CONFIG.passMark}. Practise the questions you missed, then try again.</p>}
-      </section>
+          <p className="mt-3 text-callout font-semibold text-white/90">{meta}</p>
+          {deltaChip}
+        </section>
+      ) : (
+        <section className="card animate-pop overflow-hidden p-6 text-center">
+          <ScoreRing value={pct} tone={tone}>
+            <span className="text-display font-black tabular-nums">{shownScore}</span>
+            <span className="text-callout font-bold text-slate-500 dark:text-slate-400">of {result.total}</span>
+          </ScoreRing>
+          <h2 className="mt-4 text-title1 font-black text-ink dark:text-white">{nearMiss ? 'So close!' : 'Not passed yet'}</h2>
+          {nearMiss && (
+            <p className="mt-1 text-title3 font-extrabold text-amber-700 dark:text-amber-300">
+              {toPass} more correct to pass
+            </p>
+          )}
+          <p className="mt-1 text-callout text-slate-600 dark:text-slate-300">{meta}</p>
+          {deltaChip}
+          {!nearMiss && <p className="mt-4 text-callout text-slate-600 dark:text-slate-300">You need {EXAM_CONFIG.passMark}. Practise the questions you missed, then try again.</p>}
+        </section>
+      )}
 
       <div className="grid gap-3">
         {missed.length > 0 ? (
@@ -464,13 +509,16 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
                       Question {n}
                       {!item.correct && !item.selected.length ? ' · not answered' : ''}
                     </span>
-                    <span className="line-clamp-2 text-callout font-semibold">{q.question}</span>
+                    {!isOpen && <span className="line-clamp-2 text-callout font-semibold">{q.question}</span>}
                   </span>
                   <ChevronDown size={20} className={`shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-slate-100 p-1 dark:border-cockpit-line">
-                    <QuestionCard question={q} answer={{ kind: 'choice', selected: item.selected }} onChange={() => {}} revealed number={n} total={result.total} />
+                  <div className="px-4 pb-4">
+                    <QuestionCard question={q} answer={{ kind: 'choice', selected: item.selected }} onChange={() => {}} revealed bare />
+                    <div className="mt-4 rounded-lg bg-slate-50 p-4 dark:bg-cockpit-raised">
+                      <Explanation question={q} />
+                    </div>
                   </div>
                 )}
               </li>
@@ -482,19 +530,49 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
   )
 }
 
-function ScoreRing({ value, passed, children }: { value: number; passed: boolean; children: ReactNode }) {
+function ScoreRing({ value, tone, children }: { value: number; tone: 'pass' | 'near' | 'fail'; children: ReactNode }) {
   const r = 54
   const c = 2 * Math.PI * r
   const pass = EXAM_CONFIG.passMark / EXAM_CONFIG.totalQuestions
+  const a = 2 * Math.PI * pass - Math.PI / 2
+  const stroke = tone === 'pass' ? 'stroke-brand-green dark:stroke-brand-greenBright' : tone === 'near' ? 'stroke-brand-yellow' : 'stroke-brand-red dark:stroke-rose-400'
   return (
-    <div className="relative mx-auto h-36 w-36">
-      <svg viewBox="0 0 128 128" className="absolute inset-0 -rotate-90" aria-hidden="true">
-        <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" className="stroke-slate-100 dark:stroke-cockpit-line" />
-        <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" strokeLinecap="round" className={`ring-fill ${passed ? 'stroke-brand-green dark:stroke-brand-greenBright' : 'stroke-brand-red dark:stroke-rose-400'}`} strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(value, 0.01))} style={{ '--c': c } as CSSProperties} />
-        {/* pass mark tick */}
-        <line x1={64 + (r - 9) * Math.cos(2 * Math.PI * pass)} y1={64 + (r - 9) * Math.sin(2 * Math.PI * pass)} x2={64 + (r + 9) * Math.cos(2 * Math.PI * pass)} y2={64 + (r + 9) * Math.sin(2 * Math.PI * pass)} strokeWidth="3" className="stroke-slate-500 dark:stroke-slate-300" />
+    <div className="relative mx-auto h-40 w-40">
+      <svg viewBox="-8 -8 144 144" className="absolute inset-0" aria-hidden="true">
+        <g transform="rotate(-90 64 64)">
+          <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" className="stroke-slate-100 dark:stroke-cockpit-line" />
+          <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" strokeLinecap="round" className={`ring-fill ${stroke}`} strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(value, 0.01))} style={{ '--c': c } as CSSProperties} />
+        </g>
+        {/* pass mark tick and label */}
+        <line x1={64 + (r - 8) * Math.cos(a)} y1={64 + (r - 8) * Math.sin(a)} x2={64 + (r + 8) * Math.cos(a)} y2={64 + (r + 8) * Math.sin(a)} strokeWidth="3" strokeLinecap="round" className="stroke-ink dark:stroke-white" />
+        <text x={64 + (r + 17) * Math.cos(a)} y={64 + (r + 17) * Math.sin(a)} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="900" className="fill-ink dark:fill-white">
+          {EXAM_CONFIG.passMark}
+        </text>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">{children}</div>
     </div>
+  )
+}
+
+/** Last attempts as a small bar chart with the pass line. */
+function Trend({ history }: { history: ExamSummary[] }) {
+  const last = history.slice(0, 8).reverse()
+  const passY = (1 - EXAM_CONFIG.passMark / 30) * 100
+  return (
+    <section className="card p-5">
+      <div className="flex items-baseline justify-between">
+        <h3 className="text-title3 font-black">Your last exams</h3>
+        <span className="text-caption font-bold text-slate-500 dark:text-slate-400">pass line {EXAM_CONFIG.passMark}</span>
+      </div>
+      <div className="relative mt-4 flex h-24 items-end gap-2">
+        <span className="absolute inset-x-0 border-t-2 border-dashed border-slate-300 dark:border-slate-600" style={{ top: `${passY}%` }} />
+        {last.map((h) => (
+          <span key={h.at} className="flex flex-1 flex-col items-center justify-end gap-1">
+            <span className="text-micro font-black tabular-nums text-slate-600 dark:text-slate-300">{h.score}</span>
+            <span className={`bar-grow-y w-full rounded-t-md ${h.passed ? 'bg-brand-green dark:bg-brand-greenBright' : h.score >= EXAM_CONFIG.passMark - 4 ? 'bg-brand-yellow' : 'bg-brand-red/80'}`} style={{ height: `${Math.max(6, (h.score / 30) * 72)}px` }} />
+          </span>
+        ))}
+      </div>
+    </section>
   )
 }

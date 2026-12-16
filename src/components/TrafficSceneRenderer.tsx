@@ -124,7 +124,7 @@ export function SignGlyph({ type }: { type: string }) {
       )
     case 'no-stopping':
       return (
-        <RoundSign fill="#1d4ed8">
+        <RoundSign fill="#0059B3">
           <g stroke="#d32f2f" strokeWidth="8">
             <line x1="20" y1="20" x2="80" y2="80" />
             <line x1="80" y1="20" x2="20" y2="80" />
@@ -133,14 +133,14 @@ export function SignGlyph({ type }: { type: string }) {
       )
     case 'no-parking':
       return (
-        <RoundSign fill="#1d4ed8">
+        <RoundSign fill="#0059B3">
           <line x1="20" y1="20" x2="80" y2="80" stroke="#d32f2f" strokeWidth="8" />
         </RoundSign>
       )
     case 'roundabout':
       return (
         <g>
-          <circle cx="50" cy="50" r="46" fill="#1d4ed8" />
+          <circle cx="50" cy="50" r="46" fill="#0059B3" />
           {[0, 120, 240].map((a) => (
             <g key={a} transform={`rotate(${a} 50 50)`}>
               <path d="M 50 20 A 30 30 0 0 0 26 33" fill="none" stroke="#fff" strokeWidth="7" />
@@ -173,7 +173,7 @@ export function SignGlyph({ type }: { type: string }) {
     case 'ped-crossing':
       return (
         <g>
-          <rect x="4" y="4" width="92" height="92" rx="8" fill="#1d4ed8" />
+          <rect x="4" y="4" width="92" height="92" rx="8" fill="#0059B3" />
           <polygon points="50,12 90,86 10,86" fill="#fff" />
           <g fill="#111">
             <circle cx="52" cy="36" r="5" />
@@ -187,7 +187,7 @@ export function SignGlyph({ type }: { type: string }) {
     case 'residential':
       return (
         <g>
-          <rect x="2" y="12" width="96" height="76" rx="6" fill="#1d4ed8" />
+          <rect x="2" y="12" width="96" height="76" rx="6" fill="#0059B3" />
           <rect x="7" y="17" width="86" height="66" rx="3" fill="#fff" />
           <path d="M 14 54 L 30 40 L 46 54 L 46 74 L 14 74 Z" fill="#111" />
           <rect x="26" y="62" width="8" height="12" fill="#fff" />

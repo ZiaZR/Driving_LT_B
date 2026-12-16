@@ -1,12 +1,13 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
-import { ArrowRight, ChevronRight, ClipboardCheck, Eye, Flame, Layers, Lock, Split } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, ClipboardCheck, Eye, Flame, Layers, Lock, Split } from 'lucide-react'
 import { CATEGORIES, FLASHCARDS, QUESTIONS } from '../content'
 import { examReadiness } from '../lib/readiness'
 import { dueIds, type SrsStore } from '../lib/srs'
 import { DAILY_GOAL, dayKey, streak, type Activity } from '../lib/activity'
 import type { ExamSummary, LearnFilter, Mode } from '../lib/types'
-import { useNow } from '../hooks/useLocalStorage'
-import { TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
+import { useLocalStorage, useNow } from '../hooks/useLocalStorage'
+import { TOPIC_FILL, TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
+import { ExamArt } from '../components/Illustrations'
 
 interface Props {
   questionStore: SrsStore
@@ -55,7 +56,7 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
   // One clear next step
   const next: { title: string; text: string; cta: string; go: () => void } =
     d.due > 0
-      ? { title: `Review ${d.due} question${d.due === 1 ? '' : 's'}`, text: 'Due now — just before you would forget them.', cta: 'Start review', go: () => onLearn('due') }
+      ? { title: `Review ${Math.min(d.due, 15)} question${d.due === 1 ? '' : 's'}`, text: `${d.due} due · about 5 minutes — just before you would forget them.`, cta: 'Start review', go: () => onLearn('due') }
       : d.fresh > 0
         ? {
             title: d.seen === 0 ? 'Start your first lesson' : 'Learn new questions',
@@ -65,9 +66,46 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
           }
         : { title: 'Take a mock exam', text: '30 questions, 30 minutes, like the real test.', cta: 'Start exam', go: onExam }
 
+  const [examDate] = useLocalStorage<string>('examDate', '')
+  const daysToExam = examDate ? Math.ceil((new Date(`${examDate}T00:00:00`).getTime() - new Date(dayKey(new Date(nowMs)) + 'T00:00:00').getTime()) / 86_400_000) : null
+  const hour = new Date(nowMs).getHours()
+  const greeting = hour < 12 ? 'Labas rytas!' : hour < 18 ? 'Laba diena!' : 'Labas vakaras!'
+  const goalDone = d.today >= DAILY_GOAL
+  const weakest = unlocked ? [...d.categories].sort((a, b) => a.readiness - b.readiness)[0] : null
+
   return (
-    <div className="stagger space-y-8">
-      {/* header strip: streak · daily goal · readiness */}
+    <div className="stagger space-y-7">
+      {/* large-title greeting */}
+      <div>
+        <p className="flex items-center gap-2 text-callout font-bold text-brand-green dark:text-brand-greenBright">
+          {greeting}
+          {daysToExam !== null && daysToExam >= 0 && (
+            <span className="rounded-full bg-brand-yellow px-2.5 py-0.5 text-micro font-black uppercase text-amber-950">{daysToExam === 0 ? 'Exam today' : `Exam in ${daysToExam} day${daysToExam === 1 ? '' : 's'}`}</span>
+          )}
+        </p>
+        <h1 className="text-title1 font-black leading-tight">{d.seen === 0 ? 'Let’s get you exam-ready' : goalDone ? 'Goal done — nice work' : d.streak ? `Keep your ${d.streak}-day streak` : 'Ready for today?'}</h1>
+      </div>
+
+      {d.seen === 0 ? (
+        // Day 0: a welcome, not a wall of zeros.
+        <section className="card overflow-hidden">
+          <div className="flex items-center gap-4 p-5">
+            <ExamArt size={84} />
+            <div>
+              <p className="text-title3 font-black">Three steps to your licence</p>
+              <p className="mt-1 text-callout text-slate-600 dark:text-slate-300">9 topics · {QUESTIONS.length} questions · checked against the official KET</p>
+            </div>
+          </div>
+          <ol className="grid grid-cols-3 border-t border-slate-100 dark:border-cockpit-line">
+            {['Learn', 'Practise', 'Pass the mock'].map((step, i) => (
+              <li key={step} className="flex flex-col items-center gap-1 px-2 py-3 text-center">
+                <span className={`flex h-8 w-8 items-center justify-center rounded-full text-callout font-black ${i === 0 ? 'bg-brand-green text-white' : 'bg-slate-100 text-slate-500 dark:bg-cockpit-raised dark:text-slate-400'}`}>{i + 1}</span>
+                <span className="text-caption font-bold">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : (
       <section className="card p-4">
         <div className="grid grid-cols-3 divide-x divide-slate-100 dark:divide-cockpit-line">
           <div className="flex flex-col items-center gap-1 px-1 text-center">
@@ -76,8 +114,8 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
             <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">day streak</p>
           </div>
           <div className="flex flex-col items-center gap-1 px-1 text-center">
-            <Ring value={Math.min(1, d.today / DAILY_GOAL)} label={`${Math.min(d.today, DAILY_GOAL)}`} />
-            <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">of {DAILY_GOAL} today</p>
+            <Ring value={Math.min(1, d.today / DAILY_GOAL)} label={`${Math.min(d.today, DAILY_GOAL)}`} done={goalDone} />
+            <p className={`text-caption font-semibold ${goalDone ? 'font-black text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'}`}>{goalDone ? 'Goal done!' : `of ${DAILY_GOAL} today`}</p>
           </div>
           <div className="flex flex-col items-center gap-1 px-1 text-center">
             {unlocked ? (
@@ -111,10 +149,17 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
             </span>
           ))}
         </div>
+        {weakest && (
+          <button type="button" onClick={() => onLearn(weakest.category.id)} className="mt-3 flex min-h-[44px] w-full items-center gap-2 rounded-md bg-slate-50 px-3 text-left text-callout font-bold dark:bg-cockpit-raised">
+            <span className="text-slate-500 dark:text-slate-400">Next:</span> lift your weakest topic, {CATEGORIES.find((x) => x.id === weakest.category.id)?.short}
+            <ChevronRight size={18} className="ml-auto shrink-0 text-slate-400" />
+          </button>
+        )}
       </section>
+      )}
 
       {/* hero: the one next step */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0A7D4F] via-[#0B8B57] to-[#17A86D] dark:from-[#0E3D29] dark:via-[#0F4A31] dark:to-[#15603F] p-6 text-white shadow-e2">
+      <section className="relative overflow-hidden rounded-2xl hero-gradient p-6 text-white shadow-e2">
         <RoadArt />
         <p className="relative text-caption font-bold uppercase tracking-wide text-white/75">Next up</p>
         <h2 className="relative mt-1 pr-20 text-title2 font-extrabold leading-snug">{next.title}</h2>
@@ -127,7 +172,7 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
       {/* tools that are not tabs */}
       <section>
         <h2 className="mb-3 text-title3 font-bold">Practice tools</h2>
-        <div className="stagger grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <Tile tint={TOPIC_TINT[2]} icon={<ClipboardCheck size={24} />} title="Mock exam" text={history.length ? `Last ${history[0].score}/30` : '30 questions, 30 min'} onClick={onExam} />
           <Tile tint={TOPIC_TINT[4]} icon={<Split size={24} />} title="Junctions" text="Who goes first?" onClick={() => onOpen('junctions')} />
           <Tile tint={TOPIC_TINT[1]} icon={<Eye size={24} />} title="Hazards" text="Spot danger early" onClick={() => onOpen('hazards')} />
@@ -141,10 +186,11 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
           <h2 className="text-title3 font-bold">Your topics</h2>
           {unlocked && <span className="text-caption font-semibold text-slate-500 dark:text-slate-400">expected {d.expectedScore.toFixed(0)}/30 · need 24</span>}
         </div>
-        <ul className="card stagger divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
+        <ul className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
           {d.categories.map((c) => {
             const pct = Math.round(c.readiness * 100)
-            const bar = pct >= 80 ? 'bg-brand-green dark:bg-brand-greenBright' : pct >= 50 ? 'bg-amber-500' : 'bg-brand-red'
+            const bar = TOPIC_FILL[c.category.id]
+            const status = pct >= 80 ? ['Strong', 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright'] : pct >= 50 ? ['Getting there', 'bg-brand-yellowSoft text-amber-800 dark:bg-amber-500/15 dark:text-amber-300'] : ['Weak', 'bg-brand-redSoft text-brand-red dark:bg-rose-500/15 dark:text-rose-300']
             const Icon = TOPIC_ICON[c.category.id]
             return (
               <li key={c.category.id}>
@@ -153,7 +199,10 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
                     <Icon size={22} strokeWidth={2.25} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-body font-bold">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="truncate text-body font-bold">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
+                      {d.seen > 0 && <span className={`shrink-0 rounded-full px-2 py-0.5 text-micro font-black ${status[1]}`}>{status[0]}</span>}
+                    </span>
                     <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
                       <span className={`bar-grow block h-full rounded-full ${d.seen ? bar : ''}`} style={{ width: d.seen ? `${Math.max(3, pct)}%` : 0 }} />
                     </span>
@@ -183,7 +232,7 @@ function Tile({ icon, tint, title, text, onClick }: { icon: ReactNode; tint: str
 }
 
 /** Daily goal ring with the count inside. */
-function Ring({ value, label }: { value: number; label: string }) {
+function Ring({ value, label, done }: { value: number; label: string; done?: boolean }) {
   const r = 19
   const c = 2 * Math.PI * r
   return (
@@ -191,10 +240,10 @@ function Ring({ value, label }: { value: number; label: string }) {
       <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" role="img" aria-label={`Daily goal ${Math.round(value * 100)}% done`}>
         <circle cx="24" cy="24" r={r} fill="none" strokeWidth="5" className="stroke-slate-100 dark:stroke-cockpit-line" />
         {value > 0 && (
-          <circle cx="24" cy="24" r={r} fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value)} style={{ '--c': c } as CSSProperties} className="ring-fill stroke-brand-green dark:stroke-brand-greenBright" />
+          <circle cx="24" cy="24" r={r} fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value)} style={{ '--c': c } as CSSProperties} className={`ring-fill ${done ? 'stroke-brand-yellow' : 'stroke-brand-green dark:stroke-brand-greenBright'}`} />
         )}
       </svg>
-      <span className="text-title3 font-extrabold tabular-nums">{label}</span>
+      {done ? <Check size={24} strokeWidth={3.5} className="animate-check-pop text-amber-600" /> : <span className="text-title3 font-black tabular-nums">{label}</span>}
     </span>
   )
 }
@@ -207,7 +256,7 @@ function Gauge({ value }: { value: number }) {
   return (
     <svg viewBox="0 0 80 48" className="h-12 w-20" role="img" aria-label={`Pass chance ${pct}%`}>
       <path d="M 6 42 A 34 34 0 0 1 74 42" fill="none" strokeWidth="8" strokeLinecap="round" className="stroke-slate-100 dark:stroke-cockpit-line" />
-      {pct > 0 && <path d="M 6 42 A 34 34 0 0 1 74 42" fill="none" strokeWidth="8" strokeLinecap="round" className={`${tone} transition-[stroke-dasharray] duration-700`} strokeDasharray={`${(len * pct) / 100} ${len}`} />}
+      <path d="M 6 42 A 34 34 0 0 1 74 42" fill="none" strokeWidth="8" strokeLinecap="round" className={`${tone} transition-[stroke-dasharray] duration-700`} strokeDasharray={`${(len * Math.max(pct, 4)) / 100} ${len}`} />
       <text x="40" y="41" textAnchor="middle" fontSize="18" fontWeight="800" className="fill-ink dark:fill-white">
         {pct}%
       </text>
@@ -224,9 +273,9 @@ function RoadArt() {
         <rect key={i} x={96 - i * 4.6} y={10 + i * 34} width="3" height="18" rx="1.5" fill="rgba(255,255,255,0.35)" transform={`skewX(-10)`} />
       ))}
       <rect x="40" y="16" width="22" height="58" rx="8" fill="rgba(0,0,0,0.22)" />
-      <circle cx="51" cy="30" r="6" fill="#FDB913" />
-      <circle cx="51" cy="45" r="6" fill="#34C486" />
-      <circle cx="51" cy="60" r="6" fill="#F0646A" />
+      <circle cx="51" cy="30" r="6" fill="#F0646A" />
+      <circle cx="51" cy="45" r="6" fill="#FDB913" />
+      <circle cx="51" cy="60" r="6" fill="#34C486" />
       <rect x="49" y="74" width="4" height="40" fill="rgba(0,0,0,0.22)" />
     </svg>
   )

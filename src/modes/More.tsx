@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
-import { ChevronRight, Download, Eye, Info, Keyboard, Languages, Layers, Moon, Split, Trash2, Volume2 } from 'lucide-react'
+import { CalendarDays, ChevronRight, Download, Eye, Info, Keyboard, Languages, Layers, Moon, Split, Trash2, Volume2 } from 'lucide-react'
 import type { Mode } from '../lib/types'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { LogoMark } from '../components/Logo'
 import { TOPIC_TINT } from '../components/topicIcons'
+
+const APP_VERSION = '0.3.0'
 
 interface Props {
   onOpen: (m: Mode) => void
@@ -23,6 +25,7 @@ const PRACTICE: { id: Mode; title: string; text: string; icon: typeof Eye; tint:
 
 export default function More({ onOpen, theme, onTheme, termHints, onTermHints, install, onReset }: Props) {
   const [sound, setSound] = useLocalStorage<boolean>('sound', true)
+  const [examDate, setExamDate] = useLocalStorage<string>('examDate', '')
   return (
     <div className="stagger space-y-7">
       <section>
@@ -49,16 +52,32 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
       <section>
         <h2 className="mb-3 text-title3 font-bold">Settings</h2>
         <div className="card divide-y divide-slate-100 dark:divide-cockpit-line">
-          <Toggle icon={<Moon size={20} />} title="Dark theme" checked={theme === 'dark'} onChange={(v) => onTheme(v ? 'dark' : 'light')} />
-          <Toggle icon={<Volume2 size={20} />} title="Sounds" text="A short sound for right and wrong answers." checked={sound} onChange={setSound} />
+          <label className="flex min-h-[64px] cursor-pointer items-center gap-4 px-4 py-3">
+            <IconTile tint={TOPIC_TINT[1]}>
+              <CalendarDays size={20} />
+            </IconTile>
+            <span className="flex-1">
+              <span className="block font-bold">Exam date</span>
+              <span className="block text-caption text-slate-500 dark:text-slate-400">Shows a countdown on Home.</span>
+            </span>
+            <input
+              type="date"
+              value={examDate}
+              onChange={(e) => setExamDate(e.target.value)}
+              className="min-h-[44px] rounded-md border border-slate-200 bg-white px-2 text-callout font-bold dark:border-cockpit-line dark:bg-cockpit-raised"
+            />
+          </label>
+          <Toggle tint={TOPIC_TINT[3]} icon={<Moon size={20} />} title="Dark theme" checked={theme === 'dark'} onChange={(v) => onTheme(v ? 'dark' : 'light')} />
+          <Toggle tint={TOPIC_TINT[4]} icon={<Volume2 size={20} />} title="Sounds" text="A short sound for right and wrong answers." checked={sound} onChange={setSound} />
           <Toggle
+            tint={TOPIC_TINT[2]}
             icon={<Languages size={20} />}
             title="Lithuanian and Russian term hints"
             text="Underline key terms in questions; tap for the translation."
             checked={termHints}
             onChange={onTermHints}
           />
-          {install && <Row icon={<Download size={20} />} title="Install the app" text="Add Šviesa to your home screen and use it offline." onClick={() => void install()} />}
+          {install && <Row tint={TOPIC_TINT[5]} icon={<Download size={20} />} title="Install the app" text="Add Šviesa to your home screen and use it offline." onClick={() => void install()} />}
         </div>
       </section>
 
@@ -92,8 +111,9 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
       <section className="flex flex-col items-center gap-2 pb-4 text-center">
         <LogoMark size={44} />
         <p className="font-extrabold">Šviesa</p>
-        <p className="flex max-w-sm items-start gap-2 text-caption text-slate-500 dark:text-slate-400">
-          <Info size={16} className="mt-0.5 shrink-0" />
+        <p className="text-caption font-bold text-slate-500 dark:text-slate-400">Version {APP_VERSION}</p>
+        <Info size={16} className="mt-2 text-slate-400" />
+        <p className="max-w-sm text-caption text-slate-500 dark:text-slate-400">
           Independent study aid, not affiliated with Regitra. Questions are checked against the Lithuanian Road Traffic Rules (KET), consolidated version from 1 January 2026.
         </p>
       </section>
@@ -101,12 +121,16 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
   )
 }
 
-function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; text?: string; onClick: () => void }) {
+function IconTile({ tint, children }: { tint: string; children: ReactNode }) {
+  return <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${tint}`}>{children}</span>
+}
+
+function Row({ icon, tint, title, text, onClick }: { icon: ReactNode; tint: string; title: string; text?: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="flex min-h-[64px] w-full items-center gap-4 px-4 py-3 text-left">
-      <span className="text-slate-500">{icon}</span>
+      <IconTile tint={tint}>{icon}</IconTile>
       <span className="flex-1">
-        <span className="block font-semibold">{title}</span>
+        <span className="block font-bold">{title}</span>
         {text && <span className="block text-caption text-slate-500 dark:text-slate-400">{text}</span>}
       </span>
       <ChevronRight size={20} className="text-slate-400" />
@@ -114,12 +138,12 @@ function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; t
   )
 }
 
-function Toggle({ icon, title, text, checked, onChange }: { icon: ReactNode; title: string; text?: string; checked: boolean; onChange: (v: boolean) => void }) {
+function Toggle({ icon, tint, title, text, checked, onChange }: { icon: ReactNode; tint: string; title: string; text?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex min-h-[64px] cursor-pointer items-center gap-4 px-4 py-3">
-      <span className="text-slate-500">{icon}</span>
+      <IconTile tint={tint}>{icon}</IconTile>
       <span className="flex-1">
-        <span className="block font-semibold">{title}</span>
+        <span className="block font-bold">{title}</span>
         {text && <span className="block text-caption text-slate-500 dark:text-slate-400">{text}</span>}
       </span>
       <input type="checkbox" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />

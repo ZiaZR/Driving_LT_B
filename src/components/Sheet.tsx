@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 
 /** Bottom sheet with a scrim. Drag it down (or tap outside) to close. Replaces window.confirm and hosts detail views. */
 export function Sheet({ open, onClose, title, children, label }: { open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; label?: string }) {
@@ -30,7 +31,8 @@ export function Sheet({ open, onClose, title, children, label }: { open: boolean
     if (dismiss) onClose()
   }
 
-  return (
+  // Rendered into <body> so no animated ancestor can break position: fixed.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label={label ?? (typeof title === 'string' ? title : undefined)}>
       <button type="button" aria-label="Close" className="animate-fade-in absolute inset-0 bg-black/40" style={{ opacity: 1 - Math.min(drag / 400, 0.6) }} onClick={onClose} />
       <div
@@ -48,11 +50,11 @@ export function Sheet({ open, onClose, title, children, label }: { open: boolean
         {title && <h2 className="mb-3 text-title3 font-bold">{title}</h2>}
         <div className="pb-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
-/** Confirm dialog as a bottom sheet: one clear primary action, one way out. */
 export function ConfirmSheet({
   open,
   title,
