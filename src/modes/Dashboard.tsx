@@ -1,33 +1,30 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { ArrowRight, CircleAlert, CircleCheck, CircleDot, ClipboardCheck, Clock, Layers, Sparkles, TrendingUp, TriangleAlert } from 'lucide-react'
-import { EXAM_CONFIG, FLASHCARDS, QUESTIONS } from '../content'
-import { examReadiness, type CategoryReadiness } from '../lib/readiness'
-import { dueForecast, dueIds, type SrsStore } from '../lib/srs'
-import type { ExamSummary, LearnFilter } from '../lib/types'
+import { ArrowRight, ChevronDown, ClipboardCheck, Eye, Flame, Layers, Split, Target, TriangleAlert } from 'lucide-react'
+import { CATEGORIES, FLASHCARDS, QUESTIONS } from '../content'
+import { examReadiness } from '../lib/readiness'
+import { dueIds, type SrsStore } from '../lib/srs'
+import { DAILY_GOAL, dayKey, streak, type Activity } from '../lib/activity'
+import type { ExamSummary, LearnFilter, Mode } from '../lib/types'
 import { useNow } from '../hooks/useLocalStorage'
 
 interface Props {
   questionStore: SrsStore
   cardStore: SrsStore
   history: ExamSummary[]
+  activity: Activity
   onLearn: (filter: LearnFilter) => void
   onExam: () => void
   onCards: () => void
+  onOpen: (m: Mode) => void
 }
 
 const Q_IDS = QUESTIONS.map((q) => q.id)
 const C_IDS = FLASHCARDS.map((c) => c.id)
 
-/** Status for a 0–1 readiness value; always shown with a text label, never colour alone. */
-function status(p: number) {
-  if (p >= 0.8) return { label: 'Strong', bar: 'bg-emerald-500', text: 'text-emerald-600 dark:text-emerald-400', Icon: CircleCheck }
-  if (p >= 0.5) return { label: 'Fair', bar: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400', Icon: CircleDot }
-  return { label: 'Weak', bar: 'bg-rose-500', text: 'text-rose-600 dark:text-rose-400', Icon: CircleAlert }
-}
-
-export default function Dashboard({ questionStore, cardStore, history, onLearn, onExam, onCards }: Props) {
+export default function Dashboard({ questionStore, cardStore, history, activity, onLearn, onExam, onCards, onOpen }: Props) {
   const nowMs = useNow()
-  const data = useMemo(() => {
+  const [showTopics, setShowTopics] = useState(false)
+  const d = useMemo(() => {
     const now = new Date(nowMs)
     const r = examReadiness(questionStore, now)
     return {
@@ -36,310 +33,179 @@ export default function Dashboard({ questionStore, cardStore, history, onLearn, 
       fresh: Q_IDS.filter((id) => !questionStore[id]).length,
       mistakes: Q_IDS.filter((id) => questionStore[id] && !questionStore[id].lastCorrect).length,
       cardsDue: dueIds(cardStore, C_IDS, now).length + C_IDS.filter((id) => !cardStore[id]).length,
-      forecast: dueForecast(questionStore, Q_IDS, 7, now).map((n, i) => n + dueForecast(cardStore, C_IDS, 7, now)[i]),
       seen: Q_IDS.filter((id) => questionStore[id]).length,
+      today: activity[dayKey(now)] ?? 0,
+      streak: streak(activity, now),
     }
-  }, [questionStore, cardStore, nowMs])
+  }, [questionStore, cardStore, activity, nowMs])
 
-  const weakest = [...data.categories].sort((a, b) => a.readiness - b.readiness).slice(0, 3)
-  const started = data.seen > 0
+  const pass = Math.round(d.passProbability * 100)
+  const goal = Math.min(1, d.today / DAILY_GOAL)
+
+  // One clear next step
+  const next: { title: string; text: string; cta: string; go: () => void } =
+    d.due > 0
+      ? { title: `Review ${d.due} question${d.due === 1 ? '' : 's'}`, text: 'Due now — just before you would forget them.', cta: 'Start review', go: () => onLearn('due') }
+      : d.fresh > 0
+        ? {
+            title: d.seen === 0 ? 'Start learning' : 'Learn new questions',
+            text: d.seen === 0 ? 'Short sessions with instant feedback and KET explanations.' : `${d.fresh} questions you haven't seen yet.`,
+            cta: d.seen === 0 ? 'Start' : 'Continue',
+            go: () => onLearn('new'),
+          }
+        : { title: 'Take a mock exam', text: '30 questions, 30 minutes, like the real test.', cta: 'Start exam', go: onExam }
 
   return (
     <div className="space-y-5">
       <div>
-        <p className="label-caps">Dashboard</p>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{started ? 'Your road to the Regitra exam' : 'Welcome — let’s get you exam-ready'}</h1>
+        <p className="text-[0.95rem] font-semibold text-slate-500 dark:text-slate-400">Labas!</p>
+        <h2 className="text-[1.7rem] font-extrabold leading-tight">{d.seen === 0 ? 'Let’s get you exam-ready' : 'Keep the streak going'}</h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <ReadinessCard pass={data.passProbability} expected={data.expectedScore} verdict={data.verdict} started={started} seen={data.seen} />
+      {/* hero: the one next step */}
+      <section className="relative overflow-hidden rounded-3xl bg-brand-green p-6 text-white shadow-[0_10px_30px_-12px_rgba(10,125,79,0.6)]">
+        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
+        <div className="absolute -bottom-14 right-10 h-32 w-32 rounded-full bg-brand-yellow/25" />
+        <p className="relative text-[0.85rem] font-semibold text-white/80">Next up</p>
+        <h3 className="relative mt-1 text-[1.45rem] font-extrabold leading-snug">{next.title}</h3>
+        <p className="relative mt-1 text-[0.95rem] text-white/85">{next.text}</p>
+        <button type="button" onClick={next.go} className="btn btn-lg relative mt-5 w-full bg-white text-brand-green hover:bg-white/90">
+          {next.cta} <ArrowRight size={20} />
+        </button>
+      </section>
 
-        <section className="card flex flex-col p-5">
-          <h2 className="label-caps">Today</h2>
-          <ul className="mt-3 flex-1 space-y-2">
-            <TodayRow
-              icon={<Clock size={16} className="text-sky-500" />}
-              label="Reviews due"
-              value={data.due}
-              hint="Questions scheduled before you forget them"
-              action={data.due ? 'Review' : undefined}
-              onClick={() => onLearn('due')}
-            />
-            <TodayRow icon={<Sparkles size={16} className="text-violet-500" />} label="New questions" value={data.fresh} action={data.fresh ? 'Learn' : undefined} onClick={() => onLearn('new')} />
-            <TodayRow icon={<TriangleAlert size={16} className="text-amber-500" />} label="Mistake bank" value={data.mistakes} action={data.mistakes ? 'Fix' : undefined} onClick={() => onLearn('mistakes')} />
-            <TodayRow icon={<Layers size={16} className="text-emerald-500" />} label="Flashcards due & new" value={data.cardsDue} action={data.cardsDue ? 'Flip' : undefined} onClick={onCards} />
-          </ul>
-          <button type="button" className="btn-primary mt-4 w-full" onClick={data.due ? () => onLearn('due') : data.fresh ? () => onLearn('new') : onExam}>
-            {data.due ? `Start review (${data.due})` : data.fresh ? 'Continue learning' : 'Take a mock exam'} <ArrowRight size={16} />
-          </button>
-        </section>
-
-        <ScoreHistory history={history} onExam={onExam} />
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <section className="card p-5 lg:col-span-2">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-            <h2 className="label-caps">Readiness by category</h2>
-            <span className="text-xs text-slate-500 dark:text-slate-400">chance of answering a question right today</span>
-          </div>
-          <ul className="mt-3 divide-y divide-slate-100 dark:divide-cockpit-line">
-            {data.categories.map((c) => (
-              <CategoryRow key={c.category.id} c={c} onClick={() => onLearn(c.category.id)} />
-            ))}
-          </ul>
-        </section>
-
-        <div className="space-y-5">
-          <section className="card p-5">
-            <h2 className="label-caps flex items-center gap-1.5">
-              <TrendingUp size={13} /> Focus next
-            </h2>
-            <ul className="mt-3 space-y-2">
-              {weakest.map((c) => {
-                const st = status(c.readiness)
-                return (
-                  <li key={c.category.id}>
-                    <button
-                      type="button"
-                      onClick={() => onLearn(c.category.id)}
-                      className="flex w-full items-center gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-left transition-colors hover:border-sky-400 dark:border-cockpit-line dark:hover:border-sky-500/60"
-                    >
-                      <st.Icon size={16} className={st.text} />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-slate-900 dark:text-white">{c.category.name}</span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">
-                          {Math.round(c.readiness * 100)}% · {c.category.weight} of 30 exam questions
-                        </span>
-                      </span>
-                      <ArrowRight size={14} className="text-slate-400" />
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-          <Forecast counts={data.forecast} now={nowMs} />
+      {/* today */}
+      <section className="grid grid-cols-3 gap-3">
+        <Stat label="Day streak" value={d.streak} icon={<Flame size={18} className={d.streak ? 'text-orange-500' : 'text-slate-400'} />} />
+        <div className="card flex flex-col items-center justify-center p-3 text-center">
+          <Ring value={goal} />
+          <p className="mt-1.5 text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400">
+            {Math.min(d.today, DAILY_GOAL)}/{DAILY_GOAL} today
+          </p>
         </div>
-      </div>
+        <Stat label="Pass chance" value={`${pass}%`} icon={<Target size={18} className={pass >= 80 ? 'text-brand-green' : pass >= 50 ? 'text-amber-500' : 'text-slate-400'} />} />
+      </section>
+
+      {/* practice shortcuts */}
+      <section>
+        <h3 className="mb-3 text-[1.05rem] font-bold">Practice</h3>
+        <div className="grid grid-cols-2 gap-3">
+          <Tile
+            icon={<TriangleAlert size={22} />}
+            tint="bg-brand-redSoft text-brand-red dark:bg-rose-500/15 dark:text-rose-300"
+            title="Mistakes"
+            text={d.mistakes ? `${d.mistakes} to fix` : 'None yet'}
+            onClick={() => onLearn('mistakes')}
+          />
+          <Tile icon={<Layers size={22} />} tint="bg-brand-greenSoft text-brand-green dark:bg-emerald-500/15 dark:text-emerald-300" title="Flip cards" text={`${d.cardsDue} to review`} onClick={onCards} />
+          <Tile icon={<Split size={22} />} tint="bg-brand-yellowSoft text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" title="Junctions" text="Who goes first?" onClick={() => onOpen('junctions')} />
+          <Tile icon={<Eye size={22} />} tint="bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300" title="Hazards" text="Spot danger early" onClick={() => onOpen('hazards')} />
+        </div>
+      </section>
+
+      {/* readiness */}
+      <section className="card p-5">
+        <div className="flex items-center gap-4">
+          <Gauge value={d.passProbability} />
+          <div className="min-w-0 flex-1">
+            <p className="font-bold">{d.verdict === 'ready' ? 'Exam-ready' : d.verdict === 'getting-there' ? 'Getting there' : 'Not ready yet'}</p>
+            <p className="text-[0.9rem] text-slate-500 dark:text-slate-400">
+              Expected score {d.expectedScore.toFixed(1)} / 30 · you need 24
+            </p>
+          </div>
+        </div>
+        <button type="button" onClick={() => setShowTopics((v) => !v)} className="mt-4 flex w-full items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-[0.95rem] font-semibold dark:bg-cockpit-raised" aria-expanded={showTopics}>
+          Your topics
+          <ChevronDown size={20} className={`transition-transform ${showTopics ? 'rotate-180' : ''}`} />
+        </button>
+        {showTopics && (
+          <ul className="mt-2 divide-y divide-slate-100 dark:divide-cockpit-line">
+            {d.categories.map((c) => {
+              const pct = Math.round(c.readiness * 100)
+              const bar = pct >= 80 ? 'bg-brand-green' : pct >= 50 ? 'bg-amber-500' : 'bg-brand-red'
+              return (
+                <li key={c.category.id}>
+                  <button type="button" onClick={() => onLearn(c.category.id)} className="flex w-full items-center gap-3 py-3 text-left">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[0.95rem] font-semibold">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
+                      <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
+                        <span className={`block h-full rounded-full ${bar}`} style={{ width: `${Math.max(3, pct)}%` }} />
+                      </span>
+                    </span>
+                    <span className="w-12 text-right text-[0.9rem] font-bold tabular-nums">{pct}%</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </section>
+
+      {/* mock exams */}
+      <section className="card flex items-center gap-4 p-5">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 dark:bg-cockpit-raised dark:text-slate-300">
+          <ClipboardCheck size={24} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-bold">Mock exam</p>
+          <p className="text-[0.9rem] text-slate-500 dark:text-slate-400">
+            {history.length ? `Last ${history[0].score}/30 · best ${Math.max(...history.map((h) => h.score))}/30` : '30 questions · 30 minutes · pass at 24'}
+          </p>
+        </div>
+        <button type="button" onClick={onExam} className="btn-ghost">
+          Start
+        </button>
+      </section>
     </div>
   )
 }
 
-/* ------------------------------------------------------------------ */
-
-function ReadinessCard({ pass, expected, verdict, started, seen }: { pass: number; expected: number; verdict: string; started: boolean; seen: number }) {
-  const pct = Math.round(pass * 100)
-  const v = {
-    ready: { label: 'Exam-ready', cls: 'border-emerald-500/50 text-emerald-600 dark:text-emerald-400', Icon: CircleCheck, stroke: '#10b981' },
-    'getting-there': { label: 'Getting there', cls: 'border-amber-500/50 text-amber-600 dark:text-amber-400', Icon: CircleDot, stroke: '#f59e0b' },
-    'not-ready': { label: 'Not ready yet', cls: 'border-rose-500/50 text-rose-600 dark:text-rose-400', Icon: CircleAlert, stroke: '#f43f5e' },
-  }[verdict as 'ready' | 'getting-there' | 'not-ready']
-  // semicircle gauge: 180° arc from left to right
-  const r = 80
-  const len = Math.PI * r
+function Stat({ label, value, icon }: { label: string; value: ReactNode; icon: ReactNode }) {
   return (
-    <section className="card flex flex-col items-center p-5 text-center">
-      <h2 className="label-caps self-start">Pass probability</h2>
-      <svg viewBox="0 0 200 116" className="mt-2 w-full max-w-[240px]" role="img" aria-label={`Estimated pass probability ${pct}%`}>
-        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" className="stroke-slate-200 dark:stroke-cockpit-line" strokeWidth="14" strokeLinecap="round" />
-        <path
-          d="M 20 100 A 80 80 0 0 1 180 100"
-          fill="none"
-          stroke={v.stroke}
-          strokeWidth="14"
-          strokeLinecap="round"
-          strokeDasharray={`${(len * pct) / 100} ${len}`}
-          className="transition-[stroke-dasharray] duration-700"
-        />
-        <text x="100" y="92" textAnchor="middle" className="fill-slate-900 font-mono dark:fill-white" fontSize="40" fontWeight="700">
-          {pct}%
-        </text>
-      </svg>
-      <span className={`chip mt-1 ${v.cls}`}>
-        <v.Icon size={12} /> {v.label}
-      </span>
-      <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-        Expected score <span className="font-mono font-semibold text-slate-900 dark:text-white">{expected.toFixed(1)}</span> / 30 · pass mark {EXAM_CONFIG.passMark}
-      </p>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-        {started
-          ? `Based on ${seen} answered questions and how memory fades over time.`
-          : 'Answer questions to build your estimate — it starts at chance level.'}
-      </p>
-    </section>
-  )
-}
-
-function TodayRow({ icon, label, value, hint, action, onClick }: { icon: ReactNode; label: string; value: number; hint?: string; action?: string; onClick: () => void }) {
-  return (
-    <li className="flex items-center gap-3 rounded-lg px-1 py-1.5">
+    <div className="card flex flex-col items-center justify-center p-3 text-center">
       {icon}
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm text-slate-700 dark:text-slate-300">{label}</span>
-        {hint && <span className="block truncate text-[11px] text-slate-500">{hint}</span>}
+      <p className="mt-1 text-[1.5rem] font-extrabold leading-none tabular-nums">{value}</p>
+      <p className="mt-1.5 text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400">{label}</p>
+    </div>
+  )
+}
+
+function Tile({ icon, tint, title, text, onClick }: { icon: ReactNode; tint: string; title: string; text: string; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="card flex flex-col items-start gap-3 p-4 text-left transition hover:border-slate-300 active:scale-[0.98] dark:hover:border-slate-600">
+      <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${tint}`}>{icon}</span>
+      <span>
+        <span className="block font-bold">{title}</span>
+        <span className="block text-[0.85rem] text-slate-500 dark:text-slate-400">{text}</span>
       </span>
-      <span className="font-mono text-sm font-semibold text-slate-900 dark:text-white">{value}</span>
-      {action ? (
-        <button type="button" onClick={onClick} className="rounded-md px-2 py-1 text-xs font-semibold text-sky-600 hover:bg-sky-500/10 dark:text-sky-400">
-          {action}
-        </button>
-      ) : (
-        <span className="w-[46px]" />
-      )}
-    </li>
+    </button>
   )
 }
 
-function CategoryRow({ c, onClick }: { c: CategoryReadiness; onClick: () => void }) {
-  const st = status(c.readiness)
-  const pct = Math.round(c.readiness * 100)
+/** Small progress ring for the daily goal. */
+function Ring({ value }: { value: number }) {
+  const r = 17
+  const c = 2 * Math.PI * r
   return (
-    <li>
-      <button type="button" onClick={onClick} className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2.5 text-left sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)_88px]">
-        <span className="truncate text-sm text-slate-700 group-hover:text-sky-600 dark:text-slate-300 dark:group-hover:text-sky-400">
-          <span className="mr-1.5 font-mono text-xs text-slate-400">{c.category.id}.</span>
-          {c.category.name}
-        </span>
-        <span className="col-span-2 row-start-2 flex items-center gap-2 sm:col-span-1 sm:row-start-auto">
-          <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
-            <span className={`block h-full rounded-full ${st.bar} transition-[width] duration-700`} style={{ width: `${Math.max(2, pct)}%` }} />
-          </span>
-          <span className="w-24 shrink-0 text-[11px] text-slate-500 dark:text-slate-400">
-            {c.seen}/{c.total} seen · {c.mastered} ★
-          </span>
-        </span>
-        <span className={`flex items-center justify-end gap-1 text-xs font-semibold ${st.text}`}>
-          <st.Icon size={12} />
-          <span className="font-mono">{pct}%</span>
-          <span className="hidden font-sans font-medium xl:inline">{st.label}</span>
-        </span>
-      </button>
-    </li>
+    <svg viewBox="0 0 44 44" className="h-11 w-11 -rotate-90" role="img" aria-label={`Daily goal ${Math.round(value * 100)}% done`}>
+      <circle cx="22" cy="22" r={r} fill="none" strokeWidth="5" className="stroke-slate-100 dark:stroke-cockpit-line" />
+      {value > 0 && <circle cx="22" cy="22" r={r} fill="none" strokeWidth="5" strokeLinecap="round" stroke="#0A7D4F" strokeDasharray={`${c * value} ${c}`} className="transition-[stroke-dasharray] duration-700" />}
+    </svg>
   )
 }
 
-/** Rounded-top bar anchored to the baseline. */
-function barPath(x: number, y: number, w: number, h: number, r = 4) {
-  if (h <= 0) return ''
-  const rr = Math.min(r, h, w / 2)
-  return `M ${x} ${y + h} V ${y + rr} Q ${x} ${y} ${x + rr} ${y} H ${x + w - rr} Q ${x + w} ${y} ${x + w} ${y + rr} V ${y + h} Z`
-}
-
-function ScoreHistory({ history, onExam }: { history: ExamSummary[]; onExam: () => void }) {
-  const [hover, setHover] = useState<number | null>(null)
-  const items = history.slice(0, 12).reverse()
-  const W = 300
-  const H = 150
-  const pad = { l: 26, r: 8, t: 10, b: 20 }
-  const iw = W - pad.l - pad.r
-  const ih = H - pad.t - pad.b
-  const y = (v: number) => pad.t + ih - (v / 30) * ih
-  const slot = iw / Math.max(items.length, 1)
-  const bw = Math.min(18, slot - 4)
-  const h = hover !== null ? items[hover] : null
-
+/** Compact semicircle gauge for the pass probability. */
+function Gauge({ value }: { value: number }) {
+  const pct = Math.round(value * 100)
+  const len = Math.PI * 34
+  const color = pct >= 80 ? '#0A7D4F' : pct >= 50 ? '#F59E0B' : '#C1272D'
   return (
-    <section className="card flex flex-col p-5">
-      <div className="flex items-baseline justify-between">
-        <h2 className="label-caps">Mock exam scores</h2>
-        {history.length > 0 && <span className="text-xs text-slate-500 dark:text-slate-400">last {items.length}</span>}
-      </div>
-      {items.length === 0 ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 py-6 text-center">
-          <ClipboardCheck size={28} className="text-slate-400" />
-          <p className="text-sm text-slate-500 dark:text-slate-400">No mock exams yet.</p>
-          <button type="button" className="btn-ghost" onClick={onExam}>
-            Take your first exam
-          </button>
-        </div>
-      ) : (
-        <div className="relative mt-2">
-          <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block max-h-52 w-full" role="img" aria-label="Mock exam scores, most recent on the right" onMouseLeave={() => setHover(null)}>
-            {[0, 10, 20, 30].map((t) => (
-              <g key={t}>
-                <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className="stroke-slate-200 dark:stroke-cockpit-line" strokeWidth="1" />
-                <text x={pad.l - 6} y={y(t)} dominantBaseline="central" textAnchor="end" fontSize="9" className="fill-slate-400">
-                  {t}
-                </text>
-              </g>
-            ))}
-            {items.map((it, i) => {
-              const x = pad.l + i * slot + (slot - bw) / 2
-              return (
-                <g key={it.at}>
-                  <path d={barPath(x, y(it.score), bw, y(0) - y(it.score))} className={hover === i ? 'fill-sky-400' : 'fill-sky-500'} />
-                  <rect x={pad.l + i * slot} y={pad.t} width={slot} height={ih} fill="transparent" onMouseEnter={() => setHover(i)} />
-                </g>
-              )
-            })}
-            <line x1={pad.l} x2={W - pad.r} y1={y(EXAM_CONFIG.passMark)} y2={y(EXAM_CONFIG.passMark)} className="stroke-slate-500 dark:stroke-slate-400" strokeWidth="1.5" strokeDasharray="4 3" />
-            <text x={W - pad.r} y={y(EXAM_CONFIG.passMark) - 4} textAnchor="end" fontSize="9" className="fill-slate-500 dark:fill-slate-400">
-              pass {EXAM_CONFIG.passMark}
-            </text>
-          </svg>
-          {h && hover !== null && (
-            <div
-              className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-lg dark:border-cockpit-line dark:bg-cockpit-raised"
-              style={{ left: `${((pad.l + hover * slot + slot / 2) / W) * 100}%` }}
-            >
-              <p className="font-mono font-semibold text-slate-900 dark:text-white">
-                {h.score}/{h.total} · {h.passed ? 'passed' : 'failed'}
-              </p>
-              <p className="text-slate-500 dark:text-slate-400">
-                {new Date(h.at).toLocaleDateString()}
-                {h.mode === 'adaptive' ? ' · adaptive' : ''}
-              </p>
-            </div>
-          )}
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Passed {history.filter((x) => x.passed).length} of {history.length} · best {Math.max(...history.map((x) => x.score))}/30
-          </p>
-        </div>
-      )}
-    </section>
-  )
-}
-
-function Forecast({ counts, now }: { counts: number[]; now: number }) {
-  const [hover, setHover] = useState<number | null>(null)
-  const max = Math.max(4, ...counts)
-  const W = 280
-  const H = 96
-  const ih = 70
-  const slot = W / counts.length
-  const bw = 22
-  const day = (i: number) => (i === 0 ? 'Today' : new Date(now + i * 86_400_000).toLocaleDateString(undefined, { weekday: 'short' }))
-  return (
-    <section className="card p-5">
-      <h2 className="label-caps">Reviews coming up</h2>
-      <div className="relative mt-3">
-        <svg viewBox={`0 0 ${W} ${H}`} className="mx-auto block max-h-36 w-full" role="img" aria-label={`Reviews due over the next 7 days: ${counts.join(', ')}`} onMouseLeave={() => setHover(null)}>
-          <line x1="0" x2={W} y1={ih} y2={ih} className="stroke-slate-200 dark:stroke-cockpit-line" />
-          {counts.map((n, i) => {
-            const h = (n / max) * (ih - 6)
-            const x = i * slot + (slot - bw) / 2
-            return (
-              <g key={i} onMouseEnter={() => setHover(i)}>
-                <rect x={i * slot} y="0" width={slot} height={H} fill="transparent" />
-                <path d={barPath(x, ih - h, bw, h)} className={hover === i ? 'fill-violet-400' : 'fill-violet-500'} />
-                <text x={i * slot + slot / 2} y={H - 6} textAnchor="middle" fontSize="9" className="fill-slate-500 dark:fill-slate-400">
-                  {day(i)}
-                </text>
-              </g>
-            )
-          })}
-        </svg>
-        {hover !== null && (
-          <div
-            className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 rounded-md border border-slate-200 bg-white px-2 py-1 text-xs shadow-lg dark:border-cockpit-line dark:bg-cockpit-raised"
-            style={{ left: `${((hover * slot + slot / 2) / W) * 100}%` }}
-          >
-            <span className="font-mono font-semibold text-slate-900 dark:text-white">{counts[hover]}</span>
-            <span className="text-slate-500 dark:text-slate-400"> due {day(hover).toLowerCase()}</span>
-          </div>
-        )}
-      </div>
-    </section>
+    <svg viewBox="0 0 80 48" className="w-24 shrink-0" role="img" aria-label={`Pass chance ${pct}%`}>
+      <path d="M 6 42 A 34 34 0 0 1 74 42" fill="none" strokeWidth="8" strokeLinecap="round" className="stroke-slate-100 dark:stroke-cockpit-line" />
+      <path d="M 6 42 A 34 34 0 0 1 74 42" fill="none" strokeWidth="8" strokeLinecap="round" stroke={color} strokeDasharray={`${(len * pct) / 100} ${len}`} className="transition-[stroke-dasharray] duration-700" />
+      <text x="40" y="40" textAnchor="middle" fontSize="16" fontWeight="800" className="fill-ink dark:fill-white">
+        {pct}%
+      </text>
+    </svg>
   )
 }

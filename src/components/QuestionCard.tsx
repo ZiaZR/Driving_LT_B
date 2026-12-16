@@ -19,6 +19,10 @@ interface Props {
   number?: number
   total?: number
   headerRight?: ReactNode
+  /** Full-screen session style: no card chrome, picture on top, larger text. */
+  bare?: boolean
+  /** The session shows the explanation in its own result panel. */
+  hideExplanation?: boolean
 }
 
 const TYPE_CHIP: Record<Question['type'], { label: string; cls: string }> = {
@@ -28,7 +32,7 @@ const TYPE_CHIP: Record<Question['type'], { label: string; cls: string }> = {
   order: { label: 'Tap the passing order', cls: 'border-orange-400/60 text-orange-700 dark:text-orange-300' },
 }
 
-export default function QuestionCard({ question, answer, onChange, revealed = false, number, total, headerRight }: Props) {
+export default function QuestionCard({ question, answer, onChange, revealed = false, number, total, headerRight, bare = false, hideExplanation = false }: Props) {
   const cat = getCategory(question.category)
   const [replays, setReplays] = useState(0)
   const stages = useMemo(() => {
@@ -61,6 +65,43 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
         ? { stages, replayToken: replays + 1 }
         : undefined
 
+  const sceneEl = question.scene && (
+    <div className={`min-w-0 ${photo || bare ? 'order-1 mx-auto w-full max-w-2xl' : ''}`}>
+      <div className={`relative ${bare ? 'overflow-hidden rounded-2xl' : ''}`}>
+        <TrafficSceneRenderer scene={question.scene} revealed={revealed} interaction={interaction} />
+        {canReplay && (
+          <button type="button" onClick={() => setReplays((r) => r + 1)} className="btn absolute bottom-2 right-2 bg-black/60 px-3 py-1.5 text-xs text-white backdrop-blur hover:bg-black/75">
+            <Play size={13} /> Replay
+          </button>
+        )}
+      </div>
+    </div>
+  )
+  const body = (
+    <div className={`min-w-0 ${photo || bare ? 'order-2' : ''}`}>
+      <h2 className={bare ? 'text-[1.3rem] font-bold leading-snug' : 'text-[1.15rem] font-bold leading-snug text-slate-900 dark:text-white'}>
+        <GlossaryText text={question.question} />
+      </h2>
+      {question.type === 'multi' && !revealed && <p className="mt-1 text-[0.9rem] font-semibold text-violet-600 dark:text-violet-300">Select all that apply</p>}
+      {question.type === 'numeric' ? (
+        <NumericInput question={question} answer={answer} onChange={onChange} revealed={revealed} />
+      ) : question.type === 'order' ? (
+        <OrderStrip question={question} sequence={sequence} revealed={revealed} onUndo={() => onChange({ kind: 'order', sequence: sequence.slice(0, -1) })} />
+      ) : (
+        <ChoiceList question={question} selected={answer.kind === 'choice' ? answer.selected : []} onToggle={(i) => onChange({ kind: 'choice', selected: toggleOption(question, answer.kind === 'choice' ? answer.selected : [], i) })} revealed={revealed} />
+      )}
+    </div>
+  )
+
+  if (bare) {
+    return (
+      <article className="flex flex-col gap-5">
+        {sceneEl}
+        {body}
+      </article>
+    )
+  }
+
   return (
     <article className="card">
       <header className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-5 py-3 dark:border-cockpit-line">
@@ -79,54 +120,39 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
 
       {/* photo-like windscreen scenes go full width above the question, like a real exam picture */}
       <div className={`grid gap-5 p-5 ${question.scene && !photo ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]' : ''}`}>
-        <div className={`min-w-0 ${photo ? 'order-2' : ''}`}>
-          <h2 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
-            <GlossaryText text={question.question} />
-          </h2>
-          {question.type === 'numeric' ? (
-            <NumericInput question={question} answer={answer} onChange={onChange} revealed={revealed} />
-          ) : question.type === 'order' ? (
-            <OrderStrip question={question} sequence={sequence} revealed={revealed} onUndo={() => onChange({ kind: 'order', sequence: sequence.slice(0, -1) })} />
-          ) : (
-            <ChoiceList question={question} selected={answer.kind === 'choice' ? answer.selected : []} onToggle={(i) => onChange({ kind: 'choice', selected: toggleOption(question, answer.kind === 'choice' ? answer.selected : [], i) })} revealed={revealed} />
-          )}
-        </div>
-        {question.scene && (
-          <div className={`min-w-0 ${photo ? 'order-1 mx-auto w-full max-w-2xl' : ''}`}>
-            <div className="relative">
-              <TrafficSceneRenderer scene={question.scene} revealed={revealed} interaction={interaction} />
-              {canReplay && (
-                <button type="button" onClick={() => setReplays((r) => r + 1)} className="btn absolute bottom-2 right-2 bg-black/60 px-3 py-1.5 text-xs text-white backdrop-blur hover:bg-black/75">
-                  <Play size={13} /> Replay
-                </button>
-              )}
-            </div>
-          </div>
-        )}
+        {body}
+        {sceneEl}
       </div>
 
-      {revealed && (
-        <div className="rounded-b-xl border-t border-slate-200 bg-slate-50 px-5 py-4 dark:border-cockpit-line dark:bg-cockpit-raised/50">
-          <div className="flex items-start gap-3">
-            <Lightbulb size={18} className="mt-0.5 shrink-0 text-amber-500" />
-            <div>
-              <p className="label-caps flex flex-wrap items-center gap-2">
-                {question.rule}
-                {question.ketRef && (
-                  <span className="rounded border border-sky-500/40 px-1.5 py-px font-mono text-[10px] normal-case tracking-normal text-sky-700 dark:text-sky-300" title="Paragraph of the official Road Traffic Rules (consolidated version from 1 January 2026)">
-                    KET {question.ketRef}
-                  </span>
-                )}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                <GlossaryText text={question.explanation} />
-              </p>
-              {question.source && <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Source: {question.source}</p>}
-            </div>
-          </div>
+      {revealed && !hideExplanation && (
+        <div className="rounded-b-2xl border-t border-slate-200 bg-slate-50 px-5 py-4 dark:border-cockpit-line dark:bg-cockpit-raised/50">
+          <Explanation question={question} />
         </div>
       )}
     </article>
+  )
+}
+
+/** Rule label, KET reference, explanation and source of a question. */
+export function Explanation({ question }: { question: Question }) {
+  return (
+    <div className="flex items-start gap-3">
+      <Lightbulb size={20} className="mt-0.5 shrink-0 text-amber-500" />
+      <div className="min-w-0">
+        <p className="flex flex-wrap items-center gap-2 text-[0.85rem] font-bold text-slate-600 dark:text-slate-300">
+          {question.rule}
+          {question.ketRef && (
+            <span className="rounded-md bg-slate-900/5 px-1.5 py-0.5 font-mono text-[0.72rem] font-semibold text-slate-600 dark:bg-white/10 dark:text-slate-300" title="Point of the official Road Traffic Rules (consolidated version from 1 January 2026)">
+              KET {question.ketRef}
+            </span>
+          )}
+        </p>
+        <p className="mt-1 text-[0.97rem] leading-relaxed text-slate-700 dark:text-slate-200">
+          <GlossaryText text={question.explanation} />
+        </p>
+        {question.source && <p className="mt-2 text-[0.8rem] text-slate-500 dark:text-slate-400">Source: {question.source}</p>}
+      </div>
+    </div>
   )
 }
 
@@ -135,17 +161,17 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
 type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'missed'
 
 const OPTION_STYLE: Record<OptionState, string> = {
-  idle: 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50 dark:border-cockpit-line dark:bg-cockpit-bg/40 dark:hover:border-sky-500/60 dark:hover:bg-sky-500/5',
-  selected: 'border-sky-500 bg-sky-50 ring-1 ring-sky-500 dark:bg-sky-500/10',
-  correct: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500 dark:bg-emerald-500/10',
-  wrong: 'border-rose-500 bg-rose-50 ring-1 ring-rose-500 dark:bg-rose-500/10',
+  idle: 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 dark:border-cockpit-line dark:bg-cockpit-surface dark:hover:border-slate-600',
+  selected: 'border-brand-green bg-brand-greenSoft ring-1 ring-brand-green dark:bg-brand-green/15 dark:border-brand-greenBright dark:ring-brand-greenBright',
+  correct: 'border-brand-green bg-brand-greenSoft ring-1 ring-brand-green dark:bg-brand-green/20 dark:border-brand-greenBright dark:ring-brand-greenBright',
+  wrong: 'border-brand-red bg-brand-redSoft ring-1 ring-brand-red dark:bg-rose-500/15 dark:border-rose-400 dark:ring-rose-400',
   missed: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500 dark:bg-amber-500/10',
 }
 const OPTION_BADGE: Record<OptionState, string> = {
   idle: 'border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400',
-  selected: 'border-sky-500 bg-sky-500 text-white',
-  correct: 'border-emerald-500 bg-emerald-500 text-white',
-  wrong: 'border-rose-500 bg-rose-500 text-white',
+  selected: 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]',
+  correct: 'border-brand-green bg-brand-green text-white dark:border-brand-greenBright dark:bg-brand-greenBright dark:text-[#04150d]',
+  wrong: 'border-brand-red bg-brand-red text-white',
   missed: 'border-amber-500 bg-amber-500 text-slate-900',
 }
 
@@ -158,7 +184,7 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
     return correct.has(i) ? 'missed' : 'idle'
   }
   return (
-    <ul className="mt-4 space-y-2.5" role={question.type === 'multi' ? 'group' : 'radiogroup'}>
+    <ul className="mt-5 space-y-3" role={question.type === 'multi' ? 'group' : 'radiogroup'}>
       {question.options.map((opt, i) => {
         const st = state(i)
         return (
@@ -169,17 +195,16 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
               aria-checked={selected.includes(i)}
               disabled={revealed}
               onClick={() => onToggle(i)}
-              className={`flex w-full items-start gap-3 rounded-lg border px-3.5 py-3 text-left text-sm transition-colors disabled:cursor-default ${OPTION_STYLE[st]}`}
+              className={`flex min-h-[3.5rem] w-full items-center gap-3.5 rounded-2xl border-2 px-4 py-3 text-left text-[1rem] font-medium leading-snug transition active:scale-[0.99] disabled:cursor-default ${OPTION_STYLE[st]}`}
             >
-              <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border font-mono text-xs font-bold ${question.type === 'multi' ? 'rounded-md' : 'rounded-full'} ${OPTION_BADGE[st]}`}>
-                {st === 'correct' ? <Check size={14} /> : st === 'wrong' ? <X size={14} /> : OPTION_KEYS[i]}
+              <span className={`flex h-8 w-8 shrink-0 items-center justify-center border-2 text-[0.85rem] font-bold ${question.type === 'multi' ? 'rounded-lg' : 'rounded-full'} ${OPTION_BADGE[st]}`}>
+                {st === 'correct' ? <Check size={17} strokeWidth={3} /> : st === 'wrong' ? <X size={17} strokeWidth={3} /> : OPTION_KEYS[i]}
               </span>
               <span className="flex-1 text-slate-800 dark:text-slate-200">
                 {opt}
                 {revealed && question.optionNotes?.[i] && <span className="mt-1 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>}
               </span>
-              {st === 'missed' && <span className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400">missed</span>}
-              <span className="kbd hidden shrink-0 sm:inline">{i + 1}</span>
+              {st === 'missed' && <span className="shrink-0 text-[0.8rem] font-bold text-amber-700 dark:text-amber-400">correct answer</span>}
             </button>
           </li>
         )
@@ -191,10 +216,10 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
 function NumericInput({ question, answer, onChange, revealed }: { question: NumericQuestion; answer: Answer; onChange: (a: Answer) => void; revealed: boolean }) {
   const value = answer.kind === 'numeric' ? answer.value : ''
   const ok = revealed && checkAnswer(question, answer)
-  const tone = !revealed ? 'border-slate-300 focus-within:border-sky-500 dark:border-cockpit-line' : ok ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-500 ring-1 ring-rose-500'
+  const tone = !revealed ? 'border-slate-300 focus-within:border-brand-green dark:border-cockpit-line' : ok ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-rose-500 ring-1 ring-rose-500'
   return (
     <div className="mt-4">
-      <label className={`flex max-w-xs items-center overflow-hidden rounded-lg border bg-white dark:bg-cockpit-bg/40 ${tone}`}>
+      <label className={`flex max-w-xs items-center overflow-hidden rounded-2xl border-2 bg-white dark:bg-cockpit-surface ${tone}`}>
         <span className="sr-only">Your answer in {question.unit}</span>
         <input
           type="text"

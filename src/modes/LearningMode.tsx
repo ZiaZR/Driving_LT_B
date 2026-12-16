@@ -1,12 +1,11 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, CircleCheck, CircleX, Clock, HelpCircle, RotateCcw, Shuffle, Sparkles, Target, TriangleAlert } from 'lucide-react'
-import { CATEGORIES, QUESTION_BY_ID, QUESTIONS } from '../content'
-import { checkAnswer, emptyAnswer, isAnswerComplete, shuffle, toggleOption, type Answer } from '../lib/quiz'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ArrowRight, ChevronRight, CircleCheck, CircleX, Clock, HelpCircle, Library, Sparkles, Target, Trophy, TriangleAlert, X } from 'lucide-react'
+import { CATEGORIES, QUESTION_BY_ID, QUESTIONS, type Question } from '../content'
+import { checkAnswer, emptyAnswer, isAnswerComplete, toggleOption, type Answer } from '../lib/quiz'
 import { dueIds, formatInterval, mastery, type SrsStore } from '../lib/srs'
 import type { LearnFilter } from '../lib/types'
 import { useHotkeys, useNow } from '../hooks/useLocalStorage'
-import QuestionCard from '../components/QuestionCard'
-import MasteryPill from '../components/MasteryPill'
+import QuestionCard, { Explanation } from '../components/QuestionCard'
 
 interface Props {
   store: SrsStore
@@ -14,11 +13,16 @@ interface Props {
   filter: LearnFilter
   setFilter: (f: LearnFilter) => void
   drillIds: string[]
+  /** Start a session straight away (opened from Home) instead of showing the set picker. */
+  autoStart?: boolean
+  /** Tells the app to hide its header and tab bar during a session. */
+  onFocusChange?: (focus: boolean) => void
 }
 
 const ALL_IDS = QUESTIONS.map((q) => q.id)
+/** Short sessions keep focus high; the set continues in the next session. */
+const SESSION_SIZE = 15
 
-/** Builds the id list for a study set from the store at the moment the set is opened. */
 function buildSet(filter: LearnFilter, store: SrsStore, drillIds: string[]): string[] {
   if (filter === 'drill') return drillIds.filter((id) => QUESTION_BY_ID[id])
   if (filter === 'due') return dueIds(store, ALL_IDS)
@@ -28,39 +32,180 @@ function buildSet(filter: LearnFilter, store: SrsStore, drillIds: string[]): str
   return QUESTIONS.filter((q) => q.category === filter).map((q) => q.id)
 }
 
-export default function LearningMode({ store, onAnswer, filter, setFilter, drillIds }: Props) {
-  // A study set is snapshotted when it is opened so it does not reshuffle while answering.
-  const [ids, setIds] = useState<string[]>(() => buildSet(filter, store, drillIds))
+function setTitle(f: LearnFilter): string {
+  if (f === 'due') return 'Review'
+  if (f === 'new') return 'New questions'
+  if (f === 'mistakes') return 'Mistakes'
+  if (f === 'drill') return 'Exam drill'
+  if (f === 'all') return 'All questions'
+  return CATEGORIES.find((c) => c.id === f)?.short ?? 'Questions'
+}
+
+export default function LearningMode({ store, onAnswer, filter, setFilter, drillIds, autoStart = false, onFocusChange }: Props) {
+  const [session, setSession] = useState<string[] | null>(() => {
+    if (!autoStart) return null
+    const ids = buildSet(filter, store, drillIds).slice(0, SESSION_SIZE)
+    return ids.length ? ids : null
+  })
+
+  useEffect(() => {
+    onFocusChange?.(session !== null)
+    return () => onFocusChange?.(false)
+  }, [session, onFocusChange])
+
+  const start = (f: LearnFilter) => {
+    setFilter(f)
+    const ids = buildSet(f, store, drillIds).slice(0, SESSION_SIZE)
+    if (ids.length) {
+      setSession(ids)
+      window.scrollTo({ top: 0 })
+    }
+  }
+
+  if (session) {
+    return <Session key={session.join()} ids={session} title={setTitle(filter)} store={store} onAnswer={onAnswer} onClose={() => setSession(null)} onAgain={() => start(filter)} />
+  }
+  return <Hub store={store} drillIds={drillIds} onStart={start} />
+}
+
+/* ------------------------------------------------------------------ */
+/*  Set picker                                                         */
+/* ------------------------------------------------------------------ */
+
+function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]; onStart: (f: LearnFilter) => void }) {
+  const now = useNow()
+  const c = useMemo(
+    () => ({
+      due: dueIds(store, ALL_IDS, new Date(now)).length,
+      fresh: ALL_IDS.filter((id) => !store[id]).length,
+      mistakes: ALL_IDS.filter((id) => store[id] && !store[id].lastCorrect).length,
+    }),
+    [store, now],
+  )
+  return (
+    <div className="space-y-6">
+      <section className="grid grid-cols-1 gap-3">
+        <SetCard icon={<Clock size={22} />} tint="bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300" title="Review" text={c.due ? `${c.due} due now` : 'Nothing due — great!'} disabled={!c.due} onClick={() => onStart('due')} />
+        <SetCard icon={<Sparkles size={22} />} tint="bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300" title="New questions" text={`${c.fresh} not seen yet`} disabled={!c.fresh} onClick={() => onStart('new')} />
+        <SetCard icon={<TriangleAlert size={22} />} tint="bg-brand-redSoft text-brand-red dark:bg-rose-500/15 dark:text-rose-300" title="Mistakes" text={c.mistakes ? `${c.mistakes} to fix` : 'No mistakes to fix'} disabled={!c.mistakes} onClick={() => onStart('mistakes')} />
+        {drillIds.length > 0 && <SetCard icon={<Target size={22} />} tint="bg-brand-yellowSoft text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" title="Exam drill" text={`${drillIds.length} missed in your last exam`} onClick={() => onStart('drill')} />}
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-[1.05rem] font-bold">Topics</h2>
+        <ul className="card divide-y divide-slate-100 dark:divide-cockpit-line">
+          {CATEGORIES.map((cat) => {
+            const ids = QUESTIONS.filter((q) => q.category === cat.id).map((q) => q.id)
+            const done = ids.filter((id) => mastery(store[id]) === 'mastered').length
+            const seen = ids.filter((id) => store[id]).length
+            const pct = ids.length ? seen / ids.length : 0
+            return (
+              <li key={cat.id}>
+                <button type="button" onClick={() => onStart(cat.id)} className="flex w-full items-center gap-4 px-4 py-3.5 text-left">
+                  <ProgressRing value={pct} label={String(cat.id)} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-semibold" title={cat.name}>
+                      {cat.short}
+                    </span>
+                    <span className="block text-[0.85rem] text-slate-500 dark:text-slate-400">
+                      {seen}/{ids.length} seen{done ? ` · ${done} mastered` : ''}
+                    </span>
+                  </span>
+                  <ChevronRight size={20} className="shrink-0 text-slate-400" />
+                </button>
+              </li>
+            )
+          })}
+          <li>
+            <button type="button" onClick={() => onStart('all')} className="flex w-full items-center gap-4 px-4 py-3.5 text-left">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 dark:bg-cockpit-raised dark:text-slate-300">
+                <Library size={20} />
+              </span>
+              <span className="flex-1 font-semibold">All questions ({ALL_IDS.length})</span>
+              <ChevronRight size={20} className="shrink-0 text-slate-400" />
+            </button>
+          </li>
+        </ul>
+      </section>
+    </div>
+  )
+}
+
+function SetCard({ icon, tint, title, text, onClick, disabled }: { icon: ReactNode; tint: string; title: string; text: string; onClick: () => void; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-disabled={disabled}
+      className={`card flex w-full items-center gap-4 p-4 text-left transition active:scale-[0.99] ${disabled ? 'opacity-60' : 'hover:border-slate-300 dark:hover:border-slate-600'}`}
+    >
+      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tint}`}>{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold">{title}</span>
+        <span className="block text-[0.9rem] text-slate-500 dark:text-slate-400">{text}</span>
+      </span>
+      <ChevronRight size={20} className="text-slate-400" />
+    </button>
+  )
+}
+
+function ProgressRing({ value, label }: { value: number; label: string }) {
+  const r = 18
+  const c = 2 * Math.PI * r
+  return (
+    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
+      <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90" aria-hidden="true">
+        <circle cx="22" cy="22" r={r} fill="none" strokeWidth="4" className="stroke-slate-100 dark:stroke-cockpit-line" />
+        {value > 0 && <circle cx="22" cy="22" r={r} fill="none" strokeWidth="4" strokeLinecap="round" stroke="#0A7D4F" strokeDasharray={`${c * value} ${c}`} />}
+      </svg>
+      <span className="text-[0.85rem] font-bold">{label}</span>
+    </span>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Full-screen session                                                */
+/* ------------------------------------------------------------------ */
+
+function Session({
+  ids,
+  title,
+  store,
+  onAnswer,
+  onClose,
+  onAgain,
+}: {
+  ids: string[]
+  title: string
+  store: SrsStore
+  onAnswer: (id: string, correct: boolean, guessed: boolean) => void
+  onClose: () => void
+  onAgain: () => void
+}) {
   const [index, setIndex] = useState(0)
   const [answerState, setAnswer] = useState<Answer | null>(null)
   const [revealed, setRevealed] = useState(false)
   const [guessed, setGuessed] = useState(false)
-
-  const safeIndex = Math.min(index, Math.max(0, ids.length - 1))
-  const q = ids.length ? QUESTION_BY_ID[ids[safeIndex]] : null
+  const [results, setResults] = useState<boolean[]>([])
+  const done = index >= ids.length
+  const q = done ? null : QUESTION_BY_ID[ids[index]]
   const answer: Answer = answerState ?? (q ? emptyAnswer(q) : { kind: 'choice', selected: [] })
   const complete = !!q && isAnswerComplete(q, answer)
+  const correct = revealed && q ? checkAnswer(q, answer) : false
 
-  const resetCard = () => {
+  const check = () => {
+    if (!q || !complete || revealed) return
+    const ok = checkAnswer(q, answer)
+    setRevealed(true)
+    setResults((r) => [...r, ok])
+    onAnswer(q.id, ok, guessed)
+  }
+  const next = () => {
+    setIndex((i) => i + 1)
     setAnswer(null)
     setRevealed(false)
     setGuessed(false)
-  }
-  const openSet = (f: LearnFilter) => {
-    setFilter(f)
-    setIds(buildSet(f, store, drillIds))
-    setIndex(0)
-    resetCard()
-  }
-  const go = (i: number) => {
-    if (!ids.length) return
-    setIndex((i + ids.length) % ids.length)
-    resetCard()
-  }
-  const check = () => {
-    if (!q || !complete || revealed) return
-    setRevealed(true)
-    onAnswer(q.id, checkAnswer(q, answer), guessed)
+    window.scrollTo({ top: 0 })
   }
   const toggle = (i: number) => {
     if (revealed || !q || answer.kind !== 'choice' || (q.type !== 'single' && q.type !== 'multi')) return
@@ -68,7 +213,10 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
   }
 
   useHotkeys((e) => {
-    if (!q) return
+    if (!q) {
+      if (e.key === 'Enter') onClose()
+      return
+    }
     const k = e.key.toUpperCase()
     if (/^[1-9]$/.test(e.key)) {
       e.preventDefault()
@@ -77,219 +225,134 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
       setAnswer({ kind: 'order', sequence: answer.sequence.includes(k) ? answer.sequence.filter((l) => l !== k) : [...answer.sequence, k] })
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      if (revealed) go(safeIndex + 1)
+      if (revealed) next()
       else check()
-    } else if (e.key === 'ArrowRight') go(safeIndex + 1)
-    else if (e.key === 'ArrowLeft') go(safeIndex - 1)
-    else if ((e.key === 'g' || e.key === 'G') && !revealed) setGuessed((g) => !g)
+    } else if (k === 'G' && !revealed) setGuessed((g) => !g)
+    else if (e.key === 'Escape') onClose()
   })
 
-  const now = useNow()
-  const counts = useMemo(() => {
-    return {
-      due: dueIds(store, ALL_IDS, new Date(now)).length,
-      new: ALL_IDS.filter((id) => !store[id]).length,
-      mistakes: ALL_IDS.filter((id) => store[id] && !store[id].lastCorrect).length,
-    }
-  }, [store, now])
-  const masteredIn = (ids2: string[]) => ids2.filter((id) => mastery(store[id]) === 'mastered').length
-  const nextDue = useMemo(() => {
-    const times = Object.values(store).map((r) => new Date(r.card.dueAt).getTime())
-    return times.length ? Math.min(...times) : null
-  }, [store])
-
-  const wasCorrect = revealed && q ? checkAnswer(q, answer) : false
-  const title =
-    filter === 'all'
-      ? 'All categories'
-      : filter === 'due'
-        ? 'Due for review'
-        : filter === 'new'
-          ? 'New questions'
-          : filter === 'mistakes'
-            ? 'Mistake bank'
-            : filter === 'drill'
-              ? 'Drill: missed exam questions'
-              : CATEGORIES.find((c) => c.id === filter)?.name
+  const progress = (index + (revealed ? 1 : 0)) / ids.length
 
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="card h-max p-3 lg:sticky lg:top-20">
-        <p className="label-caps px-2 pb-2 pt-1">Study set</p>
-        <nav className="no-scrollbar flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
-          <FilterButton active={filter === 'due'} onClick={() => openSet('due')} icon={<Clock size={14} className="text-sky-500" />} label="Due for review" count={counts.due} />
-          <FilterButton active={filter === 'new'} onClick={() => openSet('new')} icon={<Sparkles size={14} className="text-violet-500" />} label="New questions" count={counts.new} />
-          <FilterButton active={filter === 'mistakes'} onClick={() => openSet('mistakes')} icon={<TriangleAlert size={14} className="text-amber-500" />} label="Mistake bank" count={counts.mistakes} />
-          {drillIds.length > 0 && (
-            <FilterButton active={filter === 'drill'} onClick={() => openSet('drill')} icon={<Target size={14} className="text-rose-500" />} label="Exam drill" count={drillIds.length} />
-          )}
-          <div className="my-1 hidden h-px bg-slate-200 lg:block dark:bg-cockpit-line" />
-          <FilterButton active={filter === 'all'} onClick={() => openSet('all')} label="All categories" count={`${masteredIn(ALL_IDS)}/${ALL_IDS.length}`} />
-          {CATEGORIES.map((c) => {
-            const catIds = QUESTIONS.filter((x) => x.category === c.id).map((x) => x.id)
-            return (
-              <FilterButton
-                key={c.id}
-                active={filter === c.id}
-                onClick={() => openSet(c.id)}
-                label={
-                  <>
-                    <span className="mr-1 font-mono text-[11px] text-slate-400">{c.id}.</span>
-                    {c.short}
-                  </>
-                }
-                title={`${c.name} — mastered / total`}
-                count={`${masteredIn(catIds)}/${catIds.length}`}
-              />
-            )
-          })}
-        </nav>
-      </aside>
-
-      <div className="min-w-0 space-y-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="min-w-0">
-            <p className="label-caps">Learning mode</p>
-            <h1 className="truncate text-lg font-semibold text-slate-900 dark:text-white">{title}</h1>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
-            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-              {ids.length ? safeIndex + 1 : 0}/{ids.length}
-            </span>
-            <button
-              type="button"
-              className="btn-ghost px-3"
-              onClick={() => {
-                setIds(shuffle(ids))
-                setIndex(0)
-                resetCard()
-              }}
-              disabled={ids.length < 2}
-              title="Shuffle"
-              aria-label="Shuffle"
-            >
-              <Shuffle size={15} />
-            </button>
-          </div>
+    <div className="flex min-h-[calc(100dvh-1rem)] flex-col">
+      {/* top bar */}
+      <div className="sticky top-0 z-20 -mx-4 flex items-center gap-3 bg-app/95 px-4 py-3 backdrop-blur dark:bg-cockpit-bg/95">
+        <button type="button" onClick={onClose} className="rounded-full p-2 text-slate-500 hover:bg-slate-200/60 dark:hover:bg-cockpit-raised" aria-label="Close session">
+          <X size={24} />
+        </button>
+        <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label={`${title} progress`}>
+          <div className="h-full rounded-full bg-brand-green transition-[width] duration-500 dark:bg-brand-greenBright" style={{ width: `${progress * 100}%` }} />
         </div>
-        <div className="h-1 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line">
-          <div className="h-full rounded-full bg-sky-500 transition-[width]" style={{ width: `${ids.length ? ((safeIndex + 1) / ids.length) * 100 : 0}%` }} />
-        </div>
+        <span className="w-12 text-right text-[0.9rem] font-bold tabular-nums text-slate-500">
+          {Math.min(index + 1, ids.length)}/{ids.length}
+        </span>
+      </div>
 
-        {!q ? (
-          <div className="card flex flex-col items-center gap-3 p-10 text-center">
-            <CircleCheck size={40} className="text-emerald-500" />
-            <p className="text-lg font-semibold text-slate-900 dark:text-white">{filter === 'due' ? 'All caught up' : 'Nothing here'}</p>
-            <p className="max-w-sm text-sm text-slate-500 dark:text-slate-400">
-              {filter === 'due'
-                ? nextDue
-                  ? `No reviews due right now. The next one is due in ${formatInterval(nextDue - now)}.`
-                  : 'Answer some questions first — each one is then scheduled for review just before you would forget it.'
-                : filter === 'mistakes'
-                  ? 'Your mistake bank is empty. Questions you get wrong land here until you answer them correctly.'
-                  : filter === 'new'
-                    ? 'You have seen every question at least once.'
-                    : 'No questions in this set.'}
-            </p>
-            <div className="mt-2 flex gap-2">
-              {filter !== 'new' && counts.new > 0 && (
-                <button type="button" className="btn-primary" onClick={() => openSet('new')}>
-                  Learn new questions ({counts.new})
-                </button>
-              )}
-              <button type="button" className="btn-ghost" onClick={() => openSet('all')}>
-                Study all categories
-              </button>
-            </div>
-          </div>
-        ) : (
+      {done ? (
+        <Summary results={results} title={title} onClose={onClose} onAgain={onAgain} />
+      ) : (
+        q && (
           <>
-            <QuestionCard
-              key={q.id + safeIndex}
-              question={q}
-              answer={answer}
-              onChange={(a) => !revealed && setAnswer(a)}
-              revealed={revealed}
-              number={safeIndex + 1}
-              total={ids.length}
-              headerRight={<MasteryPill store={store} id={q.id} />}
-            />
-            {revealed && (
-              <div
-                className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-semibold ${wasCorrect ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300'}`}
-                role="status"
-              >
-                {wasCorrect ? <CircleCheck size={18} /> : <CircleX size={18} />}
-                <span className="flex-1">
-                  {wasCorrect
-                    ? guessed
-                      ? 'Correct — marked as a guess, so it comes back sooner.'
-                      : 'Correct — point scored.'
-                    : q.type === 'multi'
-                      ? 'Not scored — multi-select needs every correct option and no wrong ones. Amber = missed, red = wrong.'
-                      : q.type === 'numeric'
-                        ? 'Incorrect — the correct value is shown under your answer.'
-                        : q.type === 'order'
-                          ? 'Not quite — the badges now show the correct passing order. Press Replay to watch it.'
-                          : 'Incorrect — the right answer is highlighted in amber.'}
-                </span>
-                {store[q.id] && (
-                  <span className="shrink-0 text-xs font-medium opacity-80">next review in {formatInterval(new Date(store[q.id].card.dueAt).getTime() - store[q.id].lastAt)}</span>
-                )}
-              </div>
-            )}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" className="btn-ghost" onClick={() => go(safeIndex - 1)}>
-                <ChevronLeft size={16} /> Previous
-              </button>
-              <div className="flex flex-wrap gap-2">
-                {!revealed && (
+            <div className="flex-1 pb-40 pt-2">
+              <p className="mb-3 text-[0.85rem] font-semibold text-slate-500 dark:text-slate-400">
+                {CATEGORIES.find((c) => c.id === q.category)?.short}
+                {store[q.id] ? ` · ${mastery(store[q.id])}` : ' · new'}
+              </p>
+              <QuestionCard key={q.id} question={q} answer={answer} onChange={(a) => !revealed && setAnswer(a)} revealed={revealed} bare hideExplanation />
+            </div>
+
+            {/* bottom action area */}
+            {!revealed ? (
+              <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-app/95 pb-safe backdrop-blur dark:border-cockpit-line dark:bg-cockpit-bg/95">
+                <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
                   <button
                     type="button"
                     onClick={() => setGuessed((g) => !g)}
                     aria-pressed={guessed}
-                    className={`btn border ${guessed ? 'border-violet-500 bg-violet-500/10 text-violet-700 dark:text-violet-300' : 'border-slate-300 text-slate-600 hover:border-violet-400 dark:border-cockpit-line dark:text-slate-300'}`}
-                    title="Mark this answer as a guess so a lucky hit is not counted as known"
+                    title="Mark as a guess so a lucky hit is not counted as known"
+                    className={`btn shrink-0 rounded-2xl border-2 px-3 py-3.5 ${guessed ? 'border-violet-500 bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'border-slate-200 bg-white text-slate-600 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-300'}`}
                   >
-                    <HelpCircle size={15} /> I'm guessing <span className="kbd">G</span>
+                    <HelpCircle size={18} /> Guess
                   </button>
-                )}
-                {revealed && (
-                  <button type="button" className="btn-ghost" onClick={resetCard}>
-                    <RotateCcw size={15} /> Retry
+                  <button type="button" onClick={check} disabled={!complete} className="btn-primary btn-lg flex-1">
+                    Check
                   </button>
-                )}
-                {revealed ? (
-                  <button type="button" className="btn-primary" onClick={() => go(safeIndex + 1)}>
-                    Next <ChevronRight size={16} />
-                  </button>
-                ) : (
-                  <button type="button" className="btn-primary" onClick={check} disabled={!complete}>
-                    Check answer <span className="kbd border-white/30 bg-white/10 text-white">Enter</span>
-                  </button>
-                )}
+                </div>
               </div>
-            </div>
+            ) : (
+              <div
+                className={`animate-sheet-up fixed inset-x-0 bottom-0 z-30 rounded-t-3xl pb-safe shadow-[0_-12px_30px_-12px_rgba(0,0,0,0.25)] ${
+                  correct ? 'bg-brand-greenSoft dark:bg-[#0f2a1e]' : 'bg-brand-redSoft dark:bg-[#2a1416]'
+                }`}
+                role="status"
+              >
+                <div className="mx-auto max-w-xl px-5 pt-5">
+                  <p className={`flex items-center gap-2 text-[1.3rem] font-extrabold ${correct ? 'text-brand-green dark:text-brand-greenBright' : 'text-brand-red dark:text-rose-300'}`}>
+                    {correct ? <CircleCheck size={28} /> : <CircleX size={28} />}
+                    {correct ? (guessed ? 'Correct — lucky guess?' : 'Correct!') : 'Not quite'}
+                  </p>
+                  <div className="mt-3 max-h-[38vh] overflow-y-auto pr-1">
+                    {!correct && (
+                      <p className="mb-3 rounded-xl bg-white/70 px-3 py-2 text-[0.97rem] font-semibold text-ink dark:bg-white/10 dark:text-white">
+                        <span className="text-slate-500 dark:text-slate-400">Correct answer: </span>
+                        {correctAnswerText(q)}
+                      </p>
+                    )}
+                    <Explanation question={q} />
+                    {store[q.id] && (
+                      <p className="mt-3 text-[0.85rem] font-semibold text-slate-500 dark:text-slate-400">
+                        Comes back for review in {formatInterval(new Date(store[q.id].card.dueAt).getTime() - store[q.id].lastAt)}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={next}
+                    className={`btn btn-lg my-4 w-full text-white ${correct ? 'bg-brand-green hover:bg-brand-greenDark' : 'bg-brand-red hover:bg-[#a31f25]'}`}
+                    autoFocus
+                  >
+                    Continue <ArrowRight size={20} />
+                  </button>
+                </div>
+              </div>
+            )}
           </>
-        )}
-      </div>
+        )
+      )}
     </div>
   )
 }
 
-function FilterButton({ active, onClick, label, count, icon, title }: { active: boolean; onClick: () => void; label: ReactNode; count: ReactNode; icon?: ReactNode; title?: string }) {
+function correctAnswerText(q: Question): string {
+  if (q.type === 'numeric') return `${q.answer} ${q.unit}`
+  if (q.type === 'order') return q.answer.map((st) => st.join(' + ')).join(' → ')
+  return q.correct.map((i) => q.options[i]).join(' · ')
+}
+
+function Summary({ results, title, onClose, onAgain }: { results: boolean[]; title: string; onClose: () => void; onAgain: () => void }) {
+  const right = results.filter(Boolean).length
+  const pct = results.length ? Math.round((right / results.length) * 100) : 0
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={title}
-      className={`flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${
-        active ? 'bg-sky-500/10 font-semibold text-sky-700 dark:text-sky-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-cockpit-raised'
-      }`}
-    >
-      {icon}
-      <span className="flex-1 whitespace-nowrap">{label}</span>
-      <span className="font-mono text-[11px] text-slate-400">{count}</span>
-    </button>
+    <div className="animate-pop flex flex-1 flex-col items-center justify-center py-10 text-center">
+      <span className={`flex h-20 w-20 items-center justify-center rounded-full ${pct >= 80 ? 'bg-brand-greenSoft text-brand-green' : 'bg-brand-yellowSoft text-amber-600'} dark:bg-white/10`}>
+        <Trophy size={40} />
+      </span>
+      <h2 className="mt-5 text-[1.7rem] font-extrabold">{pct >= 80 ? 'Great session!' : pct >= 50 ? 'Good work' : 'Keep practising'}</h2>
+      <p className="mt-1 text-slate-500 dark:text-slate-400">{title}</p>
+      <p className="mt-6 text-[3rem] font-extrabold leading-none tabular-nums">
+        {right}
+        <span className="text-[1.5rem] text-slate-400">/{results.length}</span>
+      </p>
+      <p className="mt-1 font-semibold text-slate-500 dark:text-slate-400">correct · {pct}%</p>
+      <p className="mt-6 max-w-sm text-[0.95rem] text-slate-600 dark:text-slate-300">Questions you missed come back sooner; the ones you knew are scheduled further out.</p>
+      <div className="mt-8 grid w-full max-w-sm gap-3">
+        <button type="button" onClick={onAgain} className="btn-primary btn-lg w-full">
+          Next session <ArrowRight size={20} />
+        </button>
+        <button type="button" onClick={onClose} className="btn-ghost btn-lg w-full">
+          Done
+        </button>
+      </div>
+    </div>
   )
 }

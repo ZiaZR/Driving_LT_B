@@ -5,15 +5,29 @@ export default {
   theme: {
     extend: {
       colors: {
+        // dark theme surfaces (kept the old name so existing screens follow)
         cockpit: {
-          bg: '#090D16',
-          surface: '#111827',
-          raised: '#172033',
-          line: '#1F2A3D',
+          bg: '#0E1116',
+          surface: '#171B22',
+          raised: '#1F2430',
+          line: '#2A303C',
+        },
+        app: '#F4F5F7',
+        ink: '#14171C',
+        // brand accents from the logo / Lithuanian flag
+        brand: {
+          green: '#0A7D4F',
+          greenDark: '#08663F',
+          greenBright: '#2FBF7F',
+          greenSoft: '#E6F4EC',
+          yellow: '#FDB913',
+          yellowSoft: '#FFF6DB',
+          red: '#C1272D',
+          redSoft: '#FBE9EA',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans Variable"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
       keyframes: {

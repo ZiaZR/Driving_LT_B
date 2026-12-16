@@ -2,24 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Šviesa design system
+ * - Typeface: Plus Jakarta Sans (bundled, works offline), 17px base
+ * - Brand accents from the logo / Lithuanian flag: green (primary action), yellow, red
+ * - Light theme by default; dark theme kept as an option
+ */
 @layer base {
-  html { color-scheme: dark; }
-  html:not(.dark) { color-scheme: light; }
+  html { font-size: 106.25%; color-scheme: light; -webkit-tap-highlight-color: transparent; }
+  html.dark { color-scheme: dark; }
   body {
-    @apply bg-slate-100 text-slate-900 antialiased dark:bg-cockpit-bg dark:text-slate-100;
-    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    @apply bg-app text-ink antialiased dark:bg-cockpit-bg dark:text-slate-100;
+    font-feature-settings: 'cv11' 1, 'ss01' 1;
   }
-  :focus-visible { @apply outline-none ring-2 ring-sky-500 ring-offset-2 ring-offset-white dark:ring-offset-cockpit-bg; }
+  :focus-visible { @apply outline-none ring-2 ring-brand-green ring-offset-2 ring-offset-white dark:ring-offset-cockpit-bg; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-cockpit-line dark:bg-cockpit-surface dark:shadow-none; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40; }
-  .btn-primary { @apply btn bg-sky-600 text-white hover:bg-sky-500; }
-  .btn-ghost { @apply btn border border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-cockpit-line dark:text-slate-200 dark:hover:bg-cockpit-raised; }
-  .chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:border-cockpit-line dark:bg-cockpit-surface dark:shadow-none; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[0.95rem] font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply btn bg-brand-green text-white hover:bg-brand-greenDark dark:bg-brand-greenBright dark:text-[#04150d] dark:hover:bg-brand-green dark:hover:text-white; }
+  .btn-ghost { @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-200 dark:hover:bg-cockpit-raised; }
+  .btn-lg { @apply rounded-2xl px-6 py-4 text-[1.05rem]; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold; }
   .kbd { @apply rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:border-cockpit-line dark:bg-cockpit-raised dark:text-slate-300; }
-  .label-caps { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400; }
+  .label-caps { @apply text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400; }
 }
 
 @layer utilities {
@@ -29,7 +36,15 @@
   .perspective { perspective: 1400px; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
 }
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.animate-sheet-up { animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.animate-pop { animation: pop 0.25s ease-out both; }
+.animate-shake { animation: shake 0.3s ease-in-out; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
