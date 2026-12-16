@@ -52,8 +52,19 @@ export const DASH_TYPES = [
 
 export const CONTROLLER_POSES = ['arms-side', 'arm-forward', 'arm-up'] as const
 
+/** Road markings from KET Annex 3 that the marking scene can draw. */
+export const MARKING_KINDS = [
+  'solid', 'double-solid', 'dashed', 'approach', 'solid-dashed', 'yellow-solid', 'yellow-dashed', 'zigzag',
+  'stop-line', 'give-way-line', 'zebra', 'controlled-crossing', 'cycle-crossing', 'hatched', 'box', 'bus-lane', 'speed-bump',
+] as const
+
 const approach = z.enum(APPROACHES)
-export const signTypeSchema = z.union([z.enum(SIGN_TYPES), z.string().regex(/^speed-\d{2,3}$/, 'speed sign must look like speed-50')])
+export const signTypeSchema = z.union([
+  z.enum(SIGN_TYPES),
+  z.string().regex(/^speed-\d{2,3}$/, 'speed sign must look like speed-50'),
+  /** Official KET Annex 1 sign drawn by LtSigns, e.g. n325 */
+  z.string().regex(/^n\d{3}$/, 'KET sign must look like n325'),
+])
 export const dashTypeSchema = z.enum(DASH_TYPES)
 
 const vehicleSchema = z.strictObject({
@@ -87,6 +98,41 @@ export const sceneSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('sign'), signs: z.array(signTypeSchema).min(1) }),
   z.strictObject({ type: z.literal('controller'), pose: z.enum(CONTROLLER_POSES), view: z.enum(['left', 'front']).optional() }),
   z.strictObject({ type: z.literal('dashboard'), lights: z.array(dashTypeSchema).min(1) }),
+  z.strictObject({
+    type: z.literal('view'),
+    time: z.enum(['day', 'night', 'fog', 'snow']).optional(),
+    area: z.enum(['town', 'rural', 'motorway']).optional(),
+    centre: z.enum(['solid', 'dashed', 'double', 'none']).optional(),
+    lanes: z.union([z.literal(1), z.literal(2)]).optional(),
+    signs: z.array(z.strictObject({ sign: signTypeSchema, z: z.number().min(0).max(120), side: z.enum(['right', 'left']).optional() })).optional(),
+    light: z
+      .strictObject({ state: z.enum(['red', 'yellow', 'green', 'red-yellow', 'flashing-yellow', 'off']), z: z.number(), arrowPlate: z.boolean().optional() })
+      .optional(),
+    actors: z
+      .array(
+        z.strictObject({
+          kind: z.enum(['car', 'car-oncoming', 'bus', 'school-bus', 'truck', 'tractor', 'pedestrian', 'child', 'cyclist', 'ball', 'ambulance']),
+          u: z.number().min(-1.6).max(1.6),
+          z: z.number().min(0).max(120),
+          brake: z.boolean().optional(),
+          indicate: z.enum(['left', 'right', 'hazard']).optional(),
+          label: z.string().max(2).optional(),
+        }),
+      )
+      .optional(),
+    crossing: z.strictObject({ z: z.number() }).optional(),
+    rails: z.strictObject({ z: z.number(), flashing: z.boolean().optional(), barrier: z.enum(['up', 'down', 'none']).optional() }).optional(),
+    stopLine: z.strictObject({ z: z.number() }).optional(),
+    box: z.strictObject({ z: z.number() }).optional(),
+    parked: z.boolean().optional(),
+    mirror: z.enum(['ambulance', 'car', 'empty']).optional(),
+  }),
+  z.strictObject({
+    type: z.literal('marking'),
+    kind: z.enum(MARKING_KINDS),
+    /** For solid-dashed: which line is next to your lane. */
+    nearLine: z.enum(['solid', 'dashed']).optional(),
+  }),
 ])
 
 const questionBase = {
@@ -100,7 +146,7 @@ const questionBase = {
   /** Trap tags for targeted drills, e.g. "novice", "level-crossing". */
   tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
   /** Paragraph(s) of the official KET (consolidated version from 1 January 2026), e.g. "131.2". */
-  ketRef: z.string().regex(/^(Annex \d+ )?\d+(\.\d+)*( ?[,–] ?\d+(\.\d+)*)*$/, 'ketRef must look like 131.2 or 150.4, 150.9').optional(),
+  ketRef: z.string().regex(/^(Annex \d+ (No )?)?\d+(\.\d+)*( ?[,–] ?\d+(\.\d+)*)*$/, 'ketRef must look like 131.2, 150.4, 150.9 or Annex 1 No 325').optional(),
   /** For facts that are not in the KET (other laws, driving technique): where they come from. */
   source: z.string().optional(),
 }
@@ -198,9 +244,18 @@ export const glossarySchema = z.strictObject({
 })
 
 export type GlossaryEntry = z.infer<typeof glossarySchema>
+
+/** A sign from KET Annex 1 that the app can draw (components/LtSigns.tsx). */
+export const catalogSignSchema = z.strictObject({
+  no: z.string().regex(/^\d{3}$/),
+  group: z.enum(['warning', 'priority', 'prohibitory', 'mandatory', 'information']),
+  name: z.string().min(3),
+  meaning: z.string().min(10),
+})
+export type CatalogSign = z.infer<typeof catalogSignSchema>
 export type Approach = (typeof APPROACHES)[number]
 export type Move = (typeof MOVES)[number]
-export type SignType = (typeof SIGN_TYPES)[number] | `speed-${number}`
+export type SignType = (typeof SIGN_TYPES)[number] | `speed-${number}` | `n${number}`
 export type DashType = (typeof DASH_TYPES)[number]
 export type ControllerPose = (typeof CONTROLLER_POSES)[number]
 export type Scene = z.infer<typeof sceneSchema>

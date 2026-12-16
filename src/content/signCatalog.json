@@ -1,0 +1,482 @@
+[
+ {
+  "no": "101",
+  "group": "warning",
+  "name": "Level crossing with a barrier",
+  "meaning": "Warns of a level crossing with a barrier ahead."
+ },
+ {
+  "no": "102",
+  "group": "warning",
+  "name": "Level crossing without a barrier",
+  "meaning": "Warns of a level crossing without a barrier ahead."
+ },
+ {
+  "no": "105",
+  "group": "warning",
+  "name": "Children",
+  "meaning": "Children may be on the carriageway — near kindergartens, schools or playgrounds."
+ },
+ {
+  "no": "106",
+  "group": "warning",
+  "name": "Road works",
+  "meaning": "A road section where work is being done."
+ },
+ {
+  "no": "107",
+  "group": "warning",
+  "name": "Intersection of equivalent roads",
+  "meaning": "An intersection of equal roads ahead: the right-hand rule applies."
+ },
+ {
+  "no": "108",
+  "group": "warning",
+  "name": "Intersection with a side road",
+  "meaning": "You are on the main road and it is crossed by a side road."
+ },
+ {
+  "no": "109",
+  "group": "warning",
+  "name": "Side road on the right",
+  "meaning": "A side road joins the main road on the right."
+ },
+ {
+  "no": "110",
+  "group": "warning",
+  "name": "Side road on the left",
+  "meaning": "A side road joins the main road on the left."
+ },
+ {
+  "no": "111",
+  "group": "warning",
+  "name": "Roundabout",
+  "meaning": "An intersection with circular traffic ahead."
+ },
+ {
+  "no": "112",
+  "group": "warning",
+  "name": "Traffic light",
+  "meaning": "Traffic ahead is controlled by a traffic light."
+ },
+ {
+  "no": "113",
+  "group": "warning",
+  "name": "Right bend",
+  "meaning": "A sharp or low-visibility bend to the right."
+ },
+ {
+  "no": "114",
+  "group": "warning",
+  "name": "Left bend",
+  "meaning": "A sharp or low-visibility bend to the left."
+ },
+ {
+  "no": "115",
+  "group": "warning",
+  "name": "Bends, first to the right",
+  "meaning": "A section of sharp bends, the first one to the right."
+ },
+ {
+  "no": "116",
+  "group": "warning",
+  "name": "Bends, first to the left",
+  "meaning": "A section of sharp bends, the first one to the left."
+ },
+ {
+  "no": "117",
+  "group": "warning",
+  "name": "Steep descent",
+  "meaning": "A steep downhill section ahead."
+ },
+ {
+  "no": "118",
+  "group": "warning",
+  "name": "Steep ascent",
+  "meaning": "A steep uphill section ahead."
+ },
+ {
+  "no": "119",
+  "group": "warning",
+  "name": "Slippery road",
+  "meaning": "The carriageway is more slippery than before."
+ },
+ {
+  "no": "120",
+  "group": "warning",
+  "name": "Uneven road",
+  "meaning": "Waves, potholes or rough joints in the carriageway."
+ },
+ {
+  "no": "123",
+  "group": "warning",
+  "name": "Narrowing",
+  "meaning": "The carriageway narrows on both sides."
+ },
+ {
+  "no": "124",
+  "group": "warning",
+  "name": "Narrowing on the right",
+  "meaning": "The carriageway narrows on the right."
+ },
+ {
+  "no": "125",
+  "group": "warning",
+  "name": "Narrowing on the left",
+  "meaning": "The carriageway narrows on the left."
+ },
+ {
+  "no": "126",
+  "group": "warning",
+  "name": "Two-way traffic",
+  "meaning": "A section with oncoming traffic begins."
+ },
+ {
+  "no": "127",
+  "group": "warning",
+  "name": "Pedestrian crossing",
+  "meaning": "A pedestrian crossing is ahead."
+ },
+ {
+  "no": "128",
+  "group": "warning",
+  "name": "Pedestrians",
+  "meaning": "Pedestrians walk across or along the road here."
+ },
+ {
+  "no": "129",
+  "group": "warning",
+  "name": "Cyclists",
+  "meaning": "Cyclists and e-scooter riders often enter or cross the road here."
+ },
+ {
+  "no": "131",
+  "group": "warning",
+  "name": "Wild animals",
+  "meaning": "Wild animals are likely to cross the road."
+ },
+ {
+  "no": "135",
+  "group": "warning",
+  "name": "Vehicle congestion",
+  "meaning": "The road ahead is difficult to drive because of congestion."
+ },
+ {
+  "no": "137",
+  "group": "warning",
+  "name": "Other dangers",
+  "meaning": "A hazard not covered by other warning signs."
+ },
+ {
+  "no": "151",
+  "group": "warning",
+  "name": "Speed reduction device",
+  "meaning": "A speed bump or similar device is installed on the road."
+ },
+ {
+  "no": "201",
+  "group": "priority",
+  "name": "Main road",
+  "meaning": "You are on the main road: you have priority at uncontrolled intersections."
+ },
+ {
+  "no": "202",
+  "group": "priority",
+  "name": "End of the main road",
+  "meaning": "The main road ends."
+ },
+ {
+  "no": "203",
+  "group": "priority",
+  "name": "Give way",
+  "meaning": "Give way to vehicles on the road you are crossing or joining."
+ },
+ {
+  "no": "204",
+  "group": "priority",
+  "name": "Stop",
+  "meaning": "Stop at the stop line (or the sign) and give way to traffic on the crossing road."
+ },
+ {
+  "no": "301",
+  "group": "prohibitory",
+  "name": "No entry",
+  "meaning": "Entry is prohibited for all vehicles except regular service vehicles."
+ },
+ {
+  "no": "302",
+  "group": "prohibitory",
+  "name": "Closed to all vehicles in both directions",
+  "meaning": "No vehicles may drive here (with a few listed exceptions)."
+ },
+ {
+  "no": "303",
+  "group": "prohibitory",
+  "name": "No entry for any power driven vehicles",
+  "meaning": "Motor vehicles, tractors and self-propelled machines are prohibited."
+ },
+ {
+  "no": "304",
+  "group": "prohibitory",
+  "name": "No entry for goods vehicles",
+  "meaning": "Goods vehicles over 3.5 t (or the mass shown) are prohibited."
+ },
+ {
+  "no": "309",
+  "group": "prohibitory",
+  "name": "No entry for cyclists",
+  "meaning": "Cycling is prohibited."
+ },
+ {
+  "no": "310",
+  "group": "prohibitory",
+  "name": "No entry for pedestrians",
+  "meaning": "Pedestrians may not walk on this side of the road."
+ },
+ {
+  "no": "314",
+  "group": "prohibitory",
+  "name": "Limited mass",
+  "meaning": "Vehicles heavier than the mass shown are prohibited."
+ },
+ {
+  "no": "316",
+  "group": "prohibitory",
+  "name": "Limited height",
+  "meaning": "Vehicles higher than shown (with load) are prohibited."
+ },
+ {
+  "no": "322",
+  "group": "prohibitory",
+  "name": "Prohibition of turning to the right",
+  "meaning": "Turning right at the next crossing is prohibited."
+ },
+ {
+  "no": "323",
+  "group": "prohibitory",
+  "name": "Prohibition of turning to the left",
+  "meaning": "Turning left is prohibited; turning around is still allowed."
+ },
+ {
+  "no": "324",
+  "group": "prohibitory",
+  "name": "Prohibition of U-turns",
+  "meaning": "Turning around is prohibited; turning left is still allowed."
+ },
+ {
+  "no": "325",
+  "group": "prohibitory",
+  "name": "Prohibition of overtaking",
+  "meaning": "Overtaking is prohibited, except single vehicles slower than 30 km/h."
+ },
+ {
+  "no": "326",
+  "group": "prohibitory",
+  "name": "End of overtaking prohibition",
+  "meaning": "The overtaking ban ends."
+ },
+ {
+  "no": "329",
+  "group": "prohibitory",
+  "name": "Limited speed",
+  "meaning": "Driving faster than the speed shown is prohibited."
+ },
+ {
+  "no": "330",
+  "group": "prohibitory",
+  "name": "End of the speed limit",
+  "meaning": "The speed limit shown on the sign ends."
+ },
+ {
+  "no": "331",
+  "group": "prohibitory",
+  "name": "No sounding horn",
+  "meaning": "Using the horn is prohibited, except to avoid an accident."
+ },
+ {
+  "no": "332",
+  "group": "prohibitory",
+  "name": "Standing and parking prohibited",
+  "meaning": "Stopping and parking are prohibited on this side of the road."
+ },
+ {
+  "no": "333",
+  "group": "prohibitory",
+  "name": "Parking prohibited",
+  "meaning": "Parking is prohibited on this side of the road; stopping is allowed."
+ },
+ {
+  "no": "334",
+  "group": "prohibitory",
+  "name": "Parking prohibited on odd days",
+  "meaning": "No parking on odd days of the month on this side."
+ },
+ {
+  "no": "335",
+  "group": "prohibitory",
+  "name": "Parking prohibited on even days",
+  "meaning": "No parking on even days of the month on this side."
+ },
+ {
+  "no": "336",
+  "group": "prohibitory",
+  "name": "End of restriction",
+  "meaning": "All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end."
+ },
+ {
+  "no": "401",
+  "group": "mandatory",
+  "name": "Proceed straight",
+  "meaning": "Only driving straight is allowed."
+ },
+ {
+  "no": "402",
+  "group": "mandatory",
+  "name": "Proceed right",
+  "meaning": "Only turning right is allowed."
+ },
+ {
+  "no": "403",
+  "group": "mandatory",
+  "name": "Proceed left",
+  "meaning": "Only turning left is allowed (turning around too)."
+ },
+ {
+  "no": "404",
+  "group": "mandatory",
+  "name": "Proceed straight or right",
+  "meaning": "Only straight on or right is allowed."
+ },
+ {
+  "no": "405",
+  "group": "mandatory",
+  "name": "Proceed straight or left",
+  "meaning": "Only straight on or left is allowed."
+ },
+ {
+  "no": "406",
+  "group": "mandatory",
+  "name": "Proceed right or left",
+  "meaning": "Only right, left or turning around is allowed."
+ },
+ {
+  "no": "407",
+  "group": "mandatory",
+  "name": "Pass on the right side",
+  "meaning": "Pass the obstacle only on the right."
+ },
+ {
+  "no": "408",
+  "group": "mandatory",
+  "name": "Pass on the left side",
+  "meaning": "Pass the obstacle only on the left."
+ },
+ {
+  "no": "409",
+  "group": "mandatory",
+  "name": "Pass on the right or left side",
+  "meaning": "Pass the obstacle on either side."
+ },
+ {
+  "no": "410",
+  "group": "mandatory",
+  "name": "Compulsory roundabout",
+  "meaning": "Drive only in the direction of the arrows."
+ },
+ {
+  "no": "411",
+  "group": "mandatory",
+  "name": "Cycle track",
+  "meaning": "Only cycles and e-scooters are allowed."
+ },
+ {
+  "no": "412",
+  "group": "mandatory",
+  "name": "Compulsory footpath",
+  "meaning": "The path is for pedestrians only."
+ },
+ {
+  "no": "414",
+  "group": "mandatory",
+  "name": "Compulsory minimum speed",
+  "meaning": "Drive at no less than the speed shown."
+ },
+ {
+  "no": "415",
+  "group": "mandatory",
+  "name": "End of compulsory minimum speed limit",
+  "meaning": "The minimum speed requirement ends."
+ },
+ {
+  "no": "503",
+  "group": "information",
+  "name": "One-way street",
+  "meaning": "Traffic on the whole road moves in one direction."
+ },
+ {
+  "no": "505",
+  "group": "information",
+  "name": "Entering a one-way road",
+  "meaning": "You are entering a one-way road."
+ },
+ {
+  "no": "527",
+  "group": "information",
+  "name": "Turnaround place",
+  "meaning": "A place to turn around away from an intersection."
+ },
+ {
+  "no": "528",
+  "group": "information",
+  "name": "Parking",
+  "meaning": "A parking space."
+ },
+ {
+  "no": "529",
+  "group": "information",
+  "name": "Time-limited parking",
+  "meaning": "Parking is allowed for no longer than shown."
+ },
+ {
+  "no": "533",
+  "group": "information",
+  "name": "Pedestrian crossing",
+  "meaning": "The place where pedestrians cross the road."
+ },
+ {
+  "no": "539",
+  "group": "information",
+  "name": "Recommended speed",
+  "meaning": "The recommended speed to the nearest intersection."
+ },
+ {
+  "no": "546",
+  "group": "information",
+  "name": "Tunnel",
+  "meaning": "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops."
+ },
+ {
+  "no": "550",
+  "group": "information",
+  "name": "Beginning of the built-up area",
+  "meaning": "Built-up area rules (e.g. 50 km/h) apply from here."
+ },
+ {
+  "no": "551",
+  "group": "information",
+  "name": "End of the built-up area",
+  "meaning": "Built-up area rules end here."
+ },
+ {
+  "no": "552",
+  "group": "information",
+  "name": "Residential area",
+  "meaning": "Residential area rules apply: 20 km/h, pedestrians have priority."
+ },
+ {
+  "no": "553",
+  "group": "information",
+  "name": "End of residential area",
+  "meaning": "Residential area rules end; give way when leaving."
+ }
+]

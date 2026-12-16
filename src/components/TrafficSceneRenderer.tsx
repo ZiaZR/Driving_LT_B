@@ -15,6 +15,9 @@
 import { useId, type ReactNode } from 'react'
 import type { Approach, Move, Scene, SceneVehicle } from '../content/schema'
 import { DASH_COLORS } from './dashColors'
+import { LtSignGlyph } from './LtSigns'
+import MarkingScene from './MarkingScene'
+import DriverView from './DriverView'
 import { pointOnPath, useReplay, type ReplayMove } from './replay'
 
 const C = 200 // centre of the 400×400 junction canvas
@@ -54,6 +57,7 @@ function RoundSign({ ring = '#d32f2f', fill = '#fff', children }: { ring?: strin
 }
 
 export function SignGlyph({ type }: { type: string }) {
+  if (/^n\d{3}$/.test(type)) return <LtSignGlyph no={type.slice(1)} />
   if (type?.startsWith('speed-')) {
     const n = type.split('-')[1]
     return (
@@ -1142,6 +1146,15 @@ export default function TrafficSceneRenderer({
       break
     case 'corridor':
       body = <CorridorScene {...scene} revealed={revealed} />
+      break
+    case 'view': {
+      const { type: _type, ...view } = scene
+      aspect = 'aspect-[8/5]'
+      body = <DriverView {...view} />
+      break
+    }
+    case 'marking':
+      body = <MarkingScene kind={scene.kind} nearLine={scene.nearLine} />
       break
     case 'dashboard':
       aspect = 'aspect-[2/1]'

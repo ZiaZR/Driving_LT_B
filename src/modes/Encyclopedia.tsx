@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { GLOSSARY, REFERENCE, type GlossaryEntry, type ReferenceItem } from '../content'
+import { GLOSSARY, REFERENCE, SIGN_CATALOG, type GlossaryEntry, type ReferenceItem } from '../content'
 import { SpeakButton } from '../components/GlossaryText'
 import { DashLight, RoadSign } from '../components/TrafficSceneRenderer'
 import { DASH_COLORS } from '../components/dashColors'
@@ -12,13 +12,37 @@ const TABS = [
   ['glossary', 'Glossary EN · LT · RU'],
 ] as const
 
+const GROUP_LABEL: Record<string, string> = {
+  warning: 'Danger warning',
+  priority: 'Priority',
+  prohibitory: 'Prohibitory',
+  mandatory: 'Mandatory (directional)',
+  information: 'Information and special regulation',
+}
+
+/** Official KET Annex 1 signs first, then extra reference items and dashboard lights. */
+const ALL_ITEMS: ReferenceItem[] = [
+  ...SIGN_CATALOG.map(
+    (s): ReferenceItem => ({
+      id: `n${s.no}`,
+      kind: 'sign',
+      render: `n${s.no}`,
+      group: GROUP_LABEL[s.group],
+      name: `${s.name} (No ${s.no})`,
+      description: s.meaning,
+      tags: [s.no, s.group],
+    }),
+  ),
+  ...REFERENCE,
+]
+
 export default function Encyclopedia({ termHints, onTermHints }: { termHints: boolean; onTermHints: (v: boolean) => void }) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<'all' | 'sign' | 'dash' | 'glossary'>('all')
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return REFERENCE.filter((it) => {
+    return ALL_ITEMS.filter((it) => {
       if (tab === 'glossary' || (tab !== 'all' && it.kind !== tab)) return false
       if (!q) return true
       return [it.name, it.group, it.description, ...(it.tags || [])].join(' ').toLowerCase().includes(q)

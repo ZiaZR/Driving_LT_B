@@ -1,5 +1,5 @@
-import { flashcardSchema, glossarySchema, questionSchema, referenceSchema } from './schema'
-import { CATEGORIES, CHOICE_QUESTIONS, FLASHCARD_DECKS, FLASHCARDS, GLOSSARY, QUESTIONS, REFERENCE } from './index'
+import { catalogSignSchema, flashcardSchema, glossarySchema, questionSchema, referenceSchema } from './schema'
+import { CATEGORIES, CHOICE_QUESTIONS, FLASHCARD_DECKS, FLASHCARDS, GLOSSARY, QUESTIONS, REFERENCE, SIGN_CATALOG } from './index'
 
 /** Returns a list of human-readable problems; empty means the content is valid. */
 export function validateContent(): string[] {
@@ -36,6 +36,14 @@ export function validateContent(): string[] {
     if (refIds.has(it.id)) problems.push(`reference ${it.id}: duplicate id`)
     refIds.add(it.id)
   }
+  const signNos = new Set<string>()
+  for (const s of SIGN_CATALOG) {
+    const r = catalogSignSchema.safeParse(s)
+    if (!r.success) report(`sign ${s.no ?? '?'}`, r.error.issues)
+    if (signNos.has(s.no)) problems.push(`sign ${s.no}: duplicate`)
+    signNos.add(s.no)
+  }
+
   const terms = new Map<string, string>()
   for (const g of GLOSSARY) {
     const r = glossarySchema.safeParse(g)
