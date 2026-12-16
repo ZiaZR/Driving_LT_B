@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { BookOpen, ClipboardCheck, Eye, Gauge, Keyboard, Layers, LayoutDashboard, Moon, Signpost, Split, Sun, Trash2 } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Download, Ellipsis, Eye, Gauge, Keyboard, Layers, LayoutDashboard, Moon, Signpost, Split, Sun, Trash2, WifiOff } from 'lucide-react'
 import { QUESTIONS, type Question } from './content'
 import { useLocalStorage } from './hooks/useLocalStorage'
+import { usePwa } from './hooks/usePwa'
 import { examReadiness, questionProbability } from './lib/readiness'
 import { dueIds, gradeForAnswer, review, type Grade, type SrsStore } from './lib/srs'
 import type { ExamResult, ExamSummary, LearnFilter, Mode } from './lib/types'
@@ -11,6 +12,7 @@ import LearningMode from './modes/LearningMode'
 import Flashcards from './modes/Flashcards'
 import Encyclopedia from './modes/Encyclopedia'
 import JunctionTrainer from './modes/JunctionTrainer'
+import { TermHintsContext } from './components/termHints'
 import HazardPerception from './modes/HazardPerception'
 
 const MODES: { id: Mode; label: string; short: string; icon: typeof Gauge }[] = [
@@ -35,6 +37,9 @@ export default function App() {
   const [learnFilter, setLearnFilter] = useLocalStorage<LearnFilter>('learnFilter', 'due')
   const [drillIds, setDrillIds] = useLocalStorage<string[]>('drill', [])
   const [showHelp, setShowHelp] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
+  const { install, online } = usePwa()
+  const [termHints, setTermHints] = useLocalStorage<boolean>('termHints', true)
 
   useEffect(() => {
     const root = document.documentElement
@@ -116,7 +121,7 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="no-scrollbar ml-2 flex flex-1 gap-1 overflow-x-auto" aria-label="Modes">
+          <nav className="no-scrollbar ml-2 hidden flex-1 gap-1 overflow-x-auto md:flex" aria-label="Modes">
             {MODES.map((m) => {
               const Icon = m.icon
               const active = mode === m.id
@@ -146,7 +151,18 @@ export default function App() {
             <Telemetry label="Mistakes" value={telemetry.mistakes} tone={telemetry.mistakes ? 'warn' : undefined} />
           </div>
 
-          <button type="button" onClick={() => setShowHelp((s) => !s)} className="btn-ghost hidden px-2.5 sm:inline-flex" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">
+          <div className="flex-1 md:hidden" />
+          {!online && (
+            <span className="chip border-amber-500/50 text-amber-600 dark:text-amber-400" title="You are offline. Everything still works and your progress is saved on this device.">
+              <WifiOff size={12} /> Offline
+            </span>
+          )}
+          {install && (
+            <button type="button" onClick={install} className="btn-ghost px-2.5" title="Install the app on this device">
+              <Download size={16} /> <span className="hidden lg:inline">Install</span>
+            </button>
+          )}
+          <button type="button" onClick={() => setShowHelp((s) => !s)} className="btn-ghost hidden px-2.5 md:inline-flex" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">
             <Keyboard size={16} />
           </button>
           <button
@@ -183,7 +199,8 @@ export default function App() {
         </div>
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <TermHintsContext.Provider value={termHints}>
+      <main className="mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 sm:pt-8 md:pb-8">
         {mode === 'home' && (
           <Dashboard questionStore={questionStore} cardStore={cardStore} history={history} onLearn={openLearn} onExam={() => go('exam')} onCards={() => go('cards')} />
         )}
@@ -194,10 +211,11 @@ export default function App() {
         {mode === 'junctions' && <JunctionTrainer />}
         {mode === 'hazards' && <HazardPerception />}
         {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} onReset={() => setCardStore({})} />}
-        {mode === 'signs' && <Encyclopedia />}
+        {mode === 'signs' && <Encyclopedia termHints={termHints} onTermHints={setTermHints} />}
       </main>
+      </TermHintsContext.Provider>
 
-      <footer className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 pb-10 pt-2 text-xs text-slate-500 sm:px-6 dark:text-slate-500">
+      <footer className="mx-auto mb-20 flex max-w-7xl flex-wrap items-center gap-3 px-4 pb-10 pt-2 md:mb-0 text-xs text-slate-500 sm:px-6 dark:text-slate-500">
         <Gauge size={14} />
         <span>
           Independent study aid — not affiliated with Regitra. Rules summarised from the Lithuanian Road Traffic Rules (KET); always check the
@@ -207,6 +225,16 @@ export default function App() {
           <Trash2 size={12} /> Reset all progress
         </button>
       </footer>
+
+      <MobileNav
+        mode={mode}
+        go={(m) => {
+          setMoreOpen(false)
+          go(m)
+        }}
+        moreOpen={moreOpen}
+        setMoreOpen={setMoreOpen}
+      />
     </div>
   )
 }
@@ -218,5 +246,64 @@ function Telemetry({ label, value, tone }: { label: string; value: string | numb
       <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">{label}</p>
       <p className={`font-mono text-sm font-semibold ${color}`}>{value}</p>
     </div>
+  )
+}
+
+const PRIMARY: Mode[] = ['home', 'learn', 'exam', 'junctions']
+
+/** Phone layout: four primary modes plus a "More" sheet, thumb-reachable at the bottom. */
+function MobileNav({ mode, go, moreOpen, setMoreOpen }: { mode: Mode; go: (m: Mode) => void; moreOpen: boolean; setMoreOpen: (v: boolean) => void }) {
+  const more = MODES.filter((m) => !PRIMARY.includes(m.id))
+  const moreActive = more.some((m) => m.id === mode)
+  return (
+    <>
+      {moreOpen && (
+        <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setMoreOpen(false)}>
+          <div
+            className="absolute inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-cockpit-line dark:bg-cockpit-surface"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {more.map((m) => {
+              const Icon = m.icon
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => go(m.id)}
+                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium ${mode === m.id ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300' : 'text-slate-700 dark:text-slate-200'}`}
+                >
+                  <Icon size={18} /> {m.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden dark:border-cockpit-line dark:bg-cockpit-bg/95"
+        aria-label="Modes"
+      >
+        {PRIMARY.map((id) => {
+          const m = MODES.find((x) => x.id === id)!
+          const Icon = m.icon
+          const active = mode === id
+          return (
+            <button key={id} type="button" onClick={() => go(id)} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium ${active ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}`}>
+              <Icon size={20} />
+              {m.short}
+            </button>
+          )
+        })}
+        <button
+          type="button"
+          onClick={() => setMoreOpen(!moreOpen)}
+          aria-expanded={moreOpen}
+          className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium ${moreActive || moreOpen ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}`}
+        >
+          <Ellipsis size={20} />
+          More
+        </button>
+      </nav>
+    </>
   )
 }

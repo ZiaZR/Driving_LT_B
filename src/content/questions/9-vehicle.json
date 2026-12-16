@@ -20,7 +20,8 @@
       "lights": [
         "oil"
       ]
-    }
+    },
+    "source": "Vehicle knowledge (not a KET rule)"
   },
   {
     "id": "V9-02",
@@ -43,7 +44,8 @@
       "lights": [
         "brake"
       ]
-    }
+    },
+    "source": "Vehicle knowledge (not a KET rule)"
   },
   {
     "id": "V9-03",
@@ -60,7 +62,8 @@
       2
     ],
     "explanation": "Winter tyres must have at least 3 mm of tread. Summer tyres: at least 1.6 mm. In January winter tyres are mandatory, so 3 mm applies.",
-    "rule": "Vehicle — tyre tread depth"
+    "rule": "Vehicle — tyre tread depth",
+    "source": "Vehicle technical requirements (not in the KET text; not verified here)"
   },
   {
     "id": "V9-04",
@@ -68,18 +71,21 @@
     "type": "multi",
     "question": "Which equipment must a Category B car carry? Select ALL that apply.",
     "options": [
-      "A first-aid kit",
-      "A fire extinguisher",
       "A warning triangle",
+      "A fire extinguisher",
+      "A first-aid kit",
+      "A brightly coloured reflective vest",
       "A tow rope"
     ],
     "correct": [
       0,
       1,
-      2
+      2,
+      3
     ],
-    "explanation": "A car must carry a first-aid kit, a fire extinguisher and a warning triangle, all within their expiry dates. A tow rope is useful but not mandatory.",
-    "rule": "Vehicle — mandatory equipment"
+    "explanation": "A car must carry an emergency stop sign (warning triangle), fire extinguisher(s) and first-aid kit(s) as required by the technical requirements, and a brightly coloured vest with reflective elements. A tow rope is useful but not mandatory.",
+    "rule": "Vehicle — mandatory equipment",
+    "ketRef": "231"
   },
   {
     "id": "V9-05",
@@ -88,21 +94,22 @@
     "question": "It is April 5 and the roads are dry. You still have studded tyres fitted. Is that allowed?",
     "options": [
       "No — studded tyres must be removed by March 31",
-      "Yes — studded tyres are permitted until April 10",
+      "Yes — studded tyres are prohibited only from April 10",
       "Only outside built-up areas",
       "Only if there is snow"
     ],
     "correct": [
       1
     ],
-    "explanation": "Studded tyres are permitted from October 1 to April 10. The mandatory winter-tyre period ends on March 31, but studs may stay on until April 10. That gap is a favourite Regitra trap.",
+    "explanation": "Studded tyres are prohibited from April 10 to October 31. The winter-tyre obligation ends on March 31, but studs may stay on until the ban starts on April 10. Cars with studded tyres must display the studded-tyre sign at the rear (KET Annex 4, point 5).",
     "rule": "KET — studded tyres (until Apr 10)",
     "scene": {
       "type": "sign",
       "signs": [
         "snow"
       ]
-    }
+    },
+    "ketRef": "229"
   },
   {
     "id": "V9-06",
@@ -116,6 +123,61 @@
     "tags": [
       "tyres",
       "seasons"
-    ]
+    ],
+    "source": "Vehicle technical requirements (not in the KET text; not verified here)"
+  },
+  {
+    "id": "V9-07",
+    "category": 9,
+    "type": "single",
+    "question": "Your car develops a fault on the road that breaks the technical requirements and cannot be fixed. What may you do?",
+    "options": [
+      "Abandon it on the road",
+      "Drive carefully to a parking or repair place, unless it is a fault that forbids further driving",
+      "Continue the trip as normal",
+      "Drive only at night"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If the vehicle breaks down while moving and the fault cannot be rectified, the driver may drive, taking the necessary precautions, to a parking or repair place — except for the faults listed in point 234 of the Rules.",
+    "rule": "KET — faults on the road",
+    "ketRef": "15"
+  },
+  {
+    "id": "V9-08",
+    "category": 9,
+    "type": "single",
+    "question": "At night, one rear position lamp fails and your hazard lights do not work. What must you do to continue?",
+    "options": [
+      "Nothing",
+      "Fix the warning triangle to the rear of the car",
+      "Drive with high beam",
+      "Switch on the fog lamps"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If a rear position lamp is defective and the hazard lights don't work in the dark or poor visibility, the warning triangle must be fixed to the rear of the vehicle to continue driving.",
+    "rule": "KET — defective lights",
+    "ketRef": "92"
+  },
+  {
+    "id": "V9-09",
+    "category": 9,
+    "type": "single",
+    "question": "A car has seat belt anchorage points but no belts fitted. May it be used on public roads?",
+    "options": [
+      "Yes, if no one sits there",
+      "No — where the design provides for seat belts, they must be fitted",
+      "Only in town",
+      "Only with children"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Every vehicle used on public roads whose construction provides for seat belts (has anchorage points) must have seat belts.",
+    "rule": "KET — seat belts fitted",
+    "ketRef": "232"
   }
 ]

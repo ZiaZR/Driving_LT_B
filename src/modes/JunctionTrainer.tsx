@@ -15,7 +15,7 @@ const EMPTY_STATS: Stats = { played: 0, correct: 0, streak: 0, best: 0 }
 const DIFFICULTY: { id: Difficulty; label: string; hint: string }[] = [
   { id: 'easy', label: 'Easy', hint: '2 vehicles' },
   { id: 'medium', label: 'Medium', hint: '3 vehicles, T-junctions, bends' },
-  { id: 'hard', label: 'Hard', hint: 'up to 4 vehicles, trams, emergency vehicles' },
+  { id: 'hard', label: 'Hard', hint: 'up to 4 vehicles, emergency vehicles' },
 ]
 
 export default function JunctionTrainer() {
@@ -110,7 +110,7 @@ export default function JunctionTrainer() {
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="relative">
           <TrafficSceneRenderer
             scene={puzzle.scene}
@@ -203,7 +203,7 @@ export default function JunctionTrainer() {
                 <RoadSign type="crossroads" size={26} /> Equal roads: right-hand rule
               </li>
             </ul>
-            <p className="mt-3 text-[11px] text-slate-500">Puzzles are generated and solved by a rules engine based on KET priority rules. Arrows show each vehicle's intended path; blinking lights show turn signals.</p>
+            <p className="mt-3 text-[11px] text-slate-500">Puzzles are generated and solved by a rules engine based on KET points 12 and 154–157. Arrows show each vehicle's intended path; blinking lights show turn signals.</p>
           </section>
         </div>
       </div>

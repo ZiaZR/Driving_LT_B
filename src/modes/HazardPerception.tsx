@@ -132,7 +132,7 @@ export default function HazardPerception() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div className="relative select-none">
           <div
             className={`aspect-square overflow-hidden rounded-xl border bg-[#0d1320] ${phase === 'playing' ? 'cursor-crosshair border-sky-500/60' : 'border-slate-200 dark:border-cockpit-line'}`}

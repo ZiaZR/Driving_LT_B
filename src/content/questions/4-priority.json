@@ -43,7 +43,8 @@
         "W": "crossroads",
         "N": "crossroads"
       }
-    }
+    },
+    "ketRef": "155"
   },
   {
     "id": "P4-02",
@@ -77,42 +78,8 @@
           "color": "#f59e0b"
         }
       ]
-    }
-  },
-  {
-    "id": "P4-03",
-    "category": 4,
-    "type": "single",
-    "question": "Uncontrolled intersection of equal roads. A tram approaches from your left; you (A) want to go straight. Who goes first?",
-    "options": [
-      "A — the tram is on the left, so the right-hand rule favours me",
-      "The tram — at an intersection of equal roads a tram has priority over trackless vehicles regardless of direction",
-      "Whoever is faster",
-      "A, because cars always have priority over public transport"
-    ],
-    "correct": [
-      1
-    ],
-    "explanation": "At an intersection of equivalent roads, the tram has priority over trackless vehicles irrespective of its direction of travel. The right-hand rule only decides between trackless vehicles.",
-    "rule": "KET — tram priority",
-    "scene": {
-      "type": "junction",
-      "tram": "EW",
-      "vehicles": [
-        {
-          "label": "A",
-          "from": "S",
-          "move": "straight",
-          "you": true
-        },
-        {
-          "label": "T",
-          "from": "W",
-          "move": "straight",
-          "kind": "tram"
-        }
-      ]
-    }
+    },
+    "ketRef": "157"
   },
   {
     "id": "P4-04",
@@ -162,7 +129,8 @@
         "N": "giveway",
         "E": "giveway"
       }
-    }
+    },
+    "ketRef": "154, 156"
   },
   {
     "id": "P4-05",
@@ -170,8 +138,8 @@
     "type": "multi",
     "question": "In which situations must you give way? Select ALL that apply.",
     "options": [
-      "When leaving a residential zone onto an ordinary road",
-      "When exiting a yard, car park or petrol station onto a road",
+      "When leaving a residential area onto an ordinary road",
+      "When entering a road from a yard, car park or petrol station",
       "When entering a roundabout marked with a \"Give way\" sign",
       "When driving on the priority road and a car approaches from a secondary road on your right"
     ],
@@ -180,7 +148,7 @@
       1,
       2
     ],
-    "explanation": "Leaving a residential zone, yard, car park or petrol station you must give way to all road users. At a roundabout with a \"Give way\" sign you yield to vehicles already circulating. On the priority road the secondary-road car must yield to you, even if it is on your right.",
+    "explanation": "When entering a road from adjacent areas you must give way to vehicles on it (KET 102). Leaving a residential area you must give way to approaching vehicles and to pedestrians (KET 177). A \"Give way\" sign at a roundabout requires you to give way to vehicles already circulating. On the priority road, the secondary-road driver must give way to you (KET 154).",
     "rule": "KET — obligations to give way",
     "scene": {
       "type": "roundabout",
@@ -198,7 +166,8 @@
           "color": "#f59e0b"
         }
       ]
-    }
+    },
+    "ketRef": "102, 154, 177"
   },
   {
     "id": "P4-06",
@@ -248,7 +217,8 @@
           "color": "#a855f7"
         }
       ]
-    }
+    },
+    "ketRef": "155, 157"
   },
   {
     "id": "P4-07",
@@ -304,59 +274,151 @@
           "color": "#a855f7"
         }
       ]
-    }
+    },
+    "ketRef": "154, 157"
   },
   {
-    "id": "P4-08",
+    "id": "P4-09",
+    "category": 4,
+    "type": "single",
+    "question": "At an intersection you cannot tell what surface the crossing road has, and there are no priority signs. How must you behave?",
+    "options": [
+      "As if you were on the main road",
+      "As if you were on a side road — give way",
+      "Apply the right-hand rule only",
+      "Sound the horn and continue"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If the driver cannot determine the road surface and there are no priority signs, the driver must act as if driving on a side road.",
+    "rule": "KET — unclear priority",
+    "ketRef": "159"
+  },
+  {
+    "id": "P4-10",
+    "category": 4,
+    "type": "single",
+    "question": "A gravel road joins an asphalt road. There are no signs. Which is the main road?",
+    "options": [
+      "Neither — the right-hand rule applies",
+      "The asphalt road",
+      "The gravel road",
+      "The wider road"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A road with a hard surface (concrete, asphalt, pavement) is the main road with respect to a road with a loose surface (gravel) or a dirt track.",
+    "rule": "KET — main road definition",
+    "ketRef": "3.14"
+  },
+  {
+    "id": "P4-11",
+    "category": 4,
+    "type": "single",
+    "question": "Your light is green, but traffic after the intersection is stopped. What do you do?",
+    "options": [
+      "Enter and wait in the intersection",
+      "Do not enter the intersection until you can clear it",
+      "Use the horn",
+      "Overtake on the right"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Entering an intersection is prohibited if there is an obstacle after it that would force you to stop in the intersection and block other traffic.",
+    "rule": "KET — blocked intersection",
+    "ketRef": "160"
+  },
+  {
+    "id": "P4-12",
+    "category": 4,
+    "type": "single",
+    "question": "Your light turns green. A car is still finishing its left turn across the intersection. What do you do?",
+    "options": [
+      "Go — your light is green",
+      "Give way to it, and to pedestrians finishing their crossing",
+      "Flash your lights",
+      "Go if you are on the main road"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When the permissive signal comes on, you must give way to vehicles finishing their manoeuvre in the intersection and let pedestrians who are finishing crossing pass.",
+    "rule": "KET — when the light changes",
+    "ketRef": "161"
+  },
+  {
+    "id": "P4-13",
+    "category": 4,
+    "type": "single",
+    "question": "You turn right at an intersection. A cyclist is crossing the road you are turning into. What must you do?",
+    "options": [
+      "Go first — you are turning",
+      "Give way to the cyclist",
+      "Sound the horn",
+      "Overtake the cyclist"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When turning left or right, give way to cyclists and other road users crossing the carriageway you are turning into, and stop for pedestrians entering or waiting to cross it.",
+    "rule": "KET — turning",
+    "ketRef": "158, 27"
+  },
+  {
+    "id": "P4-14",
     "category": 4,
     "type": "order",
-    "question": "Intersection of equal roads with tram tracks. Tap the vehicles in the order they pass.",
+    "question": "The priority road bends to the right (see the plate). Tap the vehicles in the order they pass.",
     "answer": [
       [
-        "T"
-      ],
-      [
+        "A",
         "B"
       ],
       [
-        "A"
+        "C"
       ]
-    ],
-    "explanation": "On equal roads the tram T goes first, whatever its direction. Then the right-hand rule: B approaches from A's right, so A (turning left) waits for B. Order: T → B → A.",
-    "rule": "KET — tram priority and right-hand rule",
-    "tags": [
-      "tram",
-      "right-hand-rule"
     ],
     "scene": {
       "type": "junction",
-      "tram": "NS",
+      "main": [
+        "S",
+        "E"
+      ],
       "signs": {
-        "N": "crossroads",
-        "E": "crossroads",
-        "S": "crossroads",
-        "W": "crossroads"
+        "S": "priority",
+        "E": "priority",
+        "N": "giveway",
+        "W": "giveway"
       },
       "vehicles": [
         {
-          "label": "T",
-          "from": "N",
-          "move": "straight",
-          "kind": "tram"
-        },
-        {
           "label": "A",
           "from": "S",
-          "move": "left",
+          "move": "right",
           "you": true
         },
         {
           "label": "B",
           "from": "E",
-          "move": "straight",
+          "move": "left",
           "color": "#f59e0b"
+        },
+        {
+          "label": "C",
+          "from": "W",
+          "move": "straight",
+          "color": "#a855f7"
         }
       ]
-    }
+    },
+    "tags": [
+      "priority-road"
+    ],
+    "explanation": "A and B are on the priority road, which bends from south to east. They do not cross each other's path, so they go together. C is on a secondary road and waits for both.",
+    "rule": "KET — priority road that changes direction",
+    "ketRef": "154, 156"
   }
 ]

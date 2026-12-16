@@ -10,6 +10,9 @@ A React + Vite + Tailwind CSS study app for the Lithuanian Category B driving th
 - **Junction Trainer** — unlimited generated priority puzzles (easy / medium / hard: T-junctions, bending priority roads, trams, emergency vehicles). Tap the vehicles in the order they pass, then watch an animated replay with a rule-by-rule explanation. Streak and accuracy are tracked.
 - **Hazard Perception** — animated top-down clips; click as soon as a hazard starts to develop. Scored 5 to 0 by timing, with anti-pattern-clicking, an early-clue debrief and a replay with the hazard marked.
 - **More question types** in Learning Mode: type-the-number (distances, limits) and tap-the-order junctions. Mock exams stay Regitra-style single/multiple choice.
+- **EN · LT · RU glossary** — 53 key traffic terms with Lithuanian and Russian equivalents (and pronunciation where the device has a voice). Terms in questions and explanations get a dotted underline; hover or tap for the translation. Can be switched off in the glossary tab.
+- **Installable and offline** — a web app manifest and service worker let learners install the app and keep studying without a connection; progress is stored on the device.
+- **Phone layout** — bottom tab bar with the four main modes and a "More" menu.
 - **Signs & Dashboard Encyclopedia** — searchable grid of Lithuanian (Vienna Convention) road signs and ISO dashboard warning lights.
 - **Vector scene engine** — every diagram (intersections, roundabouts, tram tracks, crossings, emergency corridor, controller poses, instrument cluster) is drawn in SVG; no external images.
 - **Dashboard** with exam pass probability, today's review queue, readiness per category, weakest topics, mock exam score history and a 7-day review forecast.
@@ -30,6 +33,14 @@ Multi-select questions score a point only when **all** correct options (and no w
 | `G` | Mark an answer as a guess |
 | `A`–`D`, `T` | Tap a vehicle (order questions, Junction Trainer) |
 | `Space` / `H` | Flag a hazard (Hazard Perception) |
+
+## Content sources
+
+Questions are checked against the official English translation of the Road Traffic Rules (KET), consolidated version from 1 January 2026, published by the Ministry of Transport and Communications. Each question carries either a `ketRef` (the KET point, shown to learners as e.g. "KET 131.2") or a `source` naming where the fact comes from when it is not in the KET (for example alcohol limits and licence categories, which are set by the Law on Road Traffic Safety, or general driving technique). Tests require every question to have one of the two.
+
+The KET has no tram rules (Lithuania has no trams), so the app has no tram content.
+
+The PDF itself is not committed (`*.pdf` is git-ignored).
 
 ## Learning engine
 
@@ -62,6 +73,7 @@ src/
     questions/<n>-<slug>.json   one file per KET category
     flashcards.json, reference.json
     hazards.ts                  hazard perception clips (keyframed actors) and scoring
+    glossary.json               EN/LT/RU terms used for the glossary and term hints
     schema.ts                   zod schema = single source of truth for content types
     validate.ts                 content checks (run by tests and on dev-server load)
     index.ts                    typed content entry point
@@ -78,6 +90,10 @@ src/
 ### Adding questions
 
 Add an object to the matching `src/content/questions/*.json` file and run `npm test`. The schema rejects broken content: wrong answer indexes, a single-choice question with two answers, duplicate ids, unknown scene types and so on. Optional fields: `scene` (diagram), `tags` (trap tags), `optionNotes` (one note per option explaining why it is right or wrong) and `ketRef` (the KET paragraph the question was checked against). Never renumber an existing `id`: saved progress is keyed on it.
+
+## Offline app
+
+`public/sw.js` caches the app shell on first visit, serves pages network-first (so new deploys show up immediately when online) and prunes old build files. It is registered only in production builds. App icons are generated from SVG with `node scripts/make-icons.mjs`.
 
 ## Deployment
 

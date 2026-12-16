@@ -16,7 +16,8 @@
       2
     ],
     "explanation": "Low revs, smooth anticipation (engine braking cuts fuel injection) and correct tyre pressure all save fuel. An empty roof box adds aerodynamic drag and can raise consumption by 10% or more at highway speed.",
-    "rule": "Eco-driving"
+    "rule": "Eco-driving",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "G7-02",
@@ -33,7 +34,8 @@
       1
     ],
     "explanation": "A modern engine warms up fastest under light load. Long idling wastes fuel, pollutes and wears the engine. Clear all windows of ice and snow before setting off.",
-    "rule": "Eco-driving — cold starts"
+    "rule": "Eco-driving — cold starts",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "G7-03",
@@ -49,8 +51,9 @@
     "correct": [
       2
     ],
-    "explanation": "Cyclists can wobble or swerve around potholes. Overtake only when you can leave a safe lateral gap; otherwise wait patiently.",
-    "rule": "Vulnerable road users — cyclists"
+    "explanation": "When overtaking or passing a cyclist, leave a lateral gap of at least 1.0 m at speeds up to 50 km/h and at least 1.5 m at higher speeds. If you cannot leave that gap safely, wait behind the cyclist.",
+    "rule": "Vulnerable road users — cyclists",
+    "ketRef": "126"
   },
   {
     "id": "G7-04",
@@ -66,8 +69,9 @@
     "correct": [
       1
     ],
-    "explanation": "With only material damage and agreement between drivers, complete the accident declaration form (Eismo įvykio deklaracija), mark or photograph the positions and clear the road so you do not block traffic. Call the police if there are injuries, disagreement, suspected alcohol or an uninsured party.",
-    "rule": "KET — minor accidents"
+    "explanation": "If nobody is killed or injured and the drivers agree on the circumstances, they fill in and sign the road accident statement (a plain sheet of paper with the same details will do). If they disagree, they must call the police.",
+    "rule": "KET — minor accidents",
+    "ketRef": "220"
   },
   {
     "id": "G7-05",
@@ -83,7 +87,97 @@
     "correct": [
       1
     ],
-    "explanation": "Never retaliate. A larger gap ahead gives you more time to brake gently, which protects you from being rear-ended. Let the driver pass when possible.",
-    "rule": "Responsible behaviour — road rage"
+    "explanation": "Never retaliate. A larger gap ahead gives you time to brake gently. When someone overtakes you, you must not obstruct them by speeding up (KET 138).",
+    "rule": "Responsible behaviour — road rage",
+    "ketRef": "138"
+  },
+  {
+    "id": "G7-06",
+    "category": 7,
+    "type": "single",
+    "question": "After a minor collision you have no accident statement form. What can you do?",
+    "options": [
+      "Nothing — you must call the police",
+      "Describe the circumstances and draw a scheme on a clean sheet of paper, signed by everyone involved",
+      "Just take photos and leave",
+      "Exchange phone numbers only"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Without the form, the circumstances and a scheme can be put on a clean sheet of paper listing the road users, vehicles and witnesses, confirmed by the signatures of those involved.",
+    "rule": "KET — accident statement",
+    "ketRef": "220"
+  },
+  {
+    "id": "G7-07",
+    "category": 7,
+    "type": "single",
+    "question": "You scratch a parked car and its owner is not there. What must you do?",
+    "options": [
+      "Drive away — nobody saw it",
+      "Immediately inform the owner, or the police if that is not possible",
+      "Leave without a note",
+      "Wait one hour, then leave"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If an accident caused only property damage and the victim is not present, you must immediately report it to the victim, and if that is impossible, to the police.",
+    "rule": "KET — damage to an unattended car",
+    "ketRef": "222"
+  },
+  {
+    "id": "G7-08",
+    "category": 7,
+    "type": "single",
+    "question": "How must a dog be carried in the car?",
+    "options": [
+      "Loose on the front seat",
+      "So it does not interfere with driving and is not injured or injuring others in sudden braking",
+      "On the driver's lap",
+      "In the boot with the lid open"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Pets must be transported so they do not interfere with driving and do not injure themselves or the people in the car in sudden braking. The driver must also ensure their safety in a stationary car.",
+    "rule": "KET — transporting pets",
+    "ketRef": "206"
+  },
+  {
+    "id": "G7-09",
+    "category": 7,
+    "type": "numeric",
+    "question": "At speeds above 50 km/h, what minimum lateral gap must you leave when passing a cyclist?",
+    "answer": 1.5,
+    "unit": "m",
+    "tags": [
+      "cyclists",
+      "distances"
+    ],
+    "explanation": "Leave at least 1.5 m at speeds above 50 km/h and at least 1.0 m at up to 50 km/h when passing pedestrians, cyclists or micromobility riders.",
+    "rule": "KET — lateral distance",
+    "ketRef": "126"
+  },
+  {
+    "id": "G7-10",
+    "category": 7,
+    "type": "multi",
+    "question": "Which of these are prohibited for road users? Select ALL that apply.",
+    "options": [
+      "Throwing rubbish out of the vehicle",
+      "Blocking access to a fire hydrant",
+      "Pouring lubricants in non-designated places",
+      "Reporting a dangerous obstacle to the police"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Road users may not throw objects or rubbish out of the vehicle, block access to fire hydrants or rescue equipment, or pollute the environment. Reporting an obstacle you cannot remove is required, not prohibited (KET 11).",
+    "rule": "KET — general obligations",
+    "ketRef": "10, 11"
   }
 ]

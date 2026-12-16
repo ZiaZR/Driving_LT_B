@@ -12,6 +12,16 @@ describe('content', () => {
     for (const c of CATEGORIES) expect(QUESTIONS.filter((q) => q.category === c.id).length).toBeGreaterThanOrEqual(c.weight)
   })
 
+  it('every question cites a KET paragraph or names its source', () => {
+    const missing = QUESTIONS.filter((q) => !q.ketRef && !q.source).map((q) => q.id)
+    expect(missing).toEqual([])
+  })
+
+  it('most exam questions are backed by a KET paragraph', () => {
+    const choice = QUESTIONS.filter((q) => q.type === 'single' || q.type === 'multi')
+    expect(choice.filter((q) => q.ketRef).length / choice.length).toBeGreaterThan(0.7)
+  })
+
   it('exam weights add up to 30', () => {
     expect(CATEGORIES.reduce((a, c) => a + c.weight, 0)).toBe(30)
   })

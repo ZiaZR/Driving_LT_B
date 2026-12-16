@@ -27,7 +27,6 @@ export const SIGN_TYPES = [
   'builtup-end',
   'ped-crossing',
   'residential',
-  'tram',
   'snow',
   'children',
 ] as const
@@ -98,10 +97,12 @@ const questionBase = {
   explanation: z.string().min(20),
   /** Short rule label shown above the explanation. */
   rule: z.string().min(3),
-  /** Trap tags for targeted drills, e.g. "novice", "tram". */
+  /** Trap tags for targeted drills, e.g. "novice", "level-crossing". */
   tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
-  /** Paragraph of the official KET text this question was checked against. */
-  ketRef: z.string().optional(),
+  /** Paragraph(s) of the official KET (consolidated version from 1 January 2026), e.g. "131.2". */
+  ketRef: z.string().regex(/^(Annex \d+ )?\d+(\.\d+)*( ?[,–] ?\d+(\.\d+)*)*$/, 'ketRef must look like 131.2 or 150.4, 150.9').optional(),
+  /** For facts that are not in the KET (other laws, driving technique): where they come from. */
+  source: z.string().optional(),
 }
 
 /** Single choice or multi-select (all correct options required). Used in mock exams. */
@@ -185,6 +186,18 @@ export const referenceSchema = z.discriminatedUnion('kind', [
   }),
 ])
 
+export const glossarySchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  en: z.string().min(2),
+  lt: z.string().min(2),
+  ru: z.string().min(2),
+  group: z.string(),
+  /** Other English forms that should also link to this entry in question text. */
+  aliases: z.array(z.string()).optional(),
+  note: z.string().optional(),
+})
+
+export type GlossaryEntry = z.infer<typeof glossarySchema>
 export type Approach = (typeof APPROACHES)[number]
 export type Move = (typeof MOVES)[number]
 export type SignType = (typeof SIGN_TYPES)[number] | `speed-${number}`

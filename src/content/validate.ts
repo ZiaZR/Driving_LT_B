@@ -1,5 +1,5 @@
-import { flashcardSchema, questionSchema, referenceSchema } from './schema'
-import { CATEGORIES, CHOICE_QUESTIONS, FLASHCARD_DECKS, FLASHCARDS, QUESTIONS, REFERENCE } from './index'
+import { flashcardSchema, glossarySchema, questionSchema, referenceSchema } from './schema'
+import { CATEGORIES, CHOICE_QUESTIONS, FLASHCARD_DECKS, FLASHCARDS, GLOSSARY, QUESTIONS, REFERENCE } from './index'
 
 /** Returns a list of human-readable problems; empty means the content is valid. */
 export function validateContent(): string[] {
@@ -35,6 +35,16 @@ export function validateContent(): string[] {
     if (!r.success) report(`reference ${it.id ?? '?'}`, r.error.issues)
     if (refIds.has(it.id)) problems.push(`reference ${it.id}: duplicate id`)
     refIds.add(it.id)
+  }
+  const terms = new Map<string, string>()
+  for (const g of GLOSSARY) {
+    const r = glossarySchema.safeParse(g)
+    if (!r.success) report(`glossary ${g.id ?? '?'}`, r.error.issues)
+    for (const t of [g.en, ...(g.aliases ?? [])]) {
+      const k = t.toLowerCase()
+      if (terms.has(k)) problems.push(`glossary ${g.id}: term "${t}" already used by ${terms.get(k)}`)
+      terms.set(k, g.id)
+    }
   }
   return problems
 }

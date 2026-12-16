@@ -5,24 +5,27 @@
     "type": "multi",
     "question": "Which of the following are prohibited on a motorway? Select ALL that apply.",
     "options": [
-      "Making a U-turn through a gap in the central reservation",
+      "Turning around through a gap in the central reservation",
       "Reversing on the hard shoulder after missing an exit",
-      "Practical driving lessons with a learner",
+      "Towing another car with a flexible tow rope",
+      "Driving a car that cannot reach 60 km/h",
       "Stopping on the hard shoulder after a breakdown, with hazard lights and warning triangle"
     ],
     "correct": [
       0,
       1,
-      2
+      2,
+      3
     ],
-    "explanation": "U-turns, reversing and driving lessons are prohibited on motorways. Stopping is allowed only in special areas — or on the hard shoulder in a genuine emergency, with hazard lights on and the warning triangle placed behind the car.",
+    "explanation": "On motorways and roads for motor vehicles, turning around (except at marked turning points), reversing, towing with a flexible tow, standing and parking outside designated lots, and vehicles whose design speed is below 60 km/h are prohibited (KET 174). A forced stop after a breakdown is not standing by choice: switch on the hazard lights and place the warning triangle (KET 91.1, 92).",
     "rule": "KET — motorway rules",
     "scene": {
       "type": "sign",
       "signs": [
         "motorway"
       ]
-    }
+    },
+    "ketRef": "174"
   },
   {
     "id": "M5-02",
@@ -38,14 +41,15 @@
     "correct": [
       1
     ],
-    "explanation": "In a residential zone the limit is 20 km/h. Pedestrians may use the entire carriageway and have priority, but must not unnecessarily obstruct vehicles. Parking is allowed only in designated places.",
+    "explanation": "In a residential area the limit is 20 km/h. Pedestrians may walk on the whole carriageway and have priority, but must not obstruct vehicles needlessly. Overtaking is prohibited, and the engine may not run while standing longer than needed to prepare the car for driving.",
     "rule": "KET — residential zone",
     "scene": {
       "type": "sign",
       "signs": [
         "residential"
       ]
-    }
+    },
+    "ketRef": "175, 176"
   },
   {
     "id": "M5-03",
@@ -61,59 +65,9 @@
     "correct": [
       1
     ],
-    "explanation": "Stop at the stop line or sign; if there is none, no closer than 5 m to the barrier, and where there is no barrier, no closer than 10 m to the nearest rail. Never cross on a flashing red light, even if no train is visible.",
-    "rule": "KET — level crossings"
-  },
-  {
-    "id": "M5-04",
-    "category": 5,
-    "type": "single",
-    "question": "A tram stops at a stop with no refuge island; passengers step down onto the carriageway. What must you do?",
-    "options": [
-      "Pass slowly on the left of the tram",
-      "Sound the horn and pass carefully",
-      "Stop and give way to the passengers walking to or from the tram",
-      "Continue — trams must wait for cars"
-    ],
-    "correct": [
-      2
-    ],
-    "explanation": "At a tram stop without a refuge island you must give way to pedestrians walking to or from the tram on the door side. Overtaking on the left is not the answer.",
-    "rule": "KET — tram stops",
-    "scene": {
-      "type": "junction",
-      "tram": "NS",
-      "arms": [
-        "N",
-        "S"
-      ],
-      "vehicles": [
-        {
-          "label": "T",
-          "from": "S",
-          "kind": "tram",
-          "move": "stop",
-          "offset": -80
-        },
-        {
-          "label": "A",
-          "from": "S",
-          "move": "stop",
-          "you": true,
-          "offset": 65
-        }
-      ],
-      "pedestrians": [
-        {
-          "x": 252,
-          "y": 200
-        },
-        {
-          "x": 258,
-          "y": 232
-        }
-      ]
-    }
+    "explanation": "When crossing is prohibited, stop at the stop line, the \"Stop\" sign, the traffic light or the barrier; where there is none, at least 10 m before the first rail. Never cross while the signals forbid it.",
+    "rule": "KET — level crossings",
+    "ketRef": "170"
   },
   {
     "id": "M5-05",
@@ -122,19 +76,20 @@
     "question": "Approaching an unregulated pedestrian crossing, you see that a car in the adjacent lane has stopped in front of it. What do you do?",
     "options": [
       "Overtake it carefully — it may have broken down",
-      "Stop or slow down and continue only after making sure no pedestrian is crossing",
+      "Stop, and continue only after making sure no pedestrian is on the crossing",
       "Sound the horn to warn pedestrians and continue",
       "Change into its lane behind it"
     ],
     "correct": [
       1
     ],
-    "explanation": "A vehicle stopped before a crossing usually hides a pedestrian. You may continue only after making sure there are no pedestrians on the crossing. Overtaking near a crossing with pedestrians is prohibited.",
+    "explanation": "If a vehicle in the same direction has stopped in front of a pedestrian crossing, you must stop and resume driving only after making sure there is no pedestrian you could hinder or endanger (KET 31). Overtaking at pedestrian crossings is prohibited (KET 140.4).",
     "rule": "KET — pedestrian crossings",
     "scene": {
       "type": "crossing",
       "hidden": true
-    }
+    },
+    "ketRef": "31"
   },
   {
     "id": "M5-06",
@@ -156,7 +111,8 @@
       "type": "corridor",
       "lanes": 3,
       "highlight": 1
-    }
+    },
+    "ketRef": "12.2"
   },
   {
     "id": "M5-07",
@@ -175,6 +131,126 @@
       "signs": [
         "residential"
       ]
-    }
+    },
+    "ketRef": "176.1"
+  },
+  {
+    "id": "M5-04",
+    "category": 5,
+    "type": "single",
+    "question": "A school bus has stopped with its flashing orange lights on. What must you do?",
+    "options": [
+      "Pass at normal speed",
+      "Slow down and stop if necessary to let the children pass",
+      "Overtake quickly",
+      "Sound the horn"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When approaching a stationary school bus with flashing orange lights, or a vehicle marked for transporting children with hazard lights on, slow down and stop if necessary to let the children and their companion pass.",
+    "rule": "KET — children and school buses",
+    "ketRef": "34"
+  },
+  {
+    "id": "M5-08",
+    "category": 5,
+    "type": "numeric",
+    "question": "Motor vehicles on a motorway must have a design speed of at least how many km/h?",
+    "answer": 60,
+    "unit": "km/h",
+    "explanation": "Only cars, motorcycles, tricycles and motor vehicles with trailers whose maximum design speed is at least 60 km/h may use motorways and roads for motor vehicles.",
+    "rule": "KET — motorways",
+    "ketRef": "174.1"
+  },
+  {
+    "id": "M5-09",
+    "category": 5,
+    "type": "single",
+    "question": "A person with a white cane is about to cross the road away from any crossing. What must you do?",
+    "options": [
+      "Continue — they are not at a crossing",
+      "Give way to them",
+      "Sound the horn",
+      "Drive around them quickly"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver must give way everywhere — even outside a pedestrian crossing — to a visually impaired person signalling with a white cane, or to a person with a disability in a wheelchair crossing the road.",
+    "rule": "KET — white cane",
+    "ketRef": "35"
+  },
+  {
+    "id": "M5-10",
+    "category": 5,
+    "type": "single",
+    "question": "Vehicles have stopped in front of a level crossing to let a train pass. May you drive past them?",
+    "options": [
+      "Yes, if the train is still far away",
+      "No — bypassing vehicles stopped before a level crossing is prohibited",
+      "Yes, on the right",
+      "Only with hazard lights"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Road users are prohibited from bypassing other vehicles stopped in front of a level crossing to let a rail vehicle pass.",
+    "rule": "KET — level crossings",
+    "ketRef": "173.2"
+  },
+  {
+    "id": "M5-11",
+    "category": 5,
+    "type": "single",
+    "question": "On a road with ONE lane in your direction, an ambulance with blue lights and siren approaches from behind. What do you do?",
+    "options": [
+      "Move left",
+      "Stop on the right side of the road (or at the right edge of the carriageway)",
+      "Speed up",
+      "Stop in the middle of the lane"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "On a road with one lane in one direction, drivers must stop on the right side of the road, or at the right edge of the carriageway if there is no shoulder.",
+    "rule": "KET — giving way to special vehicles",
+    "ketRef": "12.1"
+  },
+  {
+    "id": "M5-12",
+    "category": 5,
+    "type": "single",
+    "question": "In a residential area, how long may your engine run while the car stands?",
+    "options": [
+      "As long as you like",
+      "No longer than needed to prepare the car for driving (e.g. clearing snow)",
+      "Up to 15 minutes",
+      "Only in winter"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In a residential area, standing with the engine running longer than necessary to prepare the vehicle for driving (e.g. clearing snow) is prohibited.",
+    "rule": "KET — residential area",
+    "ketRef": "176.2"
+  },
+  {
+    "id": "M5-13",
+    "category": 5,
+    "type": "single",
+    "question": "Your car stalls on a level crossing and will not move. What must you do first?",
+    "options": [
+      "Wait for help inside the car",
+      "Get the passengers out, try to move the car off, and if you can't, signal the approaching train to stop",
+      "Call a tow truck and wait",
+      "Switch on the radio for news"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Let the passengers out immediately and do everything to remove the vehicle. If it cannot be moved, signal the train driver: in daylight by circling a bright object, in the dark a torch.",
+    "rule": "KET — forced stop on a level crossing",
+    "ketRef": "171"
   }
 ]

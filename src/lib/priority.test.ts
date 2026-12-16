@@ -12,7 +12,6 @@ const stagesFor = (id: string) => {
 describe('priority engine agrees with the hand-written questions', () => {
   it('P4-01 right-hand rule: B, A, C', () => expect(stagesFor('P4-01')).toEqual([['B'], ['A'], ['C']]))
   it('P4-02 left turn gives way to oncoming: B, A', () => expect(stagesFor('P4-02')).toEqual([['B'], ['A']]))
-  it('P4-03 tram first on equal roads: T, A', () => expect(stagesFor('P4-03')).toEqual([['T'], ['A']]))
   it('P4-04 bending priority road: A, B, C', () => expect(stagesFor('P4-04')).toEqual([['A'], ['B'], ['C']]))
 })
 
@@ -54,11 +53,6 @@ describe('rules', () => {
     expect(s?.reasons[0].rule).toBe('main-road')
   })
 
-  it('a tram on a secondary road still gives way to the priority road', () => {
-    const s = solve(j([{ label: 'A', from: 'S', move: 'straight' }, { label: 'T', from: 'W', move: 'straight', kind: 'tram' }], { main: ['S', 'N'], tram: 'EW' }))
-    expect(s?.stages).toEqual([['A'], ['T']])
-  })
-
   it('an emergency vehicle goes first even from a secondary road', () => {
     const s = solve(
       j([{ label: 'A', from: 'S', move: 'straight' }, { label: 'E', from: 'W', move: 'straight', emergency: true }], { main: ['S', 'N'] }),
@@ -91,7 +85,6 @@ describe('generator', () => {
       expect(explain(p.solution).length).toBeGreaterThan(0)
       for (const v of p.junction.vehicles) {
         expect(p.junction.arms).toContain(v.from)
-        if (v.kind === 'tram') expect(v.move).toBe('straight')
       }
       expect(new Set(p.junction.vehicles.map((v) => v.from)).size).toBe(p.junction.vehicles.length)
     }
@@ -99,7 +92,7 @@ describe('generator', () => {
 })
 
 describe('tap-the-order questions match the engine', () => {
-  it.each(['P4-06', 'P4-07', 'P4-08'])('%s', (id) => {
+  it.each(['P4-06', 'P4-07', 'P4-14'])('%s', (id) => {
     const q = QUESTION_BY_ID[id]
     if (q.type !== 'order' || q.scene.type !== 'junction') throw new Error(`${id} is not an order question`)
     expect(solve(junctionFromScene(q.scene))?.stages).toEqual(q.answer)

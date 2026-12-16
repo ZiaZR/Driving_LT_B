@@ -122,7 +122,7 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
   /* ------------------------------ intro ------------------------------ */
   if (phase === 'intro') {
     return (
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="card p-6 sm:p-8">
           <p className="label-caps">Regitra · Category B · English</p>
           <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Mock theory exam</h1>
@@ -219,7 +219,7 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
   if (!q) return null
   const low = timeLeft <= 300
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_288px]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_288px]">
       <div className="min-w-0 space-y-4">
         <QuestionCard
           question={q}

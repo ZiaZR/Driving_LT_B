@@ -5,23 +5,24 @@
     "type": "single",
     "question": "You have held your licence for 14 months. What is the maximum speed on an asphalt road outside a built-up area with no speed limit signs?",
     "options": [
-      "50 km/h",
       "70 km/h",
+      "80 km/h",
       "90 km/h",
-      "110 km/h"
+      "100 km/h"
     ],
     "correct": [
       1
     ],
-    "explanation": "Novice drivers (less than 2 years of experience) may not exceed 90 km/h on motorways and expressways and 70 km/h on other roads. An experienced driver would be allowed 90 km/h on this road.",
+    "explanation": "Novice drivers (and learners) are limited outside built-up areas to 100 km/h on motorways, 90 km/h on highways (expressways), 80 km/h on asphalt or concrete roads and 70 km/h on other roads. An experienced driver would be allowed 90 km/h here.",
     "rule": "KET — speed limits for novice drivers",
     "scene": {
       "type": "sign",
       "signs": [
-        "speed-70",
+        "speed-80",
         "speed-90"
       ]
-    }
+    },
+    "ketRef": "131.2"
   },
   {
     "id": "C2-02",
@@ -37,7 +38,7 @@
     "correct": [
       1
     ],
-    "explanation": "On motorways the limit is 130 km/h from April to October and 110 km/h from November to March. Expressways: 120 km/h in summer, 110 km/h in winter.",
+    "explanation": "For cars outside built-up areas: motorways 130 km/h in April–October and 110 km/h in November–March; highways (expressways) 120 km/h and 110 km/h; asphalt or concrete roads 90 km/h; other roads 70 km/h.",
     "rule": "KET — seasonal motorway limits",
     "scene": {
       "type": "sign",
@@ -45,7 +46,8 @@
         "motorway",
         "snow"
       ]
-    }
+    },
+    "ketRef": "131.1"
   },
   {
     "id": "C2-03",
@@ -62,8 +64,9 @@
       0,
       1
     ],
-    "explanation": "In Lithuania lights are compulsory around the clock: in daylight either daytime running lights or dipped headlights must be on. Side lights are not enough and driving with no lights is an offence. From dusk, in tunnels or in poor visibility you need dipped beams (DRLs alone do not light the rear).",
-    "rule": "KET — lights in daytime"
+    "explanation": "In daylight, drivers must drive with dipped-beam headlamps or with headlamps intended specially for this purpose (daytime running lights) on. In the dark or in poor visibility you need main or dipped beams (KET 94).",
+    "rule": "KET — lights in daytime",
+    "ketRef": "97"
   },
   {
     "id": "C2-04",
@@ -80,7 +83,8 @@
       2
     ],
     "explanation": "Switch from high to dipped beam no closer than 150 m from an oncoming vehicle — and earlier if the other driver signals by flashing. Also dip your lights when following another vehicle closely.",
-    "rule": "KET — switching headlights, 150 m"
+    "rule": "KET — switching headlights, 150 m",
+    "ketRef": "95.2"
   },
   {
     "id": "C2-05",
@@ -96,8 +100,9 @@
     "correct": [
       2
     ],
-    "explanation": "Outside built-up areas you must keep to the rightmost free lane. Occupying the left lane without a reason (overtaking, turning left, avoiding an obstacle) is \"lane hogging\" and is not allowed.",
-    "rule": "KET — keep right"
+    "explanation": "The driver must drive as close as possible to the right edge of the carriageway (KET 119). Passing vehicles on the right using the shoulder or an acceleration/deceleration lane is prohibited (KET 125).",
+    "rule": "KET — keep right",
+    "ketRef": "119, 125"
   },
   {
     "id": "C2-06",
@@ -105,18 +110,21 @@
     "type": "multi",
     "question": "Where is overtaking prohibited? Select ALL that apply.",
     "options": [
-      "On a pedestrian crossing when pedestrians are on it",
+      "At a pedestrian crossing",
       "On a level crossing and within 100 m before it",
-      "At the end of an uphill stretch with restricted visibility",
-      "At an intersection while you are driving on the priority road"
+      "On a road section with poor visibility",
+      "In a residential area",
+      "On a straight road with good visibility and a broken centre line"
     ],
     "correct": [
       0,
       1,
-      2
+      2,
+      3
     ],
-    "explanation": "Overtaking is forbidden on crossings with pedestrians, at level crossings and within 100 m before them, and where visibility is restricted (hill crests, bends). At intersections it is prohibited only when driving on a non-priority road — on the main road it is permitted.",
-    "rule": "KET — overtaking prohibitions"
+    "explanation": "Overtaking (passing by entering the lane of oncoming traffic, KET 3.9) is prohibited at pedestrian crossings, at level crossings and within 100 m before them, on sections with poor visibility and in residential areas, courtyards and parking lots (KET 140). On a straight road with good visibility and a broken line it is allowed if it is safe.",
+    "rule": "KET — overtaking prohibitions",
+    "ketRef": "140"
   },
   {
     "id": "C2-07",
@@ -134,8 +142,9 @@
       1,
       2
     ],
-    "explanation": "Stopping is prohibited closer than 5 m to a pedestrian crossing and to the edge of an intersecting carriageway, closer than 15 m from a public transport stop, and closer than 50 m from a level crossing. Also where less than 3 m would remain between your car and a solid line. \"25 m after an intersection\" is not a rule.",
-    "rule": "KET — 5 m / 15 m / 50 m clearances"
+    "explanation": "Standing and parking are prohibited closer than 5 m before a pedestrian crossing (and on roads with one lane each way also within 5 m after it), within 5 m of an intersection, within 15 m of a public transport stop if this would interfere with it, and closer than 50 m to a level crossing. Also where less than 3 m would remain to a continuous line (KET 150.7).",
+    "rule": "KET — 5 m / 15 m / 50 m clearances",
+    "ketRef": "150.1, 150.4, 150.9"
   },
   {
     "id": "C2-08",
@@ -148,7 +157,8 @@
     "rule": "KET — 5 m clearance",
     "tags": [
       "distances"
-    ]
+    ],
+    "ketRef": "150.4"
   },
   {
     "id": "C2-09",
@@ -157,11 +167,12 @@
     "question": "Stopping is prohibited closer than how many metres from a public transport stop sign?",
     "answer": 15,
     "unit": "m",
-    "explanation": "Keep 15 m clear around a public transport stop so buses and trolleybuses can pull in and out.",
+    "explanation": "Standing and parking are prohibited at public transport stops and within 15 m of them (or of the stop sign) if this would interfere with the service vehicles.",
     "rule": "KET — 15 m clearance",
     "tags": [
       "distances"
-    ]
+    ],
+    "ketRef": "150.9"
   },
   {
     "id": "C2-10",
@@ -170,12 +181,13 @@
     "question": "Stopping is prohibited closer than how many metres from a railway level crossing?",
     "answer": 50,
     "unit": "m",
-    "explanation": "Stopping is prohibited closer than 50 m from a level crossing. Overtaking is prohibited on the crossing and within 100 m before it.",
+    "explanation": "Standing and parking are prohibited closer than 50 m to a level crossing. Overtaking is prohibited at the crossing and within 100 m before it (KET 140.2).",
     "rule": "KET — 50 m clearance",
     "tags": [
       "distances",
       "level-crossing"
-    ]
+    ],
+    "ketRef": "150.1"
   },
   {
     "id": "C2-11",
@@ -188,6 +200,223 @@
     "rule": "KET — switching headlights, 150 m",
     "tags": [
       "lights"
-    ]
+    ],
+    "ketRef": "95.2"
+  },
+  {
+    "id": "C2-12",
+    "category": 2,
+    "type": "numeric",
+    "question": "What is the maximum speed for all vehicles in a parking lot?",
+    "answer": 20,
+    "unit": "km/h",
+    "tags": [
+      "speed"
+    ],
+    "explanation": "In parking lots all vehicles may travel at a maximum of 20 km/h.",
+    "rule": "KET — parking lots",
+    "ketRef": "130"
+  },
+  {
+    "id": "C2-13",
+    "category": 2,
+    "type": "single",
+    "question": "Outside a built-up area you are towing another car with a flexible tow rope. What is your maximum speed?",
+    "options": [
+      "40 km/h",
+      "50 km/h",
+      "70 km/h",
+      "90 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "tags": [
+      "speed",
+      "towing"
+    ],
+    "explanation": "Towing with a flexible tow: at most 50 km/h. With a rigid tow: at most 70 km/h.",
+    "rule": "KET — towing speed",
+    "ketRef": "131.5"
+  },
+  {
+    "id": "C2-14",
+    "category": 2,
+    "type": "single",
+    "question": "A car with a novice driver must display which sign at the rear left?",
+    "options": [
+      "A white square with a green rim and a green maple leaf",
+      "A yellow triangle with a black exclamation mark",
+      "A red letter L on white",
+      "No sign is required"
+    ],
+    "correct": [
+      0
+    ],
+    "tags": [
+      "novice"
+    ],
+    "explanation": "Novice drivers must have, at the rear of the car on the left side, a white square sign with a green rim and a green maple leaf in the middle (side 100–150 mm).",
+    "rule": "KET — novice driver sign",
+    "ketRef": "Annex 4 18"
+  },
+  {
+    "id": "C2-15",
+    "category": 2,
+    "type": "single",
+    "question": "When may you use front fog lamps?",
+    "options": [
+      "At night on any unlit road",
+      "Only in poor visibility conditions",
+      "Whenever it is raining lightly",
+      "Instead of daytime running lights in sunshine"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Fog lamps may be used only in poor visibility conditions.",
+    "rule": "KET — fog lamps",
+    "ketRef": "98"
+  },
+  {
+    "id": "C2-16",
+    "category": 2,
+    "type": "single",
+    "question": "Another car starts to overtake you. What must you do?",
+    "options": [
+      "Speed up so the overtaking is shorter",
+      "Not obstruct it — do not speed up or block it",
+      "Move to the centre of the road",
+      "Brake hard"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver of the vehicle being overtaken is prohibited from obstructing the overtaking by increasing speed or by other actions.",
+    "rule": "KET — being overtaken",
+    "ketRef": "138"
+  },
+  {
+    "id": "C2-17",
+    "category": 2,
+    "type": "single",
+    "question": "A parked lorry blocks your side of a narrow road; an oncoming car approaches. Who must give way?",
+    "options": [
+      "The oncoming driver",
+      "You — the obstacle is on your side",
+      "Whoever is bigger",
+      "Whoever flashes first"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If passing is difficult, the driver on whose side the obstacle is must give way. On marked slopes with an obstacle, the driver going downhill gives way.",
+    "rule": "KET — passing an obstacle",
+    "ketRef": "139"
+  },
+  {
+    "id": "C2-18",
+    "category": 2,
+    "type": "numeric",
+    "question": "Standing and parking are prohibited where less than how many metres would remain between your car and a continuous line?",
+    "answer": 3,
+    "unit": "m",
+    "tags": [
+      "distances"
+    ],
+    "explanation": "Standing and parking are prohibited where there would be less than 3 m between the stopped vehicle and a continuous marking line (or the edge of the verge or carriageway).",
+    "rule": "KET — 3 m to a continuous line",
+    "ketRef": "150.7"
+  },
+  {
+    "id": "C2-19",
+    "category": 2,
+    "type": "single",
+    "question": "On a road with one lane in each direction, where else is stopping prohibited near a pedestrian crossing?",
+    "options": [
+      "Nowhere else",
+      "Also within 5 m after the crossing",
+      "Also within 15 m after the crossing",
+      "Only on the crossing itself"
+    ],
+    "correct": [
+      1
+    ],
+    "tags": [
+      "distances"
+    ],
+    "explanation": "Standing and parking are prohibited at pedestrian crossings and less than 5 m before them, and on roads with one lane in each direction also less than 5 m after them.",
+    "rule": "KET — around pedestrian crossings",
+    "ketRef": "150.4"
+  },
+  {
+    "id": "C2-20",
+    "category": 2,
+    "type": "single",
+    "question": "Outside a built-up area, may you stop where the road is visible for less than 100 m in at least one direction?",
+    "options": [
+      "Yes, with hazard lights on",
+      "No, standing and parking are prohibited there",
+      "Yes, for up to 5 minutes",
+      "Only on the left side"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Outside built-up areas, standing and parking are prohibited where the road is visible in at least one direction for less than 100 m (in built-up areas: less than 50 m).",
+    "rule": "KET — visibility",
+    "ketRef": "150.11, 150.12"
+  },
+  {
+    "id": "C2-21",
+    "category": 2,
+    "type": "numeric",
+    "question": "At up to 50 km/h, what minimum lateral gap must you leave when passing a cyclist?",
+    "answer": 1,
+    "unit": "m",
+    "tolerance": 0,
+    "tags": [
+      "cyclists",
+      "distances"
+    ],
+    "explanation": "Leave at least 1.0 m when passing pedestrians, cyclists or micromobility riders at up to 50 km/h, and at least 1.5 m at higher speeds.",
+    "rule": "KET — lateral distance",
+    "ketRef": "126"
+  },
+  {
+    "id": "C2-22",
+    "category": 2,
+    "type": "single",
+    "question": "On a two-lane road a lane is blocked and a queue has formed. What does the KET require from drivers in the free lane?",
+    "options": [
+      "Never let anyone in",
+      "Let one vehicle (the first in the queue) change lanes",
+      "Let every vehicle in",
+      "Stop completely until the queue clears"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If traffic is impossible in one lane and a queue has formed, each driver in the adjacent lane must let one vehicle — the first in the queue — change lanes (zip merging). The driver changing lanes must make sure they are given way.",
+    "rule": "KET — merging",
+    "ketRef": "105"
+  },
+  {
+    "id": "C2-23",
+    "category": 2,
+    "type": "single",
+    "question": "Two cars side by side change into the same lane at the same time. Who gives way?",
+    "options": [
+      "The car on the left gives way to the car on the right",
+      "The car on the right gives way",
+      "The faster car",
+      "Whoever signalled first"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "When vehicles travelling in the same direction change lanes at the same time, the driver must give way to the vehicle on the right.",
+    "rule": "KET — lane change",
+    "ketRef": "104"
   }
 ]

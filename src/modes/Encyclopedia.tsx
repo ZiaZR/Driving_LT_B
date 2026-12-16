@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { REFERENCE, type ReferenceItem } from '../content'
+import { GLOSSARY, REFERENCE, type GlossaryEntry, type ReferenceItem } from '../content'
+import { SpeakButton } from '../components/GlossaryText'
 import { DashLight, RoadSign } from '../components/TrafficSceneRenderer'
 import { DASH_COLORS } from '../components/dashColors'
 
@@ -8,16 +9,17 @@ const TABS = [
   ['all', 'All'],
   ['sign', 'Road signs'],
   ['dash', 'Dashboard lights'],
+  ['glossary', 'Glossary EN · LT · RU'],
 ] as const
 
-export default function Encyclopedia() {
+export default function Encyclopedia({ termHints, onTermHints }: { termHints: boolean; onTermHints: (v: boolean) => void }) {
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState<'all' | 'sign' | 'dash'>('all')
+  const [tab, setTab] = useState<'all' | 'sign' | 'dash' | 'glossary'>('all')
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase()
     return REFERENCE.filter((it) => {
-      if (tab !== 'all' && it.kind !== tab) return false
+      if (tab === 'glossary' || (tab !== 'all' && it.kind !== tab)) return false
       if (!q) return true
       return [it.name, it.group, it.description, ...(it.tags || [])].join(' ').toLowerCase().includes(q)
     })
@@ -38,7 +40,7 @@ export default function Encyclopedia() {
       <div className="flex flex-wrap items-end gap-4">
         <div>
           <p className="label-caps">Reference</p>
-          <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Lithuanian road signs & dashboard warning lights</h1>
+          <h1 className="text-lg font-semibold text-slate-900 dark:text-white">{tab === 'glossary' ? 'Key traffic terms in English, Lithuanian and Russian' : 'Lithuanian road signs & dashboard warning lights'}</h1>
         </div>
         <div className="ml-auto flex w-full flex-wrap gap-2 sm:w-auto">
           <label className="relative flex-1 sm:w-72 sm:flex-none">
@@ -72,7 +74,9 @@ export default function Encyclopedia() {
         </div>
       </div>
 
-      {groups.length === 0 && <p className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">No matches for “{query}”.</p>}
+      {tab === 'glossary' && <Glossary query={query} termHints={termHints} onTermHints={onTermHints} />}
+
+      {tab !== 'glossary' && groups.length === 0 && <p className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">No matches for “{query}”.</p>}
 
       {groups.map(([title, list]) => (
         <section key={title}>
@@ -100,6 +104,60 @@ export default function Encyclopedia() {
           </ul>
         </section>
       ))}
+    </div>
+  )
+}
+
+function Glossary({ query, termHints, onTermHints }: { query: string; termHints: boolean; onTermHints: (v: boolean) => void }) {
+  const q = query.trim().toLowerCase()
+  const list = GLOSSARY.filter((g) => !q || [g.en, g.lt, g.ru, ...(g.aliases ?? [])].join(' ').toLowerCase().includes(q))
+  const groups = new Map<string, GlossaryEntry[]>()
+  for (const g of list) groups.set(g.group, [...(groups.get(g.group) ?? []), g])
+  return (
+    <div className="space-y-5">
+      <label className="card flex cursor-pointer items-center gap-3 p-4 text-sm">
+        <input type="checkbox" checked={termHints} onChange={(e) => onTermHints(e.target.checked)} className="h-4 w-4 accent-sky-500" />
+        <span>
+          <span className="font-semibold text-slate-900 dark:text-white">Show term hints in questions</span>
+          <span className="block text-xs text-slate-500 dark:text-slate-400">Key terms get a dotted underline; hover or tap to see the Lithuanian and Russian words you will meet on signs and from instructors.</span>
+        </span>
+      </label>
+      {list.length === 0 && <p className="card p-8 text-center text-sm text-slate-500 dark:text-slate-400">No terms match “{query}”.</p>}
+      {[...groups.entries()].map(([group, entries]) => (
+        <section key={group}>
+          <h2 className="label-caps mb-2">{group}</h2>
+          <div className="card overflow-hidden">
+            <table className="w-full text-left text-sm">
+              <thead className="hidden bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 sm:table-header-group dark:bg-cockpit-raised/60 dark:text-slate-400">
+                <tr>
+                  <th className="px-4 py-2 font-semibold">English</th>
+                  <th className="px-4 py-2 font-semibold">Lietuviškai</th>
+                  <th className="px-4 py-2 font-semibold">По-русски</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-cockpit-line">
+                {entries.map((g) => (
+                  <tr key={g.id} className="grid grid-cols-1 gap-0.5 px-4 py-2.5 sm:table-row sm:p-0">
+                    <td className="font-semibold text-slate-900 sm:px-4 sm:py-2.5 dark:text-white">
+                      {g.en}
+                      {g.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{g.note}</span>}
+                    </td>
+                    <td className="text-slate-700 sm:px-4 sm:py-2.5 dark:text-slate-300">
+                      <span className="mr-1 font-mono text-[10px] font-bold text-slate-400 sm:hidden">LT</span>
+                      {g.lt} <SpeakButton text={g.lt} lang="lt" />
+                    </td>
+                    <td className="text-slate-700 sm:px-4 sm:py-2.5 dark:text-slate-300">
+                      <span className="mr-1 font-mono text-[10px] font-bold text-slate-400 sm:hidden">RU</span>
+                      {g.ru} <SpeakButton text={g.ru} lang="ru" />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+      <p className="text-xs text-slate-500 dark:text-slate-400">Translations are study aids. The legally binding wording is the Lithuanian text of the KET.</p>
     </div>
   )
 }

@@ -4,6 +4,7 @@ import { junctionFromScene, solve } from '../lib/priority'
 import { getCategory, type ChoiceQuestion, type NumericQuestion, type OrderQuestion, type Question } from '../content'
 import { checkAnswer, OPTION_KEYS, parseNumber, toggleOption, type Answer } from '../lib/quiz'
 import TrafficSceneRenderer from './TrafficSceneRenderer'
+import GlossaryText from './GlossaryText'
 
 /**
  * Renders any question type with its answer controls.
@@ -60,7 +61,7 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
         : undefined
 
   return (
-    <article className="card overflow-hidden">
+    <article className="card">
       <header className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-5 py-3 dark:border-cockpit-line">
         {number != null && (
           <span className="font-mono text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -77,7 +78,9 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
 
       <div className={`grid gap-5 p-5 ${question.scene ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]' : ''}`}>
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">{question.question}</h2>
+          <h2 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+            <GlossaryText text={question.question} />
+          </h2>
           {question.type === 'numeric' ? (
             <NumericInput question={question} answer={answer} onChange={onChange} revealed={revealed} />
           ) : question.type === 'order' ? (
@@ -101,12 +104,22 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
       </div>
 
       {revealed && (
-        <div className="border-t border-slate-200 bg-slate-50 px-5 py-4 dark:border-cockpit-line dark:bg-cockpit-raised/50">
+        <div className="rounded-b-xl border-t border-slate-200 bg-slate-50 px-5 py-4 dark:border-cockpit-line dark:bg-cockpit-raised/50">
           <div className="flex items-start gap-3">
             <Lightbulb size={18} className="mt-0.5 shrink-0 text-amber-500" />
             <div>
-              <p className="label-caps">{question.rule}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">{question.explanation}</p>
+              <p className="label-caps flex flex-wrap items-center gap-2">
+                {question.rule}
+                {question.ketRef && (
+                  <span className="rounded border border-sky-500/40 px-1.5 py-px font-mono text-[10px] normal-case tracking-normal text-sky-700 dark:text-sky-300" title="Paragraph of the official Road Traffic Rules (consolidated version from 1 January 2026)">
+                    KET {question.ketRef}
+                  </span>
+                )}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <GlossaryText text={question.explanation} />
+              </p>
+              {question.source && <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Source: {question.source}</p>}
             </div>
           </div>
         </div>

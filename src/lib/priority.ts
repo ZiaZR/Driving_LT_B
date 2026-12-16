@@ -1,16 +1,21 @@
 /**
  * Junction priority engine (right-hand traffic, Lithuanian KET).
  *
- * Given a junction (arms, optional priority road, optional tram axis) and the vehicles
+ * Given a junction (arms, optional priority road) and the vehicles
  * waiting at it, `solve` works out who gives way to whom and the order in which the
  * vehicles pass. Vehicles in the same stage do not conflict and may move together.
  *
- * Rules, applied to every pair of vehicles whose paths conflict, in this order:
- *   1. Emergency vehicles with blue lights and siren go first.
- *   2. Vehicles on the priority road go before vehicles on secondary roads.
- *   3. Among vehicles on roads of the same rank, a tram goes before trackless vehicles.
- *   4. A vehicle turning left gives way to oncoming vehicles going straight or right.
- *   5. Otherwise the right-hand rule: give way to the vehicle approaching from your right.
+ * Rules (KET, consolidated version from 1 January 2026), applied to every pair of vehicles
+ * whose paths conflict, in this order:
+ *   1. Special vehicles with blue lights and siren go first (KET 12).
+ *   2. Vehicles on the main road go before vehicles on side roads (KET 154); drivers on the
+ *      same rank of road apply the equal-road rules to each other, also when the main road
+ *      bends (KET 156).
+ *   3. A vehicle turning left or around gives way to oncoming vehicles going straight or
+ *      right (KET 157).
+ *   4. Otherwise the right-hand rule: give way to the vehicle approaching from the right
+ *      when the paths cross (KET 155).
+ * The KET contains no tram rules (Lithuania has no trams), so the engine has none either.
  * A cycle of "gives way to" (e.g. four cars on an equal crossroads) is a deadlock with no
  * rule-based answer; `solve` returns null and the generator never produces one.
  *
@@ -20,13 +25,12 @@
 import type { Approach, Scene, SceneVehicle } from '../content'
 
 export type Turn = 'straight' | 'left' | 'right'
-export type Axis = 'NS' | 'EW'
 
 export interface PVehicle {
   label: string
   from: Approach
   move: Turn
-  kind?: 'car' | 'tram'
+  kind?: 'car'
   emergency?: boolean
 }
 
@@ -34,11 +38,10 @@ export interface PJunction {
   arms: Approach[]
   /** The two arms forming the priority road (straight or bending). Omit for an equal junction. */
   main?: Approach[]
-  tram?: Axis
   vehicles: PVehicle[]
 }
 
-export type Rule = 'emergency' | 'main-road' | 'tram' | 'left-turn' | 'right-hand'
+export type Rule = 'emergency' | 'main-road' | 'left-turn' | 'right-hand'
 
 export interface YieldReason {
   yielder: string
@@ -89,9 +92,6 @@ export function whoYields(a: PVehicle, b: PVehicle, main?: Approach[]): YieldRea
     const bm = main.includes(b.from)
     if (am !== bm) return am ? r(b, a, 'main-road') : r(a, b, 'main-road')
   }
-  const at = a.kind === 'tram'
-  const bt = b.kind === 'tram'
-  if (at !== bt) return at ? r(b, a, 'tram') : r(a, b, 'tram')
   if (b.from === OPPOSITE[a.from]) {
     if (a.move === 'left' && b.move !== 'left') return r(a, b, 'left-turn')
     if (b.move === 'left' && a.move !== 'left') return r(b, a, 'left-turn')
@@ -132,11 +132,10 @@ export function isValidOrder(sequence: string[], stages: string[][]): boolean {
 }
 
 const RULE_TEXT: Record<Rule, (y: string, t: string) => string> = {
-  emergency: (y, t) => `${y} gives way to ${t}: an emergency vehicle with blue lights and siren always goes first.`,
-  'main-road': (y, t) => `${y} gives way to ${t}: ${t} is on the priority road, ${y} is on a secondary road.`,
-  tram: (y, t) => `${y} gives way to the tram ${t}: on roads of equal rank a tram goes before trackless vehicles, whatever its direction.`,
-  'left-turn': (y, t) => `${y} gives way to ${t}: a vehicle turning left gives way to oncoming traffic going straight or right.`,
-  'right-hand': (y, t) => `${y} gives way to ${t}: ${t} approaches from ${y}'s right (right-hand rule).`,
+  emergency: (y, t) => `${y} gives way to ${t}: a special vehicle with blue lights and siren must be given way immediately (KET 12).`,
+  'main-road': (y, t) => `${y} gives way to ${t}: ${t} is on the main road, ${y} is on a side road (KET 154).`,
+  'left-turn': (y, t) => `${y} gives way to ${t}: a vehicle turning left gives way to oncoming traffic going straight or right (KET 157).`,
+  'right-hand': (y, t) => `${y} gives way to ${t}: ${t} approaches from ${y}'s right and their paths cross (KET 155).`,
 }
 
 export function explain(sol: Solution): string[] {
@@ -156,10 +155,9 @@ export function junctionFromScene(scene: JunctionScene): PJunction {
   return {
     arms: scene.arms ?? ['N', 'E', 'S', 'W'],
     main: scene.main,
-    tram: scene.tram,
     vehicles: (scene.vehicles ?? [])
       .filter((v) => v.move && v.move !== 'stop')
-      .map((v) => ({ label: v.label, from: v.from, move: v.move as Turn, kind: v.kind, emergency: v.emergency })),
+      .map((v) => ({ label: v.label, from: v.from, move: v.move as Turn, emergency: v.emergency })),
   }
 }
 
@@ -173,12 +171,11 @@ export function sceneFromJunction(j: PJunction, youLabel?: string): JunctionScen
     label: v.label,
     from: v.from,
     move: v.move,
-    kind: v.kind,
     emergency: v.emergency,
     you: v.label === youLabel || undefined,
-    color: v.kind === 'tram' || v.label === youLabel ? undefined : v.emergency ? '#f8fafc' : COLORS[c++ % COLORS.length],
+    color: v.label === youLabel ? undefined : v.emergency ? '#f8fafc' : COLORS[c++ % COLORS.length],
   }))
-  return { type: 'junction', arms: j.arms, main: j.main, tram: j.tram, signs, vehicles }
+  return { type: 'junction', arms: j.arms, main: j.main, signs, vehicles }
 }
 
 /* ------------------------------------------------------------------ */
@@ -217,25 +214,16 @@ export function generatePuzzle(difficulty: Difficulty = 'medium', rnd: () => num
       main = arms.includes(b) ? [a, b] : undefined
     }
 
-    const tram: Axis | undefined =
-      difficulty === 'hard' && rnd() < 0.35 ? (arms.includes('N') && arms.includes('S') ? 'NS' : arms.includes('E') && arms.includes('W') ? 'EW' : undefined) : undefined
-
     const n = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 3 : 3 + (rnd() < 0.5 ? 1 : 0)
     const fromArms = [...arms].sort(() => rnd() - 0.5).slice(0, Math.min(n, arms.length))
     const labels = ['A', 'B', 'C', 'D'].sort(() => rnd() - 0.5)
-    let tramUsed = false
     const vehicles: PVehicle[] = fromArms.map((from, i) => {
-      const onTramAxis = tram && (tram === 'NS' ? from === 'N' || from === 'S' : from === 'E' || from === 'W')
-      if (onTramAxis && !tramUsed && rnd() < 0.7) {
-        tramUsed = true
-        return { label: labels[i], from, move: 'straight', kind: 'tram' }
-      }
       const moves = (['straight', 'left', 'right'] as Turn[]).filter((m) => arms.includes(exitArm(from, m)))
       return { label: labels[i], from, move: pick(moves, rnd), kind: 'car' }
     })
-    if (difficulty === 'hard' && !tramUsed && rnd() < 0.2) vehicles[vehicles.length - 1].emergency = true
+    if (difficulty === 'hard' && rnd() < 0.2) vehicles[vehicles.length - 1].emergency = true
 
-    const junction: PJunction = { arms, main, tram: tramUsed ? tram : undefined, vehicles: vehicles.sort((a, b) => a.label.localeCompare(b.label)) }
+    const junction: PJunction = { arms, main, vehicles: vehicles.sort((a, b) => a.label.localeCompare(b.label)) }
     const solution = solve(junction)
     if (!solution || solution.stages.length < 2) continue
     if (difficulty !== 'easy' && solution.reasons.length < 2) continue

@@ -13,13 +13,14 @@
     "correct": [
       2
     ],
-    "explanation": "Order of precedence: traffic controller → traffic lights → temporary signs → permanent signs → road markings. The controller overrides everything else.",
+    "explanation": "The controller's instructions take precedence over traffic lights, traffic signs and road markings (KET 8). Traffic lights take precedence over priority signs (KET 167), and a sign takes precedence over a conflicting road marking (KET 8).",
     "rule": "KET — hierarchy of traffic control",
     "scene": {
       "type": "controller",
       "pose": "arms-side",
       "view": "left"
-    }
+    },
+    "ketRef": "8"
   },
   {
     "id": "S3-02",
@@ -35,13 +36,14 @@
     "correct": [
       2
     ],
-    "explanation": "Right arm forward: from the controller's left side trackless vehicles may go in all directions (trams only to the left). From the chest side — right turn only. From the right side and the back — stop. Pedestrians may cross behind the controller's back.",
+    "explanation": "Right arm stretched forward: vehicles from the controller's left side may go in all directions; from the chest side only to the right; from the back and the right side all traffic is prohibited. Pedestrians may cross behind the controller's back.",
     "rule": "KET — traffic controller signals",
     "scene": {
       "type": "controller",
       "pose": "arm-forward",
       "view": "left"
-    }
+    },
+    "ketRef": "77.2"
   },
   {
     "id": "S3-03",
@@ -50,20 +52,21 @@
     "question": "The traffic controller raises an arm straight up. What does it mean?",
     "options": [
       "All traffic may continue with caution",
-      "Movement is prohibited for everyone, except drivers who can no longer stop safely",
+      "Movement is prohibited for everyone; drivers stop without changing lanes, except those who could only stop by braking sharply",
       "Only pedestrians may cross",
-      "Only trams may move"
+      "Only buses may move"
     ],
     "correct": [
       1
     ],
-    "explanation": "An arm raised upwards works like a yellow light: movement in all directions is prohibited, except for drivers who are already so close that they cannot stop without emergency braking.",
+    "explanation": "With the arm raised, all road users are prohibited from moving and drivers must stop without changing lanes. A driver who could stop only by braking sharply may continue (KET 166).",
     "rule": "KET — traffic controller signals",
     "scene": {
       "type": "controller",
       "pose": "arm-up",
       "view": "front"
-    }
+    },
+    "ketRef": "77.3, 166"
   },
   {
     "id": "S3-04",
@@ -80,7 +83,8 @@
       1
     ],
     "explanation": "A flashing yellow signal allows movement but warns that the intersection is unregulated. Follow the priority signs present, or the right-hand rule if there are none.",
-    "rule": "KET — traffic light signals"
+    "rule": "KET — traffic light signals",
+    "ketRef": "73.9, 167"
   },
   {
     "id": "S3-05",
@@ -97,7 +101,8 @@
       2
     ],
     "explanation": "The green-arrow plate allows a right turn on red, but you must first stop at the stop line (or before the light) and then give way to vehicles and pedestrians moving on their green signals.",
-    "rule": "KET — green arrow plate (turn on red)"
+    "rule": "KET — green arrow plate (turn on red)",
+    "ketRef": "76"
   },
   {
     "id": "S3-06",
@@ -113,7 +118,157 @@
     "correct": [
       1
     ],
-    "explanation": "Signs take precedence over markings, and temporary signs take precedence over permanent ones. Traffic lights and controllers rank above both.",
-    "rule": "KET — signs vs markings"
+    "explanation": "Where a traffic sign and a road marking differ, the traffic sign is followed. Variable information signs, where installed, must be followed. The controller ranks above both.",
+    "rule": "KET — signs vs markings",
+    "ketRef": "8"
+  },
+  {
+    "id": "S3-07",
+    "category": 3,
+    "type": "single",
+    "question": "What does a flashing green traffic light mean?",
+    "options": [
+      "Stop immediately",
+      "Traffic is allowed, but the signal is about to change",
+      "The intersection is unregulated",
+      "Only turning right is allowed"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A flashing green signal allows traffic and informs that its time is running out and the signals will soon change.",
+    "rule": "KET — traffic light signals",
+    "ketRef": "73.3"
+  },
+  {
+    "id": "S3-08",
+    "category": 3,
+    "type": "single",
+    "question": "Red and yellow are lit together. What does it mean?",
+    "options": [
+      "You may go if the way is clear",
+      "Traffic is prohibited; green will come on soon",
+      "The lights are faulty — follow the signs",
+      "Only pedestrians may cross"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Yellow and red together prohibit traffic and inform that a green signal will be activated soon.",
+    "rule": "KET — traffic light signals",
+    "ketRef": "73.8"
+  },
+  {
+    "id": "S3-09",
+    "category": 3,
+    "type": "single",
+    "question": "The traffic controller has both arms extended sideways. You approach facing the controller's chest. What may you do?",
+    "options": [
+      "Drive straight or right",
+      "Turn left only",
+      "Nothing — traffic from the chest side is prohibited",
+      "Drive in any direction"
+    ],
+    "correct": [
+      2
+    ],
+    "scene": {
+      "type": "controller",
+      "pose": "arms-side",
+      "view": "front"
+    },
+    "explanation": "Arms extended sideways or lowered: from the left and right sides vehicles may go straight and right and pedestrians may cross; traffic from the chest and back sides is prohibited.",
+    "rule": "KET — traffic controller signals",
+    "ketRef": "77.1"
+  },
+  {
+    "id": "S3-10",
+    "category": 3,
+    "type": "single",
+    "question": "You turn on a green arrow in the additional section while the main light is red. What must you do?",
+    "options": [
+      "Nothing — the arrow gives you priority",
+      "Give way to road users moving from other directions on their green signal",
+      "Stop first, then go without looking",
+      "Sound the horn"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When driving in the direction of an arrow in the additional section together with a yellow or red signal, you must give way to road users moving from other directions according to their permissive signal.",
+    "rule": "KET — additional section arrow",
+    "ketRef": "163"
+  },
+  {
+    "id": "S3-11",
+    "category": 3,
+    "type": "single",
+    "question": "A red X-shaped signal is lit above your lane. What does it mean?",
+    "options": [
+      "Reduce speed",
+      "Use of this lane is prohibited",
+      "Lane for buses only",
+      "Road works end"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A reversible traffic light shows a red X (lane closed) or a green downward arrow (lane open) above the lane it controls. A yellow diagonal arrow means the lane will be closed: move into the adjacent lane in the arrow's direction.",
+    "rule": "KET — reversible lanes",
+    "ketRef": "73.14"
+  },
+  {
+    "id": "S3-12",
+    "category": 3,
+    "type": "single",
+    "question": "A police officer signals you to stop but does not show where. Where do you stop?",
+    "options": [
+      "In the middle of your lane",
+      "On the right shoulder, or at the right edge of the carriageway",
+      "At the next petrol station",
+      "On the left side"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "After a signal to stop you must stop immediately at the indicated place; if none is indicated, on the right shoulder, and where there is none, at the right edge of the carriageway.",
+    "rule": "KET — signals to stop",
+    "ketRef": "78"
+  },
+  {
+    "id": "S3-13",
+    "category": 3,
+    "type": "single",
+    "question": "When may you cross a continuous lane line?",
+    "options": [
+      "Never, under any circumstances",
+      "When overtaking a slow vehicle",
+      "In exceptional cases, when a stationary obstacle makes it impossible to continue, if it is safe",
+      "Whenever the road is empty"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Continuous lines may be crossed only in the cases in Annex 3, or exceptionally when a stationary obstacle (fallen tree, accident, broken-down car) makes it impossible to continue without changing lanes, provided it is safe.",
+    "rule": "KET — continuous lines",
+    "ketRef": "117"
+  },
+  {
+    "id": "S3-14",
+    "category": 3,
+    "type": "single",
+    "question": "Traffic lights at an intersection work, and you are on a road with a \"Priority road\" sign. Which do you follow?",
+    "options": [
+      "The priority sign",
+      "The traffic lights",
+      "Whichever gives you priority",
+      "The road markings"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Whatever the priority signs, when traffic is controlled by traffic lights you follow the lights. If the lights are off or flashing yellow, follow the signs.",
+    "rule": "KET — lights vs signs",
+    "ketRef": "167"
   }
 ]

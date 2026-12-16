@@ -25,3 +25,6 @@ dist-ssr
 
 # Local tooling
 .claude/
+
+# Reference documents (official KET text, not redistributed)
+*.pdf

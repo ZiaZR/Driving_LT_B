@@ -15,8 +15,9 @@
       1,
       3
     ],
-    "explanation": "Secure the scene (hazard lights, triangle, your own safety), call 112 and give first aid. Move an injured person only if there is an immediate danger such as fire — unnecessary movement can worsen spinal injuries.",
-    "rule": "KET — duties after a road accident"
+    "explanation": "Stop immediately and mark the scene with hazard lights and the warning triangle (KET 219.1, 91.2, 92). Make sure victims get first aid and call an ambulance (KET 219.5). Move an injured person only if there is an immediate danger such as fire — unnecessary movement can worsen spinal injuries.",
+    "rule": "KET — duties after a road accident",
+    "ketRef": "219"
   },
   {
     "id": "E6-02",
@@ -33,7 +34,8 @@
       1
     ],
     "explanation": "With a rear-wheel skid, gently release the accelerator, do not brake hard and counter-steer: steer where you want the front of the car to go. Reduce the correction as soon as grip returns to avoid a pendulum effect.",
-    "rule": "Vehicle control — skids"
+    "rule": "Vehicle control — skids",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "E6-03",
@@ -50,7 +52,8 @@
       1
     ],
     "explanation": "A blowout pulls the car to one side. Grip the wheel firmly, keep straight, lift off the throttle and brake gently only once the car is under control. Then stop safely, hazard lights on.",
-    "rule": "Emergencies — tyre blowout"
+    "rule": "Emergencies — tyre blowout",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "E6-04",
@@ -67,7 +70,8 @@
       1
     ],
     "explanation": "Pumping may restore some pressure; engine braking in lower gears and a gradually applied parking brake slow the car without locking the rear wheels. Switching off the ignition can lock the steering and kill power assistance.",
-    "rule": "Emergencies — brake failure"
+    "rule": "Emergencies — brake failure",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "E6-05",
@@ -84,6 +88,109 @@
       1
     ],
     "explanation": "With ABS: stamp and stay — press hard and hold. The pulsing under your foot is normal. ABS keeps the wheels from locking so you can still steer.",
-    "rule": "Vehicle systems — ABS"
+    "rule": "Vehicle systems — ABS",
+    "source": "Safe-driving technique (not a KET rule)"
+  },
+  {
+    "id": "E6-06",
+    "category": 6,
+    "type": "numeric",
+    "question": "In a built-up area, at least how many metres behind your stopped car must the warning triangle be placed?",
+    "answer": 25,
+    "unit": "m",
+    "tags": [
+      "distances"
+    ],
+    "explanation": "Place the warning triangle at least 25 m from the vehicle in built-up areas and at least 50 m outside them.",
+    "rule": "KET — warning triangle",
+    "ketRef": "92"
+  },
+  {
+    "id": "E6-07",
+    "category": 6,
+    "type": "numeric",
+    "question": "Outside a built-up area, at least how many metres behind your stopped car must the warning triangle be placed?",
+    "answer": 50,
+    "unit": "m",
+    "tags": [
+      "distances"
+    ],
+    "explanation": "Place the warning triangle at least 50 m from the vehicle outside built-up areas and at least 25 m inside them.",
+    "rule": "KET — warning triangle",
+    "ketRef": "92"
+  },
+  {
+    "id": "E6-08",
+    "category": 6,
+    "type": "multi",
+    "question": "When must the hazard lights be switched on? Select ALL that apply.",
+    "options": [
+      "After a forced stop where standing is prohibited",
+      "After a road accident",
+      "When you are being dazzled",
+      "When parking legally in a lit car park"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Hazard lights are required after a forced stop where standing and parking are prohibited, in a road accident, when stopped by an inspecting officer, when stopped on an unlit road in the dark, when being towed, when being dazzled, and to warn others of danger.",
+    "rule": "KET — hazard lights",
+    "ketRef": "91"
+  },
+  {
+    "id": "E6-09",
+    "category": 6,
+    "type": "single",
+    "question": "You stop on an unlit road at night and get out of the car. What must you wear?",
+    "options": [
+      "Nothing special",
+      "A brightly coloured vest with reflectors",
+      "A helmet",
+      "Sunglasses"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When getting out after stopping on an unlit road in the dark or in poor visibility (except at parking spaces), the driver must wear a brightly coloured vest with reflectors.",
+    "rule": "KET — reflective vest",
+    "ketRef": "22"
+  },
+  {
+    "id": "E6-10",
+    "category": 6,
+    "type": "single",
+    "question": "After a collision you are waiting for the police. May you drink a beer to calm your nerves?",
+    "options": [
+      "Yes, a small one",
+      "No — no alcohol, medicines or drugs until you have been tested or refused the test",
+      "Yes, if you were not driving",
+      "Only after 30 minutes"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Road users involved in an accident must not consume alcohol, medicines, drugs or other intoxicating substances until they have been tested for sobriety or intoxication, or have refused the test.",
+    "rule": "KET — after an accident",
+    "ketRef": "221"
+  },
+  {
+    "id": "E6-11",
+    "category": 6,
+    "type": "single",
+    "question": "Someone was injured in an accident you were involved in. Which is correct?",
+    "options": [
+      "Exchange details and drive on",
+      "Report it to the police and stay at the scene, unless the police allow you to leave or you must take someone for first aid",
+      "Fill in the accident statement only",
+      "Leave if your car still works"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If anyone is killed or injured, report the accident to the police and stay at the scene (or return after informing the police), unless the police allow you to leave or first aid must be given.",
+    "rule": "KET — accident with injuries",
+    "ketRef": "219.4"
   }
 ]

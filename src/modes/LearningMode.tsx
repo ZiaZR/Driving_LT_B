@@ -113,7 +113,7 @@ export default function LearningMode({ store, onAnswer, filter, setFilter, drill
               : CATEGORIES.find((c) => c.id === filter)?.name
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="card h-max p-3 lg:sticky lg:top-20">
         <p className="label-caps px-2 pb-2 pt-1">Study set</p>
         <nav className="no-scrollbar flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">

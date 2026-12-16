@@ -51,7 +51,7 @@ export default function Dashboard({ questionStore, cardStore, history, onLearn, 
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{started ? 'Your road to the Regitra exam' : 'Welcome — let’s get you exam-ready'}</h1>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <ReadinessCard pass={data.passProbability} expected={data.expectedScore} verdict={data.verdict} started={started} seen={data.seen} />
 
         <section className="card flex flex-col p-5">
@@ -77,9 +77,9 @@ export default function Dashboard({ questionStore, cardStore, history, onLearn, 
         <ScoreHistory history={history} onExam={onExam} />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <section className="card p-5 lg:col-span-2">
-          <div className="flex items-baseline justify-between">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <h2 className="label-caps">Readiness by category</h2>
             <span className="text-xs text-slate-500 dark:text-slate-400">chance of answering a question right today</span>
           </div>

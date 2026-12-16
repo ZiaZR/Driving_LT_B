@@ -2,7 +2,7 @@
  * Content entry point. Questions live in one JSON file per KET category
  * (src/content/questions/<n>-<slug>.json); see schema.ts for the format.
  */
-import type { ChoiceQuestion, Flashcard, Question, ReferenceItem } from './schema'
+import type { ChoiceQuestion, Flashcard, GlossaryEntry, Question, ReferenceItem } from './schema'
 import q1 from './questions/1-risks.json'
 import q2 from './questions/2-conduct.json'
 import q3 from './questions/3-signs-signals.json'
@@ -14,8 +14,9 @@ import q8 from './questions/8-ket-law.json'
 import q9 from './questions/9-vehicle.json'
 import flashcards from './flashcards.json'
 import reference from './reference.json'
+import glossary from './glossary.json'
 
-export type { Approach, ChoiceQuestion, Flashcard, NumericQuestion, OrderQuestion, Question, ReferenceItem, Scene, SceneVehicle } from './schema'
+export type { Approach, ChoiceQuestion, Flashcard, GlossaryEntry, NumericQuestion, OrderQuestion, Question, ReferenceItem, Scene, SceneVehicle } from './schema'
 
 export interface Category {
   id: number
@@ -56,6 +57,7 @@ export const FLASHCARD_DECKS = [
 export const QUESTIONS: Question[] = [q1, q2, q3, q4, q5, q6, q7, q8, q9].flat() as Question[]
 export const FLASHCARDS = flashcards as Flashcard[]
 export const REFERENCE = reference as ReferenceItem[]
+export const GLOSSARY = glossary as GlossaryEntry[]
 
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]))
 /** Single/multi-choice questions: the only kind used in Regitra-style mock exams. */

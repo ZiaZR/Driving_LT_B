@@ -153,7 +153,7 @@
     "render": "motorway",
     "group": "Information",
     "name": "Motorway",
-    "description": "Motorway rules apply: no U-turns, no reversing, no driving lessons; 130/110 km/h seasonal limit.",
+    "description": "Motorway rules apply: no turning around (except marked points), no reversing, no flexible-tow towing, no standing outside designated lots; vehicles must reach 60 km/h (KET 174).",
     "tags": [
       "autobahn",
       "highway"
@@ -188,7 +188,7 @@
     "render": "ped-crossing",
     "group": "Information",
     "name": "Pedestrian crossing",
-    "description": "Give way to pedestrians on the crossing or stepping onto it.",
+    "description": "Slow down or stop for pedestrians on, approaching or waiting at the crossing; no overtaking at crossings (KET 30, 140.4).",
     "tags": [
       "zebra"
     ]
@@ -199,20 +199,9 @@
     "render": "residential",
     "group": "Information",
     "name": "Residential zone",
-    "description": "20 km/h, pedestrians may use the whole carriageway, park only in designated places.",
+    "description": "20 km/h, pedestrians may use the whole carriageway and have priority, no overtaking; give way to everyone when leaving (KET 175–177).",
     "tags": [
       "20 km/h"
-    ]
-  },
-  {
-    "id": "SG-tram",
-    "kind": "sign",
-    "render": "tram",
-    "group": "Warning",
-    "name": "Tram crossing",
-    "description": "Warning: tram tracks cross the road ahead.",
-    "tags": [
-      "tram"
     ]
   },
   {

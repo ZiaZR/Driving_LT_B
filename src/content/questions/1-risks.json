@@ -14,7 +14,8 @@
       1
     ],
     "explanation": "Braking distance grows with the square of speed: twice the speed means about four times the braking distance. Reaction distance (≈1 s of travel) grows linearly on top of that. ABS keeps the car steerable but does not shorten the physics of braking on dry asphalt.",
-    "rule": "Safe speed — braking distance ∝ v²"
+    "rule": "Safe speed — braking distance ∝ v²",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "R1-02",
@@ -31,7 +32,8 @@
       0
     ],
     "explanation": "Novice drivers (less than 2 years of driving experience) have a zero-tolerance limit: 0.00 ‰. The general limit of 0.4 ‰ applies only to experienced drivers of ordinary vehicles. Professional drivers are also held to 0.00 ‰.",
-    "rule": "KET — novice drivers (2-year rule), 0.00 ‰"
+    "rule": "KET — novice drivers (2-year rule), 0.00 ‰",
+    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
   },
   {
     "id": "R1-03",
@@ -49,26 +51,28 @@
       1,
       2
     ],
-    "explanation": "Night hours (the circadian low), monotony and a heavy meal all raise the risk of micro-sleep. Fresh air and loud music only mask the symptoms for minutes — the only effective cure is to stop and rest (a 15–20 minute nap). Regitra loves this trap.",
-    "rule": "Driver condition — fatigue"
+    "explanation": "Night hours, monotony and a heavy meal all raise the risk of micro-sleep. Fresh air and loud music only mask the symptoms for minutes — the only effective cure is to stop and rest. The KET prohibits driving when fatigued if this could endanger road safety (point 14).",
+    "rule": "Driver condition — fatigue",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "R1-04",
     "category": 1,
     "type": "multi",
-    "question": "While driving a car, which of these are permitted? Select ALL that apply.",
+    "question": "Which of these are permitted while the car is moving in traffic? Select ALL that apply.",
     "options": [
       "Talking on the phone through a hands-free system",
-      "Holding the phone to your ear while waiting at a red light",
-      "Following navigation on a phone fixed in a holder, with the route set before departure",
-      "Typing a message while stuck in a stationary traffic jam"
+      "Holding the phone to your ear while driving slowly in a queue",
+      "Using a phone mounted in a special holder for navigation",
+      "Typing a message while rolling slowly towards a red light"
     ],
     "correct": [
       0,
       2
     ],
-    "explanation": "The driver may not hold or use a handheld phone while driving — and a car waiting at a red light or in a jam is still taking part in traffic. Hands-free calls and a mounted navigation screen you do not operate while moving are allowed.",
-    "rule": "KET — use of mobile devices while driving"
+    "explanation": "While the vehicle is moving, drivers may not use a hand-held phone. Hands-free use, a phone mounted in a special holder and the car's own equipment are allowed. Drivers must also avoid any action unrelated to driving. Note that the ban applies while moving — the KET text excludes a stationary vehicle.",
+    "rule": "KET — mobile devices while driving",
+    "ketRef": "20"
   },
   {
     "id": "R1-05",
@@ -84,8 +88,9 @@
     "correct": [
       2
     ],
-    "explanation": "A ball is a classic hazard-perception clue: a child is likely to follow it, hidden by the parked cars. Reduce speed immediately and be ready to stop. The horn does not stop a child who is focused on the ball.",
-    "rule": "Hazard perception — vulnerable road users"
+    "explanation": "A ball is a classic hazard clue: a child is likely to follow it, hidden by the parked cars. Slow down immediately and be ready to stop. Drivers must take extra precautions when there are children on the road (KET 24), and the horn may not be used in built-up areas except to prevent an accident (KET 88).",
+    "rule": "Hazard perception — vulnerable road users",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "R1-06",
@@ -102,7 +107,8 @@
       1
     ],
     "explanation": "When aquaplaning the tyres ride on a film of water. Lift off the accelerator gently and hold the wheel straight until grip returns. Hard braking or sharp steering can send the car into a skid once the tyres touch the asphalt again.",
-    "rule": "Road conditions — aquaplaning"
+    "rule": "Road conditions — aquaplaning",
+    "source": "Safe-driving technique (not a KET rule)"
   },
   {
     "id": "R1-07",
@@ -111,14 +117,89 @@
     "question": "At night an oncoming car dazzles you with its headlights. What is the safest reaction?",
     "options": [
       "Switch to high beam so the other driver notices",
-      "Look towards the right edge of the road, reduce speed and stop if you cannot see",
+      "Switch on the hazard lights, slow down without changing direction and stop if necessary",
       "Close your eyes for a second until the car passes",
-      "Move to the centre of the road"
+      "Move towards the centre of the road"
     ],
     "correct": [
       1
     ],
-    "explanation": "Being dazzled, you must not change lanes; slow down, look at the right road edge and stop if your vision is lost. Answering with high beam only blinds both drivers.",
-    "rule": "KET — use of lights, dazzle"
+    "explanation": "A driver who is being dazzled must switch on the hazard lights and slow down without changing the direction of travel, stopping if necessary (KET 96 and 91.6). Answering with high beam is prohibited when it may dazzle others (KET 90).",
+    "rule": "KET — being dazzled",
+    "ketRef": "96, 91.6"
+  },
+  {
+    "id": "R1-08",
+    "category": 1,
+    "type": "single",
+    "question": "You feel ill and very tired before a long drive. What does the KET say?",
+    "options": [
+      "You may drive if you open the windows",
+      "Driving when ill or fatigued is prohibited if it could endanger road safety",
+      "Only professional drivers are restricted",
+      "You may drive but only below 70 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Driving when ill or fatigued is prohibited if this could endanger road safety, as is driving without the mandatory daily rest. You also may not hand the car to someone in that state.",
+    "rule": "KET — driver condition",
+    "ketRef": "14"
+  },
+  {
+    "id": "R1-09",
+    "category": 1,
+    "type": "single",
+    "question": "What following distance does the KET recommend at 70 km/h?",
+    "options": [
+      "At least 15 m",
+      "At least 35 m",
+      "At least 70 m",
+      "At least one car length"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Keep at least the distance covered in two seconds, or at least half the speedometer reading in metres: at 70 km/h that is at least 35 m, unless conditions require more.",
+    "rule": "KET — following distance",
+    "ketRef": "126"
+  },
+  {
+    "id": "R1-10",
+    "category": 1,
+    "type": "multi",
+    "question": "When must you take extra precautions? Select ALL that apply.",
+    "options": [
+      "When children are on or near the road",
+      "When persons with disabilities are on the road",
+      "When approaching an uncontrolled crossing in the dark or in poor visibility",
+      "When the road ahead is empty and straight"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Drivers must take extra precautions when children or persons with disabilities are on the road (KET 24), and at pedestrian crossings in the dark, in poor visibility or when the crossing is not clearly visible (KET 30).",
+    "rule": "KET — vulnerable road users",
+    "ketRef": "24, 30"
+  },
+  {
+    "id": "R1-11",
+    "category": 1,
+    "type": "single",
+    "question": "In a built-up area, when may you use the horn?",
+    "options": [
+      "To greet friends",
+      "To hurry a slow driver",
+      "Only when necessary to prevent a road accident",
+      "Whenever a pedestrian is near the kerb"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Using audible signals in built-up areas is not permitted unless they are necessary to prevent a road accident. Outside built-up areas the horn may also be used to draw the attention of a driver you are overtaking (KET 89).",
+    "rule": "KET — audible signals",
+    "ketRef": "88"
   }
 ]

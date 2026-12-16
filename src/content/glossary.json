@@ -1,0 +1,433 @@
+[
+  {
+    "id": "priority-road",
+    "en": "priority road",
+    "lt": "pagrindinis kelias",
+    "ru": "главная дорога",
+    "group": "Priority",
+    "note": "Road marked with the yellow diamond sign; its users go first at intersections."
+  },
+  {
+    "id": "give-way",
+    "en": "give way",
+    "lt": "duoti kelią",
+    "ru": "уступить дорогу",
+    "group": "Priority",
+    "aliases": [
+      "gives way",
+      "giving way"
+    ]
+  },
+  {
+    "id": "equivalent-roads",
+    "en": "equivalent roads",
+    "lt": "lygiaverčiai keliai",
+    "ru": "равнозначные дороги",
+    "group": "Priority",
+    "aliases": [
+      "equal roads"
+    ],
+    "note": "No priority signs: the right-hand rule applies."
+  },
+  {
+    "id": "right-hand-rule",
+    "en": "right-hand rule",
+    "lt": "dešinės rankos taisyklė",
+    "ru": "правило правой руки (помеха справа)",
+    "group": "Priority"
+  },
+  {
+    "id": "intersection",
+    "en": "intersection",
+    "lt": "sankryža",
+    "ru": "перекрёсток",
+    "group": "Road",
+    "aliases": [
+      "junction",
+      "crossroads"
+    ]
+  },
+  {
+    "id": "roundabout",
+    "en": "roundabout",
+    "lt": "žiedinė sankryža",
+    "ru": "перекрёсток с круговым движением",
+    "group": "Road"
+  },
+  {
+    "id": "carriageway",
+    "en": "carriageway",
+    "lt": "važiuojamoji dalis",
+    "ru": "проезжая часть",
+    "group": "Road"
+  },
+  {
+    "id": "lane",
+    "en": "lane",
+    "lt": "eismo juosta",
+    "ru": "полоса движения",
+    "group": "Road"
+  },
+  {
+    "id": "hard-shoulder",
+    "en": "hard shoulder",
+    "lt": "kelkraštis",
+    "ru": "обочина",
+    "group": "Road",
+    "aliases": [
+      "shoulder"
+    ]
+  },
+  {
+    "id": "pedestrian-crossing",
+    "en": "pedestrian crossing",
+    "lt": "pėsčiųjų perėja",
+    "ru": "пешеходный переход",
+    "group": "Road",
+    "aliases": [
+      "zebra crossing"
+    ]
+  },
+  {
+    "id": "level-crossing",
+    "en": "level crossing",
+    "lt": "geležinkelio pervaža",
+    "ru": "железнодорожный переезд",
+    "group": "Road"
+  },
+  {
+    "id": "built-up-area",
+    "en": "built-up area",
+    "lt": "gyvenvietė",
+    "ru": "населённый пункт",
+    "group": "Road"
+  },
+  {
+    "id": "residential-zone",
+    "en": "residential zone",
+    "lt": "gyvenamoji zona",
+    "ru": "жилая зона",
+    "group": "Road"
+  },
+  {
+    "id": "motorway",
+    "en": "motorway",
+    "lt": "automagistralė",
+    "ru": "автомагистраль",
+    "group": "Road"
+  },
+  {
+    "id": "expressway",
+    "en": "expressway",
+    "lt": "greitkelis",
+    "ru": "скоростная дорога",
+    "group": "Road",
+    "aliases": [
+      "highway"
+    ],
+    "note": "Called \"highway\" in the official English KET translation."
+  },
+  {
+    "id": "bus-lane",
+    "en": "bus lane",
+    "lt": "maršrutinių transporto priemonių eismo juosta",
+    "ru": "полоса для маршрутных транспортных средств",
+    "group": "Road"
+  },
+  {
+    "id": "public-transport-stop",
+    "en": "public transport stop",
+    "lt": "maršrutinio transporto stotelė",
+    "ru": "остановка общественного транспорта",
+    "group": "Road",
+    "aliases": [
+      "bus stop"
+    ]
+  },
+  {
+    "id": "pedestrian",
+    "en": "pedestrian",
+    "lt": "pėsčiasis",
+    "ru": "пешеход",
+    "group": "Road users",
+    "aliases": [
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "cyclist",
+    "en": "cyclist",
+    "lt": "dviratininkas",
+    "ru": "велосипедист",
+    "group": "Road users"
+  },
+  {
+    "id": "novice-driver",
+    "en": "novice driver",
+    "lt": "pradedantysis vairuotojas",
+    "ru": "начинающий водитель",
+    "group": "Road users",
+    "aliases": [
+      "novice drivers"
+    ]
+  },
+  {
+    "id": "traffic-controller",
+    "en": "traffic controller",
+    "lt": "reguliuotojas",
+    "ru": "регулировщик",
+    "group": "Control"
+  },
+  {
+    "id": "traffic-lights",
+    "en": "traffic lights",
+    "lt": "šviesoforas",
+    "ru": "светофор",
+    "group": "Control",
+    "aliases": [
+      "traffic light"
+    ]
+  },
+  {
+    "id": "road-sign",
+    "en": "road sign",
+    "lt": "kelio ženklas",
+    "ru": "дорожный знак",
+    "group": "Control",
+    "aliases": [
+      "road signs"
+    ]
+  },
+  {
+    "id": "road-markings",
+    "en": "road markings",
+    "lt": "kelio ženklinimas",
+    "ru": "дорожная разметка",
+    "group": "Control",
+    "aliases": [
+      "road marking"
+    ]
+  },
+  {
+    "id": "emergency-vehicle",
+    "en": "emergency vehicle",
+    "lt": "transporto priemonė su specialiaisiais signalais",
+    "ru": "транспортное средство со специальными сигналами",
+    "group": "Road users",
+    "note": "Blue (and red) flashing lights with a siren."
+  },
+  {
+    "id": "emergency-corridor",
+    "en": "emergency corridor",
+    "lt": "gelbėjimo koridorius",
+    "ru": "коридор для экстренных служб",
+    "group": "Manoeuvres",
+    "aliases": [
+      "rescue corridor"
+    ]
+  },
+  {
+    "id": "overtaking",
+    "en": "overtaking",
+    "lt": "lenkimas",
+    "ru": "обгон",
+    "group": "Manoeuvres",
+    "aliases": [
+      "overtake"
+    ]
+  },
+  {
+    "id": "u-turn",
+    "en": "U-turn",
+    "lt": "apsisukimas",
+    "ru": "разворот",
+    "group": "Manoeuvres"
+  },
+  {
+    "id": "reversing",
+    "en": "reversing",
+    "lt": "važiavimas atbuline eiga",
+    "ru": "движение задним ходом",
+    "group": "Manoeuvres"
+  },
+  {
+    "id": "stopping",
+    "en": "stopping",
+    "lt": "sustojimas",
+    "ru": "остановка",
+    "group": "Manoeuvres"
+  },
+  {
+    "id": "parking",
+    "en": "parking",
+    "lt": "stovėjimas",
+    "ru": "стоянка",
+    "group": "Manoeuvres"
+  },
+  {
+    "id": "towing",
+    "en": "towing",
+    "lt": "vilkimas",
+    "ru": "буксировка",
+    "group": "Manoeuvres"
+  },
+  {
+    "id": "turn-signal",
+    "en": "turn signal",
+    "lt": "posūkio signalas",
+    "ru": "указатель поворота",
+    "group": "Vehicle",
+    "aliases": [
+      "indicator"
+    ]
+  },
+  {
+    "id": "hazard-lights",
+    "en": "hazard lights",
+    "lt": "avarinė šviesos signalizacija",
+    "ru": "аварийная световая сигнализация",
+    "group": "Vehicle"
+  },
+  {
+    "id": "warning-triangle",
+    "en": "warning triangle",
+    "lt": "avarinio sustojimo ženklas",
+    "ru": "знак аварийной остановки",
+    "group": "Vehicle"
+  },
+  {
+    "id": "dipped-beam",
+    "en": "dipped beam",
+    "lt": "artimųjų šviesų žibintai",
+    "ru": "ближний свет",
+    "group": "Vehicle",
+    "aliases": [
+      "dipped headlights"
+    ]
+  },
+  {
+    "id": "high-beam",
+    "en": "high beam",
+    "lt": "tolimųjų šviesų žibintai",
+    "ru": "дальний свет",
+    "group": "Vehicle"
+  },
+  {
+    "id": "daytime-running-lights",
+    "en": "daytime running lights",
+    "lt": "dienos žibintai",
+    "ru": "дневные ходовые огни",
+    "group": "Vehicle"
+  },
+  {
+    "id": "fog-lights",
+    "en": "fog lights",
+    "lt": "rūko žibintai",
+    "ru": "противотуманные фары",
+    "group": "Vehicle",
+    "aliases": [
+      "fog light"
+    ]
+  },
+  {
+    "id": "seat-belt",
+    "en": "seat belt",
+    "lt": "saugos diržas",
+    "ru": "ремень безопасности",
+    "group": "Vehicle"
+  },
+  {
+    "id": "child-restraint",
+    "en": "child restraint",
+    "lt": "vaiko apsaugos sistema",
+    "ru": "детское удерживающее устройство",
+    "group": "Vehicle",
+    "aliases": [
+      "child seat"
+    ]
+  },
+  {
+    "id": "winter-tyres",
+    "en": "winter tyres",
+    "lt": "žieminės padangos",
+    "ru": "зимние шины",
+    "group": "Vehicle"
+  },
+  {
+    "id": "studded-tyres",
+    "en": "studded tyres",
+    "lt": "dygliuotos padangos",
+    "ru": "шипованные шины",
+    "group": "Vehicle"
+  },
+  {
+    "id": "tread-depth",
+    "en": "tread depth",
+    "lt": "protektoriaus gylis",
+    "ru": "глубина протектора",
+    "group": "Vehicle"
+  },
+  {
+    "id": "first-aid-kit",
+    "en": "first-aid kit",
+    "lt": "vaistinėlė",
+    "ru": "аптечка",
+    "group": "Vehicle"
+  },
+  {
+    "id": "fire-extinguisher",
+    "en": "fire extinguisher",
+    "lt": "gesintuvas",
+    "ru": "огнетушитель",
+    "group": "Vehicle"
+  },
+  {
+    "id": "driving-licence",
+    "en": "driving licence",
+    "lt": "vairuotojo pažymėjimas",
+    "ru": "водительское удостоверение",
+    "group": "Law",
+    "aliases": [
+      "licence"
+    ]
+  },
+  {
+    "id": "accident",
+    "en": "road accident",
+    "lt": "eismo įvykis",
+    "ru": "дорожно-транспортное происшествие",
+    "group": "Law",
+    "aliases": [
+      "accident",
+      "collision"
+    ]
+  },
+  {
+    "id": "accident-declaration",
+    "en": "accident declaration",
+    "lt": "eismo įvykio deklaracija",
+    "ru": "декларация о ДТП (европротокол)",
+    "group": "Law"
+  },
+  {
+    "id": "blood-alcohol",
+    "en": "blood alcohol",
+    "lt": "alkoholio koncentracija kraujyje",
+    "ru": "концентрация алкоголя в крови",
+    "group": "Law"
+  },
+  {
+    "id": "speed-limit",
+    "en": "speed limit",
+    "lt": "greičio apribojimas",
+    "ru": "ограничение скорости",
+    "group": "Law"
+  },
+  {
+    "id": "theory-exam",
+    "en": "theory exam",
+    "lt": "teorijos egzaminas",
+    "ru": "теоретический экзамен",
+    "group": "Law"
+  }
+]

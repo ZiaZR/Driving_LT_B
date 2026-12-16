@@ -2,142 +2,142 @@
   {
     "id": "F-01",
     "deck": "Speed Limits",
-    "front": "Built-up area — default limit?",
-    "back": "50 km/h",
-    "detail": "Residential zone: 20 km/h. Signs can set other limits."
+    "front": "Built-up area and parking lot limits?",
+    "back": "50 km/h in built-up areas · 20 km/h in parking lots and residential areas",
+    "detail": "KET 129, 130, 176.1"
   },
   {
     "id": "F-02",
     "deck": "Speed Limits",
     "front": "Outside built-up areas — default limits for cars?",
     "back": "90 km/h on asphalt/concrete · 70 km/h on other surfaces",
-    "detail": "Applies to experienced drivers without a trailer."
+    "detail": "KET 131.1 — for cars without a trailer, experienced drivers."
   },
   {
     "id": "F-03",
     "deck": "Speed Limits",
     "front": "Motorway and expressway limits by season?",
-    "back": "Motorway 130 (Apr–Oct) / 110 (Nov–Mar) · Expressway 120 / 110",
-    "detail": "Variable message signs override defaults."
+    "back": "Motorway 130 (Apr–Oct) / 110 (Nov–Mar) · Highway 120 / 110",
+    "detail": "KET 131.1 — signs can set other limits."
   },
   {
     "id": "F-04",
     "deck": "Speed Limits",
     "front": "Novice driver speed caps?",
-    "back": "90 km/h on motorways & expressways · 70 km/h on other roads",
-    "detail": "Valid for the first 2 years after first obtaining a licence."
+    "back": "Motorway 100 · Highway 90 · Asphalt/concrete 80 · Other roads 70 km/h",
+    "detail": "KET 131.2 — novice drivers, learners and test candidates."
   },
   {
     "id": "F-05",
     "deck": "Distances & Parking",
     "front": "Stopping near a pedestrian crossing or intersection?",
-    "back": "Prohibited closer than 5 m",
-    "detail": "Measured to the crossing or to the edge of the intersecting carriageway."
+    "back": "Prohibited closer than 5 m (and 5 m after it on one-lane-each-way roads)",
+    "detail": "KET 150.4, 150.8 — also within 5 m of an intersection."
   },
   {
     "id": "F-06",
     "deck": "Distances & Parking",
     "front": "Stopping near a public transport stop?",
-    "back": "Prohibited closer than 15 m from the stop sign",
-    "detail": "Keeps the stop clear for buses and trolleybuses."
+    "back": "Prohibited within 15 m of the stop (or its sign) if it would interfere",
+    "detail": "KET 150.9"
   },
   {
     "id": "F-07",
     "deck": "Distances & Parking",
     "front": "Stopping near a railway level crossing?",
     "back": "Prohibited closer than 50 m",
-    "detail": "Overtaking is prohibited on the crossing and within 100 m before it."
+    "detail": "KET 150.1 · Overtaking is prohibited on the crossing and within 100 m before it (KET 140.2)."
   },
   {
     "id": "F-08",
     "deck": "Distances & Parking",
     "front": "When must you dip your high beams?",
     "back": "At least 150 m before an oncoming vehicle",
-    "detail": "Also when following closely behind another vehicle."
+    "detail": "KET 95.2 — also dip on lit roads and whenever high beam could dazzle."
   },
   {
     "id": "F-09",
     "deck": "Alcohol & Novice Rules",
     "front": "General blood alcohol limit?",
     "back": "0.4 ‰",
-    "detail": "For experienced drivers of ordinary vehicles."
+    "detail": "Law on Road Traffic Safety (not in the KET text)."
   },
   {
     "id": "F-10",
     "deck": "Alcohol & Novice Rules",
     "front": "Alcohol limit for novice drivers?",
     "back": "0.00 ‰ — zero tolerance",
-    "detail": "Same for professional drivers and drivers of heavy vehicles."
+    "detail": "Law on Road Traffic Safety (not in the KET text)."
   },
   {
     "id": "F-11",
     "deck": "Alcohol & Novice Rules",
     "front": "How long does the novice period last?",
     "back": "2 years from first obtaining a licence",
-    "detail": "Speed caps and 0.00 ‰ apply throughout."
+    "detail": "Novice speed caps: KET 131.2 · Maple-leaf sign: KET Annex 4, point 18."
   },
   {
     "id": "F-12",
     "deck": "Alcohol & Novice Rules",
     "front": "Medicines with a warning symbol?",
-    "back": "Do not drive until you know they do not impair you",
-    "detail": "Antihistamines, sedatives and some painkillers can impair like alcohol."
+    "back": "Do not drive if ill, fatigued or impaired in a way that could endanger safety",
+    "detail": "KET 14 — also applies to drugs and psychoactive substances."
   },
   {
     "id": "F-13",
     "deck": "Seasons & Tires",
     "front": "Mandatory winter tyre period?",
-    "back": "November 10 – March 31",
-    "detail": "Can be shifted by the authorities if the weather requires."
+    "back": "Summer tyres banned November 10 – March 31",
+    "detail": "KET 230"
   },
   {
     "id": "F-14",
     "deck": "Seasons & Tires",
-    "front": "When are studded tyres permitted?",
-    "back": "October 1 – April 10",
-    "detail": "Studs may stay on 10 days after the winter-tyre obligation ends."
+    "front": "When are studded tyres banned?",
+    "back": "April 10 – October 31",
+    "detail": "KET 229 — the period can be extended in prolonged winter. A studded-tyre sign is required (Annex 4, point 5)."
   },
   {
     "id": "F-15",
     "deck": "Seasons & Tires",
     "front": "Minimum tread depth?",
     "back": "Winter: 3 mm · Summer: 1.6 mm",
-    "detail": "Check at several points across the tread."
+    "detail": "Vehicle technical requirements (not in the KET text; not verified here)."
   },
   {
     "id": "F-16",
     "deck": "Seasons & Tires",
-    "front": "When do you check tyre pressure?",
-    "back": "With cold tyres, at least monthly",
-    "detail": "Use the values on the door-pillar or fuel-flap sticker."
+    "front": "Following distance the KET recommends?",
+    "back": "At least 2 seconds — or half the speedometer in metres (70 km/h → 35 m)",
+    "detail": "KET 126"
   },
   {
     "id": "F-17",
     "deck": "Traffic Controller Signals",
     "front": "Arms extended sideways or lowered?",
-    "back": "From left & right sides: straight and right (trams straight). Chest & back: stop.",
-    "detail": "Pedestrians may cross in front of and behind the controller."
+    "back": "From left & right sides: straight and right; pedestrians may cross. From chest & back: stop.",
+    "detail": "KET 77.1"
   },
   {
     "id": "F-18",
     "deck": "Traffic Controller Signals",
     "front": "Right arm stretched forward?",
     "back": "From the left side: all directions. Chest side: right only. Right side & back: stop.",
-    "detail": "Pedestrians may cross behind the controller's back."
+    "detail": "KET 77.2 — pedestrians may cross behind the controller's back."
   },
   {
     "id": "F-19",
     "deck": "Traffic Controller Signals",
     "front": "Arm raised straight up?",
-    "back": "Everyone stops — except drivers who can no longer stop safely",
-    "detail": "Equivalent to a yellow light."
+    "back": "Everyone stops, without changing lanes — except drivers who could only stop by braking sharply",
+    "detail": "KET 77.3, 166"
   },
   {
     "id": "F-20",
     "deck": "Traffic Controller Signals",
     "front": "Order of precedence?",
-    "back": "Controller → lights → temporary signs → permanent signs → markings",
-    "detail": "The controller overrides everything else."
+    "back": "Controller → traffic lights → signs → road markings",
+    "detail": "KET 8, 167 — a sign beats a conflicting marking."
   },
   {
     "id": "F-21",
@@ -150,15 +150,15 @@
     "id": "F-22",
     "deck": "Vehicle Checks",
     "front": "Mandatory equipment in a car?",
-    "back": "First-aid kit, fire extinguisher, warning triangle",
-    "detail": "Keep them within their expiry dates."
+    "back": "Warning triangle, fire extinguisher, first-aid kit and a reflective vest",
+    "detail": "KET 231"
   },
   {
     "id": "F-23",
     "deck": "Vehicle Checks",
-    "front": "How do you check engine oil?",
-    "back": "Engine off, car level, wait a few minutes; read between MIN and MAX",
-    "detail": "Never overfill."
+    "front": "Warning triangle distance?",
+    "back": "At least 25 m in built-up areas · at least 50 m outside",
+    "detail": "KET 92"
   },
   {
     "id": "F-24",

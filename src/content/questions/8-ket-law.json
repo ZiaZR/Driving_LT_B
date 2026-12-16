@@ -16,7 +16,8 @@
       2
     ],
     "explanation": "Category B: maximum permissible mass up to 3,500 kg, no more than 8 passenger seats besides the driver; a trailer up to 750 kg (heavier only if the combination stays within 3,500 kg, or with code B96 up to 4,250 kg). A 12-seat minibus needs Category D1.",
-    "rule": "Driving licence categories"
+    "rule": "Driving licence categories",
+    "source": "Driving licence categories (not in the KET text; not verified here)"
   },
   {
     "id": "L8-02",
@@ -32,8 +33,9 @@
     "correct": [
       1
     ],
-    "explanation": "You are a novice driver for 2 years from first obtaining a licence. Throughout this period: 0.00 ‰ alcohol, maximum 90 km/h on motorways and expressways and 70 km/h on other roads.",
-    "rule": "KET — novice drivers (2-year rule)"
+    "explanation": "You are a novice driver for 2 years from first obtaining a licence. In that period the KET limits you outside built-up areas to 100 km/h on motorways, 90 km/h on highways, 80 km/h on asphalt or concrete roads and 70 km/h on other roads (KET 131.2), and your car must show the novice sign (KET Annex 4, point 18). The 0.00 ‰ alcohol limit comes from the Law on Road Traffic Safety.",
+    "rule": "KET — novice drivers (2-year rule)",
+    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
   },
   {
     "id": "L8-03",
@@ -50,7 +52,8 @@
       1
     ],
     "explanation": "Stopping: intentionally halting for up to 5 minutes, or longer if needed to board/alight passengers or load/unload goods. Any longer halt is parking. That is why a \"No parking\" sign still allows a short stop.",
-    "rule": "KET — definitions"
+    "rule": "KET — definitions",
+    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
   },
   {
     "id": "L8-04",
@@ -67,8 +70,9 @@
       0,
       1
     ],
-    "explanation": "Children under 135 cm must travel in an approved restraint. A rear-facing seat must never face an active front airbag — the airbag can kill the child. Lap travel and adult belts for small children are forbidden.",
-    "rule": "KET — transporting children"
+    "explanation": "Children shorter than 135 cm must travel in a child restraint suited to their height and weight. A rear-facing child seat may not be used on a front seat protected by an active airbag. Lap travel and adult belts for small children are not allowed.",
+    "rule": "KET — transporting children",
+    "ketRef": "199, 201"
   },
   {
     "id": "L8-05",
@@ -84,7 +88,7 @@
     "correct": [
       1
     ],
-    "explanation": "Winter tyres are mandatory from November 10 to March 31 (the authorities may shift the period if the weather requires). Studded tyres are permitted from October 1 to April 10. Minimum winter tread depth: 3 mm.",
+    "explanation": "Cars may not be used with summer tyres from November 10 to March 31. Studded tyres are prohibited from April 10 to October 31 (the minister can extend the studded period in prolonged winter conditions).",
     "rule": "KET — winter tyres (Nov 10 – Mar 31)",
     "scene": {
       "type": "sign",
@@ -92,7 +96,8 @@
         "snow",
         "chains"
       ]
-    }
+    },
+    "ketRef": "229, 230"
   },
   {
     "id": "L8-06",
@@ -106,6 +111,120 @@
     "tags": [
       "alcohol",
       "novice"
-    ]
+    ],
+    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
+  },
+  {
+    "id": "L8-07",
+    "category": 8,
+    "type": "multi",
+    "question": "Which documents must the driver of a car carry and show to an inspecting officer on request? Select ALL that apply.",
+    "options": [
+      "Valid driving licence",
+      "Vehicle registration document",
+      "Compulsory civil liability insurance certificate",
+      "The car's service book"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The driver must carry and show a valid driving licence, the vehicle registration and the compulsory insurance certificate (and the roadworthiness test document where required), except where the Law on Road Traffic Safety exempts the driver.",
+    "rule": "KET — documents",
+    "ketRef": "16"
+  },
+  {
+    "id": "L8-08",
+    "category": 8,
+    "type": "single",
+    "question": "When may the driver reverse without wearing a seat belt?",
+    "options": [
+      "Never",
+      "When reversing in a built-up area, or in a parking lot",
+      "On motorways",
+      "When the car is older than 10 years"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In built-up areas the driver may leave the seat belt unfastened when reversing or in parking lots.",
+    "rule": "KET — seat belts",
+    "ketRef": "198"
+  },
+  {
+    "id": "L8-09",
+    "category": 8,
+    "type": "single",
+    "question": "While reversing, a pedestrian walks behind your car. Who has priority?",
+    "options": [
+      "You, if you signalled",
+      "The pedestrian — always give way to pedestrians when reversing",
+      "Whoever is faster",
+      "You, in a car park"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver must always give way to a pedestrian when driving backwards.",
+    "rule": "KET — reversing",
+    "ketRef": "27"
+  },
+  {
+    "id": "L8-10",
+    "category": 8,
+    "type": "single",
+    "question": "Your car has studded tyres. What must it display?",
+    "options": [
+      "Nothing",
+      "A white triangle with a red rim and a tyre-stud symbol at the rear",
+      "A blue square sign",
+      "A yellow sticker on the windscreen"
+    ],
+    "correct": [
+      1
+    ],
+    "tags": [
+      "tyres"
+    ],
+    "explanation": "A car with studded tyres must display at the rear a white equilateral triangle with a red rim and a tyre-stud symbol (side 200–300 mm).",
+    "rule": "KET — studded tyre sign",
+    "ketRef": "Annex 4 5"
+  },
+  {
+    "id": "L8-11",
+    "category": 8,
+    "type": "single",
+    "question": "A police officer asks you to take a sobriety test. Must you?",
+    "options": [
+      "No, only after an accident",
+      "Yes, you must submit to the check",
+      "Only if you agree",
+      "Only at night"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "At the request of a police officer, a driver must submit to a check for sobriety or intoxication.",
+    "rule": "KET — sobriety checks",
+    "ketRef": "17"
+  },
+  {
+    "id": "L8-12",
+    "category": 8,
+    "type": "single",
+    "question": "What must every driver of a car be able to do?",
+    "options": [
+      "Repair the engine",
+      "Provide first aid to road accident victims",
+      "Change a windscreen",
+      "Read a tachograph"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver of a motor vehicle must be able to provide first aid to road accident victims.",
+    "rule": "KET — first aid",
+    "ketRef": "21"
   }
 ]
