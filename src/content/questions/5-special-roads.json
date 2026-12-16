@@ -6,10 +6,10 @@
     "question": "Which of the following are prohibited on a motorway? Select ALL that apply.",
     "options": [
       "Turning around through a gap in the central reservation",
-      "Reversing on the hard shoulder after missing an exit",
+      "Reversing on the shoulder after missing an exit",
       "Towing another car with a flexible tow rope",
       "Driving a car that cannot reach 60 km/h",
-      "Stopping on the hard shoulder after a breakdown, with hazard lights and warning triangle"
+      "Stopping on the shoulder after a breakdown, with hazard lights and warning triangle"
     ],
     "correct": [
       0,
@@ -17,7 +17,7 @@
       2,
       3
     ],
-    "explanation": "On motorways and roads for motor vehicles, turning around (except at marked turning points), reversing, towing with a flexible tow, standing and parking outside designated lots, and vehicles whose design speed is below 60 km/h are prohibited (KET 174). A forced stop after a breakdown is not standing by choice: switch on the hazard lights and place the warning triangle (KET 91.1, 92).",
+    "explanation": "On motorways and roads for motor vehicles, turning around (except at marked turning points), reversing, towing with a flexible tow, stopping and parking outside designated lots, and vehicles whose design speed is below 60 km/h are prohibited (KET 174). A forced stop after a breakdown is not stopping by choice: switch on the hazard lights and place the warning triangle (KET 91.1, 92).",
     "rule": "KET — motorway rules",
     "scene": {
       "type": "sign",
@@ -31,7 +31,7 @@
     "id": "M5-02",
     "category": 5,
     "type": "single",
-    "question": "You enter a residential zone. What is the maximum speed and who has priority?",
+    "question": "You enter a residential area. What is the maximum speed and who has priority?",
     "options": [
       "30 km/h; vehicles have priority on the carriageway",
       "20 km/h; pedestrians may walk on the whole carriageway and have priority",
@@ -41,8 +41,8 @@
     "correct": [
       1
     ],
-    "explanation": "In a residential area the limit is 20 km/h. Pedestrians may walk on the whole carriageway and have priority, but must not obstruct vehicles needlessly. Overtaking is prohibited, and the engine may not run while standing longer than needed to prepare the car for driving.",
-    "rule": "KET — residential zone",
+    "explanation": "In a residential area the limit is 20 km/h. Pedestrians may walk on the whole carriageway and have priority, but must not obstruct vehicles needlessly. Overtaking is prohibited, and the engine may not run while stationary longer than needed to prepare the car for driving.",
+    "rule": "KET — residential area",
     "scene": {
       "type": "sign",
       "signs": [
@@ -100,7 +100,7 @@
       "To the left, together with the left lane",
       "To the right — only the leftmost lane moves left; all other lanes move right",
       "Stay in the centre of your lane",
-      "Onto the hard shoulder"
+      "Stop where you are"
     ],
     "correct": [
       1
@@ -118,11 +118,11 @@
     "id": "M5-07",
     "category": 5,
     "type": "numeric",
-    "question": "What is the maximum speed in a residential zone?",
+    "question": "What is the maximum speed in a residential area?",
     "answer": 20,
     "unit": "km/h",
-    "explanation": "In a residential zone the limit is 20 km/h; pedestrians may use the whole carriageway and have priority.",
-    "rule": "KET — residential zone",
+    "explanation": "In a residential area the limit is 20 km/h; pedestrians may use the whole carriageway and have priority.",
+    "rule": "KET — residential area",
     "tags": [
       "speed"
     ],
@@ -231,7 +231,7 @@
     "correct": [
       1
     ],
-    "explanation": "In a residential area, standing with the engine running longer than necessary to prepare the vehicle for driving (e.g. clearing snow) is prohibited.",
+    "explanation": "In a residential area, keeping the engine running while stationary longer than necessary to prepare the vehicle for driving (e.g. clearing snow) is prohibited.",
     "rule": "KET — residential area",
     "ketRef": "176.2"
   },
@@ -244,7 +244,7 @@
       "Wait for help inside the car",
       "Get the passengers out, try to move the car off, and if you can't, signal the approaching train to stop",
       "Call a tow truck and wait",
-      "Switch on the radio for news"
+      "Switch on the hazard lights and stay in the car"
     ],
     "correct": [
       1
@@ -574,7 +574,7 @@
     ],
     "explanation": "Lanes marked A+ are open to regular service vehicles and to cycles, micromobility devices, mopeds and light quadricycles; with TAXI also to taxis, with 4+ to cars carrying 4 or more people, with the electric-car symbol to electric cars.",
     "rule": "KET — bus lanes",
-    "ketRef": "181, 181.1"
+    "ketRef": "181¹.1, 181¹.3"
   },
   {
     "id": "M5-23",
@@ -608,9 +608,9 @@
     "correct": [
       1
     ],
-    "explanation": "On a cycle street driving faster than 30 km/h and overtaking are prohibited, and cyclists do not have to ride in single file at the right edge.",
+    "explanation": "On a cycle street driving faster than 30 km/h and overtaking are prohibited (KET 178³). Cyclists there do not have to ride in single file at the right edge (KET 178²).",
     "rule": "KET — cycle streets",
-    "ketRef": "178.3"
+    "ketRef": "178³.1, 178³.2"
   },
   {
     "id": "M5-25",

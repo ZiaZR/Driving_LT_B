@@ -193,10 +193,10 @@ export default function JunctionTrainer() {
             <p className="label-caps mb-2">Reading the junction</p>
             <ul className="grid grid-cols-1 gap-2 text-xs text-slate-600 sm:grid-cols-3 dark:text-slate-400">
               <li className="flex items-center gap-2">
-                <RoadSign type="priority" size={26} /> Priority road (plate shows its shape)
+                <RoadSign type="priority" size={26} /> Main road (the plate shows its shape)
               </li>
               <li className="flex items-center gap-2">
-                <RoadSign type="giveway" size={26} /> Give way to the priority road
+                <RoadSign type="giveway" size={26} /> Give way to the main road
               </li>
               <li className="flex items-center gap-2">
                 <RoadSign type="crossroads" size={26} /> Equal roads: right-hand rule

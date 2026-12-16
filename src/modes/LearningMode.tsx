@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowRight, ChevronRight, CircleCheck, CircleX, Clock, HelpCircle, Library, Sparkles, Target, Trophy, TriangleAlert, X } from 'lucide-react'
 import { CATEGORIES, QUESTION_BY_ID, QUESTIONS, type Question } from '../content'
-import { checkAnswer, emptyAnswer, isAnswerComplete, toggleOption, type Answer } from '../lib/quiz'
+import { checkAnswer, emptyAnswer, isAnswerComplete, shuffleSession, toggleOption, type Answer } from '../lib/quiz'
 import { dueIds, formatInterval, mastery, type SrsStore } from '../lib/srs'
 import type { LearnFilter } from '../lib/types'
 import { useHotkeys, useNow } from '../hooks/useLocalStorage'
@@ -188,7 +188,9 @@ function Session({
   const [guessed, setGuessed] = useState(false)
   const [results, setResults] = useState<boolean[]>([])
   const done = index >= ids.length
-  const q = done ? null : QUESTION_BY_ID[ids[index]]
+  /** Options are shuffled once per session, so position gives nothing away. */
+  const session = useMemo(() => shuffleSession(ids, QUESTION_BY_ID), [ids])
+  const q = done ? null : session[ids[index]]
   const answer: Answer = answerState ?? (q ? emptyAnswer(q) : { kind: 'choice', selected: [] })
   const complete = !!q && isAnswerComplete(q, answer)
   const correct = revealed && q ? checkAnswer(q, answer) : false

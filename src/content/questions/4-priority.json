@@ -13,7 +13,7 @@
     "correct": [
       1
     ],
-    "explanation": "Right-hand rule: B approaches from A's right, so A gives way to B. A is on C's right, so C waits for A. B and C travel in opposite directions and do not conflict, but C must still give way to A. Order: B → A → C.",
+    "explanation": "Right-hand rule: B approaches from A's right, so A gives way to B. A is on C's right, so C must wait for A. B and C travel in opposite directions and do not conflict with each other, but C cannot go with B because C is still waiting for A. Order: B → A → C.",
     "rule": "KET — right-hand rule at equal intersections",
     "scene": {
       "type": "junction",
@@ -85,7 +85,7 @@
     "id": "P4-04",
     "category": 4,
     "type": "single",
-    "question": "The priority road bends to the left (see the plate). You are A, following the priority road. B and C come from secondary roads. In which order do the vehicles pass?",
+    "question": "The main road bends to the left (see the plate). You are A, following the main road. B and C come from secondary roads. In which order do the vehicles pass?",
     "options": [
       "A, B, C",
       "B, A, C",
@@ -95,8 +95,8 @@
     "correct": [
       0
     ],
-    "explanation": "A is on the priority road, so A goes first (and must still signal left, because A changes direction). B and C are both on secondary roads, so the right-hand rule applies between them: B is on C's right, so C waits. Order: A → B → C.",
-    "rule": "KET — priority road that changes direction",
+    "explanation": "A is on the main road, so A goes first (and must still signal left, because A changes direction). B and C are both on secondary roads, so the right-hand rule applies between them: B is on C's right, so C waits. Order: A → B → C.",
+    "rule": "KET — main road that changes direction",
     "scene": {
       "type": "junction",
       "main": [
@@ -141,14 +141,14 @@
       "When leaving a residential area onto an ordinary road",
       "When entering a road from a yard, car park or petrol station",
       "When entering a roundabout marked with a \"Give way\" sign",
-      "When driving on the priority road and a car approaches from a secondary road on your right"
+      "When driving on the main road and a car approaches from a secondary road on your right"
     ],
     "correct": [
       0,
       1,
       2
     ],
-    "explanation": "When entering a road from adjacent areas you must give way to vehicles on it (KET 102). Leaving a residential area you must give way to approaching vehicles and to pedestrians (KET 177). A \"Give way\" sign at a roundabout requires you to give way to vehicles already circulating. On the priority road, the secondary-road driver must give way to you (KET 154).",
+    "explanation": "When entering a road from adjacent areas you must give way to vehicles on it (KET 102). Leaving a residential area you must give way to approaching vehicles and to pedestrians (KET 177). A \"Give way\" sign at a roundabout requires you to give way to vehicles already circulating. On the main road, the secondary-road driver must give way to you (KET 154).",
     "rule": "KET — obligations to give way",
     "scene": {
       "type": "roundabout",
@@ -224,7 +224,7 @@
     "id": "P4-07",
     "category": 4,
     "type": "order",
-    "question": "The priority road runs north–south. Tap the vehicles in the order they pass.",
+    "question": "The main road runs north–south. Tap the vehicles in the order they pass.",
     "answer": [
       [
         "C"
@@ -236,8 +236,8 @@
         "A"
       ]
     ],
-    "explanation": "C and B are on the priority road, so A (secondary road) waits for both. Between the two priority-road vehicles, B turns left and gives way to oncoming C going straight. Order: C → B → A.",
-    "rule": "KET — priority road and turning left",
+    "explanation": "C and B are on the main road, so A (secondary road) waits for both. Between the two priority-road vehicles, B turns left and gives way to oncoming C going straight. Order: C → B → A.",
+    "rule": "KET — main road and turning left",
     "tags": [
       "priority-road",
       "left-turn"
@@ -371,7 +371,7 @@
     "id": "P4-14",
     "category": 4,
     "type": "order",
-    "question": "The priority road bends to the right (see the plate). Tap the vehicles in the order they pass.",
+    "question": "The main road bends to the right (see the plate). Tap the vehicles in the order they pass.",
     "answer": [
       [
         "A",
@@ -417,8 +417,8 @@
     "tags": [
       "priority-road"
     ],
-    "explanation": "A and B are on the priority road, which bends from south to east. They do not cross each other's path, so they go together. C is on a secondary road and waits for both.",
-    "rule": "KET — priority road that changes direction",
+    "explanation": "A and B are on the main road, which bends from south to east. They do not cross each other's path, so they go together. C is on a secondary road and waits for both.",
+    "rule": "KET — main road that changes direction",
     "ketRef": "154, 156"
   },
   {

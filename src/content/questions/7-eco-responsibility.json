@@ -62,14 +62,14 @@
     "question": "You have a minor collision. Nobody is injured, both cars can be driven and both drivers agree on the circumstances. What should you do?",
     "options": [
       "Always wait for the police without moving the cars",
-      "Fill in the accident declaration (European accident report) together and clear the road",
+      "Fill in the accident declaration (European accident report) together",
       "Leave the scene — minor damage does not need to be reported",
       "Exchange phone numbers only"
     ],
     "correct": [
       1
     ],
-    "explanation": "If nobody is killed or injured and the drivers agree on the circumstances, they fill in and sign the road accident statement (a plain sheet of paper with the same details will do). If they disagree, they must call the police.",
+    "explanation": "If nobody is killed or injured and the drivers agree on the circumstances, they fill in and sign the road accident statement (a plain sheet of paper with the same details will do). If they disagree, they must call the police. Moving the cars out of the way afterwards is good practice, not a KET 220 rule.",
     "rule": "KET — minor accidents",
     "ketRef": "220"
   },

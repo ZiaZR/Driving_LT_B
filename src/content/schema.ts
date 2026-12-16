@@ -21,13 +21,11 @@ export const SIGN_TYPES = [
   'no-stopping',
   'no-parking',
   'roundabout',
-  'chains',
   'motorway',
   'builtup',
   'builtup-end',
   'ped-crossing',
   'residential',
-  'snow',
   'children',
 ] as const
 
@@ -73,7 +71,6 @@ const vehicleSchema = z.strictObject({
   move: z.enum(MOVES).optional(),
   you: z.boolean().optional(),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-  kind: z.enum(['car', 'tram']).optional(),
   offset: z.number().optional(),
   emergency: z.boolean().optional(),
 })
@@ -84,7 +81,6 @@ export const sceneSchema = z.discriminatedUnion('type', [
     vehicles: z.array(vehicleSchema).optional(),
     signs: z.partialRecord(approach, signTypeSchema).optional(),
     main: z.array(approach).length(2).optional(),
-    tram: z.enum(['NS', 'EW']).optional(),
     arms: z.array(approach).min(2).optional(),
     pedestrians: z.array(z.strictObject({ x: z.number(), y: z.number() })).optional(),
   }),
@@ -146,7 +142,10 @@ const questionBase = {
   /** Trap tags for targeted drills, e.g. "novice", "level-crossing". */
   tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
   /** Paragraph(s) of the official KET (consolidated version from 1 January 2026), e.g. "131.2". */
-  ketRef: z.string().regex(/^(Annex \d+ (No )?)?\d+(\.\d+)*( ?[,–] ?\d+(\.\d+)*)*$/, 'ketRef must look like 131.2, 150.4, 150.9 or Annex 1 No 325').optional(),
+  ketRef: z
+    .string()
+    .regex(/^(Annex \d+ (No |point )?)?\d+[¹²³⁴]?(\.\d+)*( ?[,–] ?\d+[¹²³⁴]?(\.\d+)*)*$/, 'ketRef must look like 131.2, 181¹.3, Annex 1 No 325 or Annex 1 point 5')
+    .optional(),
   /** For facts that are not in the KET (other laws, driving technique): where they come from. */
   source: z.string().optional(),
 }

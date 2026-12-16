@@ -241,7 +241,7 @@
     "type": "single",
     "question": "When may you cross a continuous lane line?",
     "options": [
-      "Never, under any circumstances",
+      "Only to turn into a driveway",
       "When overtaking a slow vehicle",
       "In exceptional cases, when a stationary obstacle makes it impossible to continue, if it is safe",
       "Whenever the road is empty"
@@ -249,7 +249,7 @@
     "correct": [
       2
     ],
-    "explanation": "Continuous lines may be crossed only in the cases in Annex 3, or exceptionally when a stationary obstacle (fallen tree, accident, broken-down car) makes it impossible to continue without changing lanes, provided it is safe.",
+    "explanation": "Continuous lines may be crossed only in the cases in Annex 3 (for example a line 1.1 that marks the edge of the carriageway or a parking space, or line 1.10 at the end of an overtake), or exceptionally when a stationary obstacle (fallen tree, accident, broken-down car) makes it impossible to continue without changing lanes, provided it is safe.",
     "rule": "KET — continuous lines",
     "ketRef": "117"
   },
@@ -257,7 +257,7 @@
     "id": "S3-14",
     "category": 3,
     "type": "single",
-    "question": "Traffic lights at an intersection work, and you are on a road with a \"Priority road\" sign. Which do you follow?",
+    "question": "Traffic lights at an intersection work, and you are on a road with a \"Main road\" sign (No 201). Which do you follow?",
     "options": [
       "The priority sign",
       "The traffic lights",
@@ -280,7 +280,7 @@
       "No — the sign also bans turning around",
       "Yes — it bans turning left but not turning around",
       "Only for buses",
-      "Only at night"
+      "Only if no vehicle is coming from the right"
     ],
     "correct": [
       1
@@ -334,7 +334,7 @@
       "No, never",
       "Yes — single vehicles slower than 30 km/h may be overtaken",
       "Only goods vehicles may",
-      "Only with the horn"
+      "Only outside built-up areas"
     ],
     "correct": [
       1
@@ -362,7 +362,7 @@
       "After 1 km",
       "At the nearest intersection behind it",
       "Only at an end-of-limit sign",
-      "At the next village"
+      "At the next bus stop"
     ],
     "correct": [
       1
@@ -373,9 +373,9 @@
         "n329"
       ]
     },
-    "explanation": "Prohibitory signs with a zone of validity (speed limit, no overtaking, no parking, etc.) apply from the sign to the nearest intersection, unless ended earlier by another sign.",
+    "explanation": "Signs with a zone of validity (speed limit, no overtaking, no stopping or parking, and others) apply from the sign to the nearest intersection behind it, including the intersection itself. In a built-up area with no intersection, they apply to the end of the built-up area. A speed limit sign placed before a built-up area applies up to the \"Beginning of built-up area\" sign. Another sign can end or change the zone earlier.",
     "rule": "KET Annex 1 — validity of prohibitory signs",
-    "ketRef": "Annex 1 No 329",
+    "ketRef": "Annex 1 point 5, 6",
     "tags": [
       "signs"
     ]
@@ -428,7 +428,7 @@
         "n332"
       ]
     },
-    "explanation": "Sign No 332 “Standing and parking prohibited” prohibits stopping and parking on that side of the road, except stopping at public transport stops by service vehicles.",
+    "explanation": "Sign No 332 “Stopping and parking prohibited” prohibits stopping and parking on that side of the road, except stopping at public transport stops by service vehicles.",
     "rule": "KET Annex 1 — parking signs",
     "ketRef": "Annex 1 No 332",
     "tags": [
@@ -540,7 +540,7 @@
         "n546"
       ]
     },
-    "explanation": "In a tunnel (sign No 546) reversing, turning around, standing and parking are prohibited, and when traffic stops the driver must switch off the engine.",
+    "explanation": "In a tunnel (sign No 546) reversing, turning around, stopping and parking are prohibited, and when traffic stops the driver must switch off the engine.",
     "rule": "KET Annex 1 — tunnel",
     "ketRef": "Annex 1 No 546",
     "tags": [
@@ -672,9 +672,9 @@
         "n137"
       ]
     },
-    "explanation": "The dangerous section marked by danger warning signs begins 50–100 m after the sign in built-up areas and 150–300 m after it outside built-up areas, unless a distance panel says otherwise.",
+    "explanation": "The dangerous section marked by danger warning signs (No 101–137, 150, 151) begins 50–100 m after the sign in built-up areas and 150–300 m after it outside built-up areas, unless a \"Distance to the object\" panel says otherwise.",
     "rule": "KET Annex 1 — warning signs",
-    "ketRef": "Annex 1 No 137",
+    "ketRef": "Annex 1 point 2",
     "tags": [
       "signs"
     ]
@@ -715,7 +715,7 @@
     "options": [
       "You have priority",
       "The right-hand rule — give way to vehicles from the right whose path crosses yours",
-      "Trams first",
+      "Whoever arrives first goes first",
       "The bigger road has priority"
     ],
     "correct": [
@@ -854,7 +854,7 @@
       "kind": "solid-dashed",
       "nearLine": "dashed"
     },
-    "explanation": "Line 1.10 (one solid, one dashed) allows changing lanes only from the dashed side. Here the dashed line is on your side.",
+    "explanation": "Line 1.10 (one solid, one dashed) may be crossed from the dashed side. Here the dashed line is on your side, so you may cross to overtake when it is safe. From the solid side it may be crossed only to finish an overtake or a bypass.",
     "rule": "KET Annex 3 — road markings",
     "ketRef": "Annex 3 1.10",
     "tags": [
@@ -865,12 +865,12 @@
     "id": "S3-45",
     "category": 3,
     "type": "single",
-    "question": "The line next to your lane is solid and the other one is dashed. May you cross?",
+    "question": "The line next to your lane is solid and the other one is dashed. May you cross it to start overtaking?",
     "options": [
-      "Yes",
-      "No — crossing is allowed only from the dashed side",
-      "Only at night",
-      "Only if the oncoming lane is empty"
+      "Yes, if the oncoming lane is empty",
+      "No — from the solid side you may cross only to finish an overtake or bypass",
+      "Yes, if you signal early",
+      "Only if the vehicle ahead is slower than 30 km/h"
     ],
     "correct": [
       1
@@ -880,7 +880,7 @@
       "kind": "solid-dashed",
       "nearLine": "solid"
     },
-    "explanation": "With line 1.10, only drivers on the dashed side may cross. The solid line is on your side, so you may not.",
+    "explanation": "Line 1.10 may be crossed from the dashed side. From the solid side you may cross it only at the end of an overtake or a bypass, to return to your lane. You may not start an overtake across it.",
     "rule": "KET Annex 3 — road markings",
     "ketRef": "Annex 3 1.10",
     "tags": [
@@ -894,7 +894,7 @@
     "question": "What does a yellow continuous line at the edge of the carriageway mean?",
     "options": [
       "Bus lane",
-      "Standing and parking are prohibited along it",
+      "Stopping and parking are prohibited along it",
       "Cycle lane",
       "Parking for residents"
     ],
@@ -905,7 +905,7 @@
       "type": "marking",
       "kind": "yellow-solid"
     },
-    "explanation": "A yellow continuous line (1.4) marks places where standing and parking are prohibited. Where it marks lanes at road works, follow the yellow line over white lines.",
+    "explanation": "A yellow continuous line (1.4) marks places where stopping and parking are prohibited. Where it marks lanes at road works, follow the yellow line over white lines.",
     "rule": "KET Annex 3 — road markings",
     "ketRef": "Annex 3 1.4",
     "tags": [
@@ -918,19 +918,19 @@
     "type": "single",
     "question": "What does a yellow dashed line at the edge of the carriageway mean?",
     "options": [
-      "Parking is allowed",
-      "Standing (stopping) is prohibited along it",
-      "Lane for taxis",
-      "Speed limit 30 km/h"
+      "Parking is prohibited along it; a short stop is allowed",
+      "Stopping and parking are both prohibited along it",
+      "It marks a lane reserved for taxis",
+      "Parking is allowed only for residents"
     ],
     "correct": [
-      1
+      0
     ],
     "scene": {
       "type": "marking",
       "kind": "yellow-dashed"
     },
-    "explanation": "A yellow dashed line (1.9) marks places where standing is prohibited.",
+    "explanation": "A yellow dashed line (1.9) bans parking along it, but you may stop briefly, for example to let a passenger out. It is used together with sign No 333 \"Parking prohibited\", which then applies to the end of the line. Compare the yellow continuous line (1.4), which bans both stopping and parking. (The English KET translation says \"standing\" here; the Lithuanian text says \"stovėti\", which means parking.)",
     "rule": "KET Annex 3 — road markings",
     "ketRef": "Annex 3 1.9",
     "tags": [
@@ -943,10 +943,10 @@
     "type": "single",
     "question": "What does this yellow zigzag at the roadside mean?",
     "options": [
-      "A speed bump",
-      "Standing is prohibited along the zigzag",
-      "A school crossing",
-      "Parking for buses only"
+      "A speed bump is ahead",
+      "Parking is prohibited along the zigzag; a short stop is allowed",
+      "A school crossing is ahead",
+      "Stopping and parking are both prohibited along it"
     ],
     "correct": [
       1
@@ -955,7 +955,7 @@
       "type": "marking",
       "kind": "zigzag"
     },
-    "explanation": "A yellow zigzag (1.27) marks the side of the road where standing is prohibited along its length.",
+    "explanation": "A yellow zigzag (1.27) marks the side of the road where parking is prohibited along its whole length, typically at a bus stop. A short stop is not banned by the marking itself, but KET 150.9 still bans stopping within 15 m of a bus stop if it would get in the buses' way.",
     "rule": "KET Annex 3 — road markings",
     "ketRef": "Annex 3 1.27",
     "tags": [
@@ -968,7 +968,7 @@
     "type": "single",
     "question": "What is this wide line across your lane for?",
     "options": [
-      "Decoration",
+      "It marks the start of a pedestrian crossing",
       "The place to stop at a Stop sign or a red light / controller's stop signal",
       "The end of the speed limit",
       "A cycle crossing"
@@ -1105,7 +1105,7 @@
       "type": "marking",
       "kind": "hatched"
     },
-    "explanation": "A hatched or painted area (1.15) marks a diversion island; driving on it is prohibited. Standing on it is also prohibited (KET 150.13).",
+    "explanation": "A hatched or painted area (1.15) marks a diversion island; driving on it is prohibited. Stopping on it is also prohibited (KET 150.13).",
     "rule": "KET Annex 3 — road markings",
     "ketRef": "Annex 3 1.15",
     "tags": [
@@ -1145,7 +1145,7 @@
     "options": [
       "Yes, any time",
       "No — it is for regular service vehicles (buses) only",
-      "Only at night",
+      "Only outside rush hours",
       "Only cars with 2 people"
     ],
     "correct": [

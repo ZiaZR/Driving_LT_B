@@ -2,7 +2,7 @@
  * TrafficSceneRenderer — pure SVG scene engine (no external images).
  *
  * <TrafficSceneRenderer scene={...} />  dispatches on scene.type:
- *   junction    { vehicles[], signs{N,E,S,W}, main[], tram:'NS'|'EW', arms[], pedestrians[] }
+ *   junction    { vehicles[], signs{N,E,S,W}, main[], arms[], pedestrians[] }
  *   roundabout  { vehicles[], ring[{label, angle, color}] }
  *   crossing    { hidden }
  *   corridor    { lanes, highlight }
@@ -149,19 +149,6 @@ export function SignGlyph({ type }: { type: string }) {
           ))}
         </g>
       )
-    case 'chains':
-      return (
-        <g>
-          <circle cx="50" cy="50" r="46" fill="#1d4ed8" />
-          <rect x="34" y="20" width="32" height="60" rx="10" fill="#fff" />
-          <g stroke="#1d4ed8" strokeWidth="3">
-            <line x1="34" y1="32" x2="66" y2="44" />
-            <line x1="34" y1="44" x2="66" y2="32" />
-            <line x1="34" y1="56" x2="66" y2="68" />
-            <line x1="34" y1="68" x2="66" y2="56" />
-          </g>
-        </g>
-      )
     case 'motorway':
       return (
         <g>
@@ -210,33 +197,6 @@ export function SignGlyph({ type }: { type: string }) {
           <path d="M 76 59 L 81 59 L 82 70 L 79 74 L 77 74 Z" fill="#111" />
           <circle cx="86" cy="72" r="3" fill="#111" />
         </g>
-      )
-    case 'tram':
-      return (
-        <WarningTriangle>
-          <rect x="32" y="42" width="36" height="30" rx="5" fill="#111" />
-          <rect x="36" y="47" width="12" height="10" fill="#fff" />
-          <rect x="52" y="47" width="12" height="10" fill="#fff" />
-          <line x1="50" y1="42" x2="44" y2="30" stroke="#111" strokeWidth="2.5" />
-          <line x1="38" y1="30" x2="54" y2="30" stroke="#111" strokeWidth="2.5" />
-          <line x1="26" y1="77" x2="74" y2="77" stroke="#111" strokeWidth="3" />
-        </WarningTriangle>
-      )
-    case 'snow':
-      return (
-        <WarningTriangle>
-          <g stroke="#111" strokeWidth="3.5" strokeLinecap="round" transform="translate(50 60)">
-            {[0, 60, 120].map((a) => (
-              <g key={a} transform={`rotate(${a})`}>
-                <line x1="0" y1="-18" x2="0" y2="18" />
-                <line x1="0" y1="-12" x2="-5" y2="-17" />
-                <line x1="0" y1="-12" x2="5" y2="-17" />
-                <line x1="0" y1="12" x2="-5" y2="17" />
-                <line x1="0" y1="12" x2="5" y2="17" />
-              </g>
-            ))}
-          </g>
-        </WarningTriangle>
       )
     case 'children':
       return (
@@ -507,22 +467,6 @@ export function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, em
   )
 }
 
-function Tram({ label, counterRotate = 0 }: { label?: string; counterRotate?: number }) {
-  return (
-    <g>
-      <rect x="-15" y="-60" width="30" height="120" rx="8" fill="#000" opacity="0.35" transform="translate(2 3)" />
-      <rect x="-15" y="-60" width="30" height="120" rx="8" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1.5" />
-      <rect x="-12" y="-56" width="24" height="9" rx="3" fill="#0b1220" opacity="0.85" />
-      <line x1="-15" y1="-20" x2="15" y2="-20" stroke="#7f1d1d" strokeWidth="2" />
-      <line x1="-15" y1="20" x2="15" y2="20" stroke="#7f1d1d" strokeWidth="2" />
-      <rect x="-4" y="-12" width="8" height="24" rx="2" fill="#fca5a5" opacity="0.6" />
-      <rect x="-11" y="-60" width="5" height="3" fill="#fef9c3" />
-      <rect x="6" y="-60" width="5" height="3" fill="#fef9c3" />
-      {label && <VehicleLabel label={label} counterRotate={counterRotate} />}
-    </g>
-  )
-}
-
 function VehicleLabel({ label, you, counterRotate }: { label: string; you?: boolean; counterRotate: number }) {
   return (
     <g transform={`rotate(${counterRotate})`}>
@@ -592,8 +536,7 @@ interface VehicleNodeProps {
 
 function VehicleNode({ v, progress, badge, badgeTone = 'neutral', onClick, hideArrow }: VehicleNodeProps) {
   const angle = APPROACH_ANGLE[v.from] ?? 0
-  const isTram = v.kind === 'tram'
-  const y = 300 + (v.offset ?? (isTram ? 40 : 0))
+  const y = 300 + (v.offset ?? 0)
   const color = v.you ? YOU : v.color || '#94a3b8'
   const moving = progress !== undefined && v.move && v.move !== 'stop'
   const pos = moving ? pointOnPath(v.move as ReplayMove, y, progress) : { x: 0, y: 0, heading: 0 }
@@ -602,8 +545,7 @@ function VehicleNode({ v, progress, badge, badgeTone = 'neutral', onClick, hideA
   const badgeFill = badgeTone === 'good' ? '#10b981' : badgeTone === 'bad' ? '#f43f5e' : '#0ea5e9'
   return (
     <g transform={`rotate(${angle} ${C} ${C}) translate(225 ${y})`}>
-      {!hideArrow && !moving && !isTram && v.move !== 'stop' && <MoveArrow move={v.move} color={color} />}
-      {!hideArrow && !moving && isTram && v.move === 'straight' && <MoveArrow move="straight" color="#f87171" />}
+      {!hideArrow && !moving && v.move !== 'stop' && <MoveArrow move={v.move} color={color} />}
       <g
         transform={`translate(${pos.x} ${pos.y}) rotate(${pos.heading})`}
         onClick={onClick ? () => onClick(v.label) : undefined}
@@ -611,8 +553,8 @@ function VehicleNode({ v, progress, badge, badgeTone = 'neutral', onClick, hideA
         role={onClick ? 'button' : undefined}
         aria-label={onClick ? `Vehicle ${v.label}` : undefined}
       >
-        {onClick && <circle r={isTram ? 40 : 30} fill="transparent" />}
-        {isTram ? <Tram label={v.label} counterRotate={counter} /> : <Car color={color} move={v.move} you={v.you} label={v.label} counterRotate={counter} emergency={v.emergency} />}
+        {onClick && <circle r={30} fill="transparent" />}
+        <Car color={color} move={v.move} you={v.you} label={v.label} counterRotate={counter} emergency={v.emergency} />
         {badge !== undefined && (
           <g transform={`rotate(${counter}) translate(17 -17)`}>
             <circle r="10" fill={badgeFill} stroke="#fff" strokeWidth="2" />
@@ -653,7 +595,6 @@ export function JunctionScene({
   vehicles = [],
   signs = {},
   main = [],
-  tram,
   arms = ['N', 'E', 'S', 'W'],
   pedestrians = [],
   stages,
@@ -713,14 +654,6 @@ export function JunctionScene({
           </g>
         )
       })}
-      {/* tram tracks */}
-      {tram && (
-        <g stroke="#b6bcc6" strokeWidth="3" opacity="0.95">
-          {[170, 180, 220, 230].map((p) =>
-            tram === 'NS' ? <line key={p} x1={p} y1="0" x2={p} y2="400" /> : <line key={p} x1="0" y1={p} x2="400" y2={p} />,
-          )}
-        </g>
-      )}
       {/* pedestrians */}
       {pedestrians.map((p, i) => (
         <Pedestrian key={i} x={p.x} y={p.y} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CATEGORIES, CHOICE_QUESTIONS, EXAM_CONFIG, QUESTION_BY_ID, QUESTIONS } from '../content'
-import { checkAnswer, generateExam, isAnswerComplete, isAnswerCorrect, parseNumber, toggleOption } from './quiz'
+import { checkAnswer, generateExam, isAnswerComplete, isAnswerCorrect, parseNumber, shuffleOptions, toggleOption, toOriginalIndexes } from './quiz'
 import { seeded } from './testUtils'
 
 const countByCategory = (ids: string[]) => {
@@ -91,5 +91,26 @@ describe('numeric and order answers', () => {
     expect(checkAnswer(q, { kind: 'order', sequence: ['B', 'A', 'C'] })).toBe(true)
     expect(checkAnswer(q, { kind: 'order', sequence: ['C', 'A', 'B'] })).toBe(false)
     expect(isAnswerComplete(q, { kind: 'order', sequence: ['A'] })).toBe(false)
+  })
+})
+
+describe('shuffleOptions', () => {
+  it('keeps the right answer right after shuffling, and maps answers back', () => {
+    for (const q of CHOICE_QUESTIONS) {
+      const s = shuffleOptions(q, seeded(q.id.length + q.options.length))
+      expect([...s.options].sort()).toEqual([...q.options].sort())
+      expect(s.correct.map((i) => s.options[i]).sort()).toEqual(q.correct.map((i) => q.options[i]).sort())
+      expect(isAnswerCorrect(s, s.correct)).toBe(true)
+      expect(toOriginalIndexes(s, s.correct)).toEqual([...q.correct].sort((a, b) => a - b))
+    }
+  })
+
+  it('spreads the correct answer across positions', () => {
+    const singles = CHOICE_QUESTIONS.filter((q) => q.type === 'single' && q.options.length === 4)
+    const random = seeded(7)
+    const hits = [0, 0, 0, 0]
+    for (let round = 0; round < 20; round++) for (const q of singles) hits[shuffleOptions(q, random).correct[0]]++
+    const total = hits.reduce((a, b) => a + b, 0)
+    for (const h of hits) expect(h / total).toBeGreaterThan(0.2)
   })
 })

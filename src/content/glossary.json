@@ -1,11 +1,14 @@
 [
   {
     "id": "priority-road",
-    "en": "priority road",
+    "en": "main road",
     "lt": "pagrindinis kelias",
     "ru": "главная дорога",
     "group": "Priority",
-    "note": "Road marked with the yellow diamond sign; its users go first at intersections."
+    "note": "Road marked with the \"Main road\" sign (No 201, yellow diamond); its users go first at uncontrolled intersections.",
+    "aliases": [
+      "priority road"
+    ]
   },
   {
     "id": "give-way",
@@ -70,12 +73,12 @@
   },
   {
     "id": "hard-shoulder",
-    "en": "hard shoulder",
+    "en": "shoulder",
     "lt": "kelkraštis",
     "ru": "обочина",
     "group": "Road",
     "aliases": [
-      "shoulder"
+      "hard shoulder"
     ]
   },
   {
@@ -104,10 +107,13 @@
   },
   {
     "id": "residential-zone",
-    "en": "residential zone",
+    "en": "residential area",
     "lt": "gyvenamoji zona",
     "ru": "жилая зона",
-    "group": "Road"
+    "group": "Road",
+    "aliases": [
+      "residential zone"
+    ]
   },
   {
     "id": "motorway",

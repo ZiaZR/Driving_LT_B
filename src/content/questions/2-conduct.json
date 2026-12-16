@@ -16,11 +16,10 @@
     "explanation": "Novice drivers (and learners) are limited outside built-up areas to 100 km/h on motorways, 90 km/h on highways (expressways), 80 km/h on asphalt or concrete roads and 70 km/h on other roads. An experienced driver would be allowed 90 km/h here.",
     "rule": "KET — speed limits for novice drivers",
     "scene": {
-      "type": "sign",
-      "signs": [
-        "speed-80",
-        "speed-90"
-      ]
+      "type": "view",
+      "time": "day",
+      "area": "rural",
+      "centre": "dashed"
     },
     "ketRef": "131.2"
   },
@@ -43,8 +42,7 @@
     "scene": {
       "type": "sign",
       "signs": [
-        "motorway",
-        "snow"
+        "motorway"
       ]
     },
     "ketRef": "131.1"
@@ -94,7 +92,7 @@
     "options": [
       "Any lane, as long as you keep the speed limit",
       "The left lane, because it is faster",
-      "The rightmost free lane; the left lane is for overtaking and turning left",
+      "The rightmost free lane — keep as far right as possible",
       "The lane with less traffic"
     ],
     "correct": [
@@ -133,7 +131,7 @@
     "question": "Where is stopping prohibited? Select ALL that apply.",
     "options": [
       "Closer than 5 m before a pedestrian crossing",
-      "Closer than 15 m from a public transport stop sign",
+      "Within 15 m of a public transport stop, if you would get in the buses' way",
       "Closer than 50 m from a railway level crossing",
       "Closer than 25 m after any intersection"
     ],
@@ -142,7 +140,7 @@
       1,
       2
     ],
-    "explanation": "Standing and parking are prohibited closer than 5 m before a pedestrian crossing (and on roads with one lane each way also within 5 m after it), within 5 m of an intersection, within 15 m of a public transport stop if this would interfere with it, and closer than 50 m to a level crossing. Also where less than 3 m would remain to a continuous line (KET 150.7).",
+    "explanation": "Stopping and parking are prohibited closer than 5 m before a pedestrian crossing (and on roads with one lane each way also within 5 m after it), within 5 m of an intersection, within 15 m of a public transport stop if this would interfere with the service vehicles, and closer than 50 m to a level crossing. Also where less than 3 m would remain to a continuous line (KET 150.7).",
     "rule": "KET — 5 m / 15 m / 50 m clearances",
     "ketRef": "150.1, 150.4, 150.9"
   },
@@ -164,10 +162,10 @@
     "id": "C2-09",
     "category": 2,
     "type": "numeric",
-    "question": "Stopping is prohibited closer than how many metres from a public transport stop sign?",
+    "question": "Stopping is prohibited within how many metres of a public transport stop, if you would get in the buses' way?",
     "answer": 15,
     "unit": "m",
-    "explanation": "Standing and parking are prohibited at public transport stops and within 15 m of them (or of the stop sign) if this would interfere with the service vehicles.",
+    "explanation": "Stopping and parking are prohibited at public transport stops and within 15 m of them (or of the stop sign), if this would interfere with the service vehicles.",
     "rule": "KET — 15 m clearance",
     "tags": [
       "distances"
@@ -181,7 +179,7 @@
     "question": "Stopping is prohibited closer than how many metres from a railway level crossing?",
     "answer": 50,
     "unit": "m",
-    "explanation": "Standing and parking are prohibited closer than 50 m to a level crossing. Overtaking is prohibited at the crossing and within 100 m before it (KET 140.2).",
+    "explanation": "Stopping and parking are prohibited closer than 50 m to a level crossing. Overtaking is prohibited at the crossing and within 100 m before it (KET 140.2).",
     "rule": "KET — 50 m clearance",
     "tags": [
       "distances",
@@ -267,14 +265,14 @@
     "question": "When may you use front fog lamps?",
     "options": [
       "At night on any unlit road",
-      "Only in poor visibility conditions",
+      "In poor visibility conditions",
       "Whenever it is raining lightly",
       "Instead of daytime running lights in sunshine"
     ],
     "correct": [
       1
     ],
-    "explanation": "Fog lamps may be used only in poor visibility conditions.",
+    "explanation": "Fog lamps may be used in poor visibility conditions. KET 98 also allows them in place of a faulty front-left dipped-beam headlamp.",
     "rule": "KET — fog lamps",
     "ketRef": "98"
   },
@@ -318,13 +316,13 @@
     "id": "C2-18",
     "category": 2,
     "type": "numeric",
-    "question": "Standing and parking are prohibited where less than how many metres would remain between your car and a continuous line?",
+    "question": "Stopping and parking are prohibited where less than how many metres would remain between your car and a continuous line?",
     "answer": 3,
     "unit": "m",
     "tags": [
       "distances"
     ],
-    "explanation": "Standing and parking are prohibited where there would be less than 3 m between the stopped vehicle and a continuous marking line (or the edge of the verge or carriageway).",
+    "explanation": "Stopping and parking are prohibited where there would be less than 3 m between the stopped vehicle and a continuous marking line (or the edge of the verge or carriageway).",
     "rule": "KET — 3 m to a continuous line",
     "ketRef": "150.7"
   },
@@ -345,7 +343,7 @@
     "tags": [
       "distances"
     ],
-    "explanation": "Standing and parking are prohibited at pedestrian crossings and less than 5 m before them, and on roads with one lane in each direction also less than 5 m after them.",
+    "explanation": "Stopping and parking are prohibited at pedestrian crossings and less than 5 m before them, and on roads with one lane in each direction also less than 5 m after them.",
     "rule": "KET — around pedestrian crossings",
     "ketRef": "150.4"
   },
@@ -356,14 +354,14 @@
     "question": "Outside a built-up area, may you stop where the road is visible for less than 100 m in at least one direction?",
     "options": [
       "Yes, with hazard lights on",
-      "No, standing and parking are prohibited there",
+      "No, stopping and parking are prohibited there",
       "Yes, for up to 5 minutes",
       "Only on the left side"
     ],
     "correct": [
       1
     ],
-    "explanation": "Outside built-up areas, standing and parking are prohibited where the road is visible in at least one direction for less than 100 m (in built-up areas: less than 50 m).",
+    "explanation": "Outside built-up areas, stopping and parking are prohibited where the road is visible in at least one direction for less than 100 m (in built-up areas: less than 50 m).",
     "rule": "KET — visibility",
     "ketRef": "150.11, 150.12"
   },

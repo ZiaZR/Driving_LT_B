@@ -10,6 +10,37 @@ export function shuffle<T>(list: readonly T[], random: () => number = Math.rando
   return a
 }
 
+/** A choice question whose options were shuffled for display. `order[i]` is the original index of option i. */
+export type ShuffledChoice = ChoiceQuestion & { order: number[] }
+
+/**
+ * Shuffle a choice question's options so the correct answer's position and the file order give
+ * nothing away. Other question types are returned unchanged.
+ */
+export function shuffleOptions<Q extends Question>(question: Q, random: () => number = Math.random): Q {
+  if (question.type !== 'single' && question.type !== 'multi') return question
+  const order = shuffle(question.options.map((_, i) => i), random)
+  const shuffled: ShuffledChoice = {
+    ...question,
+    order,
+    options: order.map((i) => question.options[i]),
+    correct: question.correct.map((c) => order.indexOf(c)).sort((a, b) => a - b),
+    ...(question.optionNotes ? { optionNotes: order.map((i) => question.optionNotes![i]) } : {}),
+  }
+  return shuffled as unknown as Q
+}
+
+/** Map answer indexes on a shuffled question back to the original option indexes. */
+export function toOriginalIndexes(question: ChoiceQuestion, selected: readonly number[]): number[] {
+  const order = (question as Partial<ShuffledChoice>).order
+  return order ? selected.map((i) => order[i]).sort((a, b) => a - b) : [...selected]
+}
+
+/** Shuffle every question in a session once, keyed by id. */
+export function shuffleSession<Q extends Question>(ids: readonly string[], byId: Record<string, Q>, random: () => number = Math.random): Record<string, Q> {
+  return Object.fromEntries(ids.filter((id) => byId[id]).map((id) => [id, shuffleOptions(byId[id], random)]))
+}
+
 /** All-or-nothing scoring: the selected set must equal the correct set. */
 export function isAnswerCorrect(question: ChoiceQuestion, selected: readonly number[] = []): boolean {
   if (!selected.length || selected.length !== question.correct.length) return false

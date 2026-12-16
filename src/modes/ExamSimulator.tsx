@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Flag, Grid3x3, Send, Sparkles, Target, Timer, TriangleAlert, X } from 'lucide-react'
 import { CATEGORIES, CHOICE_BY_ID as QUESTION_BY_ID, EXAM_CONFIG, type ChoiceQuestion } from '../content'
-import { formatClock, generateExam, isAnswerCorrect, OPTION_KEYS, toggleOption } from '../lib/quiz'
+import { formatClock, generateExam, isAnswerCorrect, OPTION_KEYS, shuffleSession, toggleOption, toOriginalIndexes } from '../lib/quiz'
 import type { ExamResult, ExamSummary } from '../lib/types'
 import { useHotkeys } from '../hooks/useLocalStorage'
 import QuestionCard from '../components/QuestionCard'
@@ -20,6 +20,8 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability,
   const [phase, setPhase] = useState<'intro' | 'running' | 'results'>('intro')
   const [examMode, setExamMode] = useState<'standard' | 'adaptive'>('standard')
   const [ids, setIds] = useState<string[]>([])
+  /** This exam's questions with their options shuffled once, so position gives nothing away. */
+  const exam = useMemo(() => shuffleSession(ids, QUESTION_BY_ID), [ids])
   const [answers, setAnswers] = useState<Record<string, number[]>>({})
   const [flags, setFlags] = useState<string[]>([])
   const [current, setCurrent] = useState(0)
@@ -50,9 +52,10 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability,
   const submit = useCallback(
     (timedOut = false) => {
       const items = ids.map((id) => {
-        const q = QUESTION_BY_ID[id]
+        const q = exam[id]
         const sel = answers[id] || []
-        return { id, selected: sel, correct: isAnswerCorrect(q, sel) }
+        // Results and history use the original option order.
+        return { id, selected: toOriginalIndexes(q, sel), correct: isAnswerCorrect(q, sel) }
       })
       const score = items.filter((i) => i.correct).length
       const byCategory = CATEGORIES.map((c) => {
@@ -77,7 +80,7 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability,
       onFinish(r)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     },
-    [ids, answers, deadline, onFinish, examMode],
+    [ids, exam, answers, deadline, onFinish, examMode],
   )
 
   // countdown — auto-submits when the 30 minutes run out
@@ -106,7 +109,7 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability,
     return () => window.removeEventListener('beforeunload', h)
   }, [phase])
 
-  const q = phase === 'running' ? QUESTION_BY_ID[ids[current]] : null
+  const q = phase === 'running' ? exam[ids[current]] : null
   const selected = (q && answers[q.id]) || []
   const answeredCount = ids.filter((id) => (answers[id] || []).length > 0).length
 

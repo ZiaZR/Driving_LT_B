@@ -45,7 +45,7 @@
     "options": [
       "Brake hard immediately",
       "Hold the steering wheel firmly, ease off the accelerator and slow down gradually",
-      "Steer sharply to the hard shoulder",
+      "Steer sharply to the shoulder",
       "Switch off the engine"
     ],
     "correct": [
@@ -125,7 +125,7 @@
     "type": "multi",
     "question": "When must the hazard lights be switched on? Select ALL that apply.",
     "options": [
-      "After a forced stop where standing is prohibited",
+      "After a forced stop where stopping is prohibited",
       "After a road accident",
       "When you are being dazzled",
       "When parking legally in a lit car park"
@@ -135,7 +135,7 @@
       1,
       2
     ],
-    "explanation": "Hazard lights are required after a forced stop where standing and parking are prohibited, in a road accident, when stopped by an inspecting officer, when stopped on an unlit road in the dark, when being towed, when being dazzled, and to warn others of danger.",
+    "explanation": "Hazard lights are required after a forced stop where stopping and parking are prohibited, in a road accident, when stopped by an inspecting officer, when stopped on an unlit road in the dark, when being towed, when being dazzled, and to warn others of danger.",
     "rule": "KET — hazard lights",
     "ketRef": "91"
   },
@@ -148,7 +148,7 @@
       "Nothing special",
       "A brightly coloured vest with reflectors",
       "A helmet",
-      "Sunglasses"
+      "Light-coloured clothes are enough"
     ],
     "correct": [
       1

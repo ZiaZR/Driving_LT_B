@@ -1,38 +1,14 @@
 [
   {
-    "id": "SG-chains",
-    "kind": "sign",
-    "render": "chains",
-    "group": "Mandatory",
-    "name": "Snow chains mandatory",
-    "description": "Drive only with snow chains fitted on at least two drive wheels.",
-    "tags": [
-      "winter",
-      "tyres"
-    ]
-  },
-  {
     "id": "SG-motorway",
     "kind": "sign",
     "render": "motorway",
     "group": "Information",
     "name": "Motorway",
-    "description": "Motorway rules apply: no turning around (except marked points), no reversing, no flexible-tow towing, no standing outside designated lots; vehicles must reach 60 km/h (KET 174).",
+    "description": "Motorway rules apply: no turning around (except marked points), no reversing, no flexible-tow towing, no stopping outside designated lots; vehicles must reach 60 km/h (KET 174).",
     "tags": [
       "autobahn",
       "highway"
-    ]
-  },
-  {
-    "id": "SG-snow",
-    "kind": "sign",
-    "render": "snow",
-    "group": "Warning",
-    "name": "Snow or ice",
-    "description": "Warning: risk of snow or ice — reduce speed and increase following distance.",
-    "tags": [
-      "winter",
-      "slippery"
     ]
   },
   {
@@ -185,7 +161,7 @@
     "render": "rearfog",
     "group": "Amber — check",
     "name": "Rear fog light",
-    "description": "Rear fog lamp on. Use only in visibility below about 50 m; switch off afterwards.",
+    "description": "Rear fog lamp on. Use it only in poor visibility (fog, heavy snow or rain) and switch it off afterwards.",
     "tags": [
       "fog",
       "amber"

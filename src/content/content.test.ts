@@ -37,6 +37,31 @@ describe('content', () => {
     rule: 'KET',
   }
 
+  // Quality gates from the December 2026 content audit.
+  const allText = (v: unknown): string => (typeof v === 'string' ? v : Array.isArray(v) ? v.map(allText).join(' ') : v && typeof v === 'object' ? Object.values(v).map(allText).join(' ') : '')
+
+  it('never mentions trams (Lithuania has none)', () => {
+    expect(QUESTIONS.filter((q) => /\btrams?\b/i.test(allText(q))).map((q) => q.id)).toEqual([])
+  })
+
+  it('says "stopping" and "parking", never the translation word "standing"', () => {
+    const bad = QUESTIONS.filter((q) => /\bstanding\b/i.test(allText({ ...q, explanation: q.explanation.replace(/says "standing" here/, '') })) && !/standing at the edge/.test(q.explanation))
+    expect(bad.map((q) => q.id)).toEqual([])
+  })
+
+  it('never shows speed signs in a question about a road with no signs', () => {
+    const bad = QUESTIONS.filter((q) => /no speed limit signs/i.test(q.question) && /speed-\d/.test(JSON.stringify(q.scene ?? {})))
+    expect(bad.map((q) => q.id)).toEqual([])
+  })
+
+  it.each([
+    ['Annex 1 point 5, 6'],
+    ['181¹.1, 181¹.3'],
+    ['178³.1'],
+  ])('accepts the KET reference %s', (ketRef) => {
+    expect(questionSchema.safeParse({ ...base, ketRef }).success).toBe(true)
+  })
+
   it('accepts a well-formed question', () => {
     expect(questionSchema.safeParse(base).success).toBe(true)
   })

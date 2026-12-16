@@ -31,9 +31,9 @@
     "correct": [
       0
     ],
-    "explanation": "Novice drivers (less than 2 years of driving experience) have a zero-tolerance limit: 0.00 ‰. The general limit of 0.4 ‰ applies only to experienced drivers of ordinary vehicles. Professional drivers are also held to 0.00 ‰.",
+    "explanation": "Novice drivers (licence held for less than 2 years) have a zero-tolerance limit: 0.00 ‰. The general limit of 0.4 ‰ applies only to experienced drivers.",
     "rule": "KET — novice drivers (2-year rule), 0.00 ‰",
-    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
+    "source": "Law on Road Traffic Safety (No VIII-2043), Art. 2: a driver counts as intoxicated above 0.4 ‰, a novice driver (licence held under 2 years) above 0.00 ‰"
   },
   {
     "id": "R1-03",
@@ -44,7 +44,7 @@
       "Driving between 02:00 and 05:00",
       "A long, monotonous motorway journey",
       "A heavy meal just before setting off",
-      "Opening a window and turning up the music — this reliably removes fatigue"
+      "A short break every two hours"
     ],
     "correct": [
       0,
@@ -302,7 +302,7 @@
         }
       ]
     },
-    "explanation": "Fog lamps may be used only in poor visibility conditions — such as this fog. Reduce your speed so you can stop within the distance you can see.",
+    "explanation": "Fog lamps may be used in poor visibility conditions, such as this fog (KET 98). Reduce your speed so you can stop within the distance you can see.",
     "rule": "KET — fog lamps",
     "ketRef": "98, 127",
     "tags": [

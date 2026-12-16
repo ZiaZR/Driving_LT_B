@@ -41,7 +41,7 @@
     "id": "L8-03",
     "category": 8,
     "type": "single",
-    "question": "What is the difference between \"stopping\" and \"parking\" under KET?",
+    "question": "What is the difference between \"stopping\" and \"parking\" under Lithuanian law?",
     "options": [
       "There is no difference",
       "Stopping is a halt of up to 5 minutes (or longer to board passengers or load goods); parking is longer",
@@ -91,11 +91,10 @@
     "explanation": "Cars may not be used with summer tyres from November 10 to March 31. Studded tyres are prohibited from April 10 to October 31 (the minister can extend the studded period in prolonged winter conditions).",
     "rule": "KET — winter tyres (Nov 10 – Mar 31)",
     "scene": {
-      "type": "sign",
-      "signs": [
-        "snow",
-        "chains"
-      ]
+      "type": "view",
+      "time": "snow",
+      "area": "rural",
+      "centre": "dashed"
     },
     "ketRef": "229, 230"
   },
@@ -106,13 +105,13 @@
     "question": "What is the general blood alcohol limit for an experienced driver of an ordinary car?",
     "answer": 0.4,
     "unit": "‰",
-    "explanation": "The general limit is 0.4 ‰. Novice drivers (under 2 years of experience) and professional drivers are held to 0.00 ‰.",
+    "explanation": "The general limit is 0.4 ‰. Novice drivers (licence held for less than 2 years) are held to 0.00 ‰.",
     "rule": "KET — alcohol limits",
     "tags": [
       "alcohol",
       "novice"
     ],
-    "source": "Law on Road Traffic Safety (not in the KET text; not verified here)"
+    "source": "Law on Road Traffic Safety (No VIII-2043), Art. 2: a driver counts as intoxicated above 0.4 ‰, a novice driver (licence held under 2 years) above 0.00 ‰"
   },
   {
     "id": "L8-07",
@@ -200,7 +199,7 @@
       "No, only after an accident",
       "Yes, you must submit to the check",
       "Only if you agree",
-      "Only at night"
+      "Only if you have committed an offence"
     ],
     "correct": [
       1
@@ -252,7 +251,7 @@
     "question": "A car displays the “Persons with disabilities” sign. Which is true?",
     "options": [
       "It may park anywhere, even on crossings",
-      "It may stop and park where sign No 332 prohibits standing and parking",
+      "It may stop and park where sign No 332 prohibits stopping and parking",
       "It may use bus lanes everywhere",
       "It may exceed speed limits"
     ],

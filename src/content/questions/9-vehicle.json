@@ -63,7 +63,7 @@
     ],
     "explanation": "Winter tyres must have at least 3 mm of tread. Summer tyres: at least 1.6 mm. In January winter tyres are mandatory, so 3 mm applies.",
     "rule": "Vehicle — tyre tread depth",
-    "source": "Vehicle technical requirements (not in the KET text; not verified here)"
+    "source": "List of technical requirements for motor vehicles and trailers (Ministry of Transport), item 5.7.1: winter tyres at least 3 mm, other tyres at least 1.6 mm"
   },
   {
     "id": "V9-04",
@@ -103,12 +103,6 @@
     ],
     "explanation": "Studded tyres are prohibited from April 10 to October 31. The winter-tyre obligation ends on March 31, but studs may stay on until the ban starts on April 10. Cars with studded tyres must display the studded-tyre sign at the rear (KET Annex 4, point 5).",
     "rule": "KET — studded tyres (until Apr 10)",
-    "scene": {
-      "type": "sign",
-      "signs": [
-        "snow"
-      ]
-    },
     "ketRef": "229"
   },
   {
@@ -124,7 +118,7 @@
       "tyres",
       "seasons"
     ],
-    "source": "Vehicle technical requirements (not in the KET text; not verified here)"
+    "source": "List of technical requirements for motor vehicles and trailers (Ministry of Transport), item 5.7.1: winter tyres at least 3 mm, other tyres at least 1.6 mm"
   },
   {
     "id": "V9-07",
@@ -135,7 +129,7 @@
       "Abandon it on the road",
       "Drive carefully to a parking or repair place, unless it is a fault that forbids further driving",
       "Continue the trip as normal",
-      "Drive only at night"
+      "Drive on with the hazard lights on, to any destination"
     ],
     "correct": [
       1

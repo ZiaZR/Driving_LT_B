@@ -953,7 +953,7 @@
       "Vehicles higher than shown (with load) are prohibited.",
       "No vehicles may drive here (with a few listed exceptions).",
       "Turning right at the next crossing is prohibited.",
-      "Motor vehicles, tractors and self-propelled machines are prohibited."
+      "Motor vehicles, tractors and self-propelled machines are prohibited (mopeds and motorcycles excepted)."
     ],
     "correct": [
       3
@@ -964,7 +964,7 @@
         "n303"
       ]
     },
-    "explanation": "Sign No 303 “No entry for any power driven vehicles”: Motor vehicles, tractors and self-propelled machines are prohibited. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Sign No 303 \"No entry for any power driven vehicles\" bans motor vehicles, tractors and self-propelled machines. Mopeds, motorcycles without trailers, service vehicles and vehicles with the disabled badge are exempt.",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 303",
     "tags": [
@@ -1342,7 +1342,7 @@
         "n332"
       ]
     },
-    "explanation": "Sign No 332 “Standing and parking prohibited”: Stopping and parking are prohibited on this side of the road. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Sign No 332 “Stopping and parking prohibited”: Stopping and parking are prohibited on this side of the road. (Drawing simplified; the official images are in KET Annex 1.)",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 332",
     "tags": [
@@ -1436,7 +1436,7 @@
     "type": "single",
     "question": "What does this sign mean?",
     "options": [
-      "All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end.",
+      "The zones of earlier speed, overtaking, distance, horn and stopping/parking signs end",
       "Vehicles heavier than the mass shown are prohibited.",
       "Parking is prohibited on this side of the road; stopping is allowed.",
       "Entry is prohibited for all vehicles except regular service vehicles."
@@ -1450,7 +1450,7 @@
         "n336"
       ]
     },
-    "explanation": "Sign No 336 “End of restriction”: All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end. (Drawing simplified; the official images are in KET Annex 1.)",
+    "explanation": "Sign No 336 \"End of restriction\" ends the zones of signs No 319 (limited distance), 325 and 327 (no overtaking), 329 (speed limit), 331 (no horn) and 332–335 (stopping and parking). It does not end other prohibitions such as \"No entry\".",
     "rule": "KET Annex 1 — traffic signs",
     "ketRef": "Annex 1 No 336",
     "tags": [

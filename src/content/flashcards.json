@@ -38,7 +38,7 @@
     "id": "F-06",
     "deck": "Distances & Parking",
     "front": "Stopping near a public transport stop?",
-    "back": "Prohibited within 15 m of the stop (or its sign) if it would interfere",
+    "back": "Prohibited within 15 m of the stop (or its sign) if it would interfere with the buses",
     "detail": "KET 150.9"
   },
   {
@@ -60,14 +60,14 @@
     "deck": "Alcohol & Novice Rules",
     "front": "General blood alcohol limit?",
     "back": "0.4 ‰",
-    "detail": "Law on Road Traffic Safety (not in the KET text)."
+    "detail": "Law on Road Traffic Safety (No VIII-2043), Art. 2: a driver counts as intoxicated above 0.4 ‰, a novice driver (licence held under 2 years) above 0.00 ‰."
   },
   {
     "id": "F-10",
     "deck": "Alcohol & Novice Rules",
     "front": "Alcohol limit for novice drivers?",
     "back": "0.00 ‰ — zero tolerance",
-    "detail": "Law on Road Traffic Safety (not in the KET text)."
+    "detail": "Law on Road Traffic Safety (No VIII-2043), Art. 2: a driver counts as intoxicated above 0.4 ‰, a novice driver (licence held under 2 years) above 0.00 ‰."
   },
   {
     "id": "F-11",
@@ -102,7 +102,7 @@
     "deck": "Seasons & Tires",
     "front": "Minimum tread depth?",
     "back": "Winter: 3 mm · Summer: 1.6 mm",
-    "detail": "Vehicle technical requirements (not in the KET text; not verified here)."
+    "detail": "List of technical requirements for motor vehicles and trailers (Ministry of Transport), item 5.7.1: winter tyres at least 3 mm, other tyres at least 1.6 mm."
   },
   {
     "id": "F-16",
@@ -136,8 +136,8 @@
     "id": "F-20",
     "deck": "Traffic Controller Signals",
     "front": "Order of precedence?",
-    "back": "Controller → traffic lights → signs → road markings",
-    "detail": "KET 8, 167 — a sign beats a conflicting marking."
+    "back": "Controller → traffic lights → priority signs. A sign beats a conflicting road marking.",
+    "detail": "KET 8, 167 — lights override priority signs only; a \"No entry\" sign still applies at a green light."
   },
   {
     "id": "F-21",
