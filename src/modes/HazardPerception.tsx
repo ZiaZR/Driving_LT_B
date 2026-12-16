@@ -79,7 +79,6 @@ export default function HazardPerception() {
       <div className="space-y-5">
         <div className="flex flex-wrap items-end gap-4">
           <div>
-            <p className="label-caps">Hazard perception</p>
             <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Spot developing hazards early</h1>
             <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
               Watch each clip and click (or press <span className="kbd">Space</span>) as soon as you see a hazard starting to develop — something that would make you slow

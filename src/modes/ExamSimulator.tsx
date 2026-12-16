@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChevronLeft, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Flag, History, Play, Send, Target, Timer, TriangleAlert } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ChevronDown, ChevronLeft, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Flag, Grid3x3, Send, Sparkles, Target, Timer, TriangleAlert, X } from 'lucide-react'
 import { CATEGORIES, CHOICE_BY_ID as QUESTION_BY_ID, EXAM_CONFIG, type ChoiceQuestion } from '../content'
 import { formatClock, generateExam, isAnswerCorrect, OPTION_KEYS, toggleOption } from '../lib/quiz'
 import type { ExamResult, ExamSummary } from '../lib/types'
@@ -12,9 +12,11 @@ interface Props {
   onDrill: (ids: string[]) => void
   /** Current probability of answering a question correctly (for adaptive exams). */
   probability: (q: ChoiceQuestion) => number
+  /** Hide the app chrome while the exam is running. */
+  onFocusChange?: (focus: boolean) => void
 }
 
-export default function ExamSimulator({ history, onFinish, onDrill, probability }: Props) {
+export default function ExamSimulator({ history, onFinish, onDrill, probability, onFocusChange }: Props) {
   const [phase, setPhase] = useState<'intro' | 'running' | 'results'>('intro')
   const [examMode, setExamMode] = useState<'standard' | 'adaptive'>('standard')
   const [ids, setIds] = useState<string[]>([])
@@ -25,6 +27,8 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
   const [now, setNow] = useState(() => Date.now())
   const [result, setResult] = useState<ExamResult | null>(null)
   const [confirming, setConfirming] = useState(false)
+  const [navOpen, setNavOpen] = useState(false)
+  const [quitting, setQuitting] = useState(false)
 
   const timeLeft = phase === 'running' ? Math.max(0, Math.ceil((deadline - now) / 1000)) : EXAM_CONFIG.durationSeconds
 
@@ -87,6 +91,11 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
     return () => clearInterval(t)
   }, [phase, deadline, submit])
 
+  useEffect(() => {
+    onFocusChange?.(phase === 'running')
+    return () => onFocusChange?.(false)
+  }, [phase, onFocusChange])
+
   // warn before leaving a running exam
   useEffect(() => {
     if (phase !== 'running') return
@@ -106,7 +115,7 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
   const go = (i: number) => setCurrent(Math.max(0, Math.min(ids.length - 1, i)))
 
   useHotkeys((e) => {
-    if (phase !== 'running' || confirming) return
+    if (phase !== 'running' || confirming || navOpen || quitting) return
     if (/^[1-9]$/.test(e.key)) {
       e.preventDefault()
       toggle(Number(e.key) - 1)
@@ -120,289 +129,276 @@ export default function ExamSimulator({ history, onFinish, onDrill, probability 
   })
 
   /* ------------------------------ intro ------------------------------ */
-  if (phase === 'intro') {
-    return (
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <section className="card p-6 sm:p-8">
-          <p className="label-caps">Regitra · Category B · English</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">Mock theory exam</h1>
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            30 questions drawn according to the official weighting of the 9 KET syllabus domains. No feedback until you submit — just like the
-            real exam. Multi-select questions score only when every correct option is chosen.
-          </p>
-          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              ['Questions', '30'],
-              ['Time limit', '30:00'],
-              ['Pass mark', '24 / 30'],
-              ['Max errors', '6'],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-lg border border-slate-200 px-3 py-2.5 dark:border-cockpit-line">
-                <dt className="label-caps">{k}</dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-slate-900 dark:text-white">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-6">
-            <p className="label-caps mb-2">Question weighting</p>
-            <ul className="grid gap-1.5 sm:grid-cols-2">
-              {CATEGORIES.map((c) => (
-                <li key={c.id} className="flex items-center gap-2 text-sm">
-                  <span className="w-8 shrink-0 text-right font-mono text-xs font-semibold text-sky-600 dark:text-sky-400">{c.weight}×</span>
-                  <span className="truncate text-slate-700 dark:text-slate-300">{c.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button type="button" onClick={() => start('standard')} className="btn-primary px-6 py-3 text-base">
-              <Play size={18} /> Start exam
-            </button>
-            <button type="button" onClick={() => start('adaptive')} className="btn-ghost px-5 py-3 text-base" title="Same weighting, but questions you are weakest on are drawn more often">
-              <Target size={18} /> Adaptive exam
-            </button>
-          </div>
-          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Adaptive keeps the official weighting but draws your weakest questions more often.</p>
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-500">
-            Shortcuts: <span className="kbd">1</span>–<span className="kbd">4</span> select · <span className="kbd">Enter</span> next ·{' '}
-            <span className="kbd">←</span>
-            <span className="kbd">→</span> navigate · <span className="kbd">F</span> flag
-          </p>
-        </section>
-
-        <section className="card p-6">
-          <div className="flex items-center gap-2">
-            <History size={16} className="text-slate-400" />
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Exam history</h2>
-          </div>
-          {history.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">No exams yet. Your results will appear here.</p>
-          ) : (
-            <ul className="mt-4 divide-y divide-slate-200 dark:divide-cockpit-line">
-              {history.slice(0, 8).map((h) => (
-                <li key={h.at} className="flex items-center gap-3 py-2.5">
-                  {h.passed ? <CircleCheck size={18} className="text-emerald-500" /> : <CircleX size={18} className="text-rose-500" />}
-                  <span className="font-mono text-sm font-semibold text-slate-900 dark:text-white">
-                    {h.score}/{h.total}
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">{formatClock(h.secondsUsed)} used</span>
-                  <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">{new Date(h.at).toLocaleDateString()}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {history.length > 0 && (
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 dark:border-cockpit-line">
-              <div>
-                <p className="label-caps">Pass rate</p>
-                <p className="mt-1 font-mono text-lg font-semibold text-slate-900 dark:text-white">
-                  {Math.round((history.filter((h) => h.passed).length / history.length) * 100)}%
-                </p>
-              </div>
-              <div>
-                <p className="label-caps">Best score</p>
-                <p className="mt-1 font-mono text-lg font-semibold text-slate-900 dark:text-white">{Math.max(...history.map((h) => h.score))}/30</p>
-              </div>
-            </div>
-          )}
-        </section>
-      </div>
-    )
-  }
+  if (phase === 'intro') return <Intro history={history} onStart={start} />
 
   /* ----------------------------- results ----------------------------- */
-  if (phase === 'results' && result) {
-    return <ExamResults result={result} onRetry={() => start()} onDrill={onDrill} />
-  }
+  if (phase === 'results' && result) return <ExamResults result={result} onRetry={() => start()} onDrill={onDrill} />
 
   /* ----------------------------- running ----------------------------- */
   if (!q) return null
   const low = timeLeft <= 300
+  const flagged = flags.includes(q.id)
+  const last = current === ids.length - 1
   return (
-    <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_288px]">
-      <div className="min-w-0 space-y-4">
-        <QuestionCard
-          question={q}
-          answer={{ kind: 'choice', selected }}
-          onChange={(a) => a.kind === 'choice' && setAnswers((prev) => ({ ...prev, [q.id]: a.selected }))}
-          number={current + 1}
-          total={ids.length}
-          headerRight={
-            <button
-              type="button"
-              onClick={toggleFlag}
-              className={`chip transition-colors ${flags.includes(q.id) ? 'border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-300' : 'border-slate-300 text-slate-500 hover:border-amber-500 dark:border-cockpit-line dark:text-slate-400'}`}
-              aria-pressed={flags.includes(q.id)}
-            >
-              <Flag size={12} /> {flags.includes(q.id) ? 'Flagged' : 'Flag for review'}
-            </button>
-          }
-        />
-        <div className="flex items-center justify-between gap-3">
-          <button type="button" className="btn-ghost" onClick={() => go(current - 1)} disabled={current === 0}>
-            <ChevronLeft size={16} /> Previous
+    <div className="flex min-h-[calc(100dvh-1rem)] flex-col">
+      <div className="sticky top-0 z-20 -mx-4 bg-app/95 px-4 pb-3 pt-3 backdrop-blur dark:bg-cockpit-bg/95">
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setQuitting(true)} className="rounded-full p-2 text-slate-500 hover:bg-slate-200/60 dark:hover:bg-cockpit-raised" aria-label="Leave exam">
+            <X size={24} />
           </button>
-          {current < ids.length - 1 ? (
-            <button type="button" className="btn-primary" onClick={() => go(current + 1)}>
-              Next <ChevronRight size={16} />
+          <span className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold tabular-nums ${low ? 'bg-brand-redSoft text-brand-red dark:bg-rose-500/15 dark:text-rose-300' : 'bg-white text-ink shadow-sm dark:bg-cockpit-surface dark:text-white'}`} aria-live="off">
+            <Timer size={17} /> {formatClock(timeLeft)}
+          </span>
+          <span className="flex-1" />
+          <button
+            type="button"
+            onClick={toggleFlag}
+            aria-pressed={flagged}
+            className={`rounded-full p-2.5 ${flagged ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' : 'text-slate-500 hover:bg-slate-200/60 dark:hover:bg-cockpit-raised'}`}
+            aria-label={flagged ? 'Remove flag' : 'Flag for review'}
+          >
+            <Flag size={20} />
+          </button>
+          <button type="button" onClick={() => setNavOpen(true)} className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[0.95rem] font-bold shadow-sm dark:bg-cockpit-surface" aria-label="All questions">
+            <Grid3x3 size={17} /> {current + 1}/{ids.length}
+          </button>
+        </div>
+        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line">
+          <div className="h-full rounded-full bg-brand-green transition-[width] dark:bg-brand-greenBright" style={{ width: `${(answeredCount / ids.length) * 100}%` }} />
+        </div>
+      </div>
+
+      <div className="flex-1 pb-36 pt-2">
+        <p className="mb-3 text-[0.85rem] font-semibold text-slate-500 dark:text-slate-400">Question {current + 1} · {answeredCount} answered</p>
+        <QuestionCard key={q.id} question={q} answer={{ kind: 'choice', selected }} onChange={(a) => a.kind === 'choice' && setAnswers((prev) => ({ ...prev, [q.id]: a.selected }))} bare />
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-app/95 pb-safe backdrop-blur dark:border-cockpit-line dark:bg-cockpit-bg/95">
+        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
+          <button type="button" onClick={() => go(current - 1)} disabled={current === 0} className="btn-ghost btn-lg px-4" aria-label="Previous question">
+            <ChevronLeft size={22} />
+          </button>
+          {last ? (
+            <button type="button" onClick={() => setConfirming(true)} className="btn-primary btn-lg flex-1">
+              <Send size={19} /> Finish exam
             </button>
           ) : (
-            <button type="button" className="btn-primary" onClick={() => setConfirming(true)}>
-              <Send size={16} /> Submit exam
+            <button type="button" onClick={() => go(current + 1)} className="btn-primary btn-lg flex-1">
+              Next <ChevronRight size={20} />
             </button>
           )}
         </div>
       </div>
 
-      <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-        <div className={`card p-4 ${low ? 'border-rose-500/60 dark:border-rose-500/60' : ''}`}>
-          <div className="flex items-center justify-between">
-            <span className="label-caps flex items-center gap-1.5">
-              <Timer size={13} /> Time left
-            </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              {answeredCount}/{ids.length} answered
-            </span>
-          </div>
-          <p className={`mt-1 font-mono text-4xl font-bold tabular-nums ${low ? 'text-rose-500' : 'text-slate-900 dark:text-white'}`} aria-live="off">
-            {formatClock(timeLeft)}
+      {navOpen && (
+        <Sheet onClose={() => setNavOpen(false)}>
+          <p className="text-[1.15rem] font-extrabold">All questions</p>
+          <p className="mt-1 text-[0.9rem] text-slate-500 dark:text-slate-400">
+            {answeredCount} of {ids.length} answered{flags.length ? ` · ${flags.length} flagged` : ''}
           </p>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line">
-            <div
-              className={`h-full rounded-full transition-[width] duration-300 ${low ? 'bg-rose-500' : 'bg-sky-500'}`}
-              style={{ width: `${(timeLeft / EXAM_CONFIG.durationSeconds) * 100}%` }}
-            />
-          </div>
-        </div>
-
-        <div className="card p-4">
-          <p className="label-caps mb-3">Question navigator</p>
-          <div className="grid grid-cols-6 gap-1.5">
+          <div className="mt-4 grid grid-cols-6 gap-2">
             {ids.map((id, i) => {
               const answered = (answers[id] || []).length > 0
-              const flagged = flags.includes(id)
-              const active = i === current
               return (
                 <button
                   key={id}
                   type="button"
-                  onClick={() => go(i)}
-                  aria-label={`Question ${i + 1}${answered ? ', answered' : ''}${flagged ? ', flagged' : ''}`}
-                  className={`relative h-9 rounded-md border font-mono text-xs font-semibold transition-colors ${
-                    active
-                      ? 'border-sky-500 bg-sky-500 text-white'
-                      : answered
-                        ? 'border-slate-300 bg-slate-200 text-slate-800 dark:border-slate-600 dark:bg-slate-700 dark:text-white'
-                        : 'border-slate-200 text-slate-500 hover:border-sky-400 dark:border-cockpit-line dark:text-slate-400'
+                  onClick={() => {
+                    go(i)
+                    setNavOpen(false)
+                  }}
+                  className={`relative h-11 rounded-xl text-[0.95rem] font-bold ${
+                    i === current ? 'bg-brand-green text-white' : answered ? 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright' : 'bg-slate-100 text-slate-500 dark:bg-cockpit-raised dark:text-slate-400'
                   }`}
+                  aria-label={`Question ${i + 1}${answered ? ', answered' : ''}${flags.includes(id) ? ', flagged' : ''}`}
                 >
                   {i + 1}
-                  {flagged && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-amber-500 dark:border-cockpit-surface" />}
+                  {flags.includes(id) && <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-amber-500 dark:border-cockpit-surface" />}
                 </button>
               )
             })}
           </div>
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
-            <span className="flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-sm bg-slate-300 dark:bg-slate-700" /> answered
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> flagged ({flags.length})
-            </span>
-          </div>
-          <button type="button" className="btn-ghost mt-4 w-full" onClick={() => setConfirming(true)}>
-            <Send size={15} /> Submit exam
+          <button type="button" onClick={() => (setNavOpen(false), setConfirming(true))} className="btn-primary btn-lg mt-5 w-full">
+            <Send size={19} /> Finish exam
           </button>
-        </div>
-      </aside>
+        </Sheet>
+      )}
 
       {confirming && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="submit-title">
-          <div className="card w-full max-w-sm p-6">
-            <h2 id="submit-title" className="text-lg font-semibold text-slate-900 dark:text-white">
-              Submit the exam?
-            </h2>
-            <ul className="mt-3 space-y-1 text-sm text-slate-600 dark:text-slate-400">
-              <li>
-                {answeredCount} of {ids.length} questions answered
-              </li>
-              {ids.length - answeredCount > 0 && (
-                <li className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-                  <TriangleAlert size={14} /> {ids.length - answeredCount} unanswered — they count as errors
-                </li>
-              )}
-              {flags.length > 0 && <li>{flags.length} flagged for review</li>}
-            </ul>
-            <div className="mt-6 flex justify-end gap-2">
-              <button type="button" className="btn-ghost" onClick={() => setConfirming(false)}>
-                Keep going
-              </button>
-              <button type="button" className="btn-primary" onClick={() => submit(false)} autoFocus>
-                Submit
-              </button>
-            </div>
+        <Sheet onClose={() => setConfirming(false)}>
+          <p className="text-[1.25rem] font-extrabold">Finish the exam?</p>
+          <p className="mt-2 text-slate-600 dark:text-slate-300">
+            {answeredCount} of {ids.length} questions answered.
+          </p>
+          {ids.length - answeredCount > 0 && (
+            <p className="mt-2 flex items-center gap-2 font-semibold text-amber-700 dark:text-amber-400">
+              <TriangleAlert size={18} /> {ids.length - answeredCount} unanswered — they count as mistakes
+            </p>
+          )}
+          <div className="mt-6 grid gap-3">
+            <button type="button" onClick={() => submit(false)} className="btn-primary btn-lg w-full" autoFocus>
+              Finish and see results
+            </button>
+            <button type="button" onClick={() => setConfirming(false)} className="btn-ghost btn-lg w-full">
+              Keep going
+            </button>
           </div>
-        </div>
+        </Sheet>
+      )}
+
+      {quitting && (
+        <Sheet onClose={() => setQuitting(false)}>
+          <p className="text-[1.25rem] font-extrabold">Leave the exam?</p>
+          <p className="mt-2 text-slate-600 dark:text-slate-300">Your answers in this attempt will be lost.</p>
+          <div className="mt-6 grid gap-3">
+            <button type="button" onClick={() => setQuitting(false)} className="btn-primary btn-lg w-full" autoFocus>
+              Keep going
+            </button>
+            <button type="button" onClick={() => (setQuitting(false), setPhase('intro'))} className="btn btn-lg w-full text-brand-red hover:bg-brand-redSoft dark:hover:bg-rose-500/10">
+              Leave exam
+            </button>
+          </div>
+        </Sheet>
       )}
     </div>
   )
 }
 
-function ExamResults({ result, onRetry, onDrill }: { result: ExamResult; onRetry: () => void; onDrill: (ids: string[]) => void }) {
-  const [filter, setFilter] = useState<'wrong' | 'all'>('wrong')
-  const errors = result.total - result.score
-  const missed = useMemo(() => result.items.filter((i) => !i.correct).map((i) => i.id), [result])
-  const shown = filter === 'wrong' ? result.items.filter((i) => !i.correct) : result.items
-
+/** Bottom sheet over a dimmed backdrop. */
+function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void }) {
   return (
-    <div className="space-y-6">
-      <section className={`card overflow-hidden ${result.passed ? 'border-emerald-500/50 dark:border-emerald-500/40' : 'border-rose-500/50 dark:border-rose-500/40'}`}>
-        <div className={`h-1.5 ${result.passed ? 'bg-emerald-500' : 'bg-rose-500'}`} />
-        <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)] md:items-center">
-          <div className="flex items-center gap-4">
-            {result.passed ? <CircleCheck size={56} className="text-emerald-500" /> : <CircleX size={56} className="text-rose-500" />}
-            <div>
-              <p className="label-caps">{result.timedOut ? 'Time expired' : 'Exam submitted'}</p>
-              <p className={`text-3xl font-bold ${result.passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
-                {result.passed ? 'PASSED' : 'NOT PASSED'}
-              </p>
-            </div>
-          </div>
-          <dl className="grid grid-cols-3 gap-3">
-            <Stat label="Score" value={`${result.score}/${result.total}`} />
-            <Stat label="Errors" value={`${errors}`} sub={`max ${EXAM_CONFIG.maxErrors}`} tone={errors > EXAM_CONFIG.maxErrors ? 'bad' : 'good'} />
-            <Stat label="Time used" value={formatClock(result.secondsUsed)} />
-          </dl>
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/45 sm:items-center" onClick={onClose} role="dialog" aria-modal="true">
+      <div className="animate-sheet-up w-full max-w-xl rounded-t-3xl bg-white p-6 pb-safe shadow-2xl sm:rounded-3xl sm:pb-6 dark:bg-cockpit-surface" onClick={(e) => e.stopPropagation()}>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+
+function Intro({ history, onStart }: { history: ExamSummary[]; onStart: (mode: 'standard' | 'adaptive') => void }) {
+  const [showTopics, setShowTopics] = useState(false)
+  const best = history.length ? Math.max(...history.map((h) => h.score)) : null
+  return (
+    <div className="space-y-5">
+      <section className="card p-6 text-center">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-brand-greenSoft text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright">
+          <ClipboardCheck size={32} />
+        </span>
+        <h2 className="mt-4 text-[1.6rem] font-extrabold leading-tight">Mock theory exam</h2>
+        <p className="mt-2 text-slate-600 dark:text-slate-300">Like the real Regitra test: no feedback until you finish.</p>
+        <div className="mt-5 grid grid-cols-3 gap-2">
+          <Fact value="30" label="questions" />
+          <Fact value="30 min" label="time limit" />
+          <Fact value="24" label="to pass" />
         </div>
-        <div className="flex flex-wrap gap-2 border-t border-slate-200 px-6 py-4 sm:px-8 dark:border-cockpit-line">
-          <button type="button" className="btn-primary" onClick={() => onDrill(missed)} disabled={missed.length === 0}>
-            <Target size={16} /> Drill missed questions ({missed.length})
-          </button>
-          <button type="button" className="btn-ghost" onClick={onRetry}>
-            <ClipboardCheck size={16} /> New exam
-          </button>
-        </div>
+        <button type="button" onClick={() => onStart('standard')} className="btn-primary btn-lg mt-6 w-full">
+          Start exam
+        </button>
+        <button type="button" onClick={() => onStart('adaptive')} className="btn btn-lg mt-2 w-full text-brand-green hover:bg-brand-greenSoft dark:text-brand-greenBright dark:hover:bg-brand-green/15">
+          <Sparkles size={19} /> Adaptive: focus on my weak spots
+        </button>
       </section>
 
-      <section className="card p-6">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Category breakdown</h2>
-        <ul className="mt-4 space-y-3">
+      <section className="card">
+        <button type="button" onClick={() => setShowTopics((v) => !v)} className="flex w-full items-center justify-between p-4 text-left font-semibold" aria-expanded={showTopics}>
+          What the 30 questions cover
+          <ChevronDown size={20} className={`transition-transform ${showTopics ? 'rotate-180' : ''}`} />
+        </button>
+        {showTopics && (
+          <ul className="grid grid-cols-1 gap-2 px-4 pb-4">
+            {CATEGORIES.map((c) => (
+              <li key={c.id} className="flex items-center gap-3 text-[0.95rem]">
+                <span className="w-8 shrink-0 rounded-lg bg-slate-100 py-0.5 text-center text-[0.85rem] font-bold dark:bg-cockpit-raised">{c.weight}</span>
+                <span className="min-w-0">{c.name}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {history.length > 0 && (
+        <section>
+          <h3 className="mb-3 text-[1.05rem] font-bold">Your attempts</h3>
+          <ul className="card divide-y divide-slate-100 dark:divide-cockpit-line">
+            {history.slice(0, 6).map((h) => (
+              <li key={h.at} className="flex items-center gap-3 px-4 py-3">
+                {h.passed ? <CircleCheck size={22} className="text-brand-green" /> : <CircleX size={22} className="text-brand-red" />}
+                <span className="font-bold tabular-nums">{h.score}/30</span>
+                <span className="text-[0.9rem] text-slate-500 dark:text-slate-400">{h.passed ? 'passed' : 'not passed'}</span>
+                <span className="ml-auto text-[0.85rem] text-slate-500 dark:text-slate-400">{new Date(h.at).toLocaleDateString()}</span>
+              </li>
+            ))}
+          </ul>
+          {best !== null && <p className="mt-2 text-center text-[0.9rem] text-slate-500 dark:text-slate-400">Best score {best}/30</p>}
+        </section>
+      )}
+    </div>
+  )
+}
+
+function Fact({ value, label }: { value: string; label: string }) {
+  return (
+    <div className="rounded-2xl bg-slate-50 px-2 py-3 dark:bg-cockpit-raised">
+      <p className="text-[1.25rem] font-extrabold leading-none">{value}</p>
+      <p className="mt-1 text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400">{label}</p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+
+function ExamResults({ result, onRetry, onDrill }: { result: ExamResult; onRetry: () => void; onDrill: (ids: string[]) => void }) {
+  const [showAll, setShowAll] = useState(false)
+  const errors = result.total - result.score
+  const missed = useMemo(() => result.items.filter((i) => !i.correct).map((i) => i.id), [result])
+  const shown = showAll ? result.items : result.items.filter((i) => !i.correct)
+
+  return (
+    <div className="space-y-5">
+      <section className={`animate-pop rounded-3xl p-6 text-center ${result.passed ? 'bg-brand-green text-white' : 'bg-brand-red text-white'}`}>
+        {result.passed ? <CircleCheck size={52} className="mx-auto" /> : <CircleX size={52} className="mx-auto" />}
+        <p className="mt-2 text-[0.95rem] font-semibold text-white/80">{result.timedOut ? 'Time ran out' : 'Exam finished'}</p>
+        <h2 className="text-[2rem] font-extrabold leading-tight">{result.passed ? 'Passed!' : 'Not passed'}</h2>
+        <p className="mt-3 text-[3.2rem] font-extrabold leading-none tabular-nums">
+          {result.score}
+          <span className="text-[1.6rem] text-white/70">/{result.total}</span>
+        </p>
+        <p className="mt-2 text-white/85">
+          {errors} mistake{errors === 1 ? '' : 's'} (max {EXAM_CONFIG.maxErrors}) · {formatClock(result.secondsUsed)} used
+        </p>
+      </section>
+
+      <div className="grid gap-3">
+        {missed.length > 0 && (
+          <button type="button" className="btn-primary btn-lg w-full" onClick={() => onDrill(missed)}>
+            <Target size={20} /> Practise the {missed.length} you missed
+          </button>
+        )}
+        <button type="button" className="btn-ghost btn-lg w-full" onClick={onRetry}>
+          <ClipboardCheck size={20} /> New exam
+        </button>
+      </div>
+
+      <section className="card p-5">
+        <h3 className="font-bold">By topic</h3>
+        <ul className="mt-3 space-y-3">
           {result.byCategory.map((b) => {
             const cat = CATEGORIES.find((c) => c.id === b.id)!
             const pct = b.total ? (b.correct / b.total) * 100 : 0
-            const tone = pct === 100 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500'
+            const bar = pct === 100 ? 'bg-brand-green' : pct >= 50 ? 'bg-amber-500' : 'bg-brand-red'
             return (
-              <li key={b.id} className="grid grid-cols-[minmax(0,1fr)_64px] items-center gap-3 sm:grid-cols-[minmax(0,280px)_minmax(0,1fr)_64px]">
-                <span className="truncate text-sm text-slate-700 dark:text-slate-300">
-                  <span className="mr-1.5 font-mono text-xs text-slate-400">{b.id}.</span>
-                  {cat.name}
-                </span>
-                <span className="hidden h-2 overflow-hidden rounded-full bg-slate-200 sm:block dark:bg-cockpit-line">
-                  <span className={`block h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
-                </span>
-                <span className="text-right font-mono text-sm font-semibold text-slate-900 dark:text-white">
-                  {b.correct}/{b.total}
-                </span>
+              <li key={b.id}>
+                <div className="flex items-center justify-between gap-3 text-[0.95rem]">
+                  <span className="min-w-0 truncate font-semibold">{cat.short}</span>
+                  <span className="shrink-0 font-bold tabular-nums">
+                    {b.correct}/{b.total}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
+                  <div className={`h-full rounded-full ${bar}`} style={{ width: `${Math.max(3, pct)}%` }} />
+                </div>
               </li>
             )
           })}
@@ -410,66 +406,34 @@ function ExamResults({ result, onRetry, onDrill }: { result: ExamResult; onRetry
       </section>
 
       <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Review</h2>
-          <div className="ml-auto flex gap-1 rounded-lg border border-slate-200 p-0.5 dark:border-cockpit-line">
-            {(
-              [
-                ['wrong', `Errors (${errors})`],
-                ['all', 'All questions'],
-              ] as const
-            ).map(([k, l]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setFilter(k)}
-                className={`rounded-md px-3 py-1 text-xs font-semibold ${filter === k ? 'bg-slate-200 text-slate-900 dark:bg-cockpit-raised dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
+        <div className="flex items-center justify-between">
+          <h3 className="font-bold">{showAll ? 'All questions' : `Your mistakes (${errors})`}</h3>
+          <button type="button" onClick={() => setShowAll((v) => !v)} className="text-[0.9rem] font-semibold text-brand-green dark:text-brand-greenBright">
+            {showAll ? 'Show mistakes only' : 'Show all'}
+          </button>
         </div>
-        {shown.length === 0 && <p className="card p-6 text-sm text-slate-500 dark:text-slate-400">No errors — flawless run.</p>}
-        {shown.map((item) => {
-          const q = QUESTION_BY_ID[item.id]
-          const n = result.items.indexOf(item) + 1
-          return (
-            <QuestionCard
-              key={item.id}
-              question={q}
-              answer={{ kind: 'choice', selected: item.selected }}
-              onChange={() => {}}
-              revealed
-              number={n}
-              total={result.total}
-              headerRight={
-                item.correct ? (
-                  <span className="chip border-emerald-500/50 text-emerald-600 dark:text-emerald-400">correct</span>
-                ) : (
-                  <span className="chip border-rose-500/50 text-rose-600 dark:text-rose-400">
-                    {item.selected.length ? `your answer: ${item.selected.map((i) => OPTION_KEYS[i]).join(', ')}` : 'unanswered'}
-                  </span>
-                )
-              }
-            />
-          )
-        })}
+        {shown.length === 0 && <p className="card p-6 text-center text-slate-500 dark:text-slate-400">No mistakes — flawless!</p>}
+        {shown.map((item) => (
+          <QuestionCard
+            key={item.id}
+            question={QUESTION_BY_ID[item.id]}
+            answer={{ kind: 'choice', selected: item.selected }}
+            onChange={() => {}}
+            revealed
+            number={result.items.indexOf(item) + 1}
+            total={result.total}
+            headerRight={
+              item.correct ? (
+                <span className="chip border-brand-green/40 text-brand-green dark:text-brand-greenBright">correct</span>
+              ) : (
+                <span className="chip border-brand-red/40 text-brand-red dark:text-rose-300">
+                  {item.selected.length ? `you chose ${item.selected.map((i) => OPTION_KEYS[i]).join(', ')}` : 'unanswered'}
+                </span>
+              )
+            }
+          />
+        ))}
       </section>
-    </div>
-  )
-}
-
-function Stat({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: 'good' | 'bad' }) {
-  return (
-    <div className="rounded-lg border border-slate-200 px-3 py-2.5 dark:border-cockpit-line">
-      <dt className="label-caps">{label}</dt>
-      <dd
-        className={`mt-1 font-mono text-xl font-bold ${tone === 'bad' ? 'text-rose-600 dark:text-rose-400' : tone === 'good' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-900 dark:text-white'}`}
-      >
-        {value}
-        {sub && <span className="ml-1 text-xs font-medium text-slate-400">{sub}</span>}
-      </dd>
     </div>
   )
 }

@@ -45,7 +45,7 @@ const WIDTH: Record<Mode, string> = {
   learn: 'max-w-xl',
   more: 'max-w-xl',
   cards: 'max-w-xl',
-  exam: 'max-w-3xl',
+  exam: 'max-w-xl',
   signs: 'max-w-3xl',
   junctions: 'max-w-4xl',
   hazards: 'max-w-4xl',
@@ -182,7 +182,7 @@ export default function App() {
                 onOpen={go}
               />
             )}
-            {mode === 'exam' && <ExamSimulator history={history} onFinish={finishExam} onDrill={startDrill} probability={probability} />}
+            {mode === 'exam' && <ExamSimulator history={history} onFinish={finishExam} onDrill={startDrill} probability={probability} onFocusChange={setFocus} />}
             {mode === 'learn' && (
               <LearningMode
                 key={learnLaunch.n}

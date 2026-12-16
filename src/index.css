@@ -34,6 +34,7 @@
   .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .rotate-y-180 { transform: rotateY(180deg); }
   .perspective { perspective: 1400px; }
+  .font-mono { font-variant-numeric: tabular-nums; }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
@@ -45,6 +46,11 @@
 .animate-sheet-up { animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .animate-pop { animation: pop 0.25s ease-out both; }
 .animate-shake { animation: shake 0.3s ease-in-out; }
+
+/* keyboard hints are noise on touch screens */
+@media (hover: none) {
+  .kbd { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }

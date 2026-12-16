@@ -85,7 +85,6 @@ export default function Flashcards({ store, onGrade, onReset }: { store: SrsStor
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-4">
         <div>
-          <p className="label-caps">Knowledge flip cards · spaced repetition</p>
           <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Numbers, dates & signals you must know cold</h1>
         </div>
         <dl className="ml-auto flex items-center gap-4 text-sm">

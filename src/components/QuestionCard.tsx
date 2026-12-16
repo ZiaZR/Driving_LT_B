@@ -40,7 +40,6 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
     return question.scene?.type === 'junction' ? solve(junctionFromScene(question.scene))?.stages : undefined
   }, [question])
   const canReplay = revealed && !!stages && stages.length > 1
-  const photo = question.scene?.type === 'view'
 
   // order questions: tap vehicles in the scene
   const sequence = answer.kind === 'order' ? answer.sequence : []
@@ -66,7 +65,7 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
         : undefined
 
   const sceneEl = question.scene && (
-    <div className={`min-w-0 ${photo || bare ? 'order-1 mx-auto w-full max-w-2xl' : ''}`}>
+    <div className="order-1 mx-auto w-full min-w-0 max-w-2xl">
       <div className={`relative ${bare ? 'overflow-hidden rounded-2xl' : ''}`}>
         <TrafficSceneRenderer scene={question.scene} revealed={revealed} interaction={interaction} />
         {canReplay && (
@@ -78,7 +77,7 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
     </div>
   )
   const body = (
-    <div className={`min-w-0 ${photo || bare ? 'order-2' : ''}`}>
+    <div className="order-2 min-w-0">
       <h2 className={bare ? 'text-[1.3rem] font-bold leading-snug' : 'text-[1.15rem] font-bold leading-snug text-slate-900 dark:text-white'}>
         <GlossaryText text={question.question} />
       </h2>
@@ -119,7 +118,7 @@ export default function QuestionCard({ question, answer, onChange, revealed = fa
       </header>
 
       {/* photo-like windscreen scenes go full width above the question, like a real exam picture */}
-      <div className={`grid gap-5 p-5 ${question.scene && !photo ? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]' : ''}`}>
+      <div className="flex flex-col gap-5 p-5">
         {body}
         {sceneEl}
       </div>

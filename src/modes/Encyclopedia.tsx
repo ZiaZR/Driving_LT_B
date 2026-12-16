@@ -7,9 +7,9 @@ import { DASH_COLORS } from '../components/dashColors'
 
 const TABS = [
   ['all', 'All'],
-  ['sign', 'Road signs'],
-  ['dash', 'Dashboard lights'],
-  ['glossary', 'Glossary EN · LT · RU'],
+  ['sign', 'Signs'],
+  ['dash', 'Dashboard'],
+  ['glossary', 'Terms'],
 ] as const
 
 const GROUP_LABEL: Record<string, string> = {
@@ -63,8 +63,7 @@ export default function Encyclopedia({ termHints, onTermHints }: { termHints: bo
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-4">
         <div>
-          <p className="label-caps">Reference</p>
-          <h1 className="text-lg font-semibold text-slate-900 dark:text-white">{tab === 'glossary' ? 'Key traffic terms in English, Lithuanian and Russian' : 'Lithuanian road signs & dashboard warning lights'}</h1>
+          <p className="text-[0.95rem] text-slate-600 dark:text-slate-300">{tab === 'glossary' ? 'Key traffic terms in English, Lithuanian and Russian.' : 'Every sign shown with its official KET number.'}</p>
         </div>
         <div className="ml-auto flex w-full flex-wrap gap-2 sm:w-auto">
           <label className="relative flex-1 sm:w-72 sm:flex-none">
@@ -104,25 +103,21 @@ export default function Encyclopedia({ termHints, onTermHints }: { termHints: bo
 
       {groups.map(([title, list]) => (
         <section key={title}>
-          <h2 className="label-caps mb-2">{title}</h2>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <h2 className="mb-3 text-[1rem] font-bold">{title.replace('Signs · ', '').replace('Dashboard · ', 'Dashboard: ')}</h2>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {list.map((it) => (
-              <li key={it.id} className="card flex gap-4 p-4">
-                <div
-                  className={`flex h-20 w-20 shrink-0 items-center justify-center rounded-lg ${it.kind === 'sign' ? 'bg-slate-100 dark:bg-cockpit-bg' : 'bg-[#05070c]'}`}
-                >
-                  {it.kind === 'sign' ? <RoadSign type={it.render} size={64} title={it.name} /> : <DashLight type={it.render} size={72} />}
+              <li key={it.id} className="card flex flex-col items-center p-4 text-center">
+                <div className={`flex h-24 w-24 items-center justify-center rounded-2xl ${it.kind === 'sign' ? 'bg-slate-50 dark:bg-cockpit-raised' : 'bg-[#05070c]'}`}>
+                  {it.kind === 'sign' ? <RoadSign type={it.render} size={76} title={it.name} /> : <DashLight type={it.render} size={80} />}
                 </div>
-                <div className="min-w-0">
-                  <p className="font-semibold leading-tight text-slate-900 dark:text-white">{it.name}</p>
-                  {it.kind === 'dash' && (
-                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      <span className="h-2 w-2 rounded-full" style={{ background: DASH_COLORS[it.render] }} />
-                      {it.group}
-                    </span>
-                  )}
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-600 dark:text-slate-400">{it.description}</p>
-                </div>
+                <p className="mt-3 text-[0.95rem] font-bold leading-snug">{it.name}</p>
+                {it.kind === 'dash' && (
+                  <span className="mt-1 inline-flex items-center gap-1.5 text-[0.8rem] font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: DASH_COLORS[it.render] }} />
+                    {it.group}
+                  </span>
+                )}
+                <p className="mt-1.5 text-[0.85rem] leading-snug text-slate-600 dark:text-slate-400">{it.description}</p>
               </li>
             ))}
           </ul>

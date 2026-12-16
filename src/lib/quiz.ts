@@ -55,7 +55,8 @@ export function generateExam({ mode = 'standard', probability, random = Math.ran
     )
     picked.push(...rest.slice(0, EXAM_CONFIG.totalQuestions - picked.length).map((q) => q.id))
   }
-  return picked.slice(0, EXAM_CONFIG.totalQuestions)
+  // mix topics so an exam does not open with six questions from the same category
+  return shuffle(picked.slice(0, EXAM_CONFIG.totalQuestions), random)
 }
 
 export function toggleOption(question: ChoiceQuestion, selected: number[], index: number): number[] {

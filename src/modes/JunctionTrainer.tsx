@@ -80,7 +80,6 @@ export default function JunctionTrainer() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-4">
         <div>
-          <p className="label-caps">Junction trainer · unlimited puzzles</p>
           <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Who goes first? Tap the vehicles in the order they pass.</h1>
         </div>
         <dl className="ml-auto flex items-center gap-5 text-sm">
