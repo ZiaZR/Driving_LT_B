@@ -1,0 +1,170 @@
+[
+  {
+    "id": "F-01",
+    "deck": "Speed Limits",
+    "front": "Built-up area — default limit?",
+    "back": "50 km/h",
+    "detail": "Residential zone: 20 km/h. Signs can set other limits."
+  },
+  {
+    "id": "F-02",
+    "deck": "Speed Limits",
+    "front": "Outside built-up areas — default limits for cars?",
+    "back": "90 km/h on asphalt/concrete · 70 km/h on other surfaces",
+    "detail": "Applies to experienced drivers without a trailer."
+  },
+  {
+    "id": "F-03",
+    "deck": "Speed Limits",
+    "front": "Motorway and expressway limits by season?",
+    "back": "Motorway 130 (Apr–Oct) / 110 (Nov–Mar) · Expressway 120 / 110",
+    "detail": "Variable message signs override defaults."
+  },
+  {
+    "id": "F-04",
+    "deck": "Speed Limits",
+    "front": "Novice driver speed caps?",
+    "back": "90 km/h on motorways & expressways · 70 km/h on other roads",
+    "detail": "Valid for the first 2 years after first obtaining a licence."
+  },
+  {
+    "id": "F-05",
+    "deck": "Distances & Parking",
+    "front": "Stopping near a pedestrian crossing or intersection?",
+    "back": "Prohibited closer than 5 m",
+    "detail": "Measured to the crossing or to the edge of the intersecting carriageway."
+  },
+  {
+    "id": "F-06",
+    "deck": "Distances & Parking",
+    "front": "Stopping near a public transport stop?",
+    "back": "Prohibited closer than 15 m from the stop sign",
+    "detail": "Keeps the stop clear for buses and trolleybuses."
+  },
+  {
+    "id": "F-07",
+    "deck": "Distances & Parking",
+    "front": "Stopping near a railway level crossing?",
+    "back": "Prohibited closer than 50 m",
+    "detail": "Overtaking is prohibited on the crossing and within 100 m before it."
+  },
+  {
+    "id": "F-08",
+    "deck": "Distances & Parking",
+    "front": "When must you dip your high beams?",
+    "back": "At least 150 m before an oncoming vehicle",
+    "detail": "Also when following closely behind another vehicle."
+  },
+  {
+    "id": "F-09",
+    "deck": "Alcohol & Novice Rules",
+    "front": "General blood alcohol limit?",
+    "back": "0.4 ‰",
+    "detail": "For experienced drivers of ordinary vehicles."
+  },
+  {
+    "id": "F-10",
+    "deck": "Alcohol & Novice Rules",
+    "front": "Alcohol limit for novice drivers?",
+    "back": "0.00 ‰ — zero tolerance",
+    "detail": "Same for professional drivers and drivers of heavy vehicles."
+  },
+  {
+    "id": "F-11",
+    "deck": "Alcohol & Novice Rules",
+    "front": "How long does the novice period last?",
+    "back": "2 years from first obtaining a licence",
+    "detail": "Speed caps and 0.00 ‰ apply throughout."
+  },
+  {
+    "id": "F-12",
+    "deck": "Alcohol & Novice Rules",
+    "front": "Medicines with a warning symbol?",
+    "back": "Do not drive until you know they do not impair you",
+    "detail": "Antihistamines, sedatives and some painkillers can impair like alcohol."
+  },
+  {
+    "id": "F-13",
+    "deck": "Seasons & Tires",
+    "front": "Mandatory winter tyre period?",
+    "back": "November 10 – March 31",
+    "detail": "Can be shifted by the authorities if the weather requires."
+  },
+  {
+    "id": "F-14",
+    "deck": "Seasons & Tires",
+    "front": "When are studded tyres permitted?",
+    "back": "October 1 – April 10",
+    "detail": "Studs may stay on 10 days after the winter-tyre obligation ends."
+  },
+  {
+    "id": "F-15",
+    "deck": "Seasons & Tires",
+    "front": "Minimum tread depth?",
+    "back": "Winter: 3 mm · Summer: 1.6 mm",
+    "detail": "Check at several points across the tread."
+  },
+  {
+    "id": "F-16",
+    "deck": "Seasons & Tires",
+    "front": "When do you check tyre pressure?",
+    "back": "With cold tyres, at least monthly",
+    "detail": "Use the values on the door-pillar or fuel-flap sticker."
+  },
+  {
+    "id": "F-17",
+    "deck": "Traffic Controller Signals",
+    "front": "Arms extended sideways or lowered?",
+    "back": "From left & right sides: straight and right (trams straight). Chest & back: stop.",
+    "detail": "Pedestrians may cross in front of and behind the controller."
+  },
+  {
+    "id": "F-18",
+    "deck": "Traffic Controller Signals",
+    "front": "Right arm stretched forward?",
+    "back": "From the left side: all directions. Chest side: right only. Right side & back: stop.",
+    "detail": "Pedestrians may cross behind the controller's back."
+  },
+  {
+    "id": "F-19",
+    "deck": "Traffic Controller Signals",
+    "front": "Arm raised straight up?",
+    "back": "Everyone stops — except drivers who can no longer stop safely",
+    "detail": "Equivalent to a yellow light."
+  },
+  {
+    "id": "F-20",
+    "deck": "Traffic Controller Signals",
+    "front": "Order of precedence?",
+    "back": "Controller → lights → temporary signs → permanent signs → markings",
+    "detail": "The controller overrides everything else."
+  },
+  {
+    "id": "F-21",
+    "deck": "Vehicle Checks",
+    "front": "Red vs amber warning lights?",
+    "back": "Red = stop safely now · Amber = check soon",
+    "detail": "Green/blue are information indicators."
+  },
+  {
+    "id": "F-22",
+    "deck": "Vehicle Checks",
+    "front": "Mandatory equipment in a car?",
+    "back": "First-aid kit, fire extinguisher, warning triangle",
+    "detail": "Keep them within their expiry dates."
+  },
+  {
+    "id": "F-23",
+    "deck": "Vehicle Checks",
+    "front": "How do you check engine oil?",
+    "back": "Engine off, car level, wait a few minutes; read between MIN and MAX",
+    "detail": "Never overfill."
+  },
+  {
+    "id": "F-24",
+    "deck": "Vehicle Checks",
+    "front": "Red oil-pressure light while driving?",
+    "back": "Stop safely and switch off the engine immediately",
+    "detail": "Driving on can destroy the engine within minutes."
+  }
+]

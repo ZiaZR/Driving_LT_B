@@ -1,0 +1,203 @@
+[
+  {
+    "id": "P4-01",
+    "category": 4,
+    "type": "single",
+    "question": "Uncontrolled intersection of equal roads. You are car A (going straight). In which order do the vehicles pass?",
+    "options": [
+      "A, B, C",
+      "B, A, C",
+      "C, A, B",
+      "A and C together, then B"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Right-hand rule: B approaches from A's right, so A gives way to B. A is on C's right, so C waits for A. B and C travel in opposite directions and do not conflict, but C must still give way to A. Order: B → A → C.",
+    "rule": "KET — right-hand rule at equal intersections",
+    "scene": {
+      "type": "junction",
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "S",
+          "move": "straight",
+          "you": true
+        },
+        {
+          "label": "B",
+          "from": "E",
+          "move": "straight",
+          "color": "#f59e0b"
+        },
+        {
+          "label": "C",
+          "from": "W",
+          "move": "straight",
+          "color": "#a855f7"
+        }
+      ],
+      "signs": {
+        "S": "crossroads",
+        "E": "crossroads",
+        "W": "crossroads",
+        "N": "crossroads"
+      }
+    }
+  },
+  {
+    "id": "P4-02",
+    "category": 4,
+    "type": "single",
+    "question": "You (A) want to turn left. Car B comes from the opposite direction and goes straight. Who goes first?",
+    "options": [
+      "A, because A signalled first",
+      "B — a vehicle turning left gives way to oncoming traffic going straight or right",
+      "A, because B is on the left",
+      "Whoever reaches the intersection first"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When turning left (or making a U-turn) you must give way to oncoming vehicles going straight or turning right — on equal roads and on the main road alike.",
+    "rule": "KET — turning left",
+    "scene": {
+      "type": "junction",
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "S",
+          "move": "left",
+          "you": true
+        },
+        {
+          "label": "B",
+          "from": "N",
+          "move": "straight",
+          "color": "#f59e0b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P4-03",
+    "category": 4,
+    "type": "single",
+    "question": "Uncontrolled intersection of equal roads. A tram approaches from your left; you (A) want to go straight. Who goes first?",
+    "options": [
+      "A — the tram is on the left, so the right-hand rule favours me",
+      "The tram — at an intersection of equal roads a tram has priority over trackless vehicles regardless of direction",
+      "Whoever is faster",
+      "A, because cars always have priority over public transport"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "At an intersection of equivalent roads, the tram has priority over trackless vehicles irrespective of its direction of travel. The right-hand rule only decides between trackless vehicles.",
+    "rule": "KET — tram priority",
+    "scene": {
+      "type": "junction",
+      "tram": "EW",
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "S",
+          "move": "straight",
+          "you": true
+        },
+        {
+          "label": "T",
+          "from": "W",
+          "move": "straight",
+          "kind": "tram"
+        }
+      ]
+    }
+  },
+  {
+    "id": "P4-04",
+    "category": 4,
+    "type": "single",
+    "question": "The priority road bends to the left (see the plate). You are A, following the priority road. B and C come from secondary roads. In which order do the vehicles pass?",
+    "options": [
+      "A, B, C",
+      "B, A, C",
+      "A, C, B",
+      "C, B, A"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A is on the priority road, so A goes first (and must still signal left, because A changes direction). B and C are both on secondary roads, so the right-hand rule applies between them: B is on C's right, so C waits. Order: A → B → C.",
+    "rule": "KET — priority road that changes direction",
+    "scene": {
+      "type": "junction",
+      "main": [
+        "S",
+        "W"
+      ],
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "S",
+          "move": "left",
+          "you": true
+        },
+        {
+          "label": "B",
+          "from": "N",
+          "move": "straight",
+          "color": "#f59e0b"
+        },
+        {
+          "label": "C",
+          "from": "E",
+          "move": "straight",
+          "color": "#a855f7"
+        }
+      ],
+      "signs": {
+        "S": "priority",
+        "W": "priority",
+        "N": "giveway",
+        "E": "giveway"
+      }
+    }
+  },
+  {
+    "id": "P4-05",
+    "category": 4,
+    "type": "multi",
+    "question": "In which situations must you give way? Select ALL that apply.",
+    "options": [
+      "When leaving a residential zone onto an ordinary road",
+      "When exiting a yard, car park or petrol station onto a road",
+      "When entering a roundabout marked with a \"Give way\" sign",
+      "When driving on the priority road and a car approaches from a secondary road on your right"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Leaving a residential zone, yard, car park or petrol station you must give way to all road users. At a roundabout with a \"Give way\" sign you yield to vehicles already circulating. On the priority road the secondary-road car must yield to you, even if it is on your right.",
+    "rule": "KET — obligations to give way",
+    "scene": {
+      "type": "roundabout",
+      "vehicles": [
+        {
+          "label": "A",
+          "from": "S",
+          "you": true
+        }
+      ],
+      "ring": [
+        {
+          "label": "B",
+          "angle": 200,
+          "color": "#f59e0b"
+        }
+      ]
+    }
+  }
+]

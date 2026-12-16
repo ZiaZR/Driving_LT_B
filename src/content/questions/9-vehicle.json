@@ -1,0 +1,107 @@
+[
+  {
+    "id": "V9-01",
+    "category": 9,
+    "type": "single",
+    "question": "This red warning light comes on while you are driving. What should you do?",
+    "options": [
+      "Continue to the next service station",
+      "Stop as soon as it is safe and switch off the engine",
+      "Top up the coolant and continue",
+      "Ignore it if the engine sounds normal"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The red oil-can symbol warns of low oil pressure. Without lubrication the engine can be destroyed within minutes. Stop safely, switch off and check the oil level. Red = stop; amber = check soon.",
+    "rule": "Vehicle — dashboard warning lights",
+    "scene": {
+      "type": "dashboard",
+      "lights": [
+        "oil"
+      ]
+    }
+  },
+  {
+    "id": "V9-02",
+    "category": 9,
+    "type": "single",
+    "question": "This red warning light stays on after you have fully released the parking brake. What does it most likely indicate?",
+    "options": [
+      "The headlights are on",
+      "A problem with the brake system, such as low brake fluid — do not continue driving",
+      "The doors are not closed",
+      "The fuel is low"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A red brake symbol \"(!)\" that stays on after releasing the parking brake signals a brake-system fault, usually low brake fluid or worn pads. Do not drive on; check the fluid and have the system inspected.",
+    "rule": "Vehicle — brake warning",
+    "scene": {
+      "type": "dashboard",
+      "lights": [
+        "brake"
+      ]
+    }
+  },
+  {
+    "id": "V9-03",
+    "category": 9,
+    "type": "single",
+    "question": "In January, what is the minimum tread depth of the tyres on your car?",
+    "options": [
+      "1.0 mm",
+      "1.6 mm",
+      "3.0 mm",
+      "4.0 mm"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Winter tyres must have at least 3 mm of tread. Summer tyres: at least 1.6 mm. In January winter tyres are mandatory, so 3 mm applies.",
+    "rule": "Vehicle — tyre tread depth"
+  },
+  {
+    "id": "V9-04",
+    "category": 9,
+    "type": "multi",
+    "question": "Which equipment must a Category B car carry? Select ALL that apply.",
+    "options": [
+      "A first-aid kit",
+      "A fire extinguisher",
+      "A warning triangle",
+      "A tow rope"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A car must carry a first-aid kit, a fire extinguisher and a warning triangle, all within their expiry dates. A tow rope is useful but not mandatory.",
+    "rule": "Vehicle — mandatory equipment"
+  },
+  {
+    "id": "V9-05",
+    "category": 9,
+    "type": "single",
+    "question": "It is April 5 and the roads are dry. You still have studded tyres fitted. Is that allowed?",
+    "options": [
+      "No — studded tyres must be removed by March 31",
+      "Yes — studded tyres are permitted until April 10",
+      "Only outside built-up areas",
+      "Only if there is snow"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Studded tyres are permitted from October 1 to April 10. The mandatory winter-tyre period ends on March 31, but studs may stay on until April 10. That gap is a favourite Regitra trap.",
+    "rule": "KET — studded tyres (until Apr 10)",
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "snow"
+      ]
+    }
+  }
+]

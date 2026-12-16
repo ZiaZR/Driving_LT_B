@@ -1,0 +1,124 @@
+[
+  {
+    "id": "R1-01",
+    "category": 1,
+    "type": "single",
+    "question": "You double your speed from 50 km/h to 100 km/h on a dry road. What happens to your braking distance?",
+    "options": [
+      "It doubles",
+      "It roughly quadruples",
+      "It stays the same if the car has ABS",
+      "It increases by about 50%"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Braking distance grows with the square of speed: twice the speed means about four times the braking distance. Reaction distance (≈1 s of travel) grows linearly on top of that. ABS keeps the car steerable but does not shorten the physics of braking on dry asphalt.",
+    "rule": "Safe speed — braking distance ∝ v²"
+  },
+  {
+    "id": "R1-02",
+    "category": 1,
+    "type": "single",
+    "question": "You passed your Category B test 14 months ago. What is the maximum blood alcohol concentration you may drive with?",
+    "options": [
+      "0.00 ‰",
+      "0.20 ‰",
+      "0.40 ‰",
+      "0.50 ‰"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Novice drivers (less than 2 years of driving experience) have a zero-tolerance limit: 0.00 ‰. The general limit of 0.4 ‰ applies only to experienced drivers of ordinary vehicles. Professional drivers are also held to 0.00 ‰.",
+    "rule": "KET — novice drivers (2-year rule), 0.00 ‰"
+  },
+  {
+    "id": "R1-03",
+    "category": 1,
+    "type": "multi",
+    "question": "Which of the following significantly increase the risk of fatigue and micro-sleep? Select ALL that apply.",
+    "options": [
+      "Driving between 02:00 and 05:00",
+      "A long, monotonous motorway journey",
+      "A heavy meal just before setting off",
+      "Opening a window and turning up the music — this reliably removes fatigue"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Night hours (the circadian low), monotony and a heavy meal all raise the risk of micro-sleep. Fresh air and loud music only mask the symptoms for minutes — the only effective cure is to stop and rest (a 15–20 minute nap). Regitra loves this trap.",
+    "rule": "Driver condition — fatigue"
+  },
+  {
+    "id": "R1-04",
+    "category": 1,
+    "type": "multi",
+    "question": "While driving a car, which of these are permitted? Select ALL that apply.",
+    "options": [
+      "Talking on the phone through a hands-free system",
+      "Holding the phone to your ear while waiting at a red light",
+      "Following navigation on a phone fixed in a holder, with the route set before departure",
+      "Typing a message while stuck in a stationary traffic jam"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "The driver may not hold or use a handheld phone while driving — and a car waiting at a red light or in a jam is still taking part in traffic. Hands-free calls and a mounted navigation screen you do not operate while moving are allowed.",
+    "rule": "KET — use of mobile devices while driving"
+  },
+  {
+    "id": "R1-05",
+    "category": 1,
+    "type": "single",
+    "question": "You are driving along a residential street lined with parked cars. A ball rolls out onto the road from between two cars ahead. What is the correct reaction?",
+    "options": [
+      "Steer around the ball and keep your speed",
+      "Sound the horn and continue",
+      "Brake and be ready to stop — a child may run out after the ball",
+      "Drive over the ball; it is harmless"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A ball is a classic hazard-perception clue: a child is likely to follow it, hidden by the parked cars. Reduce speed immediately and be ready to stop. The horn does not stop a child who is focused on the ball.",
+    "rule": "Hazard perception — vulnerable road users"
+  },
+  {
+    "id": "R1-06",
+    "category": 1,
+    "type": "single",
+    "question": "At speed on a wet road your steering suddenly feels light — the car is aquaplaning. What should you do?",
+    "options": [
+      "Brake hard to regain grip",
+      "Ease off the accelerator, keep the steering straight and do not brake sharply",
+      "Accelerate so the tyres cut through the water",
+      "Steer sharply towards the road edge"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When aquaplaning the tyres ride on a film of water. Lift off the accelerator gently and hold the wheel straight until grip returns. Hard braking or sharp steering can send the car into a skid once the tyres touch the asphalt again.",
+    "rule": "Road conditions — aquaplaning"
+  },
+  {
+    "id": "R1-07",
+    "category": 1,
+    "type": "single",
+    "question": "At night an oncoming car dazzles you with its headlights. What is the safest reaction?",
+    "options": [
+      "Switch to high beam so the other driver notices",
+      "Look towards the right edge of the road, reduce speed and stop if you cannot see",
+      "Close your eyes for a second until the car passes",
+      "Move to the centre of the road"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Being dazzled, you must not change lanes; slow down, look at the right road edge and stop if your vision is lost. Answering with high beam only blinds both drivers.",
+    "rule": "KET — use of lights, dazzle"
+  }
+]

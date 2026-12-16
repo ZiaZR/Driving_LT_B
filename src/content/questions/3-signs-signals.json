@@ -1,0 +1,119 @@
+[
+  {
+    "id": "S3-01",
+    "category": 3,
+    "type": "single",
+    "question": "A traffic controller is directing traffic at an intersection with working traffic lights and priority signs. Whose signals do you follow?",
+    "options": [
+      "The traffic lights",
+      "The priority signs",
+      "The traffic controller",
+      "Whichever gives me right of way"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Order of precedence: traffic controller → traffic lights → temporary signs → permanent signs → road markings. The controller overrides everything else.",
+    "rule": "KET — hierarchy of traffic control",
+    "scene": {
+      "type": "controller",
+      "pose": "arms-side",
+      "view": "left"
+    }
+  },
+  {
+    "id": "S3-02",
+    "category": 3,
+    "type": "single",
+    "question": "The traffic controller has the right arm stretched forward. You approach from the controller's LEFT side. What may you do?",
+    "options": [
+      "Nothing — I must stop",
+      "Turn right only",
+      "Drive in any direction",
+      "Go straight only"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Right arm forward: from the controller's left side trackless vehicles may go in all directions (trams only to the left). From the chest side — right turn only. From the right side and the back — stop. Pedestrians may cross behind the controller's back.",
+    "rule": "KET — traffic controller signals",
+    "scene": {
+      "type": "controller",
+      "pose": "arm-forward",
+      "view": "left"
+    }
+  },
+  {
+    "id": "S3-03",
+    "category": 3,
+    "type": "single",
+    "question": "The traffic controller raises an arm straight up. What does it mean?",
+    "options": [
+      "All traffic may continue with caution",
+      "Movement is prohibited for everyone, except drivers who can no longer stop safely",
+      "Only pedestrians may cross",
+      "Only trams may move"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "An arm raised upwards works like a yellow light: movement in all directions is prohibited, except for drivers who are already so close that they cannot stop without emergency braking.",
+    "rule": "KET — traffic controller signals",
+    "scene": {
+      "type": "controller",
+      "pose": "arm-up",
+      "view": "front"
+    }
+  },
+  {
+    "id": "S3-04",
+    "category": 3,
+    "type": "single",
+    "question": "The traffic lights at an intersection show a flashing yellow light. What does it mean?",
+    "options": [
+      "Stop and wait for green",
+      "The intersection is unregulated — priority is determined by signs or the right-hand rule",
+      "You have priority over all other directions",
+      "Only turning is permitted"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A flashing yellow signal allows movement but warns that the intersection is unregulated. Follow the priority signs present, or the right-hand rule if there are none.",
+    "rule": "KET — traffic light signals"
+  },
+  {
+    "id": "S3-05",
+    "category": 3,
+    "type": "single",
+    "question": "The main traffic light is red, but a green arrow plate pointing right is mounted next to it. What do you do?",
+    "options": [
+      "Turn right without stopping",
+      "Wait for green — the plate only applies to buses",
+      "Stop at the stop line, then turn right while giving way to all traffic and pedestrians",
+      "Turn right only if no car is behind you"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The green-arrow plate allows a right turn on red, but you must first stop at the stop line (or before the light) and then give way to vehicles and pedestrians moving on their green signals.",
+    "rule": "KET — green arrow plate (turn on red)"
+  },
+  {
+    "id": "S3-06",
+    "category": 3,
+    "type": "single",
+    "question": "A road sign and the road markings give contradictory instructions. Which do you follow?",
+    "options": [
+      "The road markings",
+      "The road sign",
+      "Whichever is less restrictive",
+      "Neither — stop and ask"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Signs take precedence over markings, and temporary signs take precedence over permanent ones. Traffic lights and controllers rank above both.",
+    "rule": "KET — signs vs markings"
+  }
+]

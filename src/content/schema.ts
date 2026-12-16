@@ -1,0 +1,163 @@
+/**
+ * Content schema — the single source of truth for every content file in src/content.
+ *
+ * Types are inferred from these schemas and imported with `import type`, so zod is
+ * not shipped in the production bundle. Validation runs in tests (`npm test`) and
+ * in the dev server (see content/index.ts).
+ */
+import { z } from 'zod'
+
+export const APPROACHES = ['N', 'E', 'S', 'W'] as const
+export const MOVES = ['straight', 'left', 'right', 'stop'] as const
+
+export const SIGN_TYPES = [
+  'priority',
+  'priority-end',
+  'giveway',
+  'stop',
+  'crossroads',
+  'noentry',
+  'no-overtaking',
+  'no-stopping',
+  'no-parking',
+  'roundabout',
+  'chains',
+  'motorway',
+  'builtup',
+  'builtup-end',
+  'ped-crossing',
+  'residential',
+  'tram',
+  'snow',
+  'children',
+] as const
+
+export const DASH_TYPES = [
+  'oil',
+  'battery',
+  'coolant',
+  'brake',
+  'airbag',
+  'seatbelt',
+  'engine',
+  'abs',
+  'esp',
+  'tpms',
+  'glow',
+  'fuel',
+  'rearfog',
+  'dipped',
+  'frontfog',
+  'highbeam',
+] as const
+
+export const CONTROLLER_POSES = ['arms-side', 'arm-forward', 'arm-up'] as const
+
+const approach = z.enum(APPROACHES)
+export const signTypeSchema = z.union([z.enum(SIGN_TYPES), z.string().regex(/^speed-\d{2,3}$/, 'speed sign must look like speed-50')])
+export const dashTypeSchema = z.enum(DASH_TYPES)
+
+const vehicleSchema = z.strictObject({
+  label: z.string().min(1).max(2),
+  from: approach,
+  move: z.enum(MOVES).optional(),
+  you: z.boolean().optional(),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  kind: z.enum(['car', 'tram']).optional(),
+  offset: z.number().optional(),
+  emergency: z.boolean().optional(),
+})
+
+export const sceneSchema = z.discriminatedUnion('type', [
+  z.strictObject({
+    type: z.literal('junction'),
+    vehicles: z.array(vehicleSchema).optional(),
+    signs: z.partialRecord(approach, signTypeSchema).optional(),
+    main: z.array(approach).length(2).optional(),
+    tram: z.enum(['NS', 'EW']).optional(),
+    arms: z.array(approach).min(2).optional(),
+    pedestrians: z.array(z.strictObject({ x: z.number(), y: z.number() })).optional(),
+  }),
+  z.strictObject({
+    type: z.literal('roundabout'),
+    vehicles: z.array(vehicleSchema).optional(),
+    ring: z.array(z.strictObject({ label: z.string(), angle: z.number(), color: z.string().optional() })).optional(),
+  }),
+  z.strictObject({ type: z.literal('crossing'), hidden: z.boolean().optional() }),
+  z.strictObject({ type: z.literal('corridor'), lanes: z.number().int().min(2).max(4).optional(), highlight: z.number().int().optional() }),
+  z.strictObject({ type: z.literal('sign'), signs: z.array(signTypeSchema).min(1) }),
+  z.strictObject({ type: z.literal('controller'), pose: z.enum(CONTROLLER_POSES), view: z.enum(['left', 'front']).optional() }),
+  z.strictObject({ type: z.literal('dashboard'), lights: z.array(dashTypeSchema).min(1) }),
+])
+
+export const questionSchema = z
+  .strictObject({
+    /** Stable id, e.g. "P4-03". Never reuse or renumber: learner progress is keyed on it. */
+    id: z.string().regex(/^[A-Z]\d-\d{2,3}$/, 'id must look like P4-03'),
+    category: z.number().int().min(1).max(9),
+    type: z.enum(['single', 'multi']),
+    question: z.string().min(10),
+    options: z.array(z.string().min(1)).min(2).max(6),
+    /** Indexes into `options`. */
+    correct: z.array(z.number().int().min(0)).min(1),
+    explanation: z.string().min(20),
+    /** Short rule label shown above the explanation. */
+    rule: z.string().min(3),
+    scene: sceneSchema.optional(),
+    /** Trap tags for targeted drills, e.g. "novice", "tram". */
+    tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).optional(),
+    /** Optional per-option notes explaining why each option is right or wrong. */
+    optionNotes: z.array(z.string()).optional(),
+    /** Paragraph of the official KET text this question was checked against. */
+    ketRef: z.string().optional(),
+  })
+  .superRefine((q, ctx) => {
+    const bad = q.correct.filter((i) => i >= q.options.length)
+    if (bad.length) ctx.addIssue({ code: 'custom', message: `correct index ${bad.join(',')} out of range`, path: ['correct'] })
+    if (new Set(q.correct).size !== q.correct.length) ctx.addIssue({ code: 'custom', message: 'duplicate correct index', path: ['correct'] })
+    if (q.type === 'single' && q.correct.length !== 1) ctx.addIssue({ code: 'custom', message: 'single-choice needs exactly 1 correct option', path: ['correct'] })
+    if (q.type === 'multi' && q.correct.length < 2) ctx.addIssue({ code: 'custom', message: 'multi-select needs at least 2 correct options', path: ['correct'] })
+    if (q.optionNotes && q.optionNotes.length !== q.options.length)
+      ctx.addIssue({ code: 'custom', message: 'optionNotes must have one note per option', path: ['optionNotes'] })
+    if (new Set(q.options).size !== q.options.length) ctx.addIssue({ code: 'custom', message: 'duplicate option text', path: ['options'] })
+  })
+
+export const flashcardSchema = z.strictObject({
+  id: z.string().regex(/^F-\d{2,3}$/),
+  deck: z.string(),
+  front: z.string().min(3),
+  back: z.string().min(1),
+  detail: z.string().optional(),
+})
+
+export const referenceSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    id: z.string(),
+    kind: z.literal('sign'),
+    render: signTypeSchema,
+    group: z.string(),
+    name: z.string(),
+    description: z.string(),
+    tags: z.array(z.string()),
+  }),
+  z.strictObject({
+    id: z.string(),
+    kind: z.literal('dash'),
+    render: dashTypeSchema,
+    group: z.string(),
+    name: z.string(),
+    description: z.string(),
+    tags: z.array(z.string()),
+  }),
+])
+
+export type Approach = (typeof APPROACHES)[number]
+export type Move = (typeof MOVES)[number]
+export type SignType = (typeof SIGN_TYPES)[number] | `speed-${number}`
+export type DashType = (typeof DASH_TYPES)[number]
+export type ControllerPose = (typeof CONTROLLER_POSES)[number]
+export type Scene = z.infer<typeof sceneSchema>
+export type SceneVehicle = z.infer<typeof vehicleSchema>
+export type Question = z.infer<typeof questionSchema>
+export type Flashcard = z.infer<typeof flashcardSchema>
+export type ReferenceItem = z.infer<typeof referenceSchema>

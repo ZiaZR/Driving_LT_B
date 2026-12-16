@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
 import { Check, Lightbulb, X } from 'lucide-react'
-import { getCategory } from '../data/ketDatabase'
+import { getCategory, type Question } from '../content'
 import { OPTION_KEYS } from '../lib/quiz'
 import TrafficSceneRenderer from './TrafficSceneRenderer'
 
@@ -10,11 +11,23 @@ import TrafficSceneRenderer from './TrafficSceneRenderer'
  *   selected & wrong     → crimson
  *   missed correct       → amber
  */
-export default function QuestionCard({ question, selected, onToggle, revealed = false, number, total, headerRight }) {
+interface Props {
+  question: Question
+  selected: number[]
+  onToggle: (index: number) => void
+  revealed?: boolean
+  number?: number
+  total?: number
+  headerRight?: ReactNode
+}
+
+type OptionState = 'idle' | 'selected' | 'correct' | 'wrong' | 'missed'
+
+export default function QuestionCard({ question, selected, onToggle, revealed = false, number, total, headerRight }: Props) {
   const cat = getCategory(question.category)
   const correct = new Set(question.correct)
 
-  const optionState = (i) => {
+  const optionState = (i: number): OptionState => {
     const isSel = selected.includes(i)
     if (!revealed) return isSel ? 'selected' : 'idle'
     if (isSel && correct.has(i)) return 'correct'
@@ -23,14 +36,14 @@ export default function QuestionCard({ question, selected, onToggle, revealed = 
     return 'idle'
   }
 
-  const styles = {
+  const styles: Record<OptionState, string> = {
     idle: 'border-slate-200 bg-white hover:border-sky-400 hover:bg-sky-50 dark:border-cockpit-line dark:bg-cockpit-bg/40 dark:hover:border-sky-500/60 dark:hover:bg-sky-500/5',
     selected: 'border-sky-500 bg-sky-50 ring-1 ring-sky-500 dark:bg-sky-500/10',
     correct: 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500 dark:bg-emerald-500/10',
     wrong: 'border-rose-500 bg-rose-50 ring-1 ring-rose-500 dark:bg-rose-500/10',
     missed: 'border-amber-500 bg-amber-50 ring-1 ring-amber-500 dark:bg-amber-500/10',
   }
-  const badge = {
+  const badge: Record<OptionState, string> = {
     idle: 'border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400',
     selected: 'border-sky-500 bg-sky-500 text-white',
     correct: 'border-emerald-500 bg-emerald-500 text-white',
@@ -79,7 +92,12 @@ export default function QuestionCard({ question, selected, onToggle, revealed = 
                     >
                       {st === 'correct' ? <Check size={14} /> : st === 'wrong' ? <X size={14} /> : OPTION_KEYS[i]}
                     </span>
-                    <span className="flex-1 text-slate-800 dark:text-slate-200">{opt}</span>
+                    <span className="flex-1 text-slate-800 dark:text-slate-200">
+                      {opt}
+                      {revealed && question.optionNotes?.[i] && (
+                        <span className="mt-1 block text-xs leading-relaxed text-slate-500 dark:text-slate-400">{question.optionNotes[i]}</span>
+                      )}
+                    </span>
                     {st === 'missed' && <span className="shrink-0 text-xs font-semibold text-amber-600 dark:text-amber-400">missed</span>}
                     <span className="kbd hidden shrink-0 sm:inline">{i + 1}</span>
                   </button>

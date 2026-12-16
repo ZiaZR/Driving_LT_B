@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Search, X } from 'lucide-react'
-import { SIGNS_AND_DASH_DB } from '../data/ketDatabase'
+import { REFERENCE, type ReferenceItem } from '../content'
 import { DashLight, RoadSign } from '../components/TrafficSceneRenderer'
 import { DASH_COLORS } from '../components/dashColors'
 
@@ -8,15 +8,15 @@ const TABS = [
   ['all', 'All'],
   ['sign', 'Road signs'],
   ['dash', 'Dashboard lights'],
-]
+] as const
 
 export default function Encyclopedia() {
   const [query, setQuery] = useState('')
-  const [tab, setTab] = useState('all')
+  const [tab, setTab] = useState<'all' | 'sign' | 'dash'>('all')
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return SIGNS_AND_DASH_DB.filter((it) => {
+    return REFERENCE.filter((it) => {
       if (tab !== 'all' && it.kind !== tab) return false
       if (!q) return true
       return [it.name, it.group, it.description, ...(it.tags || [])].join(' ').toLowerCase().includes(q)
@@ -24,11 +24,11 @@ export default function Encyclopedia() {
   }, [query, tab])
 
   const groups = useMemo(() => {
-    const m = new Map()
+    const m = new Map<string, ReferenceItem[]>()
     for (const it of items) {
       const key = `${it.kind === 'sign' ? 'Signs' : 'Dashboard'} · ${it.group}`
       if (!m.has(key)) m.set(key, [])
-      m.get(key).push(it)
+      m.get(key)!.push(it)
     }
     return [...m.entries()]
   }, [items])

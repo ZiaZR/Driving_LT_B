@@ -1,0 +1,89 @@
+[
+  {
+    "id": "E6-01",
+    "category": 6,
+    "type": "multi",
+    "question": "You are first at an accident with an injured person. What must you do? Select ALL that apply.",
+    "options": [
+      "Switch on hazard lights and place the warning triangle",
+      "Call 112 and give first aid within your ability",
+      "Always pull the injured person out of the car immediately",
+      "Make sure you are not putting yourself in danger before approaching"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Secure the scene (hazard lights, triangle, your own safety), call 112 and give first aid. Move an injured person only if there is an immediate danger such as fire — unnecessary movement can worsen spinal injuries.",
+    "rule": "KET — duties after a road accident"
+  },
+  {
+    "id": "E6-02",
+    "category": 6,
+    "type": "single",
+    "question": "On a slippery bend the rear of your car slides out to the right (oversteer). What should you do?",
+    "options": [
+      "Brake hard and steer left",
+      "Ease off the accelerator and steer in the direction you want to go (into the skid)",
+      "Pull the handbrake",
+      "Accelerate hard"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "With a rear-wheel skid, gently release the accelerator, do not brake hard and counter-steer: steer where you want the front of the car to go. Reduce the correction as soon as grip returns to avoid a pendulum effect.",
+    "rule": "Vehicle control — skids"
+  },
+  {
+    "id": "E6-03",
+    "category": 6,
+    "type": "single",
+    "question": "A front tyre blows out at 90 km/h. What is correct?",
+    "options": [
+      "Brake hard immediately",
+      "Hold the steering wheel firmly, ease off the accelerator and slow down gradually",
+      "Steer sharply to the hard shoulder",
+      "Switch off the engine"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A blowout pulls the car to one side. Grip the wheel firmly, keep straight, lift off the throttle and brake gently only once the car is under control. Then stop safely, hazard lights on.",
+    "rule": "Emergencies — tyre blowout"
+  },
+  {
+    "id": "E6-04",
+    "category": 6,
+    "type": "single",
+    "question": "Your foot brake suddenly fails. What is the best sequence?",
+    "options": [
+      "Switch off the ignition and steer to the kerb",
+      "Pump the brake pedal, shift to lower gears and apply the parking brake gradually",
+      "Pull the parking brake fully at once",
+      "Shift into reverse"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Pumping may restore some pressure; engine braking in lower gears and a gradually applied parking brake slow the car without locking the rear wheels. Switching off the ignition can lock the steering and kill power assistance.",
+    "rule": "Emergencies — brake failure"
+  },
+  {
+    "id": "E6-05",
+    "category": 6,
+    "type": "single",
+    "question": "You need to brake in an emergency in a car with ABS. What is the correct technique?",
+    "options": [
+      "Pump the pedal quickly",
+      "Press the pedal firmly and keep it pressed; steer around the obstacle if needed",
+      "Brake gently to avoid the ABS vibration",
+      "Use only the parking brake"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "With ABS: stamp and stay — press hard and hold. The pulsing under your foot is normal. ABS keeps the wheels from locking so you can still steer.",
+    "rule": "Vehicle systems — ABS"
+  }
+]

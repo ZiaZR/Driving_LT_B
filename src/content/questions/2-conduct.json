@@ -1,0 +1,140 @@
+[
+  {
+    "id": "C2-01",
+    "category": 2,
+    "type": "single",
+    "question": "You have held your licence for 14 months. What is the maximum speed on an asphalt road outside a built-up area with no speed limit signs?",
+    "options": [
+      "50 km/h",
+      "70 km/h",
+      "90 km/h",
+      "110 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Novice drivers (less than 2 years of experience) may not exceed 90 km/h on motorways and expressways and 70 km/h on other roads. An experienced driver would be allowed 90 km/h on this road.",
+    "rule": "KET — speed limits for novice drivers",
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "speed-70",
+        "speed-90"
+      ]
+    }
+  },
+  {
+    "id": "C2-02",
+    "category": 2,
+    "type": "single",
+    "question": "It is December. You are an experienced driver on a motorway with no speed limit signs. What is your maximum speed?",
+    "options": [
+      "90 km/h",
+      "110 km/h",
+      "120 km/h",
+      "130 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "On motorways the limit is 130 km/h from April to October and 110 km/h from November to March. Expressways: 120 km/h in summer, 110 km/h in winter.",
+    "rule": "KET — seasonal motorway limits",
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "motorway",
+        "snow"
+      ]
+    }
+  },
+  {
+    "id": "C2-03",
+    "category": 2,
+    "type": "multi",
+    "question": "You are driving during the day in clear weather. Which lighting satisfies the rules? Select ALL that apply.",
+    "options": [
+      "Daytime running lights",
+      "Dipped-beam headlights",
+      "No lights — it is bright daylight",
+      "Parking (side) lights only"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "In Lithuania lights are compulsory around the clock: in daylight either daytime running lights or dipped headlights must be on. Side lights are not enough and driving with no lights is an offence. From dusk, in tunnels or in poor visibility you need dipped beams (DRLs alone do not light the rear).",
+    "rule": "KET — lights in daytime"
+  },
+  {
+    "id": "C2-04",
+    "category": 2,
+    "type": "single",
+    "question": "Driving at night with high beam, at what distance must you switch to dipped beam for an oncoming vehicle at the latest?",
+    "options": [
+      "50 m",
+      "100 m",
+      "150 m",
+      "300 m"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Switch from high to dipped beam no closer than 150 m from an oncoming vehicle — and earlier if the other driver signals by flashing. Also dip your lights when following another vehicle closely.",
+    "rule": "KET — switching headlights, 150 m"
+  },
+  {
+    "id": "C2-05",
+    "category": 2,
+    "type": "single",
+    "question": "On a two-lane-per-direction road outside a built-up area, which lane should you normally drive in?",
+    "options": [
+      "Any lane, as long as you keep the speed limit",
+      "The left lane, because it is faster",
+      "The rightmost free lane; the left lane is for overtaking and turning left",
+      "The lane with less traffic"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Outside built-up areas you must keep to the rightmost free lane. Occupying the left lane without a reason (overtaking, turning left, avoiding an obstacle) is \"lane hogging\" and is not allowed.",
+    "rule": "KET — keep right"
+  },
+  {
+    "id": "C2-06",
+    "category": 2,
+    "type": "multi",
+    "question": "Where is overtaking prohibited? Select ALL that apply.",
+    "options": [
+      "On a pedestrian crossing when pedestrians are on it",
+      "On a level crossing and within 100 m before it",
+      "At the end of an uphill stretch with restricted visibility",
+      "At an intersection while you are driving on the priority road"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Overtaking is forbidden on crossings with pedestrians, at level crossings and within 100 m before them, and where visibility is restricted (hill crests, bends). At intersections it is prohibited only when driving on a non-priority road — on the main road it is permitted.",
+    "rule": "KET — overtaking prohibitions"
+  },
+  {
+    "id": "C2-07",
+    "category": 2,
+    "type": "multi",
+    "question": "Where is stopping prohibited? Select ALL that apply.",
+    "options": [
+      "Closer than 5 m before a pedestrian crossing",
+      "Closer than 15 m from a public transport stop sign",
+      "Closer than 50 m from a railway level crossing",
+      "Closer than 25 m after any intersection"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Stopping is prohibited closer than 5 m to a pedestrian crossing and to the edge of an intersecting carriageway, closer than 15 m from a public transport stop, and closer than 50 m from a level crossing. Also where less than 3 m would remain between your car and a solid line. \"25 m after an intersection\" is not a rule.",
+    "rule": "KET — 5 m / 15 m / 50 m clearances"
+  }
+]

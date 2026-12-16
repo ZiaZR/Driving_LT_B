@@ -1,0 +1,161 @@
+[
+  {
+    "id": "M5-01",
+    "category": 5,
+    "type": "multi",
+    "question": "Which of the following are prohibited on a motorway? Select ALL that apply.",
+    "options": [
+      "Making a U-turn through a gap in the central reservation",
+      "Reversing on the hard shoulder after missing an exit",
+      "Practical driving lessons with a learner",
+      "Stopping on the hard shoulder after a breakdown, with hazard lights and warning triangle"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "U-turns, reversing and driving lessons are prohibited on motorways. Stopping is allowed only in special areas — or on the hard shoulder in a genuine emergency, with hazard lights on and the warning triangle placed behind the car.",
+    "rule": "KET — motorway rules",
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "motorway"
+      ]
+    }
+  },
+  {
+    "id": "M5-02",
+    "category": 5,
+    "type": "single",
+    "question": "You enter a residential zone. What is the maximum speed and who has priority?",
+    "options": [
+      "30 km/h; vehicles have priority on the carriageway",
+      "20 km/h; pedestrians may walk on the whole carriageway and have priority",
+      "50 km/h; normal rules apply",
+      "10 km/h; cyclists have priority"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In a residential zone the limit is 20 km/h. Pedestrians may use the entire carriageway and have priority, but must not unnecessarily obstruct vehicles. Parking is allowed only in designated places.",
+    "rule": "KET — residential zone",
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "residential"
+      ]
+    }
+  },
+  {
+    "id": "M5-03",
+    "category": 5,
+    "type": "single",
+    "question": "The red lights at a level crossing start flashing. There is no barrier and no stop line. Where must you stop?",
+    "options": [
+      "Directly in front of the rails",
+      "No closer than 10 m to the nearest rail",
+      "No closer than 50 m to the crossing",
+      "You may continue if no train is visible"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Stop at the stop line or sign; if there is none, no closer than 5 m to the barrier, and where there is no barrier, no closer than 10 m to the nearest rail. Never cross on a flashing red light, even if no train is visible.",
+    "rule": "KET — level crossings"
+  },
+  {
+    "id": "M5-04",
+    "category": 5,
+    "type": "single",
+    "question": "A tram stops at a stop with no refuge island; passengers step down onto the carriageway. What must you do?",
+    "options": [
+      "Pass slowly on the left of the tram",
+      "Sound the horn and pass carefully",
+      "Stop and give way to the passengers walking to or from the tram",
+      "Continue — trams must wait for cars"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "At a tram stop without a refuge island you must give way to pedestrians walking to or from the tram on the door side. Overtaking on the left is not the answer.",
+    "rule": "KET — tram stops",
+    "scene": {
+      "type": "junction",
+      "tram": "NS",
+      "arms": [
+        "N",
+        "S"
+      ],
+      "vehicles": [
+        {
+          "label": "T",
+          "from": "S",
+          "kind": "tram",
+          "move": "stop",
+          "offset": -80
+        },
+        {
+          "label": "A",
+          "from": "S",
+          "move": "stop",
+          "you": true,
+          "offset": 65
+        }
+      ],
+      "pedestrians": [
+        {
+          "x": 252,
+          "y": 200
+        },
+        {
+          "x": 258,
+          "y": 232
+        }
+      ]
+    }
+  },
+  {
+    "id": "M5-05",
+    "category": 5,
+    "type": "single",
+    "question": "Approaching an unregulated pedestrian crossing, you see that a car in the adjacent lane has stopped in front of it. What do you do?",
+    "options": [
+      "Overtake it carefully — it may have broken down",
+      "Stop or slow down and continue only after making sure no pedestrian is crossing",
+      "Sound the horn to warn pedestrians and continue",
+      "Change into its lane behind it"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A vehicle stopped before a crossing usually hides a pedestrian. You may continue only after making sure there are no pedestrians on the crossing. Overtaking near a crossing with pedestrians is prohibited.",
+    "rule": "KET — pedestrian crossings",
+    "scene": {
+      "type": "crossing",
+      "hidden": true
+    }
+  },
+  {
+    "id": "M5-06",
+    "category": 5,
+    "type": "single",
+    "question": "On a three-lane carriageway traffic comes to a standstill and an ambulance approaches from behind. You are in the MIDDLE lane. Where do you move?",
+    "options": [
+      "To the left, together with the left lane",
+      "To the right — only the leftmost lane moves left; all other lanes move right",
+      "Stay in the centre of your lane",
+      "Onto the hard shoulder"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Emergency corridor: when traffic slows or stops on a road with two or more lanes in one direction, vehicles in the leftmost lane move to the left, all other lanes move to the right. The corridor forms between the leftmost lane and the rest — before the ambulance arrives.",
+    "rule": "KET — emergency (rescue) corridor",
+    "scene": {
+      "type": "corridor",
+      "lanes": 3,
+      "highlight": 1
+    }
+  }
+]

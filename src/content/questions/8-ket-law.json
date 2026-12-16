@@ -1,0 +1,97 @@
+[
+  {
+    "id": "L8-01",
+    "category": 8,
+    "type": "multi",
+    "question": "Which vehicles may you drive with a Category B licence? Select ALL that apply.",
+    "options": [
+      "A car with a maximum permissible mass of 3,500 kg",
+      "A car with up to 8 passenger seats in addition to the driver's seat",
+      "A car towing a light trailer of up to 750 kg",
+      "A minibus with 12 passenger seats"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Category B: maximum permissible mass up to 3,500 kg, no more than 8 passenger seats besides the driver; a trailer up to 750 kg (heavier only if the combination stays within 3,500 kg, or with code B96 up to 4,250 kg). A 12-seat minibus needs Category D1.",
+    "rule": "Driving licence categories"
+  },
+  {
+    "id": "L8-02",
+    "category": 8,
+    "type": "single",
+    "question": "For how long are you considered a novice driver?",
+    "options": [
+      "1 year after obtaining the licence",
+      "2 years from first obtaining a driving licence",
+      "Until the age of 21",
+      "Until you have driven 10,000 km"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "You are a novice driver for 2 years from first obtaining a licence. Throughout this period: 0.00 ‰ alcohol, maximum 90 km/h on motorways and expressways and 70 km/h on other roads.",
+    "rule": "KET — novice drivers (2-year rule)"
+  },
+  {
+    "id": "L8-03",
+    "category": 8,
+    "type": "single",
+    "question": "What is the difference between \"stopping\" and \"parking\" under KET?",
+    "options": [
+      "There is no difference",
+      "Stopping is a halt of up to 5 minutes (or longer to board passengers or load goods); parking is longer",
+      "Stopping is with the engine running, parking with it off",
+      "Parking is only in marked parking bays"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Stopping: intentionally halting for up to 5 minutes, or longer if needed to board/alight passengers or load/unload goods. Any longer halt is parking. That is why a \"No parking\" sign still allows a short stop.",
+    "rule": "KET — definitions"
+  },
+  {
+    "id": "L8-04",
+    "category": 8,
+    "type": "multi",
+    "question": "Which statements about transporting children are correct? Select ALL that apply.",
+    "options": [
+      "Children shorter than 135 cm must use a child restraint suited to their height and weight",
+      "A rear-facing child seat on the front passenger seat requires the front airbag to be deactivated",
+      "A child may sit on an adult's lap if the trip is short",
+      "An adult seat belt alone is always enough for a 4-year-old"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Children under 135 cm must travel in an approved restraint. A rear-facing seat must never face an active front airbag — the airbag can kill the child. Lap travel and adult belts for small children are forbidden.",
+    "rule": "KET — transporting children"
+  },
+  {
+    "id": "L8-05",
+    "category": 8,
+    "type": "single",
+    "question": "During which period are winter tyres mandatory for cars in Lithuania?",
+    "options": [
+      "October 1 – April 10",
+      "November 10 – March 31",
+      "December 1 – February 28",
+      "Only when there is snow"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Winter tyres are mandatory from November 10 to March 31 (the authorities may shift the period if the weather requires). Studded tyres are permitted from October 1 to April 10. Minimum winter tread depth: 3 mm.",
+    "rule": "KET — winter tyres (Nov 10 – Mar 31)",
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "snow",
+        "chains"
+      ]
+    }
+  }
+]

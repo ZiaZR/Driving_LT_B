@@ -1,0 +1,89 @@
+[
+  {
+    "id": "G7-01",
+    "category": 7,
+    "type": "multi",
+    "question": "Which habits reduce fuel consumption and emissions? Select ALL that apply.",
+    "options": [
+      "Shifting up early, at around 2000–2500 rpm",
+      "Anticipating traffic and using engine braking instead of late hard braking",
+      "Keeping tyres at the recommended pressure",
+      "Leaving an empty roof box mounted all year"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Low revs, smooth anticipation (engine braking cuts fuel injection) and correct tyre pressure all save fuel. An empty roof box adds aerodynamic drag and can raise consumption by 10% or more at highway speed.",
+    "rule": "Eco-driving"
+  },
+  {
+    "id": "G7-02",
+    "category": 7,
+    "type": "single",
+    "question": "On a cold winter morning, what is the most economical and environmentally sound way to warm up a modern engine?",
+    "options": [
+      "Let it idle for 10 minutes before departure",
+      "Start the engine and drive off gently after a few seconds, avoiding high revs",
+      "Rev the engine hard to heat it quickly",
+      "Idle until the temperature gauge reaches normal"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A modern engine warms up fastest under light load. Long idling wastes fuel, pollutes and wears the engine. Clear all windows of ice and snow before setting off.",
+    "rule": "Eco-driving — cold starts"
+  },
+  {
+    "id": "G7-03",
+    "category": 7,
+    "type": "single",
+    "question": "You want to overtake a cyclist on a narrow road with oncoming traffic. What is responsible behaviour?",
+    "options": [
+      "Squeeze past — the cyclist should move over",
+      "Sound the horn so the cyclist gets off the road",
+      "Wait behind the cyclist until you can pass with a safe lateral distance",
+      "Overtake partly on the oncoming lane even with traffic"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Cyclists can wobble or swerve around potholes. Overtake only when you can leave a safe lateral gap; otherwise wait patiently.",
+    "rule": "Vulnerable road users — cyclists"
+  },
+  {
+    "id": "G7-04",
+    "category": 7,
+    "type": "single",
+    "question": "You have a minor collision. Nobody is injured, both cars can be driven and both drivers agree on the circumstances. What should you do?",
+    "options": [
+      "Always wait for the police without moving the cars",
+      "Fill in the accident declaration (European accident report) together and clear the road",
+      "Leave the scene — minor damage does not need to be reported",
+      "Exchange phone numbers only"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "With only material damage and agreement between drivers, complete the accident declaration form (Eismo įvykio deklaracija), mark or photograph the positions and clear the road so you do not block traffic. Call the police if there are injuries, disagreement, suspected alcohol or an uninsured party.",
+    "rule": "KET — minor accidents"
+  },
+  {
+    "id": "G7-05",
+    "category": 7,
+    "type": "single",
+    "question": "A driver is tailgating you aggressively on a single-lane road. What is the responsible reaction?",
+    "options": [
+      "Brake suddenly to \"teach them a lesson\"",
+      "Increase the gap in front of you, stay calm and let them pass when it is safe",
+      "Speed up beyond the limit",
+      "Make gestures in the mirror"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Never retaliate. A larger gap ahead gives you more time to brake gently, which protects you from being rear-ended. Let the driver pass when possible.",
+    "rule": "Responsible behaviour — road rage"
+  }
+]

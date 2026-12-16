@@ -12,17 +12,18 @@
  *
  * Also exports RoadSign, DashLight and ControllerFigure for reuse.
  */
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
+import type { Approach, Move, Scene, SceneVehicle } from '../content/schema'
 import { DASH_COLORS } from './dashColors'
 
 const C = 200 // centre of the 400×400 junction canvas
-const APPROACH_ANGLE = { S: 0, W: 90, N: 180, E: 270 }
+const APPROACH_ANGLE: Record<Approach, number> = { S: 0, W: 90, N: 180, E: 270 }
 const YOU = '#0ea5e9'
 const ASPHALT = '#2b303b'
 const GRASS = '#15281f'
 const MARK = '#e5e7eb'
 
-function rot(x, y, deg) {
+function rot(x: number, y: number, deg: number): [number, number] {
   const r = (deg * Math.PI) / 180
   const dx = x - C
   const dy = y - C
@@ -33,7 +34,7 @@ function rot(x, y, deg) {
 /*  Road signs (100×100 glyphs)                                       */
 /* ================================================================== */
 
-function WarningTriangle({ children }) {
+function WarningTriangle({ children }: { children?: ReactNode }) {
   return (
     <g>
       <polygon points="50,6 96,88 4,88" fill="#fff" stroke="#d32f2f" strokeWidth="9" strokeLinejoin="round" />
@@ -42,7 +43,7 @@ function WarningTriangle({ children }) {
   )
 }
 
-function RoundSign({ ring = '#d32f2f', fill = '#fff', children }) {
+function RoundSign({ ring = '#d32f2f', fill = '#fff', children }: { ring?: string; fill?: string; children?: ReactNode }) {
   return (
     <g>
       <circle cx="50" cy="50" r="45" fill={fill} stroke={ring} strokeWidth="9" />
@@ -51,7 +52,7 @@ function RoundSign({ ring = '#d32f2f', fill = '#fff', children }) {
   )
 }
 
-export function SignGlyph({ type }) {
+export function SignGlyph({ type }: { type: string }) {
   if (type?.startsWith('speed-')) {
     const n = type.split('-')[1]
     return (
@@ -248,7 +249,7 @@ export function SignGlyph({ type }) {
   }
 }
 
-function CarIcon({ x, y, color }) {
+function CarIcon({ x, y, color }: { x: number; y: number; color: string }) {
   return (
     <g transform={`translate(${x} ${y})`} fill={color}>
       <rect x="2" y="6" width="18" height="24" rx="4" />
@@ -261,7 +262,7 @@ function CarIcon({ x, y, color }) {
   )
 }
 
-export function RoadSign({ type, size = 72, className = '', title }) {
+export function RoadSign({ type, size = 72, className = '', title }: { type: string; size?: number; className?: string; title?: string }) {
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} role="img" aria-label={title || type}>
       <SignGlyph type={type} />
@@ -277,8 +278,8 @@ function Lamp() {
   return <path d="M 46 30 Q 74 30 74 50 Q 74 70 46 70 Z" />
 }
 
-export function DashGlyph({ type, color }) {
-  const s = { stroke: color, fill: 'none', strokeWidth: 5, strokeLinecap: 'round', strokeLinejoin: 'round' }
+export function DashGlyph({ type, color }: { type: string; color: string }) {
+  const s = { stroke: color, fill: 'none', strokeWidth: 5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
   switch (type) {
     case 'oil':
       return (
@@ -416,11 +417,11 @@ export function DashGlyph({ type, color }) {
         </g>
       )
     default:
-      return <circle cx="50" cy="50" r="30" {...s} />
+      return <circle cx="50" cy="50" r="30" stroke={color} fill="none" strokeWidth={5} />
   }
 }
 
-export function DashLight({ type, size = 64, on = true, className = '' }) {
+export function DashLight({ type, size = 64, on = true, className = '' }: { type: string; size?: number; on?: boolean; className?: string }) {
   const color = DASH_COLORS[type] || '#f59e0b'
   const fid = useId().replace(/:/g, '')
   return (
@@ -446,7 +447,16 @@ export function DashLight({ type, size = 64, on = true, className = '' }) {
 /*  Vehicles                                                          */
 /* ================================================================== */
 
-function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, emergency }) {
+interface CarProps {
+  color?: string
+  move?: Move
+  you?: boolean
+  label?: string
+  counterRotate?: number
+  emergency?: boolean
+}
+
+function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, emergency }: CarProps) {
   const left = move === 'left'
   const right = move === 'right'
   return (
@@ -490,7 +500,7 @@ function Car({ color = '#94a3b8', move, you, label, counterRotate = 0, emergency
   )
 }
 
-function Tram({ label, counterRotate = 0 }) {
+function Tram({ label, counterRotate = 0 }: { label?: string; counterRotate?: number }) {
   return (
     <g>
       <rect x="-15" y="-60" width="30" height="120" rx="8" fill="#000" opacity="0.35" transform="translate(2 3)" />
@@ -506,7 +516,7 @@ function Tram({ label, counterRotate = 0 }) {
   )
 }
 
-function VehicleLabel({ label, you, counterRotate }) {
+function VehicleLabel({ label, you, counterRotate }: { label: string; you?: boolean; counterRotate: number }) {
   return (
     <g transform={`rotate(${counterRotate})`}>
       <circle r="10" fill={you ? YOU : '#0b1220'} stroke="#fff" strokeWidth="2" />
@@ -517,7 +527,7 @@ function VehicleLabel({ label, you, counterRotate }) {
   )
 }
 
-function Pedestrian({ x, y, ghost }) {
+function Pedestrian({ x, y, ghost }: { x: number; y: number; ghost?: boolean }) {
   return (
     <g transform={`translate(${x} ${y})`} opacity={ghost ? 0.55 : 1}>
       <ellipse rx="8" ry="5" fill="#f472b6" stroke={ghost ? '#fff' : 'none'} strokeDasharray="2 2" />
@@ -526,14 +536,14 @@ function Pedestrian({ x, y, ghost }) {
   )
 }
 
-const ARROWS = {
+const ARROWS: Record<string, { d: string; head: [number, number, number] }> = {
   straight: { d: 'M 0 -30 L 0 -205', head: [0, -215, 0] },
   right: { d: 'M 0 -30 Q 0 -75 70 -75', head: [80, -75, 90] },
   left: { d: 'M 0 -30 Q 0 -125 -90 -125', head: [-100, -125, -90] },
 }
 
-function MoveArrow({ move, color }) {
-  const a = ARROWS[move]
+function MoveArrow({ move, color }: { move?: Move; color: string }) {
+  const a = move ? ARROWS[move] : undefined
   if (!a) return null
   const [hx, hy, ang] = a.head
   return (
@@ -564,7 +574,7 @@ function SceneDefs() {
 /*  Junction scene                                                    */
 /* ================================================================== */
 
-function placeVehicle(v, i) {
+function placeVehicle(v: SceneVehicle, i: number) {
   const angle = APPROACH_ANGLE[v.from] ?? 0
   const isTram = v.kind === 'tram'
   const y = 300 + (v.offset ?? (isTram ? 40 : 0))
@@ -578,8 +588,8 @@ function placeVehicle(v, i) {
   )
 }
 
-function MainRoadPlate({ arms, main }) {
-  const dir = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }
+function MainRoadPlate({ arms, main }: { arms: Approach[]; main: Approach[] }) {
+  const dir: Record<Approach, [number, number]> = { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }
   return (
     <g>
       <rect x="-15" y="-15" width="30" height="30" rx="3" fill="#fff" stroke="#111" strokeWidth="1.5" />
@@ -590,8 +600,10 @@ function MainRoadPlate({ arms, main }) {
   )
 }
 
-export function JunctionScene({ vehicles = [], signs = {}, main = [], tram, arms = ['N', 'E', 'S', 'W'], pedestrians = [] }) {
-  const armRects = {
+type JunctionProps = Omit<Extract<Scene, { type: 'junction' }>, 'type'>
+
+export function JunctionScene({ vehicles = [], signs = {}, main = [], tram, arms = ['N', 'E', 'S', 'W'], pedestrians = [] }: JunctionProps) {
+  const armRects: Record<Approach, { x: number; y: number; w: number; h: number }> = {
     N: { x: 150, y: 0, w: 100, h: 150 },
     S: { x: 150, y: 250, w: 100, h: 150 },
     W: { x: 0, y: 150, w: 150, h: 100 },
@@ -657,7 +669,7 @@ export function JunctionScene({ vehicles = [], signs = {}, main = [], tram, arms
       {vehicles.map(placeVehicle)}
       {/* signs */}
       {Object.entries(signs).map(([a, type]) => {
-        const [x, y] = rot(282, 286, APPROACH_ANGLE[a])
+        const [x, y] = rot(282, 286, APPROACH_ANGLE[a as Approach])
         return (
           <g key={`sg-${a}`}>
             <line x1={x} y1={y} x2={x} y2={y + 26} stroke="#9ca3af" strokeWidth="2" />
@@ -680,7 +692,7 @@ export function JunctionScene({ vehicles = [], signs = {}, main = [], tram, arms
 /*  Roundabout                                                        */
 /* ================================================================== */
 
-export function RoundaboutScene({ vehicles = [], ring = [] }) {
+export function RoundaboutScene({ vehicles = [], ring = [] }: Omit<Extract<Scene, { type: 'roundabout' }>, 'type'>) {
   return (
     <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Roundabout diagram">
       <SceneDefs />
@@ -747,7 +759,7 @@ export function RoundaboutScene({ vehicles = [], ring = [] }) {
 /*  Pedestrian crossing                                               */
 /* ================================================================== */
 
-export function CrossingScene({ hidden = true, revealed = true }) {
+export function CrossingScene({ hidden = true, revealed = true }: { hidden?: boolean; revealed?: boolean }) {
   return (
     <svg viewBox="0 0 400 400" className="h-full w-full" role="img" aria-label="Pedestrian crossing diagram">
       <SceneDefs />
@@ -798,7 +810,7 @@ export function CrossingScene({ hidden = true, revealed = true }) {
 /*  Emergency corridor                                                */
 /* ================================================================== */
 
-export function CorridorScene({ lanes = 3, highlight = -1, revealed = true }) {
+export function CorridorScene({ lanes = 3, highlight = -1, revealed = true }: { lanes?: number; highlight?: number; revealed?: boolean }) {
   const laneW = 80
   const left = 200 - (lanes * laneW) / 2
   const centres = Array.from({ length: lanes }, (_, i) => left + laneW / 2 + i * laneW)
@@ -827,7 +839,7 @@ export function CorridorScene({ lanes = 3, highlight = -1, revealed = true }) {
           </g>
         )),
       )}
-      {revealed && shifted.map((x, i) => (
+      {revealed && shifted.map((_, i) => (
         <g key={`arr-${i}`} transform={`translate(${centres[i]} 255)`}>
           <path d={i === 0 ? 'M 6 0 L -12 0' : 'M -6 0 L 12 0'} stroke="#86efac" strokeWidth="3" />
           <polygon points={i === 0 ? '-18,0 -10,-5 -10,5' : '18,0 10,-5 10,5'} fill="#86efac" />
@@ -852,13 +864,13 @@ export function CorridorScene({ lanes = 3, highlight = -1, revealed = true }) {
 /*  Traffic controller                                                */
 /* ================================================================== */
 
-const CONTROLLER_ALLOWED = {
+const CONTROLLER_ALLOWED: Record<string, Record<Approach, Move[]>> = {
   'arms-side': { E: ['straight', 'right'], W: ['straight', 'right'], N: [], S: [] },
   'arm-forward': { E: ['straight', 'left', 'right'], S: ['right'], W: [], N: [] },
   'arm-up': { E: [], W: [], N: [], S: [] },
 }
 
-export function ControllerFigure({ pose = 'arms-side' }) {
+export function ControllerFigure({ pose = 'arms-side' }: { pose?: string }) {
   const uniform = '#1e3a5f'
   return (
     <svg viewBox="0 0 200 240" className="h-full w-full" role="img" aria-label={`Traffic controller: ${pose}`}>
@@ -911,7 +923,7 @@ export function ControllerFigure({ pose = 'arms-side' }) {
   )
 }
 
-function ControllerTopDown({ pose, view, revealed = true }) {
+function ControllerTopDown({ pose, view, revealed = true }: { pose: string; view?: string; revealed?: boolean }) {
   const allowed = CONTROLLER_ALLOWED[pose] || CONTROLLER_ALLOWED['arm-up']
   const youFrom = view === 'left' ? 'E' : 'S'
   return (
@@ -929,7 +941,7 @@ function ControllerTopDown({ pose, view, revealed = true }) {
         <text y="-24" textAnchor="middle" fontSize="10" fill="#cbd5e1" fontFamily="Inter, Arial, sans-serif">back</text>
         <text y="44" textAnchor="middle" fontSize="10" fill="#cbd5e1" fontFamily="Inter, Arial, sans-serif">chest</text>
       </g>
-      {['N', 'E', 'S', 'W'].map((a) => {
+      {(['N', 'E', 'S', 'W'] as const).map((a) => {
         const angle = APPROACH_ANGLE[a]
         const moves = allowed[a] || []
         const you = a === youFrom
@@ -962,12 +974,12 @@ function ControllerTopDown({ pose, view, revealed = true }) {
 
 const CLUSTER_ORDER = ['highbeam', 'dipped', 'frontfog', 'rearfog', 'oil', 'battery', 'coolant', 'brake', 'abs', 'engine', 'airbag', 'seatbelt']
 
-function Gauge({ cx, label, value, max, unit }) {
+function Gauge({ cx, label, value, max, unit }: { cx: number; label: string; value: number; max: number; unit: string }) {
   const start = 135
   const sweep = 270
   const ang = start + (value / max) * sweep
   const r = 62
-  const pt = (a, rr = r) => [cx + rr * Math.cos((a * Math.PI) / 180), 100 + rr * Math.sin((a * Math.PI) / 180)]
+  const pt = (a: number, rr = r): [number, number] => [cx + rr * Math.cos((a * Math.PI) / 180), 100 + rr * Math.sin((a * Math.PI) / 180)]
   const [sx, sy] = pt(start)
   const [ex, ey] = pt(start + sweep)
   const [nx, ny] = pt(ang, 52)
@@ -988,7 +1000,7 @@ function Gauge({ cx, label, value, max, unit }) {
   )
 }
 
-export function DashboardScene({ lights = [] }) {
+export function DashboardScene({ lights = [] }: { lights?: string[] }) {
   return (
     <svg viewBox="0 0 520 260" className="h-full w-full" role="img" aria-label="Instrument cluster">
       <defs>
@@ -1038,7 +1050,7 @@ export function DashboardScene({ lights = [] }) {
 /*  Dispatcher                                                        */
 /* ================================================================== */
 
-export default function TrafficSceneRenderer({ scene, revealed = true, className = '' }) {
+export default function TrafficSceneRenderer({ scene, revealed = true, className = '' }: { scene?: Scene; revealed?: boolean; className?: string }) {
   if (!scene) return null
   let body = null
   let aspect = 'aspect-square'

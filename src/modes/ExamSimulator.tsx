@@ -1,25 +1,36 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Flag, History, Play, Send, Target, Timer, TriangleAlert } from 'lucide-react'
-import { CATEGORIES, EXAM_CONFIG } from '../data/ketDatabase'
-import { formatClock, generateExam, isAnswerCorrect, OPTION_KEYS, QUESTION_BY_ID, toggleOption } from '../lib/quiz'
+import { CATEGORIES, EXAM_CONFIG, QUESTION_BY_ID, type Question } from '../content'
+import { formatClock, generateExam, isAnswerCorrect, OPTION_KEYS, toggleOption } from '../lib/quiz'
+import type { ExamResult, ExamSummary } from '../lib/types'
 import { useHotkeys } from '../hooks/useLocalStorage'
 import QuestionCard from '../components/QuestionCard'
 
-export default function ExamSimulator({ history, onFinish, onDrill }) {
-  const [phase, setPhase] = useState('intro') // intro | running | results
-  const [ids, setIds] = useState([])
-  const [answers, setAnswers] = useState({})
-  const [flags, setFlags] = useState([])
+interface Props {
+  history: ExamSummary[]
+  onFinish: (result: ExamResult) => void
+  onDrill: (ids: string[]) => void
+  /** Current probability of answering a question correctly (for adaptive exams). */
+  probability: (q: Question) => number
+}
+
+export default function ExamSimulator({ history, onFinish, onDrill, probability }: Props) {
+  const [phase, setPhase] = useState<'intro' | 'running' | 'results'>('intro')
+  const [examMode, setExamMode] = useState<'standard' | 'adaptive'>('standard')
+  const [ids, setIds] = useState<string[]>([])
+  const [answers, setAnswers] = useState<Record<string, number[]>>({})
+  const [flags, setFlags] = useState<string[]>([])
   const [current, setCurrent] = useState(0)
   const [deadline, setDeadline] = useState(0)
   const [now, setNow] = useState(() => Date.now())
-  const [result, setResult] = useState(null)
+  const [result, setResult] = useState<ExamResult | null>(null)
   const [confirming, setConfirming] = useState(false)
 
   const timeLeft = phase === 'running' ? Math.max(0, Math.ceil((deadline - now) / 1000)) : EXAM_CONFIG.durationSeconds
 
-  const start = () => {
-    setIds(generateExam())
+  const start = (mode: 'standard' | 'adaptive' = examMode) => {
+    setExamMode(mode)
+    setIds(generateExam({ mode, probability }))
     setAnswers({})
     setFlags([])
     setCurrent(0)
@@ -45,7 +56,8 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
         return { id: c.id, total: inCat.length, correct: inCat.filter((i) => i.correct).length }
       })
       const used = Math.min(EXAM_CONFIG.durationSeconds, EXAM_CONFIG.durationSeconds - Math.max(0, Math.ceil((deadline - Date.now()) / 1000)))
-      const r = {
+      const r: ExamResult = {
+        mode: examMode,
         at: new Date().toISOString(),
         score,
         total: items.length,
@@ -61,7 +73,7 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
       onFinish(r)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     },
-    [ids, answers, deadline, onFinish],
+    [ids, answers, deadline, onFinish, examMode],
   )
 
   // countdown — auto-submits when the 30 minutes run out
@@ -78,9 +90,8 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
   // warn before leaving a running exam
   useEffect(() => {
     if (phase !== 'running') return
-    const h = (e) => {
+    const h = (e: BeforeUnloadEvent) => {
       e.preventDefault()
-      e.returnValue = ''
     }
     window.addEventListener('beforeunload', h)
     return () => window.removeEventListener('beforeunload', h)
@@ -90,9 +101,9 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
   const selected = (q && answers[q.id]) || []
   const answeredCount = ids.filter((id) => (answers[id] || []).length > 0).length
 
-  const toggle = (i) => q && setAnswers((a) => ({ ...a, [q.id]: toggleOption(q, a[q.id] || [], i) }))
+  const toggle = (i: number) => q && setAnswers((a) => ({ ...a, [q.id]: toggleOption(q, a[q.id] || [], i) }))
   const toggleFlag = () => q && setFlags((f) => (f.includes(q.id) ? f.filter((x) => x !== q.id) : [...f, q.id]))
-  const go = (i) => setCurrent(Math.max(0, Math.min(ids.length - 1, i)))
+  const go = (i: number) => setCurrent(Math.max(0, Math.min(ids.length - 1, i)))
 
   useHotkeys((e) => {
     if (phase !== 'running' || confirming) return
@@ -143,9 +154,15 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
               ))}
             </ul>
           </div>
-          <button type="button" onClick={start} className="btn-primary mt-8 px-6 py-3 text-base">
-            <Play size={18} /> Start exam
-          </button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button type="button" onClick={() => start('standard')} className="btn-primary px-6 py-3 text-base">
+              <Play size={18} /> Start exam
+            </button>
+            <button type="button" onClick={() => start('adaptive')} className="btn-ghost px-5 py-3 text-base" title="Same weighting, but questions you are weakest on are drawn more often">
+              <Target size={18} /> Adaptive exam
+            </button>
+          </div>
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Adaptive keeps the official weighting but draws your weakest questions more often.</p>
           <p className="mt-3 text-xs text-slate-500 dark:text-slate-500">
             Shortcuts: <span className="kbd">1</span>–<span className="kbd">4</span> select · <span className="kbd">Enter</span> next ·{' '}
             <span className="kbd">←</span>
@@ -195,10 +212,11 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
 
   /* ----------------------------- results ----------------------------- */
   if (phase === 'results' && result) {
-    return <ExamResults result={result} onRetry={start} onDrill={onDrill} />
+    return <ExamResults result={result} onRetry={() => start()} onDrill={onDrill} />
   }
 
   /* ----------------------------- running ----------------------------- */
+  if (!q) return null
   const low = timeLeft <= 300
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_288px]">
@@ -330,8 +348,8 @@ export default function ExamSimulator({ history, onFinish, onDrill }) {
   )
 }
 
-function ExamResults({ result, onRetry, onDrill }) {
-  const [filter, setFilter] = useState('wrong')
+function ExamResults({ result, onRetry, onDrill }: { result: ExamResult; onRetry: () => void; onDrill: (ids: string[]) => void }) {
+  const [filter, setFilter] = useState<'wrong' | 'all'>('wrong')
   const errors = result.total - result.score
   const missed = useMemo(() => result.items.filter((i) => !i.correct).map((i) => i.id), [result])
   const shown = filter === 'wrong' ? result.items.filter((i) => !i.correct) : result.items
@@ -370,7 +388,7 @@ function ExamResults({ result, onRetry, onDrill }) {
         <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Category breakdown</h2>
         <ul className="mt-4 space-y-3">
           {result.byCategory.map((b) => {
-            const cat = CATEGORIES.find((c) => c.id === b.id)
+            const cat = CATEGORIES.find((c) => c.id === b.id)!
             const pct = b.total ? (b.correct / b.total) * 100 : 0
             const tone = pct === 100 ? 'bg-emerald-500' : pct >= 50 ? 'bg-amber-500' : 'bg-rose-500'
             return (
@@ -395,10 +413,12 @@ function ExamResults({ result, onRetry, onDrill }) {
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Review</h2>
           <div className="ml-auto flex gap-1 rounded-lg border border-slate-200 p-0.5 dark:border-cockpit-line">
-            {[
-              ['wrong', `Errors (${errors})`],
-              ['all', 'All questions'],
-            ].map(([k, l]) => (
+            {(
+              [
+                ['wrong', `Errors (${errors})`],
+                ['all', 'All questions'],
+              ] as const
+            ).map(([k, l]) => (
               <button
                 key={k}
                 type="button"
@@ -440,7 +460,7 @@ function ExamResults({ result, onRetry, onDrill }) {
   )
 }
 
-function Stat({ label, value, sub, tone }) {
+function Stat({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: 'good' | 'bad' }) {
   return (
     <div className="rounded-lg border border-slate-200 px-3 py-2.5 dark:border-cockpit-line">
       <dt className="label-caps">{label}</dt>

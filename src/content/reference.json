@@ -1,0 +1,433 @@
+[
+  {
+    "id": "SG-priority",
+    "kind": "sign",
+    "render": "priority",
+    "group": "Priority",
+    "name": "Priority road",
+    "description": "You have priority at the next intersections until the \"End of priority road\" sign.",
+    "tags": [
+      "main road",
+      "yellow diamond"
+    ]
+  },
+  {
+    "id": "SG-priority-end",
+    "kind": "sign",
+    "render": "priority-end",
+    "group": "Priority",
+    "name": "End of priority road",
+    "description": "The priority road ends; at the next intersection apply the general rules or follow signs.",
+    "tags": [
+      "main road"
+    ]
+  },
+  {
+    "id": "SG-giveway",
+    "kind": "sign",
+    "render": "giveway",
+    "group": "Priority",
+    "name": "Give way",
+    "description": "Give way to vehicles on the intersecting road (and to vehicles circulating in a roundabout).",
+    "tags": [
+      "yield",
+      "triangle"
+    ]
+  },
+  {
+    "id": "SG-stop",
+    "kind": "sign",
+    "render": "stop",
+    "group": "Priority",
+    "name": "Stop — give way",
+    "description": "Stop at the stop line (or edge of the carriageway) and give way to traffic on the intersecting road.",
+    "tags": [
+      "octagon"
+    ]
+  },
+  {
+    "id": "SG-crossroads",
+    "kind": "sign",
+    "render": "crossroads",
+    "group": "Warning",
+    "name": "Intersection of equivalent roads",
+    "description": "Warning of an intersection where the right-hand rule applies.",
+    "tags": [
+      "warning",
+      "right-hand rule"
+    ]
+  },
+  {
+    "id": "SG-noentry",
+    "kind": "sign",
+    "render": "noentry",
+    "group": "Prohibitory",
+    "name": "No entry",
+    "description": "Entry is prohibited for all vehicles in this direction.",
+    "tags": [
+      "one way"
+    ]
+  },
+  {
+    "id": "SG-speed-50",
+    "kind": "sign",
+    "render": "speed-50",
+    "group": "Prohibitory",
+    "name": "Maximum speed 50 km/h",
+    "description": "Do not exceed the speed shown, until the next intersection or an end sign.",
+    "tags": [
+      "speed limit"
+    ]
+  },
+  {
+    "id": "SG-speed-70",
+    "kind": "sign",
+    "render": "speed-70",
+    "group": "Prohibitory",
+    "name": "Maximum speed 70 km/h",
+    "description": "Also the default cap for novice drivers on ordinary roads.",
+    "tags": [
+      "speed limit",
+      "novice"
+    ]
+  },
+  {
+    "id": "SG-overtake",
+    "kind": "sign",
+    "render": "no-overtaking",
+    "group": "Prohibitory",
+    "name": "No overtaking",
+    "description": "Overtaking motor vehicles (other than slow vehicles and mopeds) is prohibited.",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "SG-nostop",
+    "kind": "sign",
+    "render": "no-stopping",
+    "group": "Prohibitory",
+    "name": "No stopping",
+    "description": "Stopping and parking are prohibited on this side of the road.",
+    "tags": [
+      "parking"
+    ]
+  },
+  {
+    "id": "SG-nopark",
+    "kind": "sign",
+    "render": "no-parking",
+    "group": "Prohibitory",
+    "name": "No parking",
+    "description": "Parking prohibited; a short stop (up to 5 min, or longer to board or load) is allowed.",
+    "tags": [
+      "parking"
+    ]
+  },
+  {
+    "id": "SG-roundabout",
+    "kind": "sign",
+    "render": "roundabout",
+    "group": "Mandatory",
+    "name": "Roundabout",
+    "description": "Circulate counter-clockwise in the direction of the arrows.",
+    "tags": [
+      "circle"
+    ]
+  },
+  {
+    "id": "SG-chains",
+    "kind": "sign",
+    "render": "chains",
+    "group": "Mandatory",
+    "name": "Snow chains mandatory",
+    "description": "Drive only with snow chains fitted on at least two drive wheels.",
+    "tags": [
+      "winter",
+      "tyres"
+    ]
+  },
+  {
+    "id": "SG-motorway",
+    "kind": "sign",
+    "render": "motorway",
+    "group": "Information",
+    "name": "Motorway",
+    "description": "Motorway rules apply: no U-turns, no reversing, no driving lessons; 130/110 km/h seasonal limit.",
+    "tags": [
+      "autobahn",
+      "highway"
+    ]
+  },
+  {
+    "id": "SG-builtup",
+    "kind": "sign",
+    "render": "builtup",
+    "group": "Information",
+    "name": "Built-up area",
+    "description": "Start of a built-up area: 50 km/h unless signed otherwise.",
+    "tags": [
+      "town",
+      "city"
+    ]
+  },
+  {
+    "id": "SG-builtup-end",
+    "kind": "sign",
+    "render": "builtup-end",
+    "group": "Information",
+    "name": "End of built-up area",
+    "description": "Built-up area rules end; outside limits apply.",
+    "tags": [
+      "town"
+    ]
+  },
+  {
+    "id": "SG-crossing",
+    "kind": "sign",
+    "render": "ped-crossing",
+    "group": "Information",
+    "name": "Pedestrian crossing",
+    "description": "Give way to pedestrians on the crossing or stepping onto it.",
+    "tags": [
+      "zebra"
+    ]
+  },
+  {
+    "id": "SG-residential",
+    "kind": "sign",
+    "render": "residential",
+    "group": "Information",
+    "name": "Residential zone",
+    "description": "20 km/h, pedestrians may use the whole carriageway, park only in designated places.",
+    "tags": [
+      "20 km/h"
+    ]
+  },
+  {
+    "id": "SG-tram",
+    "kind": "sign",
+    "render": "tram",
+    "group": "Warning",
+    "name": "Tram crossing",
+    "description": "Warning: tram tracks cross the road ahead.",
+    "tags": [
+      "tram"
+    ]
+  },
+  {
+    "id": "SG-snow",
+    "kind": "sign",
+    "render": "snow",
+    "group": "Warning",
+    "name": "Snow or ice",
+    "description": "Warning: risk of snow or ice — reduce speed and increase following distance.",
+    "tags": [
+      "winter",
+      "slippery"
+    ]
+  },
+  {
+    "id": "SG-children",
+    "kind": "sign",
+    "render": "children",
+    "group": "Warning",
+    "name": "Children",
+    "description": "Children may appear near schools or playgrounds.",
+    "tags": [
+      "school"
+    ]
+  },
+  {
+    "id": "DB-oil",
+    "kind": "dash",
+    "render": "oil",
+    "group": "Red — stop",
+    "name": "Oil pressure",
+    "description": "Low oil pressure. Stop safely and switch off the engine immediately.",
+    "tags": [
+      "engine",
+      "red"
+    ]
+  },
+  {
+    "id": "DB-battery",
+    "kind": "dash",
+    "render": "battery",
+    "group": "Red — stop",
+    "name": "Charging system",
+    "description": "The alternator is not charging. Electrical systems run on battery only — stop and check.",
+    "tags": [
+      "alternator",
+      "red"
+    ]
+  },
+  {
+    "id": "DB-coolant",
+    "kind": "dash",
+    "render": "coolant",
+    "group": "Red — stop",
+    "name": "Coolant temperature",
+    "description": "Engine overheating. Stop and let it cool; never open a hot radiator cap.",
+    "tags": [
+      "temperature",
+      "red"
+    ]
+  },
+  {
+    "id": "DB-brake",
+    "kind": "dash",
+    "render": "brake",
+    "group": "Red — stop",
+    "name": "Brake system / parking brake",
+    "description": "Parking brake applied, or a brake fault such as low fluid if it stays on.",
+    "tags": [
+      "brake",
+      "red"
+    ]
+  },
+  {
+    "id": "DB-airbag",
+    "kind": "dash",
+    "render": "airbag",
+    "group": "Red — stop",
+    "name": "Airbag / SRS fault",
+    "description": "The airbag system may not deploy in a crash. Have it checked.",
+    "tags": [
+      "srs",
+      "red"
+    ]
+  },
+  {
+    "id": "DB-seatbelt",
+    "kind": "dash",
+    "render": "seatbelt",
+    "group": "Red — stop",
+    "name": "Seat belt reminder",
+    "description": "A seat belt is not fastened.",
+    "tags": [
+      "belt",
+      "red"
+    ]
+  },
+  {
+    "id": "DB-engine",
+    "kind": "dash",
+    "render": "engine",
+    "group": "Amber — check",
+    "name": "Engine management (check engine)",
+    "description": "Engine or emissions fault. If flashing, reduce load and get help quickly.",
+    "tags": [
+      "mil",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-abs",
+    "kind": "dash",
+    "render": "abs",
+    "group": "Amber — check",
+    "name": "ABS fault",
+    "description": "Normal brakes work, but wheels can lock under hard braking.",
+    "tags": [
+      "abs",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-esp",
+    "kind": "dash",
+    "render": "esp",
+    "group": "Amber — check",
+    "name": "Stability control (ESP)",
+    "description": "Flashing: ESP is working on a slippery road. Steady: system off or faulty.",
+    "tags": [
+      "traction",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-tpms",
+    "kind": "dash",
+    "render": "tpms",
+    "group": "Amber — check",
+    "name": "Tyre pressure warning",
+    "description": "One or more tyres are under-inflated. Check pressures when cold.",
+    "tags": [
+      "tyre",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-glow",
+    "kind": "dash",
+    "render": "glow",
+    "group": "Amber — check",
+    "name": "Glow plugs (diesel)",
+    "description": "Wait until it goes out before starting a diesel engine.",
+    "tags": [
+      "diesel",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-fuel",
+    "kind": "dash",
+    "render": "fuel",
+    "group": "Amber — check",
+    "name": "Low fuel",
+    "description": "Fuel reserve reached. Refuel soon.",
+    "tags": [
+      "fuel",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-rearfog",
+    "kind": "dash",
+    "render": "rearfog",
+    "group": "Amber — check",
+    "name": "Rear fog light",
+    "description": "Rear fog lamp on. Use only in visibility below about 50 m; switch off afterwards.",
+    "tags": [
+      "fog",
+      "amber"
+    ]
+  },
+  {
+    "id": "DB-dipped",
+    "kind": "dash",
+    "render": "dipped",
+    "group": "Information",
+    "name": "Dipped beam",
+    "description": "Dipped headlights are on.",
+    "tags": [
+      "lights",
+      "green"
+    ]
+  },
+  {
+    "id": "DB-frontfog",
+    "kind": "dash",
+    "render": "frontfog",
+    "group": "Information",
+    "name": "Front fog lights",
+    "description": "Front fog lights are on.",
+    "tags": [
+      "fog",
+      "green"
+    ]
+  },
+  {
+    "id": "DB-highbeam",
+    "kind": "dash",
+    "render": "highbeam",
+    "group": "Information",
+    "name": "High beam",
+    "description": "High beam on. Dip at least 150 m before oncoming traffic.",
+    "tags": [
+      "lights",
+      "blue"
+    ]
+  }
+]

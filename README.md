@@ -6,10 +6,11 @@ A React + Vite + Tailwind CSS study app for the Lithuanian Category B driving th
 
 - **Exam Simulator** — 30 questions weighted by the 9 Regitra KET syllabus domains (6/5/4/3/3/3/2/2/2), strict 30-minute countdown with auto-submit, question navigator, flag-for-review, no feedback until submission, pass mark 24/30 (max 6 errors), category breakdown and a one-click **Drill missed questions**.
 - **Learning Mode** — filter by any of the 9 categories or the Mistake Bank. Instant validation: correct picks in emerald, wrong picks in crimson, missed correct options in amber, plus the KET rule explanation.
-- **Knowledge Flip Cards** — 24 3D flip cards in 6 decks with Mastered / Needs Review tracking.
+- **Knowledge Flip Cards** — 24 3D flip cards in 6 decks, scheduled with spaced repetition.
 - **Signs & Dashboard Encyclopedia** — searchable grid of Lithuanian (Vienna Convention) road signs and ISO dashboard warning lights.
 - **Vector scene engine** — every diagram (intersections, roundabouts, tram tracks, crossings, emergency corridor, controller poses, instrument cluster) is drawn in SVG; no external images.
-- Dark "cockpit" theme by default with a light theme toggle; progress, mistake bank, flashcard status and exam history persist in `localStorage`.
+- **Dashboard** with exam pass probability, today's review queue, readiness per category, weakest topics, mock exam score history and a 7-day review forecast.
+- Dark "cockpit" theme by default with a light theme toggle; review schedule, mistake bank and exam history persist in `localStorage`.
 
 Multi-select questions score a point only when **all** correct options (and no wrong ones) are selected.
 
@@ -22,30 +23,54 @@ Multi-select questions score a point only when **all** correct options (and no w
 | `←` `→` | Previous / next |
 | `F` | Flag question (exam) |
 | `Space` | Flip flashcard |
-| `M` / `R` | Mark card mastered / needs review |
+| `1`–`4` (card flipped) | Rate card Again / Hard / Good / Easy |
+| `G` | Mark an answer as a guess |
+
+## Learning engine
+
+- **Spaced repetition (FSRS-7 via `ts-fsrs`).** Every question and flashcard has a memory state. Wrong answers come back after 10 minutes; correct ones are scheduled days or weeks later, just before you would forget them. "I'm guessing" (`G`) records a lucky hit as *Hard* so it returns sooner. Flashcards use Again / Hard / Good / Easy and show when each card will come back.
+- **Readiness model (`src/lib/readiness.ts`).** Each question gets a probability of being answered correctly today: FSRS retrievability, capped by answer accuracy so a just-corrected mistake is not counted as known. Unseen questions start at a guessing prior. The pass probability is computed exactly from the score distribution of a 30-question exam with the official category weights.
+- **Adaptive mock exams** keep the official weighting but draw your weakest questions more often.
 
 ## Development
 
+Requires Node 24+.
+
 ```bash
 npm install
-npm run dev      # start the dev server
-npm run build    # production build into dist/
-npm run lint     # oxlint
+npm run dev        # dev server
+npm test           # unit tests (Vitest)
+npm run typecheck  # TypeScript
+npm run lint       # oxlint
+npm run check      # all of the above + production build
 ```
 
 ## Project structure
 
 ```
 src/
-  data/ketDatabase.js                 categories, questions, flashcards, signs & dashboard data
-  components/TrafficSceneRenderer.jsx SVG scene engine (scenes, RoadSign, DashLight, ControllerFigure)
-  components/QuestionCard.jsx         question + feedback rendering
-  modes/                              ExamSimulator, LearningMode, Flashcards, Encyclopedia
-  lib/quiz.js                         exam generation, scoring helpers
-  hooks/useLocalStorage.js            persistence + keyboard shortcut hooks
+  content/
+    questions/<n>-<slug>.json   one file per KET category
+    flashcards.json, reference.json
+    schema.ts                   zod schema = single source of truth for content types
+    validate.ts                 content checks (run by tests and on dev-server load)
+    index.ts                    typed content entry point
+  lib/
+    srs.ts                      FSRS scheduling, due queues, forecasts
+    readiness.ts                per-category readiness and pass probability
+    quiz.ts                     exam generation (standard/adaptive), scoring
+    migrate.ts                  upgrades v0.1 saved progress to FSRS records
+  components/                   TrafficSceneRenderer (SVG scenes), QuestionCard, MasteryPill
+  modes/                        Dashboard, ExamSimulator, LearningMode, Flashcards, Encyclopedia
 ```
 
-To add questions, append objects to `QUESTIONS_DB` in `src/data/ketDatabase.js`. Each question needs `id`, `category` (1–9), `type` (`single` | `multi`), `options`, `correct` (array of option indexes), `explanation` and `rule`, plus an optional `scene` for a diagram.
+### Adding questions
+
+Add an object to the matching `src/content/questions/*.json` file and run `npm test`. The schema rejects broken content: wrong answer indexes, a single-choice question with two answers, duplicate ids, unknown scene types and so on. Optional fields: `scene` (diagram), `tags` (trap tags), `optionNotes` (one note per option explaining why it is right or wrong) and `ketRef` (the KET paragraph the question was checked against). Never renumber an existing `id`: saved progress is keyed on it.
+
+## Deployment
+
+`.github/workflows/ci.yml` runs lint, typecheck, tests and the build on every push and pull request, and deploys `main` to GitHub Pages. One-time setup: in the repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
 ## Disclaimer
 

@@ -1,29 +1,35 @@
-import { useCallback, useEffect, useState } from 'react'
-import { BookOpen, ClipboardCheck, Gauge, Keyboard, Layers, Moon, Signpost, Sun, Trash2 } from 'lucide-react'
-import { QUESTIONS_DB } from './data/ketDatabase'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { BookOpen, ClipboardCheck, Gauge, Keyboard, Layers, LayoutDashboard, Moon, Signpost, Sun, Trash2 } from 'lucide-react'
+import { QUESTIONS, type Question } from './content'
 import { useLocalStorage } from './hooks/useLocalStorage'
+import { examReadiness, questionProbability } from './lib/readiness'
+import { dueIds, gradeForAnswer, review, type Grade, type SrsStore } from './lib/srs'
+import type { ExamResult, ExamSummary, LearnFilter, Mode } from './lib/types'
+import Dashboard from './modes/Dashboard'
 import ExamSimulator from './modes/ExamSimulator'
 import LearningMode from './modes/LearningMode'
 import Flashcards from './modes/Flashcards'
 import Encyclopedia from './modes/Encyclopedia'
 
-const MODES = [
+const MODES: { id: Mode; label: string; short: string; icon: typeof Gauge }[] = [
+  { id: 'home', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
   { id: 'exam', label: 'Exam Simulator', short: 'Exam', icon: ClipboardCheck },
   { id: 'learn', label: 'Learning Mode', short: 'Learn', icon: BookOpen },
   { id: 'cards', label: 'Flip Cards', short: 'Cards', icon: Layers },
   { id: 'signs', label: 'Signs & Dashboard', short: 'Signs', icon: Signpost },
 ]
 
-const EMPTY_PROGRESS = { answered: {}, mistakes: [] }
+const Q_IDS = QUESTIONS.map((q) => q.id)
+const EMPTY: SrsStore = {}
 
 export default function App() {
-  const [theme, setTheme] = useLocalStorage('theme', 'dark')
-  const [mode, setMode] = useLocalStorage('mode', 'exam')
-  const [progress, setProgress] = useLocalStorage('progress', EMPTY_PROGRESS)
-  const [history, setHistory] = useLocalStorage('examHistory', [])
-  const [flashStatus, setFlashStatus] = useLocalStorage('flashcards', {})
-  const [learnFilter, setLearnFilter] = useLocalStorage('learnFilter', 'all')
-  const [drillIds, setDrillIds] = useLocalStorage('drill', [])
+  const [theme, setTheme] = useLocalStorage<'dark' | 'light'>('theme', 'dark')
+  const [mode, setMode] = useLocalStorage<Mode>('mode', 'home')
+  const [questionStore, setQuestionStore] = useLocalStorage<SrsStore>('srs.questions', EMPTY)
+  const [cardStore, setCardStore] = useLocalStorage<SrsStore>('srs.cards', EMPTY)
+  const [history, setHistory] = useLocalStorage<ExamSummary[]>('examHistory', [])
+  const [learnFilter, setLearnFilter] = useLocalStorage<LearnFilter>('learnFilter', 'due')
+  const [drillIds, setDrillIds] = useLocalStorage<string[]>('drill', [])
   const [showHelp, setShowHelp] = useState(false)
 
   useEffect(() => {
@@ -32,67 +38,69 @@ export default function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#090D16' : '#f1f5f9')
   }, [theme])
 
-  /** Records one learning-mode answer. Correct answers leave the mistake bank. */
+  /** Records one learning-mode answer as an FSRS review. */
   const recordAnswer = useCallback(
-    (id, correct) => {
-      setProgress((p) => {
-        const prev = p.answered[id]
-        const answered = { ...p.answered, [id]: { correct, attempts: (prev?.attempts || 0) + 1, at: Date.now() } }
-        const set = new Set(p.mistakes)
-        if (correct) set.delete(id)
-        else set.add(id)
-        return { answered, mistakes: [...set] }
-      })
+    (id: string, correct: boolean, guessed: boolean) => {
+      setQuestionStore((s) => ({ ...s, [id]: review(s[id], gradeForAnswer(correct, guessed)) }))
     },
-    [setProgress],
+    [setQuestionStore],
   )
 
-  /** Stores the exam in history; wrong answers enter the mistake bank. */
+  /** Stores the exam in history; every answer counts as a review. */
   const finishExam = useCallback(
-    (result) => {
-      const items = result.items
-      const summary = { ...result }
-      delete summary.items
+    (result: ExamResult) => {
+      const { items, ...summary } = result
       setHistory((h) => [summary, ...h].slice(0, 50))
-      setProgress((p) => {
-        const answered = { ...p.answered }
-        const set = new Set(p.mistakes)
-        for (const it of items) {
-          const prev = answered[it.id]
-          answered[it.id] = { correct: it.correct, attempts: (prev?.attempts || 0) + 1, at: Date.now() }
-          if (!it.correct) set.add(it.id)
-        }
-        return { answered, mistakes: [...set] }
+      setQuestionStore((s) => {
+        const next = { ...s }
+        const now = new Date()
+        for (const it of items) next[it.id] = review(next[it.id], gradeForAnswer(it.correct), now)
+        return next
       })
     },
-    [setHistory, setProgress],
+    [setHistory, setQuestionStore],
   )
 
-  const startDrill = (ids) => {
-    setDrillIds(ids)
-    setLearnFilter('drill')
-    setMode('learn')
+  const gradeCard = useCallback((id: string, grade: Grade) => setCardStore((s) => ({ ...s, [id]: review(s[id], grade) })), [setCardStore])
+
+  const probability = useCallback((q: Question) => questionProbability(q, questionStore), [questionStore])
+
+  const go = (m: Mode) => {
+    setMode(m)
     window.scrollTo({ top: 0 })
+  }
+  const openLearn = (f: LearnFilter) => {
+    setLearnFilter(f)
+    go('learn')
+  }
+  const startDrill = (ids: string[]) => {
+    setDrillIds(ids)
+    openLearn('drill')
   }
 
   const resetAll = () => {
-    if (!window.confirm('Reset all progress, mistake bank, flashcard status and exam history?')) return
-    setProgress(EMPTY_PROGRESS)
+    if (!window.confirm('Reset all progress, review schedule, flashcards and exam history?')) return
+    setQuestionStore({})
+    setCardStore({})
     setHistory([])
-    setFlashStatus({})
     setDrillIds([])
-    setLearnFilter('all')
+    setLearnFilter('due')
   }
 
-  const answeredIds = Object.keys(progress.answered)
-  const correctCount = answeredIds.filter((id) => progress.answered[id].correct).length
-  const coverage = Math.round((answeredIds.length / QUESTIONS_DB.length) * 100)
+  const telemetry = useMemo(() => {
+    const r = examReadiness(questionStore)
+    return {
+      pass: Math.round(r.passProbability * 100),
+      due: dueIds(questionStore, Q_IDS).length,
+      mistakes: Q_IDS.filter((id) => questionStore[id] && !questionStore[id].lastCorrect).length,
+    }
+  }, [questionStore])
 
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur-md dark:border-cockpit-line dark:bg-cockpit-bg/85">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
-          <a href="#" onClick={(e) => (e.preventDefault(), setMode('exam'))} className="flex items-center gap-2.5" aria-label="KET Master LT home">
+          <a href="#" onClick={(e) => (e.preventDefault(), go('home'))} className="flex items-center gap-2.5" aria-label="KET Master LT home">
             <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
               <rect width="64" height="64" rx="14" fill="#090D16" />
               <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" fill="#fff" />
@@ -112,7 +120,7 @@ export default function App() {
                 <button
                   key={m.id}
                   type="button"
-                  onClick={() => setMode(m.id)}
+                  onClick={() => go(m.id)}
                   aria-current={active ? 'page' : undefined}
                   className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     active
@@ -129,9 +137,9 @@ export default function App() {
           </nav>
 
           <div className="hidden items-center gap-4 border-l border-slate-200 pl-4 lg:flex dark:border-cockpit-line">
-            <Telemetry label="Coverage" value={`${coverage}%`} />
-            <Telemetry label="Correct" value={`${correctCount}/${QUESTIONS_DB.length}`} tone="good" />
-            <Telemetry label="Mistakes" value={progress.mistakes.length} tone={progress.mistakes.length ? 'warn' : undefined} />
+            <Telemetry label="Pass chance" value={`${telemetry.pass}%`} tone={telemetry.pass >= 80 ? 'good' : undefined} />
+            <Telemetry label="Due" value={telemetry.due} />
+            <Telemetry label="Mistakes" value={telemetry.mistakes} tone={telemetry.mistakes ? 'warn' : undefined} />
           </div>
 
           <button type="button" onClick={() => setShowHelp((s) => !s)} className="btn-ghost hidden px-2.5 sm:inline-flex" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">
@@ -162,21 +170,24 @@ export default function App() {
               <span className="kbd">←</span> <span className="kbd">→</span> previous / next
             </span>
             <span>
-              <span className="kbd">F</span> flag (exam)
+              <span className="kbd">F</span> flag (exam) · <span className="kbd">G</span> mark as guess
             </span>
             <span>
-              <span className="kbd">Space</span> flip card · <span className="kbd">M</span> mastered · <span className="kbd">R</span> review
+              <span className="kbd">Space</span> flip card · <span className="kbd">1</span>–<span className="kbd">4</span> rate card
             </span>
           </div>
         </div>
       )}
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-        {mode === 'exam' && <ExamSimulator history={history} onFinish={finishExam} onDrill={startDrill} />}
-        {mode === 'learn' && (
-          <LearningMode progress={progress} onAnswer={recordAnswer} filter={learnFilter} setFilter={setLearnFilter} drillIds={drillIds} />
+        {mode === 'home' && (
+          <Dashboard questionStore={questionStore} cardStore={cardStore} history={history} onLearn={openLearn} onExam={() => go('exam')} onCards={() => go('cards')} />
         )}
-        {mode === 'cards' && <Flashcards status={flashStatus} setStatus={setFlashStatus} />}
+        {mode === 'exam' && <ExamSimulator history={history} onFinish={finishExam} onDrill={startDrill} probability={probability} />}
+        {mode === 'learn' && (
+          <LearningMode key={String(learnFilter)} store={questionStore} onAnswer={recordAnswer} filter={learnFilter} setFilter={setLearnFilter} drillIds={drillIds} />
+        )}
+        {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} onReset={() => setCardStore({})} />}
         {mode === 'signs' && <Encyclopedia />}
       </main>
 
@@ -194,7 +205,7 @@ export default function App() {
   )
 }
 
-function Telemetry({ label, value, tone }) {
+function Telemetry({ label, value, tone }: { label: string; value: string | number; tone?: 'good' | 'warn' }) {
   const color = tone === 'good' ? 'text-emerald-600 dark:text-emerald-400' : tone === 'warn' ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-white'
   return (
     <div className="leading-tight">
