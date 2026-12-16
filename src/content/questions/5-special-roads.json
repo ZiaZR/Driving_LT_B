@@ -252,5 +252,418 @@
     "explanation": "Let the passengers out immediately and do everything to remove the vehicle. If it cannot be moved, signal the train driver: in daylight by circling a bright object, in the dark a torch.",
     "rule": "KET — forced stop on a level crossing",
     "ketRef": "171"
+  },
+  {
+    "id": "M5-14",
+    "category": 5,
+    "type": "single",
+    "question": "The school bus ahead has stopped with its flashing orange lights on. What do you do?",
+    "options": [
+      "Overtake it quickly",
+      "Slow down, and stop if necessary to let children pass",
+      "Sound the horn",
+      "Pass at normal speed"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "actors": [
+        {
+          "kind": "school-bus",
+          "u": 0.5,
+          "z": 22
+        },
+        {
+          "kind": "child",
+          "u": 1.15,
+          "z": 20
+        }
+      ]
+    },
+    "explanation": "When approaching a stationary school bus with flashing orange lights, slow down and stop if necessary to let the children and the person accompanying them pass.",
+    "rule": "KET — school buses",
+    "ketRef": "34",
+    "tags": [
+      "children"
+    ]
+  },
+  {
+    "id": "M5-15",
+    "category": 5,
+    "type": "single",
+    "question": "On this two-lane road, the car in the left lane has stopped in front of the pedestrian crossing. You are in the right lane. What must you do?",
+    "options": [
+      "Continue — your lane is free",
+      "Stop, and continue only after making sure no pedestrian is on the crossing",
+      "Sound the horn",
+      "Change lanes behind it"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "lanes": 2,
+      "crossing": {
+        "z": 14
+      },
+      "signs": [
+        {
+          "sign": "n533",
+          "z": 14
+        }
+      ],
+      "actors": [
+        {
+          "kind": "car",
+          "u": -0.5,
+          "z": 9,
+          "brake": true
+        }
+      ]
+    },
+    "explanation": "If a vehicle in the same direction has stopped in front of a pedestrian crossing, you must stop and continue only when you are sure there is no pedestrian you could hinder or endanger.",
+    "rule": "KET — pedestrian crossings",
+    "ketRef": "31",
+    "tags": [
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-16",
+    "category": 5,
+    "type": "single",
+    "question": "A pedestrian is waiting at the edge of this uncontrolled crossing. What do you do?",
+    "options": [
+      "Keep going — they have not stepped out",
+      "Slow down or stop to let them cross",
+      "Flash your lights to wave them back",
+      "Speed up to pass first"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "crossing": {
+        "z": 16
+      },
+      "signs": [
+        {
+          "sign": "n533",
+          "z": 16
+        }
+      ],
+      "actors": [
+        {
+          "kind": "pedestrian",
+          "u": 1.12,
+          "z": 16
+        }
+      ]
+    },
+    "explanation": "At an uncontrolled crossing you must slow down or stop for a pedestrian who has entered, is approaching or is standing at the edge waiting to cross.",
+    "rule": "KET — pedestrian crossings",
+    "ketRef": "30",
+    "tags": [
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-17",
+    "category": 5,
+    "type": "single",
+    "question": "The red lights at this level crossing are flashing. There is no barrier and no stop line. Where do you stop?",
+    "options": [
+      "Right in front of the rails",
+      "At least 10 m before the first rail",
+      "50 m before the crossing",
+      "You may cross if no train is visible"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "rural",
+      "centre": "solid",
+      "rails": {
+        "z": 20,
+        "flashing": true,
+        "barrier": "none"
+      },
+      "signs": [
+        {
+          "sign": "n102",
+          "z": 45
+        }
+      ]
+    },
+    "explanation": "When crossing is prohibited, stop at the stop line, sign, light or barrier; where there is none, at least 10 m from the first rail.",
+    "rule": "KET — level crossings",
+    "ketRef": "170",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "M5-18",
+    "category": 5,
+    "type": "single",
+    "question": "You are on a road with one lane in your direction. An ambulance with blue lights and siren appears in your mirror. What do you do?",
+    "options": [
+      "Speed up",
+      "Stop on the right side of the road (or at the right edge of the carriageway)",
+      "Move left",
+      "Brake hard in your lane"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "rural",
+      "centre": "solid",
+      "mirror": "ambulance",
+      "actors": [
+        {
+          "kind": "car",
+          "u": 0.5,
+          "z": 35
+        }
+      ]
+    },
+    "explanation": "On a road with one lane in one direction, drivers must give way to the approaching special vehicle by stopping on the right side of the road, or at the right edge of the carriageway.",
+    "rule": "KET — giving way to special vehicles",
+    "ketRef": "12.1",
+    "tags": [
+      "emergency"
+    ]
+  },
+  {
+    "id": "M5-19",
+    "category": 5,
+    "type": "single",
+    "question": "Traffic on this two-lane road has slowed to a halt. An ambulance is approaching from behind. You are in the right lane. Where do you move?",
+    "options": [
+      "To the left",
+      "As far right as possible, and stop",
+      "Stay in the middle of your lane",
+      "Follow the ambulance"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "motorway",
+      "lanes": 2,
+      "mirror": "ambulance",
+      "actors": [
+        {
+          "kind": "car",
+          "u": 0.5,
+          "z": 12,
+          "brake": true
+        },
+        {
+          "kind": "car",
+          "u": -0.5,
+          "z": 14,
+          "brake": true
+        }
+      ]
+    },
+    "explanation": "On roads with two or more lanes in one direction, the leftmost lane moves left and all other lanes move as far right as possible and stop, forming an emergency corridor.",
+    "rule": "KET — emergency corridor",
+    "ketRef": "12.2",
+    "tags": [
+      "emergency"
+    ]
+  },
+  {
+    "id": "M5-20",
+    "category": 5,
+    "type": "single",
+    "question": "You have just passed this sign. What is your maximum speed?",
+    "options": [
+      "50 km/h",
+      "30 km/h",
+      "20 km/h",
+      "10 km/h"
+    ],
+    "correct": [
+      2
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "centre": "none",
+      "signs": [
+        {
+          "sign": "n552",
+          "z": 6
+        }
+      ],
+      "actors": [
+        {
+          "kind": "child",
+          "u": 0.2,
+          "z": 30
+        }
+      ]
+    },
+    "explanation": "In a residential area (sign No 552) the limit is 20 km/h, pedestrians may use the whole carriageway and have priority, and overtaking is prohibited.",
+    "rule": "KET — residential area",
+    "ketRef": "176",
+    "tags": [
+      "speed"
+    ]
+  },
+  {
+    "id": "M5-21",
+    "category": 5,
+    "type": "single",
+    "question": "In a built-up area, a bus is signalling to pull away from a marked stop just ahead of you. What do you do?",
+    "options": [
+      "Overtake before it moves",
+      "Give way to the bus",
+      "Sound the horn",
+      "Drive on — you are on the main road"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "actors": [
+        {
+          "kind": "bus",
+          "u": 0.85,
+          "z": 16,
+          "indicate": "left"
+        }
+      ]
+    },
+    "explanation": "In built-up areas drivers must give way to regular service vehicles pulling away from a marked stop. The bus driver must still make sure they are given way.",
+    "rule": "KET — buses pulling away",
+    "ketRef": "179, 180",
+    "tags": [
+      "buses"
+    ]
+  },
+  {
+    "id": "M5-22",
+    "category": 5,
+    "type": "single",
+    "question": "A lane is marked with the A+ symbol and the word TAXI. Who may use it besides buses?",
+    "options": [
+      "Nobody",
+      "Taxis (and cycles, mopeds, e-scooters)",
+      "Any car",
+      "Only electric cars"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Lanes marked A+ are open to regular service vehicles and to cycles, micromobility devices, mopeds and light quadricycles; with TAXI also to taxis, with 4+ to cars carrying 4 or more people, with the electric-car symbol to electric cars.",
+    "rule": "KET — bus lanes",
+    "ketRef": "181, 181.1"
+  },
+  {
+    "id": "M5-23",
+    "category": 5,
+    "type": "single",
+    "question": "A bus lane runs along the right edge of the road, separated by a dashed (not solid) line. You want to turn right. What must you do?",
+    "options": [
+      "Turn from your lane across the bus lane",
+      "Move into the bus lane before turning right",
+      "Wait for no buses",
+      "Use the hazard lights"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Where the bus lane is at the right edge and not separated by a continuous line, drivers turning right must change into that lane before turning.",
+    "rule": "KET — bus lanes",
+    "ketRef": "182"
+  },
+  {
+    "id": "M5-24",
+    "category": 5,
+    "type": "single",
+    "question": "What rules apply on a cycle street?",
+    "options": [
+      "Max 50 km/h, overtaking allowed",
+      "Max 30 km/h and no overtaking",
+      "Cars prohibited",
+      "Max 20 km/h, cyclists must ride single file"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "On a cycle street driving faster than 30 km/h and overtaking are prohibited, and cyclists do not have to ride in single file at the right edge.",
+    "rule": "KET — cycle streets",
+    "ketRef": "178.3"
+  },
+  {
+    "id": "M5-25",
+    "category": 5,
+    "type": "single",
+    "question": "A police car is stopped on the roadside with blue flashing lights on but no siren. How must you pass it?",
+    "options": [
+      "At normal speed",
+      "At a speed that lets you stop immediately if necessary",
+      "You may not pass",
+      "With the horn"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Pass a stationary special vehicle with blue (and red) flashing lights at a speed that allows you to stop immediately if necessary, without endangering others.",
+    "rule": "KET — stationary special vehicles",
+    "ketRef": "187"
+  },
+  {
+    "id": "M5-26",
+    "category": 5,
+    "type": "single",
+    "question": "A road-maintenance vehicle ahead has its orange flashing light on. What does that light mean?",
+    "options": [
+      "It has priority like an ambulance",
+      "It gives no priority — it only warns of possible danger",
+      "You must stop",
+      "It is a funeral procession"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "An orange flashing light does not give priority; it only draws attention and warns of possible danger. Do not interfere with such vehicles at work (KET 13).",
+    "rule": "KET — orange flashing lights",
+    "ketRef": "188"
+  },
+  {
+    "id": "M5-27",
+    "category": 5,
+    "type": "single",
+    "question": "A special vehicle with blue lights and siren crosses on red. What may its driver do?",
+    "options": [
+      "Ignore everything and drive at any speed",
+      "Deviate from many traffic rules, but only use the right of way after making sure it is being given",
+      "Nothing — it must wait for green",
+      "Only use the horn"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Drivers of special vehicles with blue (and red) lights and siren may deviate from many rules but may use the right of way only if this does not endanger safety and after making sure they are being given way.",
+    "rule": "KET — special vehicles",
+    "ketRef": "186"
   }
 ]

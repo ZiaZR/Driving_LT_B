@@ -179,5 +179,23 @@
     "explanation": "Road users may not throw objects or rubbish out of the vehicle, block access to fire hydrants or rescue equipment, or pollute the environment. Reporting an obstacle you cannot remove is required, not prohibited (KET 11).",
     "rule": "KET — general obligations",
     "ketRef": "10, 11"
+  },
+  {
+    "id": "G7-11",
+    "category": 7,
+    "type": "single",
+    "question": "A passenger keeps distracting you while you drive. What does the KET say?",
+    "options": [
+      "Nothing",
+      "Passengers are prohibited from distracting the driver",
+      "You must stop immediately",
+      "Only children are restricted"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Passengers are prohibited from distracting the driver and preventing him from driving.",
+    "rule": "KET — passengers",
+    "ketRef": "53"
   }
 ]

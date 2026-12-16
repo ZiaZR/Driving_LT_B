@@ -41,7 +41,7 @@ const H = 400
 const HORIZON = 150
 const VX = 320
 
-const s = (z: number) => 7 / (z + 7)
+const s = (z: number) => 12 / (z + 12)
 const Y = (z: number) => HORIZON + (H - HORIZON) * s(z)
 const halfW = (z: number) => 300 * s(z)
 const X = (u: number, z: number) => VX + u * halfW(z)
@@ -192,11 +192,11 @@ function Actor({ a, t }: { a: ViewActor; t: number }) {
       body = <circle cy="-10" r="10" fill="#f8fafc" stroke="#ef4444" strokeWidth="4" />
       break
   }
-  return <g transform={`translate(${x} ${y}) scale(${k * 2.2})`}>{body}</g>
+  return <g transform={`translate(${x} ${y}) scale(${k * 2.6})`}>{body}</g>
 }
 
 function TrafficLight({ state, z, arrowPlate, t }: { state: NonNullable<ViewProps['light']>['state']; z: number; arrowPlate?: boolean; t: number }) {
-  const k = s(z) * 2.2
+  const k = s(z) * 2.6
   const x = X(1.25, z)
   const y = Y(z)
   const flash = Math.floor(t / 500) % 2 === 0
@@ -223,12 +223,13 @@ function TrafficLight({ state, z, arrowPlate, t }: { state: NonNullable<ViewProp
 }
 
 function Rails({ z, flashing, barrier, t }: { z: number; flashing?: boolean; barrier?: 'up' | 'down' | 'none'; t: number }) {
-  const k = s(z) * 2.2
+  const k = s(z) * 2.6
   const flash = Math.floor(t / 450) % 2 === 0
   return (
     <g>
-      {[0, 1.4].map((d) => (
-        <polygon key={d} points={`${X(-1.2, z + d)},${Y(z + d)} ${X(1.2, z + d)},${Y(z + d)} ${X(1.2, z + d + 0.15)},${Y(z + d + 0.15)} ${X(-1.2, z + d + 0.15)},${Y(z + d + 0.15)}`} fill="#9ca3af" />
+      <polygon points={`${X(-1.3, z - 0.6)},${Y(z - 0.6)} ${X(1.3, z - 0.6)},${Y(z - 0.6)} ${X(1.3, z + 2.2)},${Y(z + 2.2)} ${X(-1.3, z + 2.2)},${Y(z + 2.2)}`} fill="#57534e" />
+      {[0, 1.5].map((d) => (
+        <polygon key={d} points={`${X(-1.3, z + d)},${Y(z + d)} ${X(1.3, z + d)},${Y(z + d)} ${X(1.3, z + d + 0.35)},${Y(z + d + 0.35)} ${X(-1.3, z + d + 0.35)},${Y(z + d + 0.35)}`} fill="#d6d3d1" />
       ))}
       <g transform={`translate(${X(1.2, z - 2)} ${Y(z - 2)}) scale(${k})`}>
         <rect x="-2" y="-100" width="4" height="100" fill="#e5e7eb" />
@@ -350,14 +351,14 @@ export default function DriverView(p: ViewProps) {
 
       {p.parked &&
         [10, 18, 26, 34, 42].map((z) => (
-          <g key={z} transform={`translate(${X(1.18, z)} ${Y(z)}) scale(${s(z) * 2.2})`}>
+          <g key={z} transform={`translate(${X(1.18, z)} ${Y(z)}) scale(${s(z) * 2.6})`}>
             <CarRear color={['#64748b', '#78716c', '#475569'][z % 3]} t={0} />
           </g>
         ))}
 
       {signs.map((sg, i) => {
         const side = sg.side === 'left' ? -1.3 : 1.3
-        const k = s(sg.z) * 2.2
+        const k = s(sg.z) * 2.6
         return (
           <g key={i} transform={`translate(${X(side, sg.z)} ${Y(sg.z)}) scale(${k})`}>
             <rect x="-1.5" y="-110" width="3" height="110" fill="#6b7280" />

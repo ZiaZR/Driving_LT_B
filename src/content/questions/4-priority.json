@@ -420,5 +420,51 @@
     "explanation": "A and B are on the priority road, which bends from south to east. They do not cross each other's path, so they go together. C is on a secondary road and waits for both.",
     "rule": "KET — priority road that changes direction",
     "ketRef": "154, 156"
+  },
+  {
+    "id": "P4-15",
+    "category": 4,
+    "type": "single",
+    "question": "Your light is green, but the traffic beyond the yellow-marked box has stopped. What do you do?",
+    "options": [
+      "Drive into the box and wait",
+      "Wait before the box until you can cross it without stopping",
+      "Sound the horn",
+      "Overtake on the right"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "light": {
+        "state": "green",
+        "z": 12
+      },
+      "box": {
+        "z": 14
+      },
+      "actors": [
+        {
+          "kind": "car",
+          "u": 0.5,
+          "z": 32,
+          "brake": true
+        },
+        {
+          "kind": "bus",
+          "u": 0.5,
+          "z": 42,
+          "brake": true
+        }
+      ]
+    },
+    "explanation": "Entering an intersection is prohibited if an obstacle after it would force you to stop there; the yellow box marking (1.32) shows the area you must keep clear.",
+    "rule": "KET — blocked intersections",
+    "ketRef": "160",
+    "tags": [
+      "intersections"
+    ]
   }
 ]

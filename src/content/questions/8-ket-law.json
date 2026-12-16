@@ -226,5 +226,41 @@
     "explanation": "The driver of a motor vehicle must be able to provide first aid to road accident victims.",
     "rule": "KET — first aid",
     "ketRef": "21"
+  },
+  {
+    "id": "L8-13",
+    "category": 8,
+    "type": "single",
+    "question": "Where may passengers get out of a car stopped at the roadside?",
+    "options": [
+      "Any side",
+      "On the pavement or shoulder side; on the carriageway side only if that is impossible and it is safe",
+      "Only the driver's side",
+      "Only when the engine is off"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Passengers may get in and out only when the vehicle has fully stopped, and from the carriageway side only if it is impossible from the pavement or shoulder side and is safe.",
+    "rule": "KET — passengers",
+    "ketRef": "50, 52"
+  },
+  {
+    "id": "L8-14",
+    "category": 8,
+    "type": "single",
+    "question": "A car displays the “Persons with disabilities” sign. Which is true?",
+    "options": [
+      "It may park anywhere, even on crossings",
+      "It may stop and park where sign No 332 prohibits standing and parking",
+      "It may use bus lanes everywhere",
+      "It may exceed speed limits"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A vehicle with the “Persons with disabilities” sign or parking card may stop and park in the zone of sign No 332 and on yellow lines 1.4 and 1.9 at the edge of the carriageway, and may ignore time-limited parking signs.",
+    "rule": "KET — vehicles of persons with disabilities",
+    "ketRef": "184"
   }
 ]

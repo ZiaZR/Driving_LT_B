@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { BookOpen, ClipboardCheck, Download, Ellipsis, Eye, Gauge, Keyboard, Layers, LayoutDashboard, Moon, Signpost, Split, Sun, Trash2, WifiOff } from 'lucide-react'
 import { QUESTIONS, type Question } from './content'
 import { useLocalStorage } from './hooks/useLocalStorage'
@@ -7,14 +7,16 @@ import { examReadiness, questionProbability } from './lib/readiness'
 import { dueIds, gradeForAnswer, review, type Grade, type SrsStore } from './lib/srs'
 import type { ExamResult, ExamSummary, LearnFilter, Mode } from './lib/types'
 import Dashboard from './modes/Dashboard'
-import ExamSimulator from './modes/ExamSimulator'
-import LearningMode from './modes/LearningMode'
-import Flashcards from './modes/Flashcards'
-import Encyclopedia from './modes/Encyclopedia'
-import JunctionTrainer from './modes/JunctionTrainer'
 import { TermHintsContext } from './components/termHints'
 import { LogoMark } from './components/Logo'
-import HazardPerception from './modes/HazardPerception'
+
+// Each mode loads on first use, keeping the first page load small.
+const ExamSimulator = lazy(() => import('./modes/ExamSimulator'))
+const LearningMode = lazy(() => import('./modes/LearningMode'))
+const Flashcards = lazy(() => import('./modes/Flashcards'))
+const Encyclopedia = lazy(() => import('./modes/Encyclopedia'))
+const JunctionTrainer = lazy(() => import('./modes/JunctionTrainer'))
+const HazardPerception = lazy(() => import('./modes/HazardPerception'))
 
 const MODES: { id: Mode; label: string; short: string; icon: typeof Gauge }[] = [
   { id: 'home', label: 'Dashboard', short: 'Home', icon: LayoutDashboard },
@@ -41,6 +43,20 @@ export default function App() {
   const [moreOpen, setMoreOpen] = useState(false)
   const { install, online } = usePwa()
   const [termHints, setTermHints] = useLocalStorage<boolean>('termHints', true)
+
+  // After start-up, quietly fetch every mode so they are cached for offline use.
+  useEffect(() => {
+    const load = () => {
+      void import('./modes/ExamSimulator')
+      void import('./modes/LearningMode')
+      void import('./modes/Flashcards')
+      void import('./modes/Encyclopedia')
+      void import('./modes/JunctionTrainer')
+      void import('./modes/HazardPerception')
+    }
+    const t = window.setTimeout(load, 2500)
+    return () => window.clearTimeout(t)
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -198,6 +214,7 @@ export default function App() {
 
       <TermHintsContext.Provider value={termHints}>
       <main className="mx-auto max-w-7xl px-4 pb-28 pt-5 sm:px-6 sm:pt-8 md:pb-8">
+        <Suspense fallback={<p className="py-20 text-center text-sm text-slate-500">Loading…</p>}>
         {mode === 'home' && (
           <Dashboard questionStore={questionStore} cardStore={cardStore} history={history} onLearn={openLearn} onExam={() => go('exam')} onCards={() => go('cards')} />
         )}
@@ -209,6 +226,7 @@ export default function App() {
         {mode === 'hazards' && <HazardPerception />}
         {mode === 'cards' && <Flashcards store={cardStore} onGrade={gradeCard} onReset={() => setCardStore({})} />}
         {mode === 'signs' && <Encyclopedia termHints={termHints} onTermHints={setTermHints} />}
+        </Suspense>
       </main>
       </TermHintsContext.Provider>
 

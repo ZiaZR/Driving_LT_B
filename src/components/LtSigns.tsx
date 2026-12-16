@@ -49,8 +49,8 @@ function EndOf({ children }: { children?: ReactNode }) {
   return (
     <g>
       <circle cx="50" cy="50" r="45" fill="#fff" stroke="#222" strokeWidth="2" />
-      <g opacity="0.45">{children}</g>
-      <g stroke="#222" strokeWidth="3">
+      <g opacity="0.75">{children}</g>
+      <g stroke="#222" strokeWidth="1.8">
         <line x1="22" y1="72" x2="72" y2="22" />
         <line x1="28" y1="78" x2="78" y2="28" />
         <line x1="16" y1="66" x2="66" y2="16" />

@@ -270,5 +270,1053 @@
     "explanation": "Whatever the priority signs, when traffic is controlled by traffic lights you follow the lights. If the lights are off or flashing yellow, follow the signs.",
     "rule": "KET — lights vs signs",
     "ketRef": "167"
+  },
+  {
+    "id": "S3-15",
+    "category": 3,
+    "type": "single",
+    "question": "This sign is at the intersection. You want to turn around (make a U-turn). Is it allowed?",
+    "options": [
+      "No — the sign also bans turning around",
+      "Yes — it bans turning left but not turning around",
+      "Only for buses",
+      "Only at night"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n323"
+      ]
+    },
+    "explanation": "Sign No 323 “Prohibition of turning to the left” is valid at the crossing in front of which it stands. It does not prohibit turning around, and it does not apply to regular service vehicles.",
+    "rule": "KET Annex 1 — prohibitory signs",
+    "ketRef": "Annex 1 No 323",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-16",
+    "category": 3,
+    "type": "single",
+    "question": "This sign is at the intersection. You want to turn left. Is it allowed?",
+    "options": [
+      "Yes — it bans turning around, not turning left",
+      "No — it bans all left manoeuvres",
+      "Only if no car is behind you",
+      "Only on the main road"
+    ],
+    "correct": [
+      0
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n324"
+      ]
+    },
+    "explanation": "Sign No 324 “Prohibition of U-turns” does not prohibit turning left.",
+    "rule": "KET Annex 1 — prohibitory signs",
+    "ketRef": "Annex 1 No 324",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-17",
+    "category": 3,
+    "type": "single",
+    "question": "Past this sign, a single tractor ahead is travelling at 20 km/h. May you overtake it (where it is otherwise safe and allowed)?",
+    "options": [
+      "No, never",
+      "Yes — single vehicles slower than 30 km/h may be overtaken",
+      "Only goods vehicles may",
+      "Only with the horn"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n325"
+      ]
+    },
+    "explanation": "Sign No 325 prohibits overtaking, except for overtaking single vehicles (single combinations) travelling slower than 30 km/h.",
+    "rule": "KET Annex 1 — no overtaking",
+    "ketRef": "Annex 1 No 325",
+    "tags": [
+      "signs",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "S3-18",
+    "category": 3,
+    "type": "single",
+    "question": "Where does a speed limit sign (with no other indication) stop applying?",
+    "options": [
+      "After 1 km",
+      "At the nearest intersection behind it",
+      "Only at an end-of-limit sign",
+      "At the next village"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n329"
+      ]
+    },
+    "explanation": "Prohibitory signs with a zone of validity (speed limit, no overtaking, no parking, etc.) apply from the sign to the nearest intersection, unless ended earlier by another sign.",
+    "rule": "KET Annex 1 — validity of prohibitory signs",
+    "ketRef": "Annex 1 No 329",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-19",
+    "category": 3,
+    "type": "single",
+    "question": "Under this sign, may you stop briefly to let a passenger out?",
+    "options": [
+      "No, stopping is prohibited",
+      "Yes — only parking is prohibited",
+      "Only with hazard lights for 10 minutes",
+      "Only on even days"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n333"
+      ]
+    },
+    "explanation": "Sign No 333 “Parking prohibited” bans parking on that side of the road; a stop (for example to let a passenger out) is allowed. Sign No 332 bans both stopping and parking.",
+    "rule": "KET Annex 1 — parking signs",
+    "ketRef": "Annex 1 No 333",
+    "tags": [
+      "signs",
+      "parking"
+    ]
+  },
+  {
+    "id": "S3-20",
+    "category": 3,
+    "type": "single",
+    "question": "Under this sign, may you stop to let a passenger out?",
+    "options": [
+      "Yes, for up to 5 minutes",
+      "No — stopping and parking are both prohibited on this side",
+      "Yes, with hazard lights",
+      "Only drivers with novice signs may"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n332"
+      ]
+    },
+    "explanation": "Sign No 332 “Standing and parking prohibited” prohibits stopping and parking on that side of the road, except stopping at public transport stops by service vehicles.",
+    "rule": "KET Annex 1 — parking signs",
+    "ketRef": "Annex 1 No 332",
+    "tags": [
+      "signs",
+      "parking"
+    ]
+  },
+  {
+    "id": "S3-21",
+    "category": 3,
+    "type": "single",
+    "question": "Today is the 15th of the month. May you park on this side of the road?",
+    "options": [
+      "Yes",
+      "No — 15 is an odd day",
+      "Only after 19:00",
+      "Only in winter"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n334"
+      ]
+    },
+    "explanation": "Sign No 334 prohibits parking on odd days of the month on that side of the road; the 15th is odd. (Sign No 335 does the same on even days.)",
+    "rule": "KET Annex 1 — odd/even parking",
+    "ketRef": "Annex 1 No 334",
+    "tags": [
+      "signs",
+      "parking"
+    ]
+  },
+  {
+    "id": "S3-22",
+    "category": 3,
+    "type": "single",
+    "question": "Signs No 334 and No 335 are on opposite sides of the street. When must cars be moved to the other side?",
+    "options": [
+      "At midnight exactly",
+      "Between 19:00 and 24:00",
+      "Between 06:00 and 08:00",
+      "Any time the next day"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n334",
+        "n335"
+      ]
+    },
+    "explanation": "Where both signs are used on different sides of the road, vehicles must be moved from one side to the other between 19 and 24 hours, and may park on either side during that time.",
+    "rule": "KET Annex 1 — odd/even parking",
+    "ketRef": "Annex 1 No 335",
+    "tags": [
+      "signs",
+      "parking"
+    ]
+  },
+  {
+    "id": "S3-23",
+    "category": 3,
+    "type": "single",
+    "question": "What does this sign end?",
+    "options": [
+      "Only the speed limit",
+      "The zones of earlier prohibitory signs such as speed limit, no overtaking, no horn and no stopping/parking",
+      "The built-up area",
+      "The main road"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n336"
+      ]
+    },
+    "explanation": "Sign No 336 “End of restriction” marks where the zones of signs No 319, 325, 327, 329 and 331 to 335 end.",
+    "rule": "KET Annex 1 — end of restriction",
+    "ketRef": "Annex 1 No 336",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-24",
+    "category": 3,
+    "type": "single",
+    "question": "Past this sign, traffic comes to a standstill. What must you do?",
+    "options": [
+      "Keep the engine running for heating",
+      "Switch off the engine",
+      "Turn around and leave",
+      "Reverse to the entrance"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n546"
+      ]
+    },
+    "explanation": "In a tunnel (sign No 546) reversing, turning around, standing and parking are prohibited, and when traffic stops the driver must switch off the engine.",
+    "rule": "KET Annex 1 — tunnel",
+    "ketRef": "Annex 1 No 546",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-25",
+    "category": 3,
+    "type": "single",
+    "question": "What does this blue square sign with a number mean?",
+    "options": [
+      "A compulsory minimum speed",
+      "A recommended speed, to the nearest intersection",
+      "A strict maximum speed",
+      "A parking time limit in minutes"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n539"
+      ]
+    },
+    "explanation": "Sign No 539 shows the recommended speed on that section up to the nearest intersection. With a warning sign, the recommendation applies to the dangerous section.",
+    "rule": "KET Annex 1 — recommended speed",
+    "ketRef": "Annex 1 No 539",
+    "tags": [
+      "signs",
+      "speed"
+    ]
+  },
+  {
+    "id": "S3-26",
+    "category": 3,
+    "type": "single",
+    "question": "You pass this sign. What does it require?",
+    "options": [
+      "Do not exceed 30 km/h",
+      "Drive at 30 km/h or faster",
+      "Keep 30 m distance",
+      "30 km/h recommended"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n414"
+      ]
+    },
+    "explanation": "Sign No 414 “Compulsory minimum speed”: only driving at the specified speed or higher is allowed.",
+    "rule": "KET Annex 1 — minimum speed",
+    "ketRef": "Annex 1 No 414",
+    "tags": [
+      "signs",
+      "speed"
+    ]
+  },
+  {
+    "id": "S3-27",
+    "category": 3,
+    "type": "single",
+    "question": "This sign stands at the start of a road section. May you turn right into a yard before the next intersection?",
+    "options": [
+      "No — only straight on is allowed",
+      "Yes — it does not prohibit turning right into areas next to the road",
+      "Only buses may",
+      "Only after stopping"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n401"
+      ]
+    },
+    "explanation": "Sign No 401 “Proceed straight” at the beginning of a section is valid to the nearest intersection, but it does not prohibit turning right to enter areas next to the road.",
+    "rule": "KET Annex 1 — proceed straight",
+    "ketRef": "Annex 1 No 401",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-28",
+    "category": 3,
+    "type": "single",
+    "question": "At a narrow road section you see the sign “Priority for oncoming traffic” (No 205). What must you do?",
+    "options": [
+      "Drive in first — you saw it first",
+      "Not enter if it would hinder oncoming traffic; give way to vehicles in the section or approaching from the other end",
+      "Sound the horn and go",
+      "Flash your lights"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "With sign No 205, entering the narrow section is prohibited if this would complicate oncoming traffic; you must give way to vehicles in the section or approaching from the opposite side. Sign No 206 is its counterpart: you have priority over oncoming traffic.",
+    "rule": "KET Annex 1 — narrow sections",
+    "ketRef": "Annex 1 No 205",
+    "tags": [
+      "signs",
+      "priority"
+    ]
+  },
+  {
+    "id": "S3-29",
+    "category": 3,
+    "type": "single",
+    "question": "Outside a built-up area, how far ahead of a danger warning sign does the dangerous section usually begin?",
+    "options": [
+      "Right at the sign",
+      "50–100 m",
+      "150–300 m",
+      "1 km"
+    ],
+    "correct": [
+      2
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n137"
+      ]
+    },
+    "explanation": "The dangerous section marked by danger warning signs begins 50–100 m after the sign in built-up areas and 150–300 m after it outside built-up areas, unless a distance panel says otherwise.",
+    "rule": "KET Annex 1 — warning signs",
+    "ketRef": "Annex 1 No 137",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "S3-30",
+    "category": 3,
+    "type": "single",
+    "question": "At this sign the road looks completely clear. What must you do?",
+    "options": [
+      "Slow down and continue if clear",
+      "Stop at the stop line (or the sign), then give way",
+      "Only give way, no need to stop",
+      "Sound the horn"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n204"
+      ]
+    },
+    "explanation": "Sign No 204 “Stop”: driving on without stopping at the stop line — or at the sign if there is no line — is prohibited, even if the road is clear. Then give way to traffic on the road you are crossing or joining.",
+    "rule": "KET Annex 1 — stop sign",
+    "ketRef": "Annex 1 No 204",
+    "tags": [
+      "signs",
+      "priority"
+    ]
+  },
+  {
+    "id": "S3-31",
+    "category": 3,
+    "type": "single",
+    "question": "You approach an intersection with this sign and no other priority signs. Which rule applies?",
+    "options": [
+      "You have priority",
+      "The right-hand rule — give way to vehicles from the right whose path crosses yours",
+      "Trams first",
+      "The bigger road has priority"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n107"
+      ]
+    },
+    "explanation": "Sign No 107 warns of an intersection of equivalent roads, where you give way to vehicles approaching from the right if your paths cross (KET 155).",
+    "rule": "KET Annex 1 — warning signs",
+    "ketRef": "Annex 1 No 107",
+    "tags": [
+      "signs",
+      "right-hand-rule"
+    ]
+  },
+  {
+    "id": "S3-40",
+    "category": 3,
+    "type": "single",
+    "question": "May you cross this line to overtake?",
+    "options": [
+      "Yes, if the road is clear",
+      "No — a narrow solid line separating opposing traffic forbids using the oncoming lane",
+      "Only outside built-up areas",
+      "Only during the day"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "solid"
+    },
+    "explanation": "A narrow solid line (1.1) separating opposite flows prohibits using the oncoming lane on that section.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.1",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-41",
+    "category": 3,
+    "type": "single",
+    "question": "What does this double continuous line mean?",
+    "options": [
+      "You may cross it when overtaking slowly",
+      "Crossing it is prohibited",
+      "It marks a bus lane",
+      "Parking is allowed"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "double-solid"
+    },
+    "explanation": "A double continuous line (1.3) separates opposite flows and crossing it is prohibited.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.3",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-42",
+    "category": 3,
+    "type": "single",
+    "question": "May you cross this line (short dashes, long gaps) to overtake when it is safe?",
+    "options": [
+      "Yes, it can be crossed from both sides",
+      "No",
+      "Only to turn left",
+      "Only buses may"
+    ],
+    "correct": [
+      0
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "dashed"
+    },
+    "explanation": "A narrow dashed line with dashes three times shorter than the gaps (1.5) separates flows and marks lanes; it can be crossed from both sides.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.5",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-43",
+    "category": 3,
+    "type": "single",
+    "question": "The dashes have become long with short gaps. What does that warn you about?",
+    "options": [
+      "A parking area",
+      "A continuous line is coming up — finish overtaking",
+      "A bus stop",
+      "The end of the speed limit"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "approach"
+    },
+    "explanation": "Line 1.6 (dashes three times longer than the gaps) warns that you are approaching a continuous line 1.1, 1.3 or 1.10.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.6",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-44",
+    "category": 3,
+    "type": "single",
+    "question": "The line next to your lane is dashed and the other one is solid. May you cross into the oncoming lane to overtake?",
+    "options": [
+      "Yes — you may cross from the dashed side",
+      "No — any solid line forbids it",
+      "Only oncoming traffic may cross",
+      "Only to park"
+    ],
+    "correct": [
+      0
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "solid-dashed",
+      "nearLine": "dashed"
+    },
+    "explanation": "Line 1.10 (one solid, one dashed) allows changing lanes only from the dashed side. Here the dashed line is on your side.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.10",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-45",
+    "category": 3,
+    "type": "single",
+    "question": "The line next to your lane is solid and the other one is dashed. May you cross?",
+    "options": [
+      "Yes",
+      "No — crossing is allowed only from the dashed side",
+      "Only at night",
+      "Only if the oncoming lane is empty"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "solid-dashed",
+      "nearLine": "solid"
+    },
+    "explanation": "With line 1.10, only drivers on the dashed side may cross. The solid line is on your side, so you may not.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.10",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-46",
+    "category": 3,
+    "type": "single",
+    "question": "What does a yellow continuous line at the edge of the carriageway mean?",
+    "options": [
+      "Bus lane",
+      "Standing and parking are prohibited along it",
+      "Cycle lane",
+      "Parking for residents"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "yellow-solid"
+    },
+    "explanation": "A yellow continuous line (1.4) marks places where standing and parking are prohibited. Where it marks lanes at road works, follow the yellow line over white lines.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.4",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-47",
+    "category": 3,
+    "type": "single",
+    "question": "What does a yellow dashed line at the edge of the carriageway mean?",
+    "options": [
+      "Parking is allowed",
+      "Standing (stopping) is prohibited along it",
+      "Lane for taxis",
+      "Speed limit 30 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "yellow-dashed"
+    },
+    "explanation": "A yellow dashed line (1.9) marks places where standing is prohibited.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.9",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-48",
+    "category": 3,
+    "type": "single",
+    "question": "What does this yellow zigzag at the roadside mean?",
+    "options": [
+      "A speed bump",
+      "Standing is prohibited along the zigzag",
+      "A school crossing",
+      "Parking for buses only"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "zigzag"
+    },
+    "explanation": "A yellow zigzag (1.27) marks the side of the road where standing is prohibited along its length.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.27",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-49",
+    "category": 3,
+    "type": "single",
+    "question": "What is this wide line across your lane for?",
+    "options": [
+      "Decoration",
+      "The place to stop at a Stop sign or a red light / controller's stop signal",
+      "The end of the speed limit",
+      "A cycle crossing"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "stop-line"
+    },
+    "explanation": "Line 1.11 (“Stop” line) shows where to stop at a “Stop” sign or when a traffic light or controller prohibits driving. The STOP inscription (1.19) warns that it is coming.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.11",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-50",
+    "category": 3,
+    "type": "single",
+    "question": "What does this line of triangles across your lane mean?",
+    "options": [
+      "Speed bumps ahead",
+      "Give way to vehicles on the road you are crossing or joining",
+      "Parking ends",
+      "Pedestrian zone"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "give-way-line"
+    },
+    "explanation": "A line of triangles (1.12) marks where you must give way to vehicles on the road being crossed or joined.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.12",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-51",
+    "category": 3,
+    "type": "single",
+    "question": "What kind of crossing is this?",
+    "options": [
+      "A crossing controlled by traffic lights",
+      "An uncontrolled pedestrian crossing",
+      "A cycle crossing",
+      "A no-stopping zone"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "zebra"
+    },
+    "explanation": "“Zebra” markings (1.13.1) mark an uncontrolled pedestrian crossing.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.13.1",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-52",
+    "category": 3,
+    "type": "single",
+    "question": "Two parallel lines of small rectangles cross the road. What do they mark?",
+    "options": [
+      "An uncontrolled pedestrian crossing",
+      "A pedestrian crossing controlled by traffic lights",
+      "A railway",
+      "A speed bump"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "controlled-crossing"
+    },
+    "explanation": "Two parallel lines of rectangles (1.13.3) mark a pedestrian crossing controlled by a traffic light.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.13.3",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-53",
+    "category": 3,
+    "type": "single",
+    "question": "Two lines of squares cross the road. What do they mark?",
+    "options": [
+      "A pedestrian crossing",
+      "A cycle crossing",
+      "A bus stop",
+      "A parking area"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "cycle-crossing"
+    },
+    "explanation": "A cycle crossing (1.14) — two parallel lines of squares — marks where a cycle track or lane crosses the carriageway.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.14",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-54",
+    "category": 3,
+    "type": "single",
+    "question": "May you drive over this hatched area?",
+    "options": [
+      "Yes, to overtake",
+      "No — driving on it is prohibited",
+      "Only to park",
+      "Only cyclists may"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "hatched"
+    },
+    "explanation": "A hatched or painted area (1.15) marks a diversion island; driving on it is prohibited. Standing on it is also prohibited (KET 150.13).",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.15",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-55",
+    "category": 3,
+    "type": "single",
+    "question": "Traffic beyond this yellow criss-cross area is stopped. May you enter it?",
+    "options": [
+      "Yes, if your light is green",
+      "No — not if you would have to stop inside it",
+      "Only to turn left",
+      "Yes, with hazard lights"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "box"
+    },
+    "explanation": "The yellow-lined area (1.32) may not be entered if an obstacle in or after it would force you to stop there and block other traffic (see also KET 160).",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.32",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-56",
+    "category": 3,
+    "type": "single",
+    "question": "The right lane is separated by a wide line and marked with the letter A. May you drive in it?",
+    "options": [
+      "Yes, any time",
+      "No — it is for regular service vehicles (buses) only",
+      "Only at night",
+      "Only cars with 2 people"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "bus-lane"
+    },
+    "explanation": "The letter A (1.21) marks a lane for regular service vehicles only (KET 181). With A+ and extra symbols (TAXI, 4+, electric car), those vehicles may use it too.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.21",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-57",
+    "category": 3,
+    "type": "single",
+    "question": "What do these chequered squares on the road mark?",
+    "options": [
+      "A finish line",
+      "A speed reduction device",
+      "A pedestrian crossing",
+      "A parking space"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "marking",
+      "kind": "speed-bump"
+    },
+    "explanation": "Squares arranged in a chess pattern (1.25) mark speed reduction devices.",
+    "rule": "KET Annex 3 — road markings",
+    "ketRef": "Annex 3 1.25",
+    "tags": [
+      "markings"
+    ]
+  },
+  {
+    "id": "S3-60",
+    "category": 3,
+    "type": "single",
+    "question": "The traffic light shows a flashing yellow signal and you see the “Main road” sign. How do you proceed?",
+    "options": [
+      "Stop and wait for green",
+      "Follow the signs — you are on the main road",
+      "Use the right-hand rule",
+      "Give way to everyone"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "light": {
+        "state": "flashing-yellow",
+        "z": 22
+      },
+      "signs": [
+        {
+          "sign": "n201",
+          "z": 26
+        }
+      ]
+    },
+    "explanation": "A flashing yellow signal means the intersection is uncontrolled: follow the traffic signs. Here the “Main road” sign gives you priority.",
+    "rule": "KET — traffic lights vs signs",
+    "ketRef": "73.9, 167",
+    "tags": [
+      "lights"
+    ]
+  },
+  {
+    "id": "S3-61",
+    "category": 3,
+    "type": "single",
+    "question": "The light is red, with a green arrow plate pointing right. You want to turn right. What must you do?",
+    "options": [
+      "Turn without stopping",
+      "Stop first, then turn when it is safe and you hinder no one",
+      "Wait for green",
+      "Sound the horn and go"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "light": {
+        "state": "red",
+        "z": 14,
+        "arrowPlate": true
+      },
+      "stopLine": {
+        "z": 10
+      }
+    },
+    "explanation": "With the green arrow plate, a right turn on red is allowed — but you must first stop at the stop line (or before the crossing or light) and continue only when safe, without interfering with others.",
+    "rule": "KET — green arrow plate",
+    "ketRef": "76",
+    "tags": [
+      "lights"
+    ]
+  },
+  {
+    "id": "S3-62",
+    "category": 3,
+    "type": "single",
+    "question": "The light has just turned yellow and you are so close that you could stop only by braking sharply. What may you do?",
+    "options": [
+      "You must brake hard and stop",
+      "You may continue",
+      "You must reverse",
+      "Switch on hazard lights and stop"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "light": {
+        "state": "yellow",
+        "z": 6
+      },
+      "stopLine": {
+        "z": 4
+      }
+    },
+    "explanation": "A driver who could stop at the stop line only by sudden braking when the yellow signal comes on is allowed to continue.",
+    "rule": "KET — yellow signal",
+    "ketRef": "166",
+    "tags": [
+      "lights"
+    ]
+  },
+  {
+    "id": "S3-63",
+    "category": 3,
+    "type": "single",
+    "question": "Red and yellow are lit together. What does this mean for you?",
+    "options": [
+      "Go — green is on its way",
+      "Traffic is still prohibited; green will come on soon",
+      "The lights are faulty",
+      "Turning right is allowed"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "light": {
+        "state": "red-yellow",
+        "z": 12
+      },
+      "stopLine": {
+        "z": 9
+      }
+    },
+    "explanation": "Red and yellow together prohibit traffic and tell you that green is about to come on.",
+    "rule": "KET — traffic light signals",
+    "ketRef": "73.8",
+    "tags": [
+      "lights"
+    ]
   }
 ]

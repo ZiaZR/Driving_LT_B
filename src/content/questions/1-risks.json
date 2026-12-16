@@ -201,5 +201,155 @@
     "explanation": "Using audible signals in built-up areas is not permitted unless they are necessary to prevent a road accident. Outside built-up areas the horn may also be used to draw the attention of a driver you are overtaking (KET 89).",
     "rule": "KET — audible signals",
     "ketRef": "88"
+  },
+  {
+    "id": "R1-12",
+    "category": 1,
+    "type": "single",
+    "question": "You are driving along this street. What should you do?",
+    "options": [
+      "Keep your speed — the ball is harmless",
+      "Brake and be ready to stop: a child may follow the ball",
+      "Sound the horn",
+      "Steer onto the pavement"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "parked": true,
+      "actors": [
+        {
+          "kind": "ball",
+          "u": 0.75,
+          "z": 16
+        }
+      ],
+      "signs": [
+        {
+          "sign": "n105",
+          "z": 30
+        }
+      ]
+    },
+    "explanation": "A ball rolling out between parked cars is a classic hazard: a child is likely to follow. Slow down and be ready to stop. Drivers must take extra precautions when children are on the road.",
+    "rule": "KET — vulnerable road users",
+    "ketRef": "24",
+    "tags": [
+      "hazard"
+    ]
+  },
+  {
+    "id": "R1-13",
+    "category": 1,
+    "type": "single",
+    "question": "It is dark. An oncoming car is approaching and you are using high beam. What must you do?",
+    "options": [
+      "Keep high beam until the cars pass",
+      "Switch to dipped beam no closer than 150 m from it",
+      "Switch off all lights",
+      "Flash it repeatedly"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "time": "night",
+      "area": "rural",
+      "centre": "dashed",
+      "actors": [
+        {
+          "kind": "car-oncoming",
+          "u": -0.5,
+          "z": 45
+        }
+      ]
+    },
+    "explanation": "At night, switch from high to dipped beam at least 150 m before an oncoming vehicle, on properly lit roads, and whenever high beam could dazzle others.",
+    "rule": "KET — use of lights",
+    "ketRef": "95",
+    "tags": [
+      "lights"
+    ]
+  },
+  {
+    "id": "R1-14",
+    "category": 1,
+    "type": "single",
+    "question": "Visibility is very poor because of fog. Which lights may you use in addition to dipped beam?",
+    "options": [
+      "Front fog lamps",
+      "High beam",
+      "Hazard lights while driving",
+      "No additional lights are allowed"
+    ],
+    "correct": [
+      0
+    ],
+    "scene": {
+      "type": "view",
+      "time": "fog",
+      "area": "rural",
+      "centre": "dashed",
+      "actors": [
+        {
+          "kind": "car",
+          "u": 0.5,
+          "z": 30
+        }
+      ]
+    },
+    "explanation": "Fog lamps may be used only in poor visibility conditions — such as this fog. Reduce your speed so you can stop within the distance you can see.",
+    "rule": "KET — fog lamps",
+    "ketRef": "98, 127",
+    "tags": [
+      "lights"
+    ]
+  },
+  {
+    "id": "R1-15",
+    "category": 1,
+    "type": "single",
+    "question": "You see this sign and children near the kerb. What does the KET require?",
+    "options": [
+      "Nothing special",
+      "Take extra precautions — slow down and be ready to stop",
+      "Sound the horn continuously",
+      "Overtake quickly"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "signs": [
+        {
+          "sign": "n105",
+          "z": 14
+        }
+      ],
+      "actors": [
+        {
+          "kind": "child",
+          "u": 1.12,
+          "z": 22
+        },
+        {
+          "kind": "child",
+          "u": 1.2,
+          "z": 25
+        }
+      ]
+    },
+    "explanation": "Sign No 105 warns that children may be on the carriageway; drivers must take extra precautions when children are on the road.",
+    "rule": "KET — children",
+    "ketRef": "24",
+    "tags": [
+      "hazard"
+    ]
   }
 ]

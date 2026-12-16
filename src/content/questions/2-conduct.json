@@ -418,5 +418,187 @@
     "explanation": "When vehicles travelling in the same direction change lanes at the same time, the driver must give way to the vehicle on the right.",
     "rule": "KET — lane change",
     "ketRef": "104"
+  },
+  {
+    "id": "C2-24",
+    "category": 2,
+    "type": "single",
+    "question": "You are about to pass this cyclist at 70 km/h. What minimum lateral gap must you leave?",
+    "options": [
+      "0.5 m",
+      "1.0 m",
+      "1.5 m",
+      "No minimum"
+    ],
+    "correct": [
+      2
+    ],
+    "scene": {
+      "type": "view",
+      "area": "rural",
+      "centre": "dashed",
+      "actors": [
+        {
+          "kind": "cyclist",
+          "u": 0.85,
+          "z": 18
+        }
+      ]
+    },
+    "explanation": "When overtaking cyclists, leave at least 1.0 m at up to 50 km/h and at least 1.5 m at higher speeds.",
+    "rule": "KET — lateral distance",
+    "ketRef": "126",
+    "tags": [
+      "cyclists"
+    ]
+  },
+  {
+    "id": "C2-25",
+    "category": 2,
+    "type": "single",
+    "question": "The car ahead is signalling left and has moved over to turn left. What do you do?",
+    "options": [
+      "Overtake it on the left",
+      "Pass it on the right, or wait until it clears your lane",
+      "Sound the horn",
+      "Flash your lights"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "town",
+      "centre": "dashed",
+      "actors": [
+        {
+          "kind": "car",
+          "u": 0.2,
+          "z": 16,
+          "indicate": "left",
+          "brake": true
+        }
+      ]
+    },
+    "explanation": "If the vehicle ahead signals left and has moved over to turn left (or turn around), you must pass it on the right or wait until it vacates the lane.",
+    "rule": "KET — vehicle turning left ahead",
+    "ketRef": "137",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-26",
+    "category": 2,
+    "type": "single",
+    "question": "You have held your licence for 1 year and have just passed this sign on an asphalt road. What is your maximum speed?",
+    "options": [
+      "50 km/h",
+      "70 km/h",
+      "80 km/h",
+      "90 km/h"
+    ],
+    "correct": [
+      2
+    ],
+    "scene": {
+      "type": "view",
+      "area": "rural",
+      "centre": "dashed",
+      "signs": [
+        {
+          "sign": "n551",
+          "z": 8
+        }
+      ]
+    },
+    "explanation": "Sign No 551 ends the built-up area. Outside built-up areas novice drivers may drive at up to 80 km/h on asphalt or concrete roads (experienced drivers: 90 km/h).",
+    "rule": "KET — novice speed limits",
+    "ketRef": "131.2",
+    "tags": [
+      "novice",
+      "speed"
+    ]
+  },
+  {
+    "id": "C2-27",
+    "category": 2,
+    "type": "single",
+    "question": "It is December. You have held your licence for 1 year and drive on this road. What is your maximum speed?",
+    "options": [
+      "90 km/h",
+      "100 km/h",
+      "110 km/h",
+      "130 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "motorway",
+      "lanes": 2,
+      "signs": [
+        {
+          "sign": "motorway",
+          "z": 10
+        }
+      ]
+    },
+    "explanation": "On motorways novice drivers may not exceed 100 km/h in any season. Experienced drivers: 130 km/h in April–October, 110 km/h in November–March.",
+    "rule": "KET — novice speed limits",
+    "ketRef": "131.2",
+    "tags": [
+      "novice",
+      "speed"
+    ]
+  },
+  {
+    "id": "C2-28",
+    "category": 2,
+    "type": "single",
+    "question": "One lane ahead is blocked and drivers from that lane are waiting to merge into yours. What does the KET require?",
+    "options": [
+      "Close the gap so no one gets in",
+      "Let one vehicle — the first in the queue — change into your lane",
+      "Let all of them in",
+      "Stop until the queue clears"
+    ],
+    "correct": [
+      1
+    ],
+    "scene": {
+      "type": "view",
+      "area": "motorway",
+      "lanes": 2,
+      "signs": [
+        {
+          "sign": "n106",
+          "z": 20,
+          "side": "left"
+        }
+      ],
+      "actors": [
+        {
+          "kind": "car",
+          "u": -0.45,
+          "z": 10,
+          "indicate": "right",
+          "brake": true
+        },
+        {
+          "kind": "car",
+          "u": 0.5,
+          "z": 24,
+          "brake": true
+        }
+      ]
+    },
+    "explanation": "If traffic is impossible in one lane and a queue has formed, each driver in the adjacent lane must let one vehicle (the first in the queue) change lanes.",
+    "rule": "KET — merging",
+    "ketRef": "105",
+    "tags": [
+      "merging"
+    ]
   }
 ]
