@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
 const RED = '#d32f2f'
 const BLUE = '#0059B3'
 const INK = '#111'
-const GREEN = '#00843D'
+const GREEN = '#009A44'
 const YELLOW = '#FFD400'
 const ORANGE = '#F28C28'
 const GREY = '#8a8f96'
@@ -42,7 +42,7 @@ function Plate({ x, y, w, h, fill = BLUE, r = 5, line, lineW = 1.8, children }: 
   )
 }
 /** White additional panel with a black border. */
-function Panel({ x = 3, y = 28, w = 94, h = 44, children }: { x?: number; y?: number; w?: number; h?: number; children?: ReactNode }) {
+function Panel({ x = 3, y = 26, w = 94, h = 48, children }: { x?: number; y?: number; w?: number; h?: number; children?: ReactNode }) {
   return (
     <Plate x={x} y={y} w={w} h={h} fill="#fff" r={4} line={INK} lineW={2}>
       {children}
@@ -127,9 +127,9 @@ function Dash({ x1, y1, x2, y2, c = '#fff', w = 2.2, da = '5 4' }: { x1: number;
 function Ln({ x1, y1, x2, y2, c = '#fff', w = 2.2 }: { x1: number; y1: number; x2: number; y2: number; c?: string; w?: number }) {
   return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={w} />
 }
-function T({ x = 50, y, s, c = INK, a = 'middle', w = 800, children, ls }: { x?: number; y: number; s: number; c?: string; a?: 'start' | 'middle' | 'end'; w?: number; children: ReactNode; ls?: number }) {
+function T({ x = 50, y, s, c = INK, a = 'middle', w = 700, children, ls, fit }: { x?: number; y: number; s: number; c?: string; a?: 'start' | 'middle' | 'end'; w?: number; children: ReactNode; ls?: number; fit?: number }) {
   return (
-    <text x={x} y={y} dominantBaseline="central" textAnchor={a} fontSize={s} fontWeight={w} fontFamily={FONT} fill={c} letterSpacing={ls}>
+    <text x={x} y={y} dominantBaseline="central" textAnchor={a} fontSize={s} fontWeight={w} fontFamily={FONT} fill={c} letterSpacing={ls} textLength={fit} lengthAdjust={fit ? 'spacingAndGlyphs' : undefined}>
       {children}
     </text>
   )
@@ -245,14 +245,17 @@ function Walker({ x, y, s = 1, c = INK, flip = false }: { x: number; y: number; 
     </g>
   )
 }
-/** Pedestrian climbing stairs (535–538): up = walking up to the right. */
+/** Pedestrian on stairs (535–538): up = climbing to the right, otherwise walking down to the right. */
 function Stairs({ up, flip }: { up: boolean; flip: boolean }) {
-  const steps = up ? 'M 8 90 L 8 82 L 26 82 L 26 74 L 44 74 L 44 66 L 62 66 L 62 58 L 92 58 L 92 90 Z' : 'M 8 58 L 38 58 L 38 66 L 56 66 L 56 74 L 74 74 L 74 82 L 92 82 L 92 90 L 8 90 Z'
+  const band = up ? 'M 6 88 H 30 V 80 H 46 V 72 H 62 V 64 H 94' : 'M 6 62 H 22 V 70 H 38 V 78 H 54 V 86 H 94'
+  const body = up
+    ? 'M 50 30 L 48 50 M 48 50 L 60 55 L 60 68 M 48 50 L 44 64 L 41 77 M 50 33 L 43 41 L 41 49 M 50 33 L 57 40 L 64 38'
+    : 'M 49 30 L 47 50 M 47 50 L 43 62 L 44 74 M 47 50 L 55 64 L 60 83 M 49 33 L 42 42 L 43 51 M 49 33 L 57 41 L 62 46'
   return (
     <g transform={flip ? 'translate(100 0) scale(-1 1)' : undefined}>
-      <path d={steps} fill="#fff" />
-      <path d={up ? 'M 6 86 L 26 86' : ''} />
-      {up ? <Walker x={46} y={37} s={1.25} c="#fff" /> : <Walker x={52} y={30} s={1.25} c="#fff" />}
+      <path d={band} fill="none" stroke="#fff" strokeWidth="5" strokeLinejoin="miter" />
+      <circle cx={up ? 52 : 51} cy="21" r="6.2" fill="#fff" />
+      <path d={body} fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
     </g>
   )
 }
@@ -305,11 +308,11 @@ function mandatory(no: string): ReactNode | null {
       return (
         <Disc>
           {[0, 1, 2].map((k) => {
-            const tail = 105 + 120 * k
-            const base = 38 + 120 * k
+            const tail = 100 + 120 * k
+            const base = 48 + 120 * k
             const [tx, ty] = pt(tail)
             const [bx, by] = pt(base)
-            return <ArD key={k} d={`M ${tx} ${ty} A ${R} ${R} 0 0 0 ${bx} ${by}`} b={[bx, by]} a={base - 90} w={11} hw={12.5} hl={15} />
+            return <ArD key={k} d={`M ${tx} ${ty} A ${R} ${R} 0 0 0 ${bx} ${by}`} b={[bx, by]} a={base - 90} w={12} hw={14} hl={18} />
           })}
         </Disc>
       )
@@ -323,10 +326,10 @@ function mandatory(no: string): ReactNode | null {
     case '413':
       return (
         <Disc>
-          <g transform="translate(22 6) scale(0.56)">
+          <g transform="translate(27.5 3) scale(0.45)">
             <Pair />
           </g>
-          <Bicycle x={50} y={64} s={0.95} c="#fff" w={2.8} />
+          <Bicycle x={50} y={66} s={0.9} c="#fff" w={2.8} />
         </Disc>
       )
     case '416':
@@ -464,10 +467,10 @@ function special(no: string): ReactNode | null {
       return (
         <Plate x={2} y={26} w={96} h={48}>
           {down.map((x) => (
-            <Ar key={x} p={[[x, 30], [x, 58]]} w={5} hw={7} hl={11} />
+            <Ar key={x} p={[[x, 30], [x, 58]]} w={6} hw={8} hl={12} />
           ))}
           {up.map((x) => (
-            <Ar key={x} p={[[x, 70], [x, 42]]} w={5} hw={7} hl={11} />
+            <Ar key={x} p={[[x, 70], [x, 42]]} w={6} hw={8} hl={12} />
           ))}
           {no === '517' ? (
             <>
@@ -486,9 +489,9 @@ function special(no: string): ReactNode | null {
     case '519':
       return (
         <Plate x={2} y={20} w={96} h={60}>
-          <Ar p={[[16, 23], [16, 44]]} w={5} hw={7} hl={11} />
-          <ArD d="M 34 78 L 34 72 Q 34 66 40 62 L 54 52 Q 60 48 60 42 L 60 40" b={[60, 40]} a={0} w={5} hw={7} hl={11} />
-          <ArD d="M 64 78 L 64 72 Q 64 66 70 62 L 82 53 Q 88 49 88 43 L 88 40" b={[88, 40]} a={0} w={5} hw={7} hl={11} />
+          <Ar p={[[16, 23], [16, 44]]} w={6} hw={8} hl={12} />
+          <ArD d="M 34 78 L 34 72 Q 34 66 40 62 L 54 52 Q 60 48 60 42 L 60 40" b={[60, 40]} a={0} w={6} hw={8} hl={12} />
+          <ArD d="M 64 78 L 64 72 Q 64 66 70 62 L 82 53 Q 88 49 88 43 L 88 40" b={[88, 40]} a={0} w={6} hw={8} hl={12} />
           <Ln x1={30} y1={22} x2={30} y2={40} />
           <Dash x1={74} y1={22} x2={74} y2={40} da="4 3" />
         </Plate>
@@ -496,10 +499,10 @@ function special(no: string): ReactNode | null {
     case '520':
       return (
         <Plate x={2} y={26} w={96} h={48}>
-          <Ar p={[[18, 30], [18, 58]]} w={5} hw={7} hl={11} />
-          <Ar p={[[50, 70], [50, 42]]} w={5} hw={7} hl={11} />
+          <Ar p={[[18, 30], [18, 58]]} w={6} hw={8} hl={12} />
+          <Ar p={[[50, 70], [50, 42]]} w={6} hw={8} hl={12} />
           <NoTrucks x={50} y={57} r={9} />
-          <Ar p={[[82, 70], [82, 42]]} w={5} hw={7} hl={11} />
+          <Ar p={[[82, 70], [82, 42]]} w={6} hw={8} hl={12} />
           <Ln x1={34} y1={28} x2={34} y2={72} />
           <Dash x1={66} y1={28} x2={66} y2={72} da="4 3" />
         </Plate>
@@ -516,9 +519,9 @@ function special(no: string): ReactNode | null {
     case '522':
       return (
         <Plate x={2} y={26} w={96} h={48}>
-          <Ar p={[[18, 72], [18, 42]]} w={5} hw={7} hl={11} />
-          <Ar p={[[48, 72], [48, 42]]} w={5} hw={7} hl={11} />
-          <ArD d="M 96 70 L 84 60 Q 78 55 78 49 L 78 42" b={[78, 42]} a={0} w={5} hw={7} hl={11} />
+          <Ar p={[[18, 72], [18, 42]]} w={6} hw={8} hl={12} />
+          <Ar p={[[48, 72], [48, 42]]} w={6} hw={8} hl={12} />
+          <ArD d="M 96 70 L 84 60 Q 78 55 78 49 L 78 42" b={[78, 42]} a={0} w={6} hw={8} hl={12} />
           <Dash x1={33} y1={28} x2={33} y2={72} da="4 3" />
           <Dash x1={63} y1={28} x2={63} y2={72} da="4 3" />
         </Plate>
@@ -539,22 +542,25 @@ function special(no: string): ReactNode | null {
     case '526': {
       const top = no === '525'
       return (
-        <Plate {...SQ}>
-          <line x1="6" y1="50" x2="94" y2="50" stroke="#fff" strokeWidth="2.4" />
-          {top ? (
-            <>
-              <Ar p={[[58, 28], [24, 28]]} w={6} hw={9} hl={13} />
-              <BusSide x={78} y={28} s={0.42} c="#fff" bg={BLUE} />
-              <Ar p={[[14, 72], [74, 72]]} w={6} hw={9} hl={13} />
-            </>
-          ) : (
-            <>
-              <Ar p={[[86, 28], [26, 28]]} w={6} hw={9} hl={13} />
-              <BusSide x={24} y={72} s={0.42} c="#fff" bg={BLUE} />
-              <Ar p={[[46, 72], [74, 72]]} w={6} hw={9} hl={13} />
-            </>
-          )}
-        </Plate>
+        <g>
+          <Plate {...SQ}>
+            <line x1="6" y1="50" x2="94" y2="50" stroke="#fff" strokeWidth="2.6" />
+            {top ? (
+              <>
+                <Ar p={[[56, 28], [22, 28]]} w={7} hw={10} hl={15} />
+                <Ar p={[[12, 72], [72, 72]]} w={7} hw={10} hl={15} />
+              </>
+            ) : (
+              <>
+                <Ar p={[[88, 28], [28, 28]]} w={7} hw={10} hl={15} />
+                <Ar p={[[52, 72], [74, 72]]} w={7} hw={10} hl={15} />
+              </>
+            )}
+          </Plate>
+          <Clip id={`ltb-${no}`} x={5.8} y={5.8} w={88.4} h={88.4}>
+            {top ? <BusSide x={84} y={30} s={0.78} c="#fff" bg={BLUE} /> : <BusSide x={16} y={74} s={0.78} c="#fff" bg={BLUE} flip />}
+          </Clip>
+        </g>
       )
     }
     case '529':
@@ -584,7 +590,7 @@ function special(no: string): ReactNode | null {
       return (
         <Plate {...TALL}>
           <T y={30} s={48} c="#fff">P</T>
-          <T y={67} s={8.6} c="#fff">REZERVUOTA</T>
+          <T y={67} s={7} w={700} c="#fff" fit={46}>REZERVUOTA</T>
           <T y={81} s={11} c="#fff">30 m</T>
           <polygon points="28,77 32,83 24,83" fill="#fff" />
           <polygon points="72,77 76,83 68,83" fill="#fff" />
@@ -636,7 +642,7 @@ function special(no: string): ReactNode | null {
       return (
         <g>
           <Plate {...TALL} fill="#fff" line={INK} lineW={1.6} r={4}>
-            <T y={15} s={13} w={800} c={INK}>ZONA</T>
+            <T y={15} s={13} w={700} c={INK} ls={0.5} fit={36}>ZONA</T>
             {kind === 'np' && (
               <g>
                 <circle cx="50" cy="48" r="18" fill={end ? '#c9ced4' : BLUE} stroke={c ?? RED} strokeWidth="5" />
@@ -690,7 +696,7 @@ function special(no: string): ReactNode | null {
     case '554':
       return (
         <Panel x={3} y={32} w={94} h={36}>
-          <T y={51} s={26} ls={1}>STOP</T>
+          <T y={51} s={26} w={700} ls={1} fit={72}>STOP</T>
         </Panel>
       )
     case '555':
@@ -706,22 +712,26 @@ function special(no: string): ReactNode | null {
     case '557':
       return (
         <Plate {...TALL} fill="#fff" line={INK} lineW={1.6} r={4}>
-          <Ar p={[[31, 10], [31, 80]]} w={4.5} hw={6} hl={10} c={INK} />
-          <path d="M 50 92 L 50 50 Q 50 30 53 14" fill="none" stroke={INK} strokeWidth="1.6" strokeDasharray="3 3" />
-          <path d="M 46 22 Q 50 34 50 50 Q 50 70 46 90 L 54 90 Q 58 70 58 50 Q 58 34 54 22 Z" fill={INK} />
-          <g stroke="#fff" strokeWidth="1.3">
-            {[32, 42, 52, 62, 72, 82].map((yy) => (
-              <line key={yy} x1="44" y1={yy + 4} x2="60" y2={yy - 4} />
-            ))}
-          </g>
-          <ArD d="M 68 90 L 68 70 Q 68 50 64 34 L 64 30" b={[64, 30]} a={0} w={4.5} hw={6} hl={10} c={INK} />
+          <Ar p={[[30, 9], [30, 76]]} w={6} hw={8} hl={12} c={INK} />
+          <path d="M 42 26 L 42 14 Q 42 8 50 8 Q 58 8 58 14 L 58 26 Z" fill={INK} />
+          <polygon points="42,26 58,26 50,66" fill="#fff" />
+          <Clip id="ltb-557" x={42} y={26} w={16} h={42} r={0}>
+            <g stroke={INK} strokeWidth="2">
+              {[30, 38, 46, 54, 62].map((yy) => (
+                <line key={yy} x1="40" y1={yy + 6} x2="60" y2={yy - 4} />
+              ))}
+            </g>
+          </Clip>
+          <polygon points="42,26 58,26 50,66" fill="none" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+          <Dash x1={50} y1={68} x2={50} y2={92} c={INK} w={2} da="4 3" />
+          <ArD d="M 58 92 L 58 78 Q 58 70 64 64 Q 70 58 70 48 L 70 24" b={[70, 24]} a={0} w={6} hw={8} hl={12} c={INK} />
         </Plate>
       )
     case '558':
       return (
         <Plate {...SQ}>
-          <Dash x1={22} y1={6} x2={22} y2={94} w={4} da="10 7" />
-          <path d="M 52 6 L 52 22 Q 52 32 62 36 L 74 40 Q 82 43 82 50 Q 82 57 74 60 L 62 64 Q 52 68 52 78 L 52 94" fill="none" stroke="#fff" strokeWidth="5" />
+          <Dash x1={20} y1={6} x2={20} y2={94} w={5} da="10 7" />
+          <path d="M 46 6 L 46 26 L 74 40 L 74 60 L 46 74 L 46 94" fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="miter" />
         </Plate>
       )
     case '559':
@@ -729,18 +739,17 @@ function special(no: string): ReactNode | null {
       return (
         <g>
           <Plate {...TALL}>
-            <rect x="23" y="6" width="54" height="14" rx="2" fill="#fff" />
-            <T y={13.5} s={7.4} c={BLUE}>Dviračių gatvė</T>
-            <circle cx="68" cy="30" r="7" fill="#fff" stroke={RED} strokeWidth="2" />
-            <T x={68} y={30.5} s={7}>30</T>
-            <CarFront x={32} y={78} s={0.62} c={RED} bg={BLUE} />
-            <CarFront x={68} y={78} s={0.62} c={RED} bg={BLUE} />
-            {/* cyclist, front view */}
+            <T y={12} s={7.2} c="#fff" w={700} fit={50}>Dviračių gatvė</T>
+            <circle cx="67" cy="26" r="7" fill="#fff" stroke={RED} strokeWidth="2" />
+            <T x={67} y={26.5} s={7}>30</T>
+            <CarFront x={33} y={80} s={0.72} c={RED} bg={BLUE} />
+            <CarFront x={67} y={80} s={0.72} c={RED} bg={BLUE} />
             <g fill="#fff">
-              <circle cx="50" cy="34" r="5" />
-              <path d="M 43 42 Q 43 40 46 40 L 54 40 Q 57 40 57 42 L 57 60 L 43 60 Z" />
-              <rect x="38" y="46" width="24" height="3" rx="1.5" />
-              <rect x="47" y="58" width="6" height="30" rx="3" />
+              <circle cx="50" cy="31" r="5.5" />
+              <path d="M 42.5 41 Q 42.5 38 46 38 L 54 38 Q 57.5 38 57.5 41 L 57.5 62 L 42.5 62 Z" />
+              <path d="M 42.5 42 L 38 52 M 57.5 42 L 62 52" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" />
+              <rect x="36" y="50" width="28" height="3" rx="1.5" />
+              <rect x="47" y="60" width="6" height="32" rx="3" />
             </g>
           </Plate>
           {no === '560' && <RedBar id="ltb-560" {...TALL} />}
@@ -753,7 +762,7 @@ function special(no: string): ReactNode | null {
       return (
         <g>
           <Plate {...TALL} fill="#fff" line={INK} lineW={1.6} r={4}>
-            <T y={15} s={13}>ZONA</T>
+            <T y={15} s={13} w={700} ls={0.5} fit={36}>ZONA</T>
             <circle cx="50" cy="52" r="19" fill="#fff" stroke={c} strokeWidth="5" />
             <g opacity={end ? 0.55 : 1}>
               <CarSide x={56} y={53} s={0.38} flip />
@@ -770,13 +779,655 @@ function special(no: string): ReactNode | null {
   return null
 }
 
+/** Tractor, side view, facing left. Wheels touch y ≈ 13. */
+function Tractor({ x, y, s = 1, c = INK, bg = '#fff' }: { x: number; y: number; s?: number; c?: string; bg?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M -28 4 L -28 -6 L -6 -6 L -6 -20 L 12 -20 L 14 -4 L 18 2 L 18 4 Z" fill={c} />
+      <path d="M -3 -17 L 9 -17 L 10.5 -7 L -3 -7 Z" fill={bg} />
+      <rect x="-22" y="-14" width="2.6" height="8" fill={c} />
+      <circle cx="-19" cy="7" r="6" fill={c} stroke={bg} strokeWidth="1.2" />
+      <circle cx="-19" cy="7" r="2.2" fill={bg} />
+      <circle cx="12" cy="3" r="10" fill={c} stroke={bg} strokeWidth="1.4" />
+      <circle cx="12" cy="3" r="3.6" fill={bg} />
+    </g>
+  )
+}
+/** Moped (no rider), side view facing right. */
+function Moped({ x, y, s = 1, c = INK, bg = '#fff' }: { x: number; y: number; s?: number; c?: string; bg?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx="-17" cy="6" r="8" fill="none" stroke={c} strokeWidth="3.2" />
+      <circle cx="17" cy="6" r="8" fill="none" stroke={c} strokeWidth="3.2" />
+      <path d="M -17 6 L -8 -6 L 6 -6 L 12 -2 L 18 -4 L 20 0 L 8 6 L -4 6 Z" fill={c} />
+      <path d="M 6 -4 L 1 -1 L 1 3 L 8 3 Z" fill={bg} />
+      <path d="M 17 6 L 12 -10 L 8 -12 M 12 -10 L 16 -12" fill="none" stroke={c} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M -12 -9 L -2 -9" stroke={c} strokeWidth="3" strokeLinecap="round" />
+    </g>
+  )
+}
+/** Rider on a two-wheeler (820), facing right. */
+function Rider({ x, y, s = 1, c = INK }: { x: number; y: number; s?: number; c?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx="-15" cy="8" r="7.5" fill="none" stroke={c} strokeWidth="3" />
+      <circle cx="15" cy="8" r="7.5" fill="none" stroke={c} strokeWidth="3" />
+      <path d="M -15 8 L -6 -2 L 8 -2 L 15 8" fill="none" stroke={c} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M -8 -4 L 4 -4 L 6 4 L -4 6 Z" fill={c} />
+      <path d="M 15 8 L 10 -10" stroke={c} strokeWidth="3" />
+      <circle cx="2" cy="-22" r="4.5" fill={c} />
+      <path d="M 0 -16 L -4 -4 M -4 -4 L 6 -4 L 7 4 M 0 -14 L 9 -9" fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  )
+}
+/** Wheelchair user (ISO 7001), facing right. */
+function Wheelchair({ x, y, s = 1, c = INK }: { x: number; y: number; s?: number; c?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle cx="-4" cy="-19" r="3.8" fill={c} />
+      <path d="M -4 -12 L -4 1 L 7 1 L 11 11 L 14 11" fill="none" stroke={c} strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M -4 -6 L 4 -6" stroke={c} strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M -9 -4 A 10 10 0 1 0 6 9" fill="none" stroke={c} strokeWidth="2.8" />
+    </g>
+  )
+}
+/** Electric car outline with a plug (854/855). */
+function ECar({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round">
+      <path d="M -14 4 L -16 0 Q -16 -12 0 -12 Q 10 -12 16 -4 Q 22 -3 22 2 Q 22 4 20 4" />
+      <path d="M -6 4 L 8 4" />
+      <circle cx="-10" cy="5" r="3.6" />
+      <circle cx="13" cy="5" r="3.6" />
+      <path d="M -16 0 Q -20 4 -24 0" />
+      <rect x="-31" y="-3.5" width="7" height="7" rx="1" fill={INK} stroke="none" />
+      <path d="M -31 -2 L -34 -2 M -31 2 L -34 2" strokeWidth="1.6" />
+    </g>
+  )
+}
+/** Caravan (857). */
+function Caravan({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M -22 4 L -22 -10 Q -22 -14 -16 -15 L 18 -15 Q 24 -14 24 -8 L 24 4 Z" fill={INK} />
+      <rect x="-15" y="-10" width="7" height="6" fill="#fff" />
+      <rect x="4" y="-10" width="12" height="6" fill="#fff" />
+      <rect x="-4" y="-10" width="5" height="12" fill="#fff" />
+      <path d="M -22 2 L -30 4 M -30 6 L 30 6" stroke={INK} strokeWidth="1.6" />
+      <circle cx="4" cy="5" r="5" fill={INK} stroke="#fff" strokeWidth="1.2" />
+      <circle cx="4" cy="5" r="2" fill="#fff" />
+      <rect x="-31" y="3" width="2" height="4" fill={INK} />
+    </g>
+  )
+}
+/** Crossed hammers: working days (823). */
+function Hammers({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill={INK}>
+      {[45, -45].map((r) => (
+        <g key={r} transform={`rotate(${r})`}>
+          <rect x="-1.8" y="-13" width="3.6" height="27" />
+          <path d="M -7 -17 L 6 -17 L 8 -14 L 6 -11 L -7 -11 Z" />
+        </g>
+      ))}
+    </g>
+  )
+}
+function Asterisk({ x, y, r = 8 }: { x: number; y: number; r?: number }) {
+  return (
+    <g stroke={RED} strokeWidth={r * 0.42}>
+      {[0, 60, 120].map((a) => (
+        <line key={a} x1={x} y1={y - r} x2={x} y2={y + r} transform={`rotate(${a} ${x} ${y})`} />
+      ))}
+    </g>
+  )
+}
+/** Ground for the way-of-parking panels: road on the left, raised sidewalk from xk to the right. */
+function Kerb({ xk }: { xk: number }) {
+  return <path d={`M 5 72 L 5 63 L ${xk} 63 L ${xk} 57 L 95 57 L 95 72 Z`} fill={INK} />
+}
+function Star({ x, y, r }: { x: number; y: number; r: number }) {
+  const pts = Array.from({ length: 10 }, (_, i) => {
+    const a = (i * 36 * Math.PI) / 180
+    const rr = i % 2 ? r * 0.4 : r
+    return `${(x + rr * Math.sin(a)).toFixed(2)},${(y - rr * Math.cos(a)).toFixed(2)}`
+  }).join(' ')
+  return <polygon points={pts} fill={YELLOW} />
+}
+const TOWN = 'M -10 4 L -10 -2 L -7 -5 L -4 -2 L -4 -6 L 0 -9 L 4 -6 L 4 -1 L 7 -4 L 10 -1 L 10 4 Z'
+
 function information(no: string): ReactNode | null {
-  void no
+  switch (no) {
+    case '605':
+      return (
+        <Plate x={2} y={34} w={96} h={32} fill={GREEN} r={3}>
+          <rect x="7" y="40" width="14" height="20" rx="1" fill="#fff" />
+          <polygon points="9,59 13.5,59 14,44 13,44" fill={GREEN} />
+          <polygon points="19,59 14.5,59 15,44 16,44" fill={GREEN} />
+          <rect x="7" y="43" width="14" height="1.6" fill={GREEN} />
+          <T x={25} y={50.5} s={11} a="start" c="#fff" fit={56}>KLAIPĖDA 15</T>
+          <Ar p={[[84, 50], [88, 50]]} w={3} hw={5} hl={6} />
+        </Plate>
+      )
+    case '606':
+      return (
+        <Plate x={2} y={34} w={96} h={32} r={3}>
+          <T x={8} y={50.5} s={10} a="start" c="#fff" fit={64}>RADVILIŠKIS 8</T>
+          <Ar p={[[80, 50], [87, 50]]} w={3} hw={5} hl={6} />
+        </Plate>
+      )
+    case '607':
+      return (
+        <Plate x={2} y={34} w={96} h={32} fill="#fff" r={3} line={INK} lineW={1.4}>
+          <Ar p={[[22, 50], [14, 50]]} w={3.2} hw={5} hl={6} c={INK} />
+          <T x={60} y={50.5} s={12} fit={56}>CENTRAS 1</T>
+        </Plate>
+      )
+    case '608':
+      return (
+        <Plate x={2} y={20} w={96} h={60} r={3}>
+          <Ar p={[[11, 39], [11, 30]]} w={3} hw={4.5} hl={6} />
+          <T x={20} y={33} s={10} a="start" c="#fff" fit={46}>ŠIAULIAI</T>
+          <T x={90} y={33} s={10} a="end" c="#fff">71</T>
+          <Ar p={[[16, 50], [9, 50]]} w={3} hw={4.5} hl={6} />
+          <T x={20} y={50} s={10} a="start" c="#fff" fit={34}>KELMĖ</T>
+          <T x={90} y={50} s={10} a="end" c="#fff">20</T>
+          <rect x="5" y="60" width="90" height="16" rx="1.5" fill="#fff" />
+          <T x={46} y={68.5} s={9.5} fit={50}>CENTRAS 1</T>
+          <Ar p={[[78, 68], [84, 68]]} w={2.6} hw={4.5} hl={5} c={INK} />
+        </Plate>
+      )
+    case '609':
+      return (
+        <Plate {...SQ} r={5}>
+          <rect x="38" y="5.8" width="24" height="88.4" fill="#fff" />
+          <rect x="5.8" y="38" width="88.4" height="24" fill="#fff" />
+          <path d="M 50 94 L 50 30 Q 50 22 58 22 L 76 22 Q 84 22 84 30 L 84 42 Q 84 50 76 50 L 22 50" fill="none" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+          <polygon points={headPts(22, 50, -90, 7, 12)} fill={INK} />
+          <circle cx="30" cy="76" r="12" fill="#fff" stroke={RED} strokeWidth="3" />
+          <ArD d="M 33 85 L 33 74 Q 33 70 29 70 L 27 70" b={[27, 70]} a={-90} w={2.6} hw={4} hl={5} c={INK} />
+          <line x1="22" y1="68" x2="38" y2="84" stroke={RED} strokeWidth="2.6" />
+        </Plate>
+      )
+    case '610':
+      return (
+        <Plate x={2} y={32} w={96} h={36} r={3}>
+          <Ar p={[[20, 66], [20, 46]]} w={7} hw={9} hl={12} />
+          <TruckSide x={64} y={50} s={0.72} c="#fff" bg={BLUE} />
+        </Plate>
+      )
+    case '611':
+      return (
+        <Plate {...SQ}>
+          <rect x="43" y="30" width="14" height="64" fill="#fff" />
+          <rect x="24" y="16" width="52" height="16" fill={RED} stroke="#fff" strokeWidth="2.5" />
+        </Plate>
+      )
+    case '612':
+      return (
+        <Plate x={2} y={32} w={96} h={36} r={4} line="#fff" lineW={1.6}>
+          <T y={50.5} s={15} c="#fff" ls={0.5} fit={76}>KURŠĖNAI</T>
+        </Plate>
+      )
+    case '613':
+      return (
+        <Plate x={2} y={26} w={96} h={48} r={4}>
+          <rect x="3.8" y="50" width="92.4" height="22.2" fill="#fff" />
+          <T y={38.5} s={12} c="#fff" fit={70}>KAUNAS 100</T>
+          <T y={61.5} s={12} c={INK} fit={44}>ALSIAI</T>
+          <line x1="12" y1="70" x2="88" y2="52" stroke={RED} strokeWidth="3" />
+        </Plate>
+      )
+    case '619': {
+      const rows: [string, ReactNode][] = [
+        ['50', <path key="t" d={TOWN} fill={INK} />],
+        ['90', <g key="t"><path d={TOWN} fill={INK} /><line x1="-11" y1="5" x2="11" y2="-8" stroke={RED} strokeWidth="2" /></g>],
+        ['130', <g key="t"><rect x="-6" y="-8" width="12" height="14" fill={GREEN} /><polygon points="-4,6 -0.5,6 -0.3,-4 -1,-4" fill="#fff" /><polygon points="4,6 0.5,6 0.3,-4 1,-4" fill="#fff" /></g>],
+        ['120', <g key="t"><rect x="-6" y="-8" width="12" height="14" fill={BLUE} /><CarFront x={0} y={0} s={0.3} c="#fff" bg={BLUE} /></g>],
+        ['70', <CarSide key="t" x={0} y={-1} s={0.3} />],
+      ]
+      return (
+        <Plate x={24} y={2} w={52} h={96} r={3}>
+          <rect x="29" y="6" width="14" height="9" rx="4.5" fill="#fff" />
+          <T x={36} y={10.8} s={6.5}>LT</T>
+          <rect x="47" y="6" width="24" height="9" rx="2" fill="#fff" />
+          <CarSide x={59} y={10} s={0.28} />
+          {rows.map(([v, pic], i) => {
+            const yy = 25 + i * 14.5
+            return (
+              <g key={v}>
+                <rect x="28" y={yy - 6} width="44" height="12.5" rx="1.5" fill="#fff" />
+                <circle cx="35" cy={yy + 0.2} r="5.2" fill="#fff" stroke={RED} strokeWidth="1.6" />
+                <T x={35} y={yy + 0.5} s={v.length > 2 ? 4.2 : 5}>{v}</T>
+                <g transform={`translate(58 ${yy + 1})`}>{pic}</g>
+              </g>
+            )
+          })}
+          <T x={33} y={93} s={5.5} c="#fff">24h</T>
+          <CarSide x={58} y={92} s={0.24} c="#fff" bg={BLUE} />
+        </Plate>
+      )
+    }
+    case '624':
+      return (
+        <Plate x={14} y={3} w={72} h={94} fill={YELLOW} r={3}>
+          <T y={13} s={9.5} fit={52}>PALOMENĖ</T>
+          <path d="M 60 88 L 60 22" stroke={INK} strokeWidth="2.4" />
+          <polygon points={headPts(60, 24, 0, 4, 6)} fill={INK} />
+          <path d="M 60 36 L 30 36 L 30 74 L 60 74" fill="none" stroke={INK} strokeWidth="2.4" />
+          <circle cx="60" cy="55" r="11" fill="#fff" stroke={RED} strokeWidth="3.4" />
+          <circle cx="30" cy="80" r="3.4" fill="#fff" stroke={INK} strokeWidth="2" />
+          <T y={90} s={8} fit={44}>LOMENIAI</T>
+        </Plate>
+      )
+    case '625':
+    case '626':
+      return (
+        <Plate x={2} y={36} w={96} h={28} fill={YELLOW} r={3} line={INK} lineW={1.2}>
+          <Ar p={[[13, 59], [13, 46]]} w={3.6} hw={5.5} hl={7} c={INK} />
+          <T x={no === '625' ? 47 : 52} y={50.5} s={13} w={700} fit={50}>Apylanka</T>
+          {no === '625' && (
+            <g>
+              <rect x="78" y="40" width="15" height="20" rx="1.5" fill={BLUE} />
+              <rect x="84" y="46" width="3.4" height="12" fill="#fff" />
+              <rect x="80.5" y="43" width="10" height="4" fill={RED} stroke="#fff" strokeWidth="0.8" />
+            </g>
+          )}
+        </Plate>
+      )
+    case '627':
+      return (
+        <Plate x={22} y={3} w={56} h={94} fill={YELLOW} r={2}>
+          <Ar p={[[38, 90], [38, 22]]} w={4} hw={5.5} hl={10} c={INK} />
+          <ArD d="M 62 90 L 62 50 Q 62 40 54 34" b={[54, 34]} a={-52} w={4} hw={5.5} hl={10} c={INK} />
+        </Plate>
+      )
+    case '635':
+      return (
+        <Plate {...SQ} r={2}>
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i * 30 * Math.PI) / 180
+            return <Star key={i} x={50 + 36 * Math.sin(a)} y={50 - 36 * Math.cos(a)} r={5} />
+          })}
+          <T y={44} s={10.5} c="#fff" w={700} fit={46}>Lietuvos</T>
+          <T y={57} s={10.5} c="#fff" w={700} fit={60}>Respublika</T>
+        </Plate>
+      )
+    case '636':
+      return (
+        <Plate x={10} y={16} w={80} h={68} fill="#fff" r={3} line={INK} lineW={2}>
+          <rect x="24" y="28" width="32" height="44" rx="5" fill={INK} />
+          <circle cx="40" cy="57" r="9" fill="#fff" />
+          <circle cx="40" cy="57" r="5.5" fill={INK} />
+          <circle cx="50" cy="34" r="2.6" fill="#fff" />
+          <path d="M 58 34 L 64 34 L 64 66 L 58 66 Z M 66 40 L 70 40 L 70 60 L 66 60 Z M 72 44 L 78 44 L 78 56 L 72 56 Z" fill={INK} />
+        </Plate>
+      )
+    case '637':
+      return (
+        <Plate x={18} y={3} w={64} h={94} fill={YELLOW} r={4}>
+          <Ar p={[[29, 10], [29, 78]]} w={4} hw={6} hl={11} c={INK} />
+          <Ar p={[[43, 10], [43, 78]]} w={4} hw={6} hl={11} c={INK} />
+          <Ar p={[[57, 90], [57, 22]]} w={4} hw={6} hl={11} c={INK} />
+          <Ar p={[[71, 90], [71, 22]]} w={4} hw={6} hl={11} c={INK} />
+        </Plate>
+      )
+    case '701':
+    case '702':
+      return (
+        <Plate {...TALL} r={3}>
+          <rect x="26" y="12" width="48" height="48" rx="2" fill="#fff" />
+          {no === '701' ? (
+            <path d="M 44 22 L 56 22 L 56 30 L 64 30 L 64 42 L 56 42 L 56 50 L 44 50 L 44 42 L 36 42 L 36 30 L 44 30 Z" fill={RED} />
+          ) : (
+            <g>
+              <path d="M 53 17 L 59 17 L 59 22 L 64 22 L 64 28 L 59 28 L 59 33 L 53 33 L 53 28 L 48 28 L 48 22 L 53 22 Z" fill={RED} />
+              <rect x="31" y="34" width="3.4" height="21" fill={INK} />
+              <rect x="31" y="44" width="38" height="4" fill={INK} />
+              <rect x="66" y="44" width="3.4" height="11" fill={INK} />
+              <circle cx="40" cy="39.5" r="3.6" fill={INK} />
+              <path d="M 45 36 L 66 36 Q 68 36 68 38 L 68 43 L 45 43 Z" fill={INK} />
+            </g>
+          )}
+        </Plate>
+      )
+  }
   return null
 }
 
 function panels(no: string): ReactNode | null {
-  void no
+  const k = INK
+  switch (no) {
+    case '801':
+      return <Panel><T y={50.5} s={25} fit={72}>400 m</T></Panel>
+    case '802':
+      return (
+        <Panel>
+          <T x={35} y={50.5} s={22} fit={52}>100 m</T>
+          <Ar p={[[68, 50], [78, 50]]} w={6.5} hw={9} hl={11} c={k} />
+        </Panel>
+      )
+    case '803':
+      return (
+        <Panel>
+          <Ar p={[[32, 50], [22, 50]]} w={6.5} hw={9} hl={11} c={k} />
+          <T x={64} y={50.5} s={22} fit={44}>25 m</T>
+        </Panel>
+      )
+    case '804':
+      return (
+        <Panel x={12} y={14} w={76} h={72}>
+          <T y={36} s={20} ls={1} fit={52}>STOP</T>
+          <T y={64} s={20} fit={56}>250 m</T>
+        </Panel>
+      )
+    case '805':
+      return (
+        <Panel>
+          <Ar p={[[14, 63], [14, 48]]} w={4.2} hw={6} hl={9} c={k} />
+          <T y={51} s={20} fit={52}>100 m</T>
+          <Ar p={[[86, 63], [86, 48]]} w={4.2} hw={6} hl={9} c={k} />
+        </Panel>
+      )
+    case '806':
+      return (
+        <Panel x={30} y={6} w={40} h={88}>
+          <Ar p={[[50, 35], [50, 20]]} w={4.6} hw={7} hl={10} c={k} />
+          <T y={54} s={22}>20</T>
+          <T y={76} s={22}>m</T>
+        </Panel>
+      )
+    case '807':
+      return (
+        <Panel x={30} y={6} w={40} h={88}>
+          <Ar p={[[50, 50], [50, 26]]} w={8} hw={12} hl={16} c={k} />
+          <Ar p={[[50, 50], [50, 74]]} w={8} hw={12} hl={16} c={k} />
+        </Panel>
+      )
+    case '808':
+      return (
+        <Panel x={30} y={6} w={40} h={88}>
+          <Ar p={[[50, 9], [50, 74]]} w={8} hw={12} hl={16} c={k} />
+        </Panel>
+      )
+    case '809':
+      return (
+        <Panel>
+          <T x={42} y={39} s={17}>20 m</T>
+          <Ar p={[[8, 60], [76, 60]]} w={7} hw={10} hl={14} c={k} />
+        </Panel>
+      )
+    case '810':
+      return (
+        <Panel>
+          <T x={58} y={39} s={17}>40 m</T>
+          <Ar p={[[92, 60], [24, 60]]} w={7} hw={10} hl={14} c={k} />
+        </Panel>
+      )
+    case '811':
+      return (
+        <Panel>
+          <T y={39} s={17}>20 m</T>
+          <Ar p={[[50, 60], [22, 60]]} w={7} hw={10} hl={14} c={k} />
+          <Ar p={[[50, 60], [78, 60]]} w={7} hw={10} hl={14} c={k} />
+        </Panel>
+      )
+    case '812':
+      return <Panel><Ar p={[[8, 50], [74, 50]]} w={8} hw={12} hl={17} c={k} /></Panel>
+    case '813':
+      return <Panel><Ar p={[[92, 50], [26, 50]]} w={8} hw={12} hl={17} c={k} /></Panel>
+    case '814':
+      return (
+        <Panel>
+          <Ar p={[[50, 50], [26, 50]]} w={8} hw={12} hl={17} c={k} />
+          <Ar p={[[50, 50], [74, 50]]} w={8} hw={12} hl={17} c={k} />
+        </Panel>
+      )
+    case '815':
+      return <Panel><TruckSide x={50} y={51} s={1.12} /></Panel>
+    case '816':
+      return (
+        <Panel>
+          <TruckSide x={30} y={51} s={0.68} />
+          <path d="M 50 54 L 56 54" stroke={k} strokeWidth="2" />
+          <rect x="56" y="45" width="36" height="9" fill={k} />
+          <circle cx="66" cy="55" r="4.2" fill={k} stroke="#fff" strokeWidth="1" />
+          <circle cx="66" cy="55" r="1.7" fill="#fff" />
+          <circle cx="84" cy="55" r="4.2" fill={k} stroke="#fff" strokeWidth="1" />
+          <circle cx="84" cy="55" r="1.7" fill="#fff" />
+        </Panel>
+      )
+    case '817':
+      return <Panel><CarSide x={50} y={50} s={1.15} /></Panel>
+    case '818':
+      return <Panel><BusSide x={50} y={52} s={1.1} /></Panel>
+    case '819':
+      return <Panel><Tractor x={52} y={51} s={1.1} /></Panel>
+    case '820':
+      return <Panel><Rider x={50} y={54} s={1.0} /></Panel>
+    case '821':
+      return <Panel><Bicycle x={50} y={48} s={1.15} w={2.8} /></Panel>
+    case '822':
+      return <Panel><Asterisk x={50} y={50} r={16} /></Panel>
+    case '823':
+      return <Panel><Hammers x={50} y={50} s={1.25} /></Panel>
+    case '824':
+      return <Panel><T y={51} s={30} fit={72}>III-VI</T></Panel>
+    case '825':
+      return <Panel><T y={51} s={30}>VI</T></Panel>
+    case '826':
+      return <Panel><T y={51} s={28} fit={80}>17-20h</T></Panel>
+    case '827':
+      return (
+        <Panel>
+          <Asterisk x={50} y={36} r={6} />
+          <T y={58} s={24} fit={72}>17-20h</T>
+        </Panel>
+      )
+    case '828':
+      return (
+        <Panel>
+          <Hammers x={50} y={37} s={0.45} />
+          <T y={58} s={24} fit={60}>9-11h</T>
+        </Panel>
+      )
+    case '829':
+      return (
+        <Panel>
+          <T x={37} y={51} s={28} fit={56}>III-VI</T>
+          <T x={81} y={57} s={11} fit={24}>6-13h</T>
+        </Panel>
+      )
+    case '830':
+      return (
+        <Panel>
+          <Kerb xk={64} />
+          <CarFront x={50} y={54} s={1} />
+        </Panel>
+      )
+    case '831':
+      return (
+        <Panel>
+          <Kerb xk={62} />
+          <CarFront x={62} y={51} s={1} rot={-14} />
+        </Panel>
+      )
+    case '832':
+      return (
+        <Panel>
+          <Kerb xk={46} />
+          <CarFront x={72} y={48} s={1} />
+        </Panel>
+      )
+    case '833':
+    case '836':
+      return (
+        <Panel>
+          <Kerb xk={no === '833' ? 62 : 70} />
+          <CarSide x={no === '833' ? 36 : 38} y={52} s={0.88} flip={no === '836'} />
+        </Panel>
+      )
+    case '834':
+    case '837':
+      return (
+        <Panel>
+          <Kerb xk={no === '834' ? 50 : 48} />
+          <g transform="rotate(-8 50 56)">
+            <CarSide x={50} y={49} s={0.88} flip={no === '837'} />
+          </g>
+        </Panel>
+      )
+    case '835':
+    case '838':
+      return (
+        <Panel>
+          <Kerb xk={no === '835' ? 32 : 40} />
+          <CarSide x={64} y={46} s={0.88} flip={no === '838'} />
+        </Panel>
+      )
+    case '839':
+      return (
+        <Panel>
+          <Clip id="ltb-839" x={5} y={30} w={90} h={40}>
+            <CarSide x={18} y={52} s={0.78} flip />
+          </Clip>
+          <g fill="#fff" stroke={k} strokeWidth="1.6">
+            <circle cx="46" cy="58" r="4" />
+            <circle cx="54" cy="55" r="6" />
+            <circle cx="66" cy="51" r="9" />
+            <circle cx="80" cy="50" r="11" />
+          </g>
+          <line x1="40" y1="70" x2="82" y2="30" stroke={RED} strokeWidth="4.5" />
+        </Panel>
+      )
+    case '840':
+      return (
+        <Panel>
+          {([
+            [22, 9, '10', 7],
+            [40, 11, '20', 8.5],
+            [66, 15, '50', 13],
+          ] as [number, number, string, number][]).map(([x, r, v, s]) => (
+            <g key={v}>
+              <circle cx={x} cy="50" r={r} fill="#fff" stroke={k} strokeWidth="1.6" />
+              <circle cx={x} cy="50" r={r - 2.4} fill="none" stroke={k} strokeWidth="0.8" />
+              <T x={x} y={50.5} s={s}>{v}</T>
+            </g>
+          ))}
+        </Panel>
+      )
+    case '841':
+      return (
+        <Panel>
+          <path d="M 5 70 L 5 60 L 48 60 Q 52 58 56 62 Q 62 66 68 61 Q 74 57 80 62 Q 86 66 95 62 L 95 70 Z" fill={k} />
+          <CarFront x={40} y={46} s={0.9} rot={14} />
+        </Panel>
+      )
+    case '842':
+    case '843': {
+      const thick = no === '842' ? 'M 50 86 L 50 62 Q 50 50 62 50 L 86 50' : 'M 50 14 L 50 38 Q 50 50 38 50 L 14 50'
+      const thin = no === '842' ? 'M 50 14 L 50 46 M 14 50 L 46 50' : 'M 50 86 L 50 54 M 86 50 L 54 50'
+      return (
+        <Panel x={12} y={12} w={76} h={76}>
+          <path d={thin} stroke={k} strokeWidth="2.2" fill="none" />
+          <path d={thick} stroke={k} strokeWidth="7" fill="none" />
+        </Panel>
+      )
+    }
+    case '844':
+      return (
+        <Panel>
+          <circle cx="32" cy="52" r="9" fill={k} />
+          <circle cx="62" cy="52" r="9" fill={k} />
+          <path d="M 41 50 Q 47 46 53 50 M 23 50 L 14 44 M 71 50 L 86 40 Q 89 39 88 42" fill="none" stroke={k} strokeWidth="2.2" strokeLinecap="round" />
+        </Panel>
+      )
+    case '845':
+      return (
+        <Panel>
+          <path d="M 34 52 Q 28 52 28 46 Q 28 40 35 40 Q 37 32 46 33 Q 52 28 59 34 Q 68 33 68 42 Q 72 44 71 48 Q 70 52 65 52 Z" fill="none" stroke={k} strokeWidth="2.2" strokeLinejoin="round" />
+          <g stroke={k} strokeWidth="2" strokeLinecap="round">
+            {[36, 44, 52, 60].map((x) => (
+              <line key={x} x1={x} y1="56" x2={x - 3} y2="65" />
+            ))}
+          </g>
+        </Panel>
+      )
+    case '846':
+      return <Panel><Wheelchair x={50} y={52} s={1.25} /></Panel>
+    case '847':
+      return (
+        <Panel>
+          <T x={30} y={40} s={9.5} fit={36}>IŠSKYRUS</T>
+          <Wheelchair x={74} y={52} s={0.95} />
+        </Panel>
+      )
+    case '848':
+      return (
+        <Panel>
+          <g stroke={k} strokeWidth="2.6" strokeLinecap="round" fill="none">
+            {[0, 60, 120].map((a) => (
+              <g key={a} transform={`rotate(${a} 50 50)`}>
+                <line x1="50" y1="37" x2="50" y2="63" />
+                <path d="M 45 39 L 50 43 L 55 39 M 45 61 L 50 57 L 55 61" />
+              </g>
+            ))}
+          </g>
+        </Panel>
+      )
+    case '849':
+    case '850':
+      return (
+        <Panel>
+          <g transform="rotate(-32 34 52)">
+            <rect x="16" y="45" width="40" height="13" rx="6.5" fill="#fff" stroke={k} strokeWidth="2" />
+            {no === '850' && <path d="M 22.5 58 L 30 58 L 30 45 L 22.5 45 A 6.5 6.5 0 0 0 22.5 58 Z" fill="#555" />}
+            <rect x="56" y="48.5" width="5" height="6" fill={k} />
+          </g>
+          <T x={78} y={58} s={14}>{no === '849' ? 'CNG' : 'LPG'}</T>
+        </Panel>
+      )
+    case '851':
+      return (
+        <Panel>
+          <T x={70} y={39} s={10.5}>CNG</T>
+          <T x={70} y={51} s={10.5}>LNG</T>
+          <T x={70} y={63} s={10.5}>LPG</T>
+          <path d="M 14 42 L 22 42 M 14 46 L 22 46" stroke={k} strokeWidth="1.6" />
+          <rect x="22" y="38" width="7" height="12" rx="1.5" fill={k} />
+          <path d="M 29 44 L 36 44" stroke={k} strokeWidth="2" />
+          <T x={24} y={61} s={11}>H₂</T>
+        </Panel>
+      )
+    case '852':
+      return <Panel><Moped x={50} y={50} s={1.15} /></Panel>
+    case '853':
+      return (
+        <Panel>
+          <T y={38} s={9.5} fit={40}>IŠSKYRUS</T>
+          <Bicycle x={50} y={56} s={0.6} w={2.4} />
+        </Panel>
+      )
+    case '854':
+      return <Panel><ECar x={55} y={51} s={1.25} /></Panel>
+    case '855':
+      return (
+        <Panel>
+          <T x={38} y={38} s={9.5} fit={40}>IŠSKYRUS</T>
+          <ECar x={56} y={58} s={0.72} />
+        </Panel>
+      )
+    case '856':
+      return (
+        <Panel x={16} y={10} w={68} h={80}>
+          <Bicycle x={50} y={30} s={0.85} w={2.8} />
+          <Ar p={[[74, 58], [30, 58]]} w={4} hw={6} hl={10} c={k} />
+          <Ar p={[[26, 74], [70, 74]]} w={4} hw={6} hl={10} c={k} />
+        </Panel>
+      )
+    case '857':
+      return <Panel><Caravan x={50} y={51} s={1.3} /></Panel>
+  }
   return null
 }
 
@@ -785,4 +1436,16 @@ export function signGlyphB(no: string): ReactNode | null {
 }
 
 /** Every sign number this module draws. */
-export const SIGNS_B: string[] = []
+export const SIGNS_B: string[] = [
+  '410', '412', '413', '416', '501', '502', '504', '506', '507', '508', '509', '510',
+  '511', '512', '513', '514', '515', '516', '517', '518', '519', '520', '521', '522',
+  '523', '524', '525', '526', '529', '530', '531', '532', '534', '535', '536', '537',
+  '538', '540', '541', '542', '543', '544', '545', '547', '548', '549', '554', '555',
+  '556', '557', '558', '559', '560', '561', '562', '605', '606', '607', '608', '609',
+  '610', '611', '612', '613', '619', '624', '625', '626', '627', '635', '636', '637',
+  '701', '702', '801', '802', '803', '804', '805', '806', '807', '808', '809', '810',
+  '811', '812', '813', '814', '815', '816', '817', '818', '819', '820', '821', '822',
+  '823', '824', '825', '826', '827', '828', '829', '830', '831', '832', '833', '834',
+  '835', '836', '837', '838', '839', '840', '841', '842', '843', '844', '845', '846',
+  '847', '848', '849', '850', '851', '852', '853', '854', '855', '856', '857',
+]

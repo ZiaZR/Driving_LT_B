@@ -4,6 +4,8 @@
  * not official artwork.
  */
 import type { ReactNode } from 'react'
+import { signGlyphA } from './LtSignsA'
+import { signGlyphB } from './LtSignsB'
 
 const RED = '#d32f2f'
 const BLUE = '#0059B3'
@@ -124,6 +126,9 @@ function Train({ y = 58 }: { y?: number }) {
 const ARROW_UP = 'M 50 80 L 50 26'
 
 export function LtSignGlyph({ no }: { no: string }) {
+  // Signs redrawn from the official KET Annex 1 artwork take precedence over the older drawings below.
+  const traced = signGlyphA(no) ?? signGlyphB(no)
+  if (traced) return traced
   switch (no) {
     // ---------------- danger warning
     case '101':

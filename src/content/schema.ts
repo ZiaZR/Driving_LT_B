@@ -249,7 +249,7 @@ export type GlossaryEntry = z.infer<typeof glossarySchema>
 /** A sign from KET Annex 1 that the app can draw (components/LtSigns.tsx). */
 export const catalogSignSchema = z.strictObject({
   no: z.string().regex(/^\d{3}$/),
-  group: z.enum(['warning', 'priority', 'prohibitory', 'mandatory', 'information']),
+  group: z.enum(['warning', 'priority', 'prohibitory', 'mandatory', 'information', 'panel']),
   name: z.string().min(3),
   meaning: z.string().min(10),
 })

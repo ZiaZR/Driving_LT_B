@@ -392,5 +392,323 @@
       "pedestrians",
       "risk"
     ]
+  },
+  {
+    "id": "R1-154",
+    "category": 1,
+    "type": "single",
+    "question": "Your car carries a heavy load. How does this affect the speed you choose?",
+    "options": [
+      "It does not matter as long as you stay below the limit",
+      "Only the weight of the passengers matters for the speed",
+      "You may drive faster, because a heavy car is more stable",
+      "You must take the load into account so that you can stop in time"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The load and the state of the vehicle are listed in point 127 among the conditions the driver must consider when choosing speed.",
+    "rule": "KET - choosing speed",
+    "ketRef": "127",
+    "tags": [
+      "speed",
+      "load"
+    ]
+  },
+  {
+    "id": "R1-155",
+    "category": 1,
+    "type": "single",
+    "question": "You drive down a long, steep hill and the speed limit is 70 km/h. What must you consider?",
+    "options": [
+      "Only your engine power, since the limit covers the rest",
+      "Nothing, because the limit is already adjusted to the hill",
+      "Only the traffic behind you and the weight of your load",
+      "The terrain, because you must be able to stop in time"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The terrain is one of the conditions the driver must take into account when choosing speed (point 127).",
+    "rule": "KET - choosing speed",
+    "ketRef": "127",
+    "tags": [
+      "speed",
+      "conditions"
+    ]
+  },
+  {
+    "id": "R1-156",
+    "category": 1,
+    "type": "single",
+    "question": "Traffic is very heavy in a town. The limit is 50 km/h. What does the KET say about your speed?",
+    "options": [
+      "You must consider the traffic and may need to drive slower than 50 km/h",
+      "You must drive exactly 50 km/h so that you do not hold up others",
+      "You may drive faster than 50 km/h if the traffic moves quickly",
+      "Traffic intensity does not matter if you drive below the limit"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Traffic intensity is one of the factors the driver must take into account (point 127). In built-up areas the maximum is 50 km/h (point 129), which is not a speed you must reach.",
+    "rule": "KET - choosing speed",
+    "ketRef": "127, 129",
+    "tags": [
+      "speed",
+      "town"
+    ]
+  },
+  {
+    "id": "R1-162",
+    "category": 1,
+    "type": "numeric",
+    "question": "You drive at 120 km/h on a motorway. What is the recommended minimum distance to the vehicle in front, using half the speedometer reading in metres?",
+    "answer": 60,
+    "unit": "m",
+    "explanation": "Half the speedometer reading converted into metres: 120 km/h gives 60 m (point 126).",
+    "rule": "KET - following distance",
+    "ketRef": "126",
+    "tags": [
+      "distance"
+    ]
+  },
+  {
+    "id": "R1-193",
+    "category": 1,
+    "type": "single",
+    "question": "At night a tractor with weak lights drives ahead of you on a rural road. What does the KET require you to do?",
+    "options": [
+      "Switch to main beam and keep going at the same speed",
+      "Choose a speed that lets you stop before any foreseeable obstacle",
+      "Keep your speed, because tractors are required to be visible",
+      "Pass at once, because tractors are slow vehicles"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver must choose a speed that allows stopping in front of any foreseeable obstacle (point 127), and must slow down if there is a threat to traffic safety (point 128).",
+    "rule": "KET - choosing speed",
+    "ketRef": "127, 128",
+    "tags": [
+      "speed",
+      "night"
+    ],
+    "scene": {
+      "type": "view",
+      "time": "night",
+      "area": "rural",
+      "centre": "dashed",
+      "lanes": 1,
+      "actors": [
+        {
+          "kind": "tractor",
+          "u": 0.5,
+          "z": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "R1-195",
+    "category": 1,
+    "type": "multi",
+    "question": "You break down on an unlit road at night and must get out. What must you do? Select all that apply.",
+    "options": [
+      "Keep the emergency light alarm on",
+      "Put on a bright vest with reflectors",
+      "Leave only the parking lights on and walk along the lane",
+      "Switch off all lights to save the battery"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "The emergency light alarm must be on after stopping on an unlit road in the dark (point 91.4), and the driver must wear a bright vest with reflectors when getting out there (point 22).",
+    "rule": "KET - stopping at night",
+    "ketRef": "91.4, 22",
+    "tags": [
+      "lights",
+      "night",
+      "vest"
+    ],
+    "scene": {
+      "type": "view",
+      "time": "night",
+      "area": "rural",
+      "centre": "dashed",
+      "lanes": 1
+    }
+  },
+  {
+    "id": "R1-196",
+    "category": 1,
+    "type": "multi",
+    "question": "Which statements about driving speed are correct? Select all that apply.",
+    "options": [
+      "You must slow down especially in poor visibility",
+      "In fog the posted speed limit is the speed you should keep",
+      "In a built-up area the maximum speed is 50 km/h",
+      "In an empty parking lot you may drive up to 30 km/h",
+      "In a parking lot the maximum speed is 20 km/h"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Points 129 and 130 set 50 km/h in built-up areas and 20 km/h in parking lots. Point 127 requires slowing down, especially in poor visibility.",
+    "rule": "KET - driving speed",
+    "ketRef": "127, 129, 130",
+    "tags": [
+      "speed"
+    ]
+  },
+  {
+    "id": "R1-203",
+    "category": 1,
+    "type": "single",
+    "question": "A passenger in your car urges you to drive faster than is safe. What does the KET say about your duties?",
+    "options": [
+      "You may follow the passenger's wishes, since he takes the responsibility",
+      "You may speed up if you keep the emergency light alarm on",
+      "You may speed up if the passenger holds a driving licence",
+      "You must take all measures needed for the safety of everyone and the load"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The driver must take all necessary measures to ensure the safety of himself, the passengers and the load during the travel (point 18).",
+    "rule": "KET - driver duties",
+    "ketRef": "18",
+    "tags": [
+      "driver-duties",
+      "speed"
+    ]
+  },
+  {
+    "id": "R1-204",
+    "category": 1,
+    "type": "single",
+    "question": "At night the dipped-beam headlamps of your car fail, and the left front fog lamp cannot be switched on either. May you continue?",
+    "options": [
+      "No, driving is prohibited when neither can be switched on",
+      "Yes, if the road is lit and you keep to the right",
+      "Yes, if you use the parking lights and drive slowly",
+      "Yes, if you use the emergency light alarm all the way"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 234.5 prohibits driving if neither the left dipped-beam headlamp nor the left front fog lamp can be switched on during the dark hours or in poor visibility. A lit road, parking lights or the emergency light alarm do not lift this ban.",
+    "rule": "KET - prohibited vehicle faults",
+    "ketRef": "234.5",
+    "tags": [
+      "vehicle",
+      "lights",
+      "night"
+    ]
+  },
+  {
+    "id": "R1-208",
+    "category": 1,
+    "type": "single",
+    "question": "The car in front of you has stopped in thick fog. What must you do first, as the driver behind?",
+    "options": [
+      "Overtake at once, because the road looks free on the left",
+      "Flash main beam until the driver moves on again",
+      "Slow down and stop in time, before the obstacle",
+      "Sound the horn and drive around the stopped car"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The driver must choose a speed that allows him to stop in front of any foreseeable obstacle and must slow down and stop if circumstances require, especially in poor visibility (point 127).",
+    "rule": "KET - choosing speed",
+    "ketRef": "127, 128",
+    "tags": [
+      "speed",
+      "fog"
+    ],
+    "scene": {
+      "type": "view",
+      "time": "fog",
+      "area": "rural",
+      "centre": "dashed",
+      "lanes": 1,
+      "actors": [
+        {
+          "kind": "car",
+          "u": 0.5,
+          "z": 20,
+          "brake": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "R1-210",
+    "category": 1,
+    "type": "single",
+    "question": "You check your phone for a message while your car is moving at 50 km/h in a built-up area. What does the KET say?",
+    "options": [
+      "It is allowed if you drive below 50 km/h",
+      "It is allowed if you look at it only briefly",
+      "It is allowed if the road ahead is straight",
+      "It is prohibited to use a hand-held phone while moving"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "When a vehicle is moving in public traffic, drivers are prohibited from using hand-held mobile communication devices (point 20).",
+    "rule": "KET - mobile phones",
+    "ketRef": "20",
+    "tags": [
+      "phone"
+    ]
+  },
+  {
+    "id": "R1-211",
+    "category": 1,
+    "type": "single",
+    "question": "You drive on a motorway in November and it is raining heavily. How do you choose your speed?",
+    "options": [
+      "By following the speed limit for November only",
+      "By following the speed of the car in front of you",
+      "By driving slower only if the road is icy",
+      "By taking the road state and the weather into account"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The driver must take into account the state of the road and meteorological conditions in order to be able to stop in front of any foreseeable obstacle (point 127), and must not exceed the limit.",
+    "rule": "KET - choosing speed",
+    "ketRef": "127",
+    "tags": [
+      "speed",
+      "wet-road"
+    ]
+  },
+  {
+    "id": "R1-212",
+    "category": 1,
+    "type": "single",
+    "question": "You see a pedestrian crossing the road far from any pedestrian crossing. What must you do?",
+    "options": [
+      "Slow down or stop if necessary and avoid endangering him",
+      "Flash your headlamps and drive on",
+      "Keep your speed, because he has no priority here",
+      "Sound the horn, because he should use a crossing"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "If there is a threat to traffic safety, the driver must slow down, even stop completely (point 128). Pedestrians on the carriageway are persons for whom drivers must take all necessary precautions (point 9).",
+    "rule": "KET - obstacles",
+    "ketRef": "128, 9",
+    "tags": [
+      "pedestrians",
+      "hazard"
+    ]
   }
 ]

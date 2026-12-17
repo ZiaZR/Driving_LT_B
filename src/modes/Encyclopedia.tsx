@@ -20,6 +20,7 @@ const GROUP_LABEL: Record<string, string> = {
   prohibitory: 'Prohibitory',
   mandatory: 'Mandatory (directional)',
   information: 'Information and special regulation',
+  panel: 'Additional panels',
 }
 
 /** Official KET Annex 1 signs first, then extra reference items and dashboard lights. */
@@ -210,6 +211,7 @@ function shortGroup(title: string): string {
     'Signs · Mandatory (directional)': 'Mandatory',
     'Signs · Information and special regulation': 'Info & rules',
     'Signs · Information': 'Services',
+    'Signs · Additional panels': 'Panels',
     'Dashboard · Red — stop': 'Dash red',
     'Dashboard · Amber — check': 'Dash amber',
     'Dashboard · Information': 'Dash info',

@@ -12,6 +12,18 @@
   "meaning": "Warns of a level crossing without a barrier ahead."
  },
  {
+  "no": "103",
+  "group": "warning",
+  "name": "Drawbridge",
+  "meaning": "A drawbridge is ahead."
+ },
+ {
+  "no": "104",
+  "group": "warning",
+  "name": "Embankment",
+  "meaning": "The road leads onto an embankment or riverside ahead."
+ },
+ {
   "no": "105",
   "group": "warning",
   "name": "Children",
@@ -108,6 +120,18 @@
   "meaning": "Waves, potholes or rough joints in the carriageway."
  },
  {
+  "no": "121",
+  "group": "warning",
+  "name": "Gravel",
+  "meaning": "Gravel or crushed stone may be thrown up from under the wheels on the section ahead."
+ },
+ {
+  "no": "122",
+  "group": "warning",
+  "name": "Dangerous shoulder",
+  "meaning": "The road shoulder ahead is unstable or pitted."
+ },
+ {
   "no": "123",
   "group": "warning",
   "name": "Narrowing",
@@ -150,10 +174,34 @@
   "meaning": "Cyclists and e-scooter riders often enter or cross the road here."
  },
  {
+  "no": "130",
+  "group": "warning",
+  "name": "Cattle",
+  "meaning": "Cattle may be on the road ahead."
+ },
+ {
   "no": "131",
   "group": "warning",
   "name": "Wild animals",
   "meaning": "Wild animals are likely to cross the road."
+ },
+ {
+  "no": "132",
+  "group": "warning",
+  "name": "Falling stones",
+  "meaning": "Rock falls or landslides may occur on the section ahead."
+ },
+ {
+  "no": "133",
+  "group": "warning",
+  "name": "Side wind",
+  "meaning": "Strong side wind is likely on the section ahead."
+ },
+ {
+  "no": "134",
+  "group": "warning",
+  "name": "Airplanes",
+  "meaning": "Aircraft take off or land low over the road section ahead."
  },
  {
   "no": "135",
@@ -162,16 +210,106 @@
   "meaning": "The road ahead is difficult to drive because of congestion."
  },
  {
+  "no": "136",
+  "group": "warning",
+  "name": "Accident black spot",
+  "meaning": "Many accidents happen on the road section ahead."
+ },
+ {
   "no": "137",
   "group": "warning",
   "name": "Other dangers",
   "meaning": "A hazard not covered by other warning signs."
  },
  {
+  "no": "138",
+  "group": "warning",
+  "name": "Single-track railway",
+  "meaning": "A level crossing without a barrier over a single railway track."
+ },
+ {
+  "no": "139",
+  "group": "warning",
+  "name": "Multiple track railway",
+  "meaning": "A level crossing without a barrier over two or more railway tracks."
+ },
+ {
+  "no": "140",
+  "group": "warning",
+  "name": "Level crossing ahead",
+  "meaning": "A level crossing is ahead outside a built-up area; this plate (three stripes, right side) is the farthest from it."
+ },
+ {
+  "no": "141",
+  "group": "warning",
+  "name": "Level crossing ahead",
+  "meaning": "A level crossing is ahead outside a built-up area; this plate (two stripes, right side) is the middle one."
+ },
+ {
+  "no": "142",
+  "group": "warning",
+  "name": "Level crossing ahead",
+  "meaning": "A level crossing is ahead outside a built-up area; this plate (one stripe, right side) is the closest to it."
+ },
+ {
+  "no": "143",
+  "group": "warning",
+  "name": "Level crossing ahead",
+  "meaning": "A level crossing is ahead outside a built-up area; this plate (three stripes, left side) is the farthest from it."
+ },
+ {
+  "no": "144",
+  "group": "warning",
+  "name": "Level crossing ahead",
+  "meaning": "A level crossing is ahead outside a built-up area; this plate (two stripes, left side) is the middle one."
+ },
+ {
+  "no": "145",
+  "group": "warning",
+  "name": "Level crossing ahead",
+  "meaning": "A level crossing is ahead outside a built-up area; this plate (one stripe, left side) is the closest to it."
+ },
+ {
+  "no": "146",
+  "group": "warning",
+  "name": "Direction of turn to the right",
+  "meaning": "Shows the direction of travel to the right in a sharp or low-visibility bend, a narrowing or road works."
+ },
+ {
+  "no": "147",
+  "group": "warning",
+  "name": "Direction of turn to the left",
+  "meaning": "Shows the direction of travel to the left in a sharp or low-visibility bend, a narrowing or road works."
+ },
+ {
+  "no": "148",
+  "group": "warning",
+  "name": "Separation of traffic directions",
+  "meaning": "Shows that traffic splits left and right at a T-intersection, a fork or road works."
+ },
+ {
+  "no": "149",
+  "group": "warning",
+  "name": "Guiding road post",
+  "meaning": "Marks lane edges and alignment at road works."
+ },
+ {
+  "no": "150",
+  "group": "warning",
+  "name": "Rutting",
+  "meaning": "The road section ahead has longitudinal ruts."
+ },
+ {
   "no": "151",
   "group": "warning",
   "name": "Speed reduction device",
   "meaning": "A speed bump or similar device is installed on the road."
+ },
+ {
+  "no": "152",
+  "group": "warning",
+  "name": "Riders on horseback",
+  "meaning": "Riders or people leading horses often use the road ahead."
  },
  {
   "no": "201",
@@ -198,6 +336,18 @@
   "meaning": "Stop at the stop line (or the sign) and give way to traffic on the crossing road."
  },
  {
+  "no": "205",
+  "group": "priority",
+  "name": "Priority for oncoming traffic",
+  "meaning": "Do not enter the narrow section if it would hinder oncoming traffic; give way to vehicles already in it or approaching from the other end."
+ },
+ {
+  "no": "206",
+  "group": "priority",
+  "name": "Priority over oncoming traffic",
+  "meaning": "On the narrow section ahead you have priority over oncoming traffic."
+ },
+ {
   "no": "301",
   "group": "prohibitory",
   "name": "No entry",
@@ -222,6 +372,30 @@
   "meaning": "Goods vehicles over 3.5 t (or the mass shown) are prohibited."
  },
  {
+  "no": "305",
+  "group": "prohibitory",
+  "name": "No entry for motorcycles",
+  "meaning": "Motorcycles are prohibited, except service vehicles."
+ },
+ {
+  "no": "306",
+  "group": "prohibitory",
+  "name": "No entry for power-driven agricultural vehicles",
+  "meaning": "Tractors and self-propelled machines are prohibited, except service vehicles."
+ },
+ {
+  "no": "307",
+  "group": "prohibitory",
+  "name": "No entry for motor vehicles with trailers",
+  "meaning": "Cars, tractors and self-propelled machines towing a trailer are prohibited."
+ },
+ {
+  "no": "308",
+  "group": "prohibitory",
+  "name": "No entry for animal-drawn vehicles",
+  "meaning": "Horse-drawn carts and sledges, riding horses and driving cattle are prohibited."
+ },
+ {
   "no": "309",
   "group": "prohibitory",
   "name": "No entry for cyclists",
@@ -234,16 +408,70 @@
   "meaning": "Pedestrians may not walk on this side of the road."
  },
  {
+  "no": "311",
+  "group": "prohibitory",
+  "name": "No entry for vehicles carrying dangerous goods",
+  "meaning": "Vehicles carrying dangerous goods that require orange plates are prohibited."
+ },
+ {
+  "no": "312",
+  "group": "prohibitory",
+  "name": "No entry for the specified transport",
+  "meaning": "Combines several prohibitory signs: every vehicle type shown is prohibited."
+ },
+ {
+  "no": "313",
+  "group": "prohibitory",
+  "name": "No entry for the specified transport",
+  "meaning": "Combines several prohibitory signs: every vehicle type shown is prohibited."
+ },
+ {
   "no": "314",
   "group": "prohibitory",
   "name": "Limited mass",
   "meaning": "Vehicles heavier than the mass shown are prohibited."
  },
  {
+  "no": "315",
+  "group": "prohibitory",
+  "name": "Limited axle load",
+  "meaning": "Vehicles with more than the load shown on any one axle are prohibited."
+ },
+ {
   "no": "316",
   "group": "prohibitory",
   "name": "Limited height",
   "meaning": "Vehicles higher than shown (with load) are prohibited."
+ },
+ {
+  "no": "317",
+  "group": "prohibitory",
+  "name": "Limited width",
+  "meaning": "Vehicles wider than the width shown, with or without load, are prohibited."
+ },
+ {
+  "no": "318",
+  "group": "prohibitory",
+  "name": "Limited length",
+  "meaning": "Vehicles or combinations longer than the length shown, with or without load, are prohibited."
+ },
+ {
+  "no": "319",
+  "group": "prohibitory",
+  "name": "Limited distance",
+  "meaning": "Do not follow another vehicle closer than the distance shown."
+ },
+ {
+  "no": "320",
+  "group": "prohibitory",
+  "name": "Customs",
+  "meaning": "Stop at the sign; you may continue only with the inspecting officer's permission."
+ },
+ {
+  "no": "321",
+  "group": "prohibitory",
+  "name": "Control",
+  "meaning": "Stop at the sign; you may continue only with the inspecting officer's permission."
  },
  {
   "no": "322",
@@ -274,6 +502,18 @@
   "group": "prohibitory",
   "name": "End of overtaking prohibition",
   "meaning": "The overtaking ban ends."
+ },
+ {
+  "no": "327",
+  "group": "prohibitory",
+  "name": "Prohibition of overtaking by goods vehicles",
+  "meaning": "Goods vehicles over 3.5 t, tractors and self-propelled machines may not overtake, except single vehicles slower than 30 km/h."
+ },
+ {
+  "no": "328",
+  "group": "prohibitory",
+  "name": "End of prohibition of overtaking by goods vehicles",
+  "meaning": "The overtaking ban for goods vehicles of sign 327 ends here."
  },
  {
   "no": "329",
@@ -322,6 +562,36 @@
   "group": "prohibitory",
   "name": "End of restriction",
   "meaning": "All restrictions of the earlier prohibitory signs (speed, overtaking, parking…) end."
+ },
+ {
+  "no": "337",
+  "group": "prohibitory",
+  "name": "No entry for mopeds",
+  "meaning": "Mopeds (and light quadricycles) are prohibited, except service vehicles."
+ },
+ {
+  "no": "338",
+  "group": "prohibitory",
+  "name": "No entry for vehicles carrying explosives or readily inflammable substances",
+  "meaning": "Vehicles carrying more than a set quantity of explosives or readily inflammable substances (orange plates) are prohibited."
+ },
+ {
+  "no": "339",
+  "group": "prohibitory",
+  "name": "No entry for vehicles carrying substances that may contaminate water",
+  "meaning": "Vehicles carrying more than a set quantity of substances hazardous to water (orange plates or environmental label) are prohibited."
+ },
+ {
+  "no": "340",
+  "group": "prohibitory",
+  "name": "No entry for electric micromobility devices",
+  "meaning": "Riding electric scooters and other electric micromobility devices is prohibited."
+ },
+ {
+  "no": "341",
+  "group": "prohibitory",
+  "name": "No entry for camping vehicles",
+  "meaning": "Motor caravans and caravans are prohibited."
  },
  {
   "no": "401",
@@ -396,6 +666,12 @@
   "meaning": "The path is for pedestrians only."
  },
  {
+  "no": "413",
+  "group": "mandatory",
+  "name": "Pedestrian and cycle track",
+  "meaning": "Pedestrians, cyclists and riders of electric micromobility devices may use the path; if the symbols are side by side with a white divider, each must keep to their own side."
+ },
+ {
   "no": "414",
   "group": "mandatory",
   "name": "Compulsory minimum speed",
@@ -408,16 +684,166 @@
   "meaning": "The minimum speed requirement ends."
  },
  {
+  "no": "416",
+  "group": "mandatory",
+  "name": "Direction of travel for vehicles carrying dangerous goods",
+  "meaning": "Vehicles carrying dangerous goods with orange plates may drive only in the direction shown."
+ },
+ {
+  "no": "501",
+  "group": "information",
+  "name": "Motorway",
+  "meaning": "The road on which the motorway traffic rules apply begins here."
+ },
+ {
+  "no": "502",
+  "group": "information",
+  "name": "End of motorway",
+  "meaning": "The road on which the motorway traffic rules apply ends here."
+ },
+ {
   "no": "503",
   "group": "information",
   "name": "One-way street",
   "meaning": "Traffic on the whole road moves in one direction."
  },
  {
+  "no": "504",
+  "group": "information",
+  "name": "End of one-way street",
+  "meaning": "The one-way road or carriageway ends and two-way traffic resumes."
+ },
+ {
   "no": "505",
   "group": "information",
   "name": "Entering a one-way road",
   "meaning": "You are entering a one-way road."
+ },
+ {
+  "no": "506",
+  "group": "information",
+  "name": "Entering a one-way road",
+  "meaning": "You are entering a one-way road or carriageway on which traffic moves in the direction of the arrow (to the left)."
+ },
+ {
+  "no": "507",
+  "group": "information",
+  "name": "Traffic directions at the intersection",
+  "meaning": "Shows the number of lanes and the directions allowed from each; where turning left is allowed, turning around from the far-left lane is also allowed."
+ },
+ {
+  "no": "508",
+  "group": "information",
+  "name": "Proceed straight ahead at the intersection",
+  "meaning": "From this lane you may only drive straight on at the intersection."
+ },
+ {
+  "no": "509",
+  "group": "information",
+  "name": "Proceed right at the intersection",
+  "meaning": "From this lane you may only turn right at the intersection."
+ },
+ {
+  "no": "510",
+  "group": "information",
+  "name": "Proceed left at the intersection",
+  "meaning": "From this lane you may only turn left at the intersection; turning around from the far-left lane is also allowed."
+ },
+ {
+  "no": "511",
+  "group": "information",
+  "name": "Proceed straight and right at the intersection",
+  "meaning": "From this lane you may drive straight on or turn right at the intersection."
+ },
+ {
+  "no": "512",
+  "group": "information",
+  "name": "Proceed straight ahead and left at the intersection",
+  "meaning": "From this lane you may drive straight on or turn left at the intersection; turning around from the far-left lane is also allowed."
+ },
+ {
+  "no": "513",
+  "group": "information",
+  "name": "The lane starts on the right",
+  "meaning": "An additional or deceleration lane begins on the right; vehicles leaving the road, or slow vehicles going uphill, must move into it."
+ },
+ {
+  "no": "514",
+  "group": "information",
+  "name": "The lane starts on the left",
+  "meaning": "An additional lane begins on the left side of the carriageway; the sign also shows the number of lanes in that direction."
+ },
+ {
+  "no": "515",
+  "group": "information",
+  "name": "Right lane ends",
+  "meaning": "The additional or acceleration lane on the right ends, so traffic in it must merge left."
+ },
+ {
+  "no": "516",
+  "group": "information",
+  "name": "Left lane ends",
+  "meaning": "The lane on the left side of the carriageway ends, so traffic in it must merge right."
+ },
+ {
+  "no": "517",
+  "group": "information",
+  "name": "Traffic directions in the lanes",
+  "meaning": "Shows the direction of traffic in each lane (here two lanes oncoming and one in your direction)."
+ },
+ {
+  "no": "518",
+  "group": "information",
+  "name": "Traffic directions in the lanes",
+  "meaning": "Shows the direction of traffic in each lane (here one lane oncoming and two in your direction)."
+ },
+ {
+  "no": "519",
+  "group": "information",
+  "name": "Traffic directions in the lanes",
+  "meaning": "Shows the direction of traffic in each lane and the path the lanes follow."
+ },
+ {
+  "no": "520",
+  "group": "information",
+  "name": "Traffic directions and restrictions",
+  "meaning": "The prohibition or direction shown in a lane applies to vehicles in that lane up to the nearest intersection."
+ },
+ {
+  "no": "521",
+  "group": "information",
+  "name": "Start of the lane and restrictions",
+  "meaning": "Vehicles covered by the restriction shown must move into the lane that begins."
+ },
+ {
+  "no": "522",
+  "group": "information",
+  "name": "Traffic in the lanes",
+  "meaning": "The edge lane at the intersection is for vehicles joining the road; other drivers may enter it only after the intersection."
+ },
+ {
+  "no": "523",
+  "group": "information",
+  "name": "Lane for the regular service vehicles",
+  "meaning": "Marks a lane for buses and other regular service vehicles running in the same direction as the rest of the traffic."
+ },
+ {
+  "no": "524",
+  "group": "information",
+  "name": "Road with the lane for the regular service vehicles",
+  "meaning": "On this road regular service vehicles use a special lane running against the flow of other traffic."
+ },
+ {
+  "no": "525",
+  "group": "information",
+  "name": "Entering a road with the lane for the regular service vehicles",
+  "meaning": "You are joining a road that has a contraflow lane for regular service vehicles (the bus lane is on the far side, from the left)."
+ },
+ {
+  "no": "526",
+  "group": "information",
+  "name": "Entering a road with the lane for the regular service vehicles",
+  "meaning": "You are joining a road that has a contraflow lane for regular service vehicles (the bus lane is on the near side, from the right)."
  },
  {
   "no": "527",
@@ -438,10 +864,58 @@
   "meaning": "Parking is allowed for no longer than shown."
  },
  {
+  "no": "530",
+  "group": "information",
+  "name": "Parking at the specified time",
+  "meaning": "Vehicles may be parked here only during the hours shown."
+ },
+ {
+  "no": "531",
+  "group": "information",
+  "name": "Reserved parking",
+  "meaning": "Only vehicles with a special permit may be parked here; a paper permit must be displayed behind the windscreen."
+ },
+ {
+  "no": "532",
+  "group": "information",
+  "name": "Parking and the regular service vehicles",
+  "meaning": "A park-and-ride space next to a public transport stop, from which you can continue by bus."
+ },
+ {
   "no": "533",
   "group": "information",
   "name": "Pedestrian crossing",
   "meaning": "The place where pedestrians cross the road."
+ },
+ {
+  "no": "534",
+  "group": "information",
+  "name": "Pedestrian crossing",
+  "meaning": "Marks the place where pedestrians cross the road (sign placed on the left side of the road)."
+ },
+ {
+  "no": "535",
+  "group": "information",
+  "name": "Pedestrian underpass",
+  "meaning": "Marks a pedestrian underpass (stairs leading down)."
+ },
+ {
+  "no": "536",
+  "group": "information",
+  "name": "Pedestrian underpass",
+  "meaning": "Marks a pedestrian underpass (stairs leading down), mirrored version."
+ },
+ {
+  "no": "537",
+  "group": "information",
+  "name": "Pedestrian overpass",
+  "meaning": "Marks a pedestrian overpass (stairs leading up)."
+ },
+ {
+  "no": "538",
+  "group": "information",
+  "name": "Pedestrian overpass",
+  "meaning": "Marks a pedestrian overpass (stairs leading up), mirrored version."
  },
  {
   "no": "539",
@@ -450,10 +924,64 @@
   "meaning": "The recommended speed to the nearest intersection."
  },
  {
+  "no": "540",
+  "group": "information",
+  "name": "Restricted zone. Parking prohibited",
+  "meaning": "Parking is prohibited on all roads in the zone, at the times shown or around the clock, except in marked parking spaces."
+ },
+ {
+  "no": "541",
+  "group": "information",
+  "name": "Parking zone",
+  "meaning": "Vehicles may be parked on all roads in the zone behind the sign, during the times shown if any."
+ },
+ {
+  "no": "542",
+  "group": "information",
+  "name": "Restricted zone. Limited speed",
+  "meaning": "Driving faster than the speed shown is prohibited on all roads in the zone behind the sign."
+ },
+ {
+  "no": "543",
+  "group": "information",
+  "name": "End of the parking prohibited zone",
+  "meaning": "The no-parking zone ends here."
+ },
+ {
+  "no": "544",
+  "group": "information",
+  "name": "End of parking zone",
+  "meaning": "The parking zone ends here."
+ },
+ {
+  "no": "545",
+  "group": "information",
+  "name": "End of limited speed zone",
+  "meaning": "The limited-speed zone ends here."
+ },
+ {
   "no": "546",
   "group": "information",
   "name": "Tunnel",
   "meaning": "No reversing, turning around, stopping or parking in the tunnel; switch off the engine if traffic stops."
+ },
+ {
+  "no": "547",
+  "group": "information",
+  "name": "End of tunnel",
+  "meaning": "The rules of the Tunnel sign no longer apply from here."
+ },
+ {
+  "no": "548",
+  "group": "information",
+  "name": "Stop",
+  "meaning": "The stopping place of buses and other regular service vehicles."
+ },
+ {
+  "no": "549",
+  "group": "information",
+  "name": "Taxi stop",
+  "meaning": "The place where taxis wait for passengers."
  },
  {
   "no": "550",
@@ -478,5 +1006,515 @@
   "group": "information",
   "name": "End of residential area",
   "meaning": "Residential area rules end; give way when leaving."
+ },
+ {
+  "no": "554",
+  "group": "information",
+  "name": "“Stop” line",
+  "meaning": "Shows where vehicles must stop when a red traffic light or a traffic controller signal tells them to stop."
+ },
+ {
+  "no": "555",
+  "group": "information",
+  "name": "Road for motor vehicles",
+  "meaning": "The road on which the traffic rules for highways (roads for motor vehicles) apply begins here."
+ },
+ {
+  "no": "556",
+  "group": "information",
+  "name": "End of road for motor vehicles",
+  "meaning": "The road on which the highway traffic rules apply ends here."
+ },
+ {
+  "no": "557",
+  "group": "information",
+  "name": "Elevated traffic island",
+  "meaning": "A raised traffic island is built on the road ahead; pass it as the arrows show."
+ },
+ {
+  "no": "558",
+  "group": "information",
+  "name": "Compulsory (emergency) stop place",
+  "meaning": "A lay-by where a vehicle must stop in an emergency."
+ },
+ {
+  "no": "559",
+  "group": "information",
+  "name": "Cycle street",
+  "meaning": "The rules for a cycle street apply on the road behind the sign; cyclists have priority and the speed limit is 30 km/h."
+ },
+ {
+  "no": "560",
+  "group": "information",
+  "name": "End of cycle street",
+  "meaning": "The cycle street rules no longer apply from here."
+ },
+ {
+  "no": "561",
+  "group": "information",
+  "name": "Low emission zone",
+  "meaning": "Behind this sign the municipality restricts or bans motor vehicles, tractors and self-propelled machines that are not non-polluting."
+ },
+ {
+  "no": "562",
+  "group": "information",
+  "name": "End of the low-emission zone",
+  "meaning": "The low emission zone rules no longer apply from here."
+ },
+ {
+  "no": "605",
+  "group": "information",
+  "name": "Direction (arrow)",
+  "meaning": "Shows the direction and distance to the town named; a green sign means the route runs on a motorway."
+ },
+ {
+  "no": "606",
+  "group": "information",
+  "name": "Direction (arrow)",
+  "meaning": "Shows the direction and distance to the town named; a blue sign means the route is not a motorway."
+ },
+ {
+  "no": "607",
+  "group": "information",
+  "name": "Direction (arrow)",
+  "meaning": "Shows the direction and distance to a town or a part of it (local direction sign, white)."
+ },
+ {
+  "no": "608",
+  "group": "information",
+  "name": "Directions (arrow)",
+  "meaning": "Shows several directions and the distances to the places named."
+ },
+ {
+  "no": "609",
+  "group": "information",
+  "name": "Driving scheme",
+  "meaning": "Shows the route to take where a manoeuvre is prohibited at the intersection, or the route through a complicated intersection."
+ },
+ {
+  "no": "610",
+  "group": "information",
+  "name": "Driving direction",
+  "meaning": "Recommended route for heavy goods vehicles, tractors and self-propelled machines when one of the directions at the intersection is closed to them."
+ },
+ {
+  "no": "611",
+  "group": "information",
+  "name": "Dead end",
+  "meaning": "The road has no exit at one end."
+ },
+ {
+  "no": "612",
+  "group": "information",
+  "name": "Beginning of the built-up area",
+  "meaning": "The name and start of a built-up area where the built-up area traffic rules do not apply (blue sign)."
+ },
+ {
+  "no": "613",
+  "group": "information",
+  "name": "End of the built-up area",
+  "meaning": "The end of the built-up area shown on a 612 sign, with the name of and distance to the next town."
+ },
+ {
+  "no": "619",
+  "group": "information",
+  "name": "Speed limit and other information",
+  "meaning": "Informs drivers entering the country of the general speed limits and other requirements."
+ },
+ {
+  "no": "624",
+  "group": "information",
+  "name": "Bypass scheme",
+  "meaning": "Shows the temporarily closed section of the road and the route to bypass it."
+ },
+ {
+  "no": "625",
+  "group": "information",
+  "name": "Bypass direction",
+  "meaning": "Shows the direction in which to bypass a temporarily closed road section and marks the start of the bypass."
+ },
+ {
+  "no": "626",
+  "group": "information",
+  "name": "Bypass direction",
+  "meaning": "Shows the direction of travel for vehicles following the bypass of a closed road section."
+ },
+ {
+  "no": "627",
+  "group": "information",
+  "name": "Lane change arrow",
+  "meaning": "Shows the direction of travel through road works."
+ },
+ {
+  "no": "635",
+  "group": "information",
+  "name": "Republic of Lithuania",
+  "meaning": "Marks the state border crossing point."
+ },
+ {
+  "no": "636",
+  "group": "information",
+  "name": "Automated traffic control",
+  "meaning": "The road section has fixed automatic cameras that record traffic rule infringements."
+ },
+ {
+  "no": "637",
+  "group": "information",
+  "name": "Traffic directions at roadworks sites",
+  "meaning": "Shows the directions of traffic in the lanes where road works are taking place."
+ },
+ {
+  "no": "701",
+  "group": "information",
+  "name": "First-Aid post",
+  "meaning": "The place where first aid is provided."
+ },
+ {
+  "no": "702",
+  "group": "information",
+  "name": "Hospital",
+  "meaning": "Indicates a hospital."
+ },
+ {
+  "no": "801",
+  "group": "panel",
+  "name": "Distance to the object",
+  "meaning": "Shows the distance to the object or to the start of the dangerous section straight ahead."
+ },
+ {
+  "no": "802",
+  "group": "panel",
+  "name": "Distance to the object",
+  "meaning": "Shows that the object or dangerous section is to the right, and how far away it is."
+ },
+ {
+  "no": "803",
+  "group": "panel",
+  "name": "Distance to the object",
+  "meaning": "Shows that the object or dangerous section is to the left, and how far away it is."
+ },
+ {
+  "no": "804",
+  "group": "panel",
+  "name": "Distance to the intersection",
+  "meaning": "Shows the distance to the intersection where the Stop sign is placed."
+ },
+ {
+  "no": "805",
+  "group": "panel",
+  "name": "Zone of validity onwards",
+  "meaning": "Shows the length of the section behind the sign to which the sign applies."
+ },
+ {
+  "no": "806",
+  "group": "panel",
+  "name": "Zone of validity onwards",
+  "meaning": "Shows the length of the section behind the sign to which the sign applies (vertical panel)."
+ },
+ {
+  "no": "807",
+  "group": "panel",
+  "name": "Zone of validity onwards and backwards",
+  "meaning": "Shows that the sign applies both in front of and behind the place where it stands."
+ },
+ {
+  "no": "808",
+  "group": "panel",
+  "name": "End of the zone of validity",
+  "meaning": "Marks where the zone of validity of the sign ends."
+ },
+ {
+  "no": "809",
+  "group": "panel",
+  "name": "Zone of validity to the right",
+  "meaning": "Shows the direction (right) and length of the zone of a no-stopping, no-parking or parking sign."
+ },
+ {
+  "no": "810",
+  "group": "panel",
+  "name": "Zone of validity to the left",
+  "meaning": "Shows the direction (left) and length of the zone of a no-stopping, no-parking or parking sign."
+ },
+ {
+  "no": "811",
+  "group": "panel",
+  "name": "Zone of validity to both sides",
+  "meaning": "Shows that a no-stopping, no-parking or parking sign applies to both sides, and over what length."
+ },
+ {
+  "no": "812",
+  "group": "panel",
+  "name": "Direction of validity to the right",
+  "meaning": "Shows that the sign applies to the right, for example at a junction or to an adjacent facility."
+ },
+ {
+  "no": "813",
+  "group": "panel",
+  "name": "Direction of validity to the left",
+  "meaning": "Shows that the sign applies to the left, for example at a junction or to an adjacent facility."
+ },
+ {
+  "no": "814",
+  "group": "panel",
+  "name": "Direction of validity to both sides",
+  "meaning": "Shows that the sign applies to both sides."
+ },
+ {
+  "no": "815",
+  "group": "panel",
+  "name": "Goods vehicles",
+  "meaning": "The sign applies to goods vehicles and combinations with a maximum permissible mass over 3.5 tonnes."
+ },
+ {
+  "no": "816",
+  "group": "panel",
+  "name": "Vehicles with a trailer",
+  "meaning": "The sign applies to cars, tractors and self-propelled machines towing a trailer."
+ },
+ {
+  "no": "817",
+  "group": "panel",
+  "name": "Passenger cars",
+  "meaning": "The sign applies to passenger cars and goods vehicles with a maximum permissible mass up to 3.5 tonnes."
+ },
+ {
+  "no": "818",
+  "group": "panel",
+  "name": "Buses",
+  "meaning": "The sign applies only to buses."
+ },
+ {
+  "no": "819",
+  "group": "panel",
+  "name": "Tractors",
+  "meaning": "The sign applies to tractors and self-propelled machines."
+ },
+ {
+  "no": "820",
+  "group": "panel",
+  "name": "Motorcycles",
+  "meaning": "The sign applies only to motorcycles."
+ },
+ {
+  "no": "821",
+  "group": "panel",
+  "name": "Cycles",
+  "meaning": "The sign applies to cycles and electric micromobility devices."
+ },
+ {
+  "no": "822",
+  "group": "panel",
+  "name": "Non-working days",
+  "meaning": "The sign applies only on Saturdays, Sundays, public holidays and other official non-working days."
+ },
+ {
+  "no": "823",
+  "group": "panel",
+  "name": "Working days",
+  "meaning": "The sign applies from Monday to Friday, except public holidays and official non-working days."
+ },
+ {
+  "no": "824",
+  "group": "panel",
+  "name": "Days of the week",
+  "meaning": "The sign applies only on the days of the week shown (III-VI = Wednesday to Saturday)."
+ },
+ {
+  "no": "825",
+  "group": "panel",
+  "name": "Day of the week",
+  "meaning": "The sign applies only on the day of the week shown (VI = Saturday)."
+ },
+ {
+  "no": "826",
+  "group": "panel",
+  "name": "Time of validity",
+  "meaning": "The sign applies every day during the hours shown."
+ },
+ {
+  "no": "827",
+  "group": "panel",
+  "name": "Time of validity on non-working days",
+  "meaning": "The sign applies during the hours shown on non-working days only."
+ },
+ {
+  "no": "828",
+  "group": "panel",
+  "name": "Time of validity on working days",
+  "meaning": "The sign applies during the hours shown on working days only."
+ },
+ {
+  "no": "829",
+  "group": "panel",
+  "name": "Time of validity on days of the week",
+  "meaning": "The sign applies on the days and during the hours shown."
+ },
+ {
+  "no": "830",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "All vehicles may park only on the carriageway, along the kerb."
+ },
+ {
+  "no": "831",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Vehicles up to 3.5 t (with trailers) may park half on the pavement as shown; mopeds and motorcycles must park along the edge of the carriageway."
+ },
+ {
+  "no": "832",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Vehicles up to 3.5 t (with trailers) may park fully on the pavement, along the edge nearest the carriageway."
+ },
+ {
+  "no": "833",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Only vehicles up to 3.5 t may park as shown, on the carriageway."
+ },
+ {
+  "no": "834",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Only vehicles up to 3.5 t may park as shown, half on the pavement; mopeds and motorcycles may park along the edge of the carriageway."
+ },
+ {
+  "no": "835",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Only vehicles up to 3.5 t may park as shown, on the pavement along the edge nearest the carriageway."
+ },
+ {
+  "no": "836",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Only vehicles up to 3.5 t may park as shown, on the carriageway."
+ },
+ {
+  "no": "837",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Only vehicles up to 3.5 t may park as shown, half on the pavement; mopeds and motorcycles may park along the edge of the carriageway."
+ },
+ {
+  "no": "838",
+  "group": "panel",
+  "name": "Way of parking",
+  "meaning": "Only vehicles up to 3.5 t may park as shown, on the pavement along the edge nearest the carriageway."
+ },
+ {
+  "no": "839",
+  "group": "panel",
+  "name": "Stand with the engine switched off",
+  "meaning": "In this parking space you may stop only with the engine switched off."
+ },
+ {
+  "no": "840",
+  "group": "panel",
+  "name": "Paid services",
+  "meaning": "The service must be paid for, during the times shown if any; next to a road number it marks the start of a toll road."
+ },
+ {
+  "no": "841",
+  "group": "panel",
+  "name": "Dangerous shoulder",
+  "meaning": "Warns that driving on the road shoulder is dangerous."
+ },
+ {
+  "no": "842",
+  "group": "panel",
+  "name": "Direction of the main road",
+  "meaning": "Shows the direction of the main road at the intersection; used with the Main road sign."
+ },
+ {
+  "no": "843",
+  "group": "panel",
+  "name": "Direction of the main road",
+  "meaning": "Shows the direction of the main road at the intersection; used with the Give way or Stop sign."
+ },
+ {
+  "no": "844",
+  "group": "panel",
+  "name": "Visually impaired people",
+  "meaning": "Visually impaired people use this pedestrian crossing."
+ },
+ {
+  "no": "845",
+  "group": "panel",
+  "name": "Wet coating",
+  "meaning": "The sign applies only when the road surface is wet."
+ },
+ {
+  "no": "846",
+  "group": "panel",
+  "name": "Persons with disabilities",
+  "meaning": "The parking space is reserved for vehicles with the disabled-person badge or parking card."
+ },
+ {
+  "no": "847",
+  "group": "panel",
+  "name": "Except for persons with disabilities",
+  "meaning": "The sign does not apply to vehicles with the disabled-person badge or parking card."
+ },
+ {
+  "no": "848",
+  "group": "panel",
+  "name": "Ice-covered road",
+  "meaning": "This road section is often slippery because of ice or snow."
+ },
+ {
+  "no": "849",
+  "group": "panel",
+  "name": "Compressed natural gas",
+  "meaning": "Used with the filling station sign: compressed natural gas is available there."
+ },
+ {
+  "no": "850",
+  "group": "panel",
+  "name": "Liquefied petroleum gas",
+  "meaning": "Used with the filling station sign: liquefied petroleum gas is available there."
+ },
+ {
+  "no": "851",
+  "group": "panel",
+  "name": "Types of fuel and energy sources",
+  "meaning": "Used with the service station sign to show which fuels and energy sources are available."
+ },
+ {
+  "no": "852",
+  "group": "panel",
+  "name": "Mopeds",
+  "meaning": "The sign applies only to mopeds."
+ },
+ {
+  "no": "853",
+  "group": "panel",
+  "name": "Except for cyclists",
+  "meaning": "The sign does not apply to cyclists and riders of electric micromobility devices."
+ },
+ {
+  "no": "854",
+  "group": "panel",
+  "name": "The electric cars",
+  "meaning": "The parking space is reserved for electric cars only while they are charging."
+ },
+ {
+  "no": "855",
+  "group": "panel",
+  "name": "Except for the electric cars",
+  "meaning": "The sign does not apply to electric cars."
+ },
+ {
+  "no": "856",
+  "group": "panel",
+  "name": "Cycle traffic",
+  "meaning": "Cycles and electric micromobility devices travel here in the directions shown."
+ },
+ {
+  "no": "857",
+  "group": "panel",
+  "name": "Camping vehicles",
+  "meaning": "The sign applies only to camping vehicles (caravans and motorhomes)."
  }
 ]

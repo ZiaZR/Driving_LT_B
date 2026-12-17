@@ -1,0 +1,1134 @@
+[
+  {
+    "id": "L8-100",
+    "category": 8,
+    "type": "single",
+    "question": "According to the KET, what does \"give way\" mean?",
+    "options": [
+      "To flash your headlamps so that the other driver knows he may go first",
+      "To signal your intention early and then move in front of the other vehicle",
+      "To slow down a little and let the others pass while you keep rolling forward",
+      "To stop or not start, and make no manoeuvre forcing others to change direction or speed"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Giving way (point 3.2) means stopping or not starting to drive, and making no manoeuvre that makes another road user change direction or speed. Slowing a little or only signalling is not enough if the other road user still has to react.",
+    "rule": "KET - definition of give way",
+    "ketRef": "3.2",
+    "tags": [
+      "definitions",
+      "give-way"
+    ]
+  },
+  {
+    "id": "L8-101",
+    "category": 8,
+    "type": "single",
+    "question": "You wait at a \"Give way\" sign. A car on the main road would have to brake hard if you pulled out now. What must you do?",
+    "options": [
+      "Stay where you are, because pulling out would make him brake",
+      "Pull out slowly and let him adjust his speed to yours",
+      "Pull out if you switch on the turn signal before you start",
+      "Pull out if the other driver has enough distance to brake in time"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Giving way means making no manoeuvre that forces other road users to change direction or speed (3.2). A turn signal does not give you the right-of-way (point 87).",
+    "rule": "KET - give way",
+    "ketRef": "3.2, 87",
+    "tags": [
+      "definitions",
+      "give-way"
+    ]
+  },
+  {
+    "id": "L8-102",
+    "category": 8,
+    "type": "single",
+    "question": "Which action is \"overtaking\" under the KET definition?",
+    "options": [
+      "Moving into the next lane of your own direction to pass a slower car",
+      "Driving past cars that are parked along the kerb",
+      "Passing moving vehicles by entering the lane of oncoming traffic",
+      "Driving past a pedestrian who is walking on the shoulder"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Overtaking (3.9) means bypassing moving vehicles by entering the lane of oncoming traffic. Moving to another lane in the same direction is a lane change (3.15).",
+    "rule": "KET - definition of overtaking",
+    "ketRef": "3.9",
+    "tags": [
+      "definitions",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "L8-103",
+    "category": 8,
+    "type": "single",
+    "question": "There are two lanes in your direction. You move into the left lane to go past a slower car. You do not enter the oncoming lane. What does the KET call this?",
+    "options": [
+      "Overtaking",
+      "Lane change",
+      "Bypassing an obstacle",
+      "A turning manoeuvre"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A lane change (3.15) is changing lanes without entering the lane of oncoming traffic. Overtaking (3.9) requires entering the oncoming lane.",
+    "rule": "KET - lane change",
+    "ketRef": "3.15, 3.9",
+    "tags": [
+      "definitions",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "L8-104",
+    "category": 8,
+    "type": "single",
+    "question": "You steer around two parked cars by briefly entering the oncoming lane. Under the KET definition, is this overtaking?",
+    "options": [
+      "Yes, if the parked cars have their emergency lights on",
+      "Yes, because you passed more than one vehicle",
+      "Yes, because any pass that uses the oncoming lane is overtaking",
+      "No, because overtaking means bypassing vehicles that are in motion"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Overtaking (3.9) is bypassing one or more vehicles in motion by entering the lane of oncoming traffic. Parked cars are not in motion, so passing them is not overtaking, but you must still not endanger others (point 128).",
+    "rule": "KET - definition of overtaking",
+    "ketRef": "3.9, 128",
+    "tags": [
+      "definitions",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "L8-106",
+    "category": 8,
+    "type": "single",
+    "question": "The corners of an intersection are rounded. How do you find the edge of the intersection of carriageways?",
+    "options": [
+      "It ends where each rounded corner begins to curve away from the road",
+      "Extend the outer edges of the carriageways in straight lines across the corners",
+      "It is only the area inside the rounded kerbs of the corners",
+      "It ends at the pedestrian crossing on each of the connecting roads"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The intersection is bounded by straight lines imagined by extending the outer edges of the intersecting carriageways, whether the edges are widened or rounded (3.17).",
+    "rule": "KET - intersection of carriageways",
+    "ketRef": "3.17",
+    "tags": [
+      "definitions",
+      "intersection"
+    ]
+  },
+  {
+    "id": "L8-108",
+    "category": 8,
+    "type": "single",
+    "question": "A road passes over a railway on a bridge. Is this a level crossing?",
+    "options": [
+      "No, a level crossing is a road-railway intersection on one level",
+      "Yes, if the railway line is still in use by trains",
+      "No, but only if the bridge has a barrier at both ends",
+      "Yes, because the road and the railway meet at the same place"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A level crossing is a road intersection with a railway on one level (3.5). A road on a bridge is on a different level.",
+    "rule": "KET - level crossing",
+    "ketRef": "3.5",
+    "tags": [
+      "definitions",
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "L8-109",
+    "category": 8,
+    "type": "single",
+    "question": "Where does a residential area begin and end under the KET?",
+    "options": [
+      "At the first and the last house along the street",
+      "At the signs \"Residential area\" and \"End of the residential area\"",
+      "At the signs that mark the beginning and end of the built-up area",
+      "At the places where the speed limit changes to 30 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 3.6 says a residential area is the territory or road whose beginning is marked with the sign \"Residential area\" and whose end is marked with \"End of the residential area\".",
+    "rule": "KET - residential area",
+    "ketRef": "3.6",
+    "tags": [
+      "definitions",
+      "residential-area"
+    ]
+  },
+  {
+    "id": "L8-110",
+    "category": 8,
+    "type": "multi",
+    "question": "Which parts are included in the KET definition of a \"road\"? Select all that apply.",
+    "options": [
+      "Shoulders",
+      "Sidewalks and footpaths",
+      "A ditch beside the road",
+      "The front gardens of nearby houses",
+      "Dividing lanes"
+    ],
+    "correct": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "The road (3.7) includes the carriageway, intersections, sidewalks, shoulders, footpaths and cycle tracks and dividing lanes. Land that is not intended and used for traffic is not part of it.",
+    "rule": "KET - definition of road",
+    "ketRef": "3.7",
+    "tags": [
+      "definitions",
+      "road"
+    ]
+  },
+  {
+    "id": "L8-111",
+    "category": 8,
+    "type": "single",
+    "question": "Is a cycle track part of the \"road\" under the KET?",
+    "options": [
+      "No, only the shoulders and the sidewalks are included",
+      "Yes, but only where the cycle track is next to a main road",
+      "Yes, the road also includes cycle tracks, footpaths and sidewalks",
+      "No, the road means the carriageway where vehicles drive"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 3.7 defines the road as the whole strip intended and used for traffic: the carriageway, intersections, sidewalks, shoulders, footpath and cycle tracks and dividing lanes.",
+    "rule": "KET - definition of road",
+    "ketRef": "3.7",
+    "tags": [
+      "definitions",
+      "road"
+    ]
+  },
+  {
+    "id": "L8-113",
+    "category": 8,
+    "type": "single",
+    "question": "A paved strip next to the carriageway is separated from it by an edge marking line. It is not a cycle lane or a sidewalk. What is it?",
+    "options": [
+      "A dividing lane",
+      "A parking lot",
+      "A cycle track",
+      "A shoulder"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A road element adjacent to the carriageway that is separated by an edge line and is not a sidewalk, footpath or cycle track or lane is a shoulder (3.8).",
+    "rule": "KET - definition of shoulder",
+    "ketRef": "3.8",
+    "tags": [
+      "definitions",
+      "shoulder"
+    ]
+  },
+  {
+    "id": "L8-114",
+    "category": 8,
+    "type": "multi",
+    "question": "Which vehicles are classified as school buses under the KET? Select all that apply.",
+    "options": [
+      "A red city bus on a regular route that sometimes carries pupils",
+      "A blue bus with children-transport signs, taking pupils to school under contract",
+      "A yellow bus with distinguishing signs that carries pupils",
+      "A yellow bus carrying tourists with no children-transport signs"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "Point 3.10: a school bus is a yellow bus marked with distinguishing signs that transports children (students). A bus of another colour also counts if it carries children to or from school under a contract with a carrier and bears the children-transport signs. A regular route bus or an unmarked bus does not.",
+    "rule": "KET - school bus",
+    "ketRef": "3.10",
+    "tags": [
+      "definitions",
+      "school-bus"
+    ]
+  },
+  {
+    "id": "L8-115",
+    "category": 8,
+    "type": "numeric",
+    "question": "What is the minimum age of an \"accompanying person\" who accompanies a road user or a group of road users?",
+    "answer": 18,
+    "unit": "years",
+    "explanation": "An accompanying person (3.91) is a person of not less than 18 years of age.",
+    "rule": "KET - accompanying person",
+    "ketRef": "3.91",
+    "tags": [
+      "definitions",
+      "age"
+    ]
+  },
+  {
+    "id": "L8-121",
+    "category": 8,
+    "type": "multi",
+    "question": "Which of these are \"service vehicles\" in a zone marked with a prohibitory sign? Select all that apply.",
+    "options": [
+      "The car of a person who lives in the zone",
+      "A van bringing goods to a shop inside the zone",
+      "A taxi that brings a passenger into the zone",
+      "A car that drives through the zone only to avoid a traffic jam"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Service vehicles (3.1) include vehicles of establishments in the zone, vehicles of persons living or working there, vehicles that bring or collect goods, and taxis bringing or picking up passengers. A car only using the zone as a short cut is not.",
+    "rule": "KET - service vehicles",
+    "ketRef": "3.1",
+    "tags": [
+      "definitions",
+      "service-vehicles"
+    ]
+  },
+  {
+    "id": "L8-123",
+    "category": 8,
+    "type": "single",
+    "question": "What marks the beginning and end of a \"cycle street\"?",
+    "options": [
+      "Cycle symbols painted on the carriageway every 50 m",
+      "The traffic signs \"Cycle street\" and \"End of the cycle street\"",
+      "A red surface and a white line across the road",
+      "The signs \"Residential area\" and \"End of the residential area\""
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 3.21 defines a cycle street as the road that begins with the sign \"Cycle street\" and ends with the sign \"End of the cycle street\".",
+    "rule": "KET - cycle street",
+    "ketRef": "3.21",
+    "tags": [
+      "definitions",
+      "cycle-street"
+    ]
+  },
+  {
+    "id": "L8-126",
+    "category": 8,
+    "type": "single",
+    "question": "What is a \"parking lot\" (vehicle parking) under the KET?",
+    "options": [
+      "Only a place marked with the sign \"Parking\"",
+      "Only a paved area that belongs to a shop or a company",
+      "A territory that is designated or adapted for parking vehicles",
+      "Any part of the carriageway where vehicles are parked at the kerb"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 3.16 defines a vehicle parking (parking lot) as the territory designated or adapted to park vehicles.",
+    "rule": "KET - parking lot",
+    "ketRef": "3.16",
+    "tags": [
+      "definitions",
+      "parking"
+    ]
+  },
+  {
+    "id": "L8-127",
+    "category": 8,
+    "type": "single",
+    "question": "On what is the behaviour of road users based, according to the KET?",
+    "options": [
+      "Strict priority for the one who signals first",
+      "Mutual respect and caution",
+      "The right of the faster driver to keep his speed",
+      "The right of the larger vehicle to go first"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 4 says the behaviour of road users is based on mutual respect and caution.",
+    "rule": "KET - general obligations",
+    "ketRef": "4",
+    "tags": [
+      "general-duties"
+    ]
+  },
+  {
+    "id": "L8-129",
+    "category": 8,
+    "type": "single",
+    "question": "A variable information sign above the road shows a lower speed limit than a fixed sign beside it. Which do you follow?",
+    "options": [
+      "The fixed sign",
+      "The limit that was displayed first",
+      "The variable information sign",
+      "The higher limit of the two"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Where variable information traffic signs are installed on the road, they must be followed (point 8).",
+    "rule": "KET - variable information signs",
+    "ketRef": "8",
+    "tags": [
+      "general-duties",
+      "signs"
+    ]
+  },
+  {
+    "id": "L8-131",
+    "category": 8,
+    "type": "single",
+    "question": "A traffic controller instructs you to drive through, but a sign ahead prohibits that direction. What do you follow?",
+    "options": [
+      "Whichever is stricter",
+      "The controller",
+      "The sign",
+      "The road marking"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The instructions of the controller take precedence over traffic lights, traffic signs, road markings and the requirements of the Rules (point 8).",
+    "rule": "KET - controller instructions",
+    "ketRef": "8",
+    "tags": [
+      "general-duties",
+      "controller"
+    ]
+  },
+  {
+    "id": "L8-132",
+    "category": 8,
+    "type": "multi",
+    "question": "What may restrict road traffic in Lithuania according to the KET? Select all that apply.",
+    "options": [
+      "Road markings from Annex 3",
+      "Traffic signs from Annex 1 and variable information signs",
+      "Cones set out by a driver who wants to reserve a space",
+      "Handwritten notices placed by local residents",
+      "Traffic lights and controller signals"
+    ],
+    "correct": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Point 8 says traffic may only be restricted by traffic signs (including variable information signs), road markings, traffic lights and controller signals as specified in the Rules and other legislation.",
+    "rule": "KET - restricting traffic",
+    "ketRef": "8",
+    "tags": [
+      "general-duties",
+      "signs"
+    ]
+  },
+  {
+    "id": "L8-133",
+    "category": 8,
+    "type": "multi",
+    "question": "Whose legitimate requirements must road users obey? Select all that apply.",
+    "options": [
+      "A passer-by who volunteers to direct the traffic",
+      "Vehicle inspecting officers",
+      "The driver of any vehicle that is travelling faster",
+      "Officials authorised by road maintenance authorities",
+      "Road traffic controllers"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Point 7 obliges road users to obey the legitimate requirements of inspecting officers, officials authorised by road maintenance authorities and traffic controllers.",
+    "rule": "KET - obeying officials",
+    "ketRef": "7",
+    "tags": [
+      "general-duties",
+      "controller"
+    ]
+  },
+  {
+    "id": "L8-136",
+    "category": 8,
+    "type": "single",
+    "question": "You see a large object lying on the carriageway and you cannot remove it yourself. What must you do?",
+    "options": [
+      "Drive on, because dealing with it is the road owner's job",
+      "Report it to the police or road owner, mark it and warn other road users",
+      "Warn other road users by every means, but do not report it",
+      "Report it, then drive on without marking it or warning anyone"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Road users who notice an obstacle must remove it. If they cannot, they must report it to the police or road owner, mark the obstacle and warn other road users in all possible ways (point 11).",
+    "rule": "KET - obstacles on the road",
+    "ketRef": "11",
+    "tags": [
+      "general-duties",
+      "obstacles"
+    ]
+  },
+  {
+    "id": "L8-137",
+    "category": 8,
+    "type": "single",
+    "question": "You notice an obstacle on the road and you can safely move it off the carriageway. What does the KET require?",
+    "options": [
+      "Leave it where it is and wait for the police to arrive",
+      "Drive around it and ignore it, as it is not your problem",
+      "Only report it by telephone and then drive on",
+      "Remove the obstacle or otherwise eliminate the danger"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Road users who notice an obstacle or danger must remove or eliminate it. Only if they are not able to must they report, mark and warn (point 11).",
+    "rule": "KET - obstacles on the road",
+    "ketRef": "11",
+    "tags": [
+      "general-duties",
+      "obstacles"
+    ]
+  },
+  {
+    "id": "L8-139",
+    "category": 8,
+    "type": "single",
+    "question": "A road has two lanes in your direction and you are in the left lane. An ambulance with blue lights and a siren approaches from behind. What must you do?",
+    "options": [
+      "Stop in the middle of the left lane",
+      "Stay where you are and keep your speed",
+      "Move to the right lane and stop there",
+      "Move as far to the left as possible and stop"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Drivers in the edge left lane must shift as far to the left as possible and stop. Drivers in the other lanes shift to the right (point 12.2).",
+    "rule": "KET - special vehicles",
+    "ketRef": "12, 12.2",
+    "tags": [
+      "special-vehicles"
+    ]
+  },
+  {
+    "id": "L8-141",
+    "category": 8,
+    "type": "single",
+    "question": "A road has a central reservation. An ambulance with a siren and blue lights comes along the opposite carriageway. Must you form an emergency corridor?",
+    "options": [
+      "Yes, but only on the side where the shoulder is",
+      "Yes, you must stop at the right edge of your own carriageway",
+      "No, only drivers moving in the same direction as the ambulance must do so",
+      "Yes, you must stop and switch on the emergency light alarm"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "On a road with a central reservation, the requirements of points 12.1 and 12.2 apply only to drivers moving in the same direction (point 12.3).",
+    "rule": "KET - special vehicles",
+    "ketRef": "12.3",
+    "tags": [
+      "special-vehicles"
+    ]
+  },
+  {
+    "id": "L8-143",
+    "category": 8,
+    "type": "single",
+    "question": "Which combination obliges you to give way immediately to an approaching special vehicle?",
+    "options": [
+      "An orange flashing light on a maintenance vehicle",
+      "A sound signal only, with no flashing lights on the vehicle",
+      "Blue (or blue and red) flashing lights together with a sound signal",
+      "Headlamps flashing quickly in white from far behind you"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 12 requires giving way to special vehicles with blue and red (or only blue) flashing lights and special sound signals switched on.",
+    "rule": "KET - special vehicles",
+    "ketRef": "12",
+    "tags": [
+      "special-vehicles"
+    ]
+  },
+  {
+    "id": "L8-144",
+    "category": 8,
+    "type": "single",
+    "question": "A road maintenance vehicle with orange flashing lights is working ahead. What does the KET require of other road users?",
+    "options": [
+      "To switch on the emergency light alarm and wait",
+      "To stop on the right as for an ambulance",
+      "Not to interfere with the performance of its driver's duties",
+      "To overtake it at once so that it is not delayed"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Road users must not interfere with the performance of the duties of drivers of vehicles with switched on orange flashing lights (point 13). Blue lights with a siren call for giving way (point 12).",
+    "rule": "KET - orange flashing lights",
+    "ketRef": "13",
+    "tags": [
+      "special-vehicles"
+    ]
+  },
+  {
+    "id": "L8-145",
+    "category": 8,
+    "type": "multi",
+    "question": "Which of these are prohibited for drivers by the KET? Select all that apply.",
+    "options": [
+      "Driving without the mandatory daily rest",
+      "Giving your vehicle to a person under the influence of drugs",
+      "Driving in line with the conditions in your driving licence",
+      "Driving while ill if this could endanger safety",
+      "Driving after a normal night's sleep with a valid licence"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Point 14 prohibits driving without the right to drive, driving drunk or under drugs, driving without the mandatory daily rest, driving when ill or fatigued if this could endanger safety, and giving the vehicle to such persons.",
+    "rule": "KET - driver prohibitions",
+    "ketRef": "14",
+    "tags": [
+      "driver-duties"
+    ]
+  },
+  {
+    "id": "L8-146",
+    "category": 8,
+    "type": "single",
+    "question": "Your driving licence states a condition, such as wearing glasses. What must you do?",
+    "options": [
+      "Comply with it only in the dark",
+      "Comply with the condition whenever you drive",
+      "Comply with it only when a police officer is present",
+      "Comply with it only on long journeys"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When driving a vehicle, the driver must comply with the conditions specified in the driving licence (point 14).",
+    "rule": "KET - licence conditions",
+    "ketRef": "14",
+    "tags": [
+      "driver-duties",
+      "licence"
+    ]
+  },
+  {
+    "id": "L8-147",
+    "category": 8,
+    "type": "single",
+    "question": "A friend who has no driving licence asks to drive your car on a quiet road. May you let him?",
+    "options": [
+      "Yes, if he only drives a few hundred metres",
+      "No, you may not give the vehicle to a person who has no right to drive it",
+      "Yes, if he drives slowly and you sit beside him all the time",
+      "Yes, because it is your car and you take the responsibility"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 14 prohibits giving the vehicle to persons who do not have the right to drive it.",
+    "rule": "KET - driver prohibitions",
+    "ketRef": "14",
+    "tags": [
+      "driver-duties"
+    ]
+  },
+  {
+    "id": "L8-148",
+    "category": 8,
+    "type": "single",
+    "question": "You have not taken the daily rest that the law requires, but you feel fine. May you drive?",
+    "options": [
+      "Yes, if you feel fully alert and take care while driving",
+      "No, driving without the mandatory daily rest is prohibited",
+      "Yes, if you drive only a short distance to a nearby town",
+      "Yes, if you take a break every hour on the way"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 14 prohibits driving without having taken the mandatory daily rest prescribed by law.",
+    "rule": "KET - driver prohibitions",
+    "ketRef": "14",
+    "tags": [
+      "driver-duties",
+      "fatigue"
+    ]
+  },
+  {
+    "id": "L8-149",
+    "category": 8,
+    "type": "multi",
+    "question": "What must a driver of a motor vehicle make sure of before starting to drive? Select all that apply.",
+    "options": [
+      "That fire safety and emergency stop marking measures are inside",
+      "That the fuel tank has been filled up to the brim",
+      "That first aid measures are in the vehicle",
+      "That the car has been washed and cleaned inside and out",
+      "That the vehicle is in good technical condition"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Before driving, the driver must make sure the vehicle is in good condition and contains first aid, fire safety and emergency stop marking measures and other mandatory equipment (point 15).",
+    "rule": "KET - vehicle condition",
+    "ketRef": "15",
+    "tags": [
+      "driver-duties",
+      "vehicle"
+    ]
+  },
+  {
+    "id": "L8-152",
+    "category": 8,
+    "type": "multi",
+    "question": "When is driving prohibited if the windscreen wiper on the driver's side does not work? Select all that apply.",
+    "options": [
+      "In fog conditions",
+      "On a dry sunny day",
+      "On a dry road at night",
+      "When snow is falling",
+      "During rain"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Point 234.4 prohibits driving if the windscreen wiper on the driver's side does not work during rain, when snow is falling or in fog. On a dry road the KET does not prohibit it.",
+    "rule": "KET - prohibited vehicle faults",
+    "ketRef": "234.4",
+    "tags": [
+      "driver-duties",
+      "vehicle"
+    ]
+  },
+  {
+    "id": "L8-153",
+    "category": 8,
+    "type": "single",
+    "question": "During darkness one of your rear position lamps stops working. What must you do to continue driving?",
+    "options": [
+      "Drive with main-beam headlamps on so that others see you",
+      "Drive only on properly lit roads and keep to a low speed",
+      "Switch on the rear fog lamp to replace the faulty lamp",
+      "Use the emergency light alarm, or an emergency stop sign at the rear"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "When driving in the dark or poor visibility with at least one rear position lamp out, the emergency light alarm must be on (point 91.4). If the alarm does not work, an emergency stop sign must be affixed to the rear to continue (points 92, 234.5).",
+    "rule": "KET - lamp failure",
+    "ketRef": "91.4, 92, 234.5",
+    "tags": [
+      "driver-duties",
+      "lights"
+    ]
+  },
+  {
+    "id": "L8-159",
+    "category": 8,
+    "type": "single",
+    "question": "During your journey the load shifts and now endangers other people. What does the KET say?",
+    "options": [
+      "You must not continue until the violation is rectified",
+      "You may continue if you drive more slowly than before",
+      "You may continue to the nearest town and fix it there",
+      "You may continue with the emergency light alarm on"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The driver must take all necessary measures to ensure the safety of himself, passengers and load, and is prohibited from continuing until violations that endanger people are rectified (point 18).",
+    "rule": "KET - safety of load",
+    "ketRef": "18",
+    "tags": [
+      "driver-duties",
+      "load"
+    ]
+  },
+  {
+    "id": "L8-160",
+    "category": 8,
+    "type": "single",
+    "question": "How must a moped or motorcycle normally be driven, according to the KET?",
+    "options": [
+      "With two hands only above 50 km/h",
+      "With one hand if the other is needed for the phone",
+      "With two hands, except when giving a hand signal",
+      "With one hand on roads with a solid centre line"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Mopeds, motorcycles, tricycles and quadricycles must be driven by two hands, except for giving a hand signal (point 19).",
+    "rule": "KET - two hands",
+    "ketRef": "19",
+    "tags": [
+      "driver-duties",
+      "motorcycles"
+    ]
+  },
+  {
+    "id": "L8-162",
+    "category": 8,
+    "type": "single",
+    "question": "While driving you want to search your bag for sweets. What does the KET say about this?",
+    "options": [
+      "It is allowed if you keep one hand on the wheel",
+      "It is allowed on a straight road with no traffic",
+      "It is allowed if you drive slower than 30 km/h",
+      "Drivers must avoid any action unrelated to driving"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 20 says that drivers must avoid any action unrelated to driving the vehicle.",
+    "rule": "KET - distraction",
+    "ketRef": "20",
+    "tags": [
+      "driver-duties",
+      "distraction"
+    ]
+  },
+  {
+    "id": "L8-164",
+    "category": 8,
+    "type": "single",
+    "question": "At night you leave your car in a marked parking space next to an unlit road. Must you put on the reflective vest?",
+    "options": [
+      "No, the vest rule does not apply in parking spaces",
+      "Yes, because it is dark, wherever you stop",
+      "Yes, because the road next to it is unlit",
+      "Yes, but only if you leave the engine running"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The vest duty applies when getting out after stopping on an unlit road in the dark or poor visibility, except for parking spaces (point 22).",
+    "rule": "KET - reflective vest",
+    "ketRef": "22",
+    "tags": [
+      "driver-duties",
+      "vest"
+    ]
+  },
+  {
+    "id": "L8-166",
+    "category": 8,
+    "type": "single",
+    "question": "Friends suggest a race on a public road at night with no other traffic. May you take part?",
+    "options": [
+      "Yes, if the road is quiet and nobody else is there",
+      "No, drivers are prohibited from driving at illegal races",
+      "Yes, if you keep below the speed limit during the race",
+      "Yes, if all cars switch on the emergency light alarm"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 23 prohibits drivers from driving at illegally organised vehicle racing.",
+    "rule": "KET - racing",
+    "ketRef": "23",
+    "tags": [
+      "driver-duties"
+    ]
+  },
+  {
+    "id": "L8-169",
+    "category": 8,
+    "type": "single",
+    "question": "What must a learner on a motorcycle wear during training?",
+    "options": [
+      "A white armband with the letter \"M\" on the left arm",
+      "A bright helmet cover with a large letter \"L\" on it",
+      "A bright vest with the words \"DRIVING INSTRUCTOR\" on it",
+      "A bright vest with reflectors and the sign \"M\" front and back"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "During training the learner must wear a brightly coloured vest with reflective elements and the \"M\" sign on the front and back (point 26). The instructor's vest carries the inscription \"DRIVING INSTRUCTOR\".",
+    "rule": "KET - learner motorcyclists",
+    "ketRef": "26",
+    "tags": [
+      "driver-duties",
+      "motorcycles"
+    ]
+  },
+  {
+    "id": "L8-170",
+    "category": 8,
+    "type": "single",
+    "question": "A motorcycle learner with an instructor rides in front of you. How must other drivers act?",
+    "options": [
+      "They must not interfere with the learner and instructor",
+      "They must overtake them as soon as it is possible",
+      "They must keep a distance of at least 50 m behind them",
+      "They have no special duties towards the learner or instructor"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 26 prohibits drivers from interfering with vehicles driven by a student learning to drive a moped, motorcycle or quadricycle and the accompanying driving instructor.",
+    "rule": "KET - learner motorcyclists",
+    "ketRef": "26",
+    "tags": [
+      "driver-duties",
+      "motorcycles"
+    ]
+  },
+  {
+    "id": "L8-172",
+    "category": 8,
+    "type": "single",
+    "question": "Cyclists ride a planned training route. A car with an orange flashing light escorts them. What are they under the KET?",
+    "options": [
+      "Special vehicles that others must give way to",
+      "A group that may ride only on a cycle track",
+      "An organised group of cyclists",
+      "A group of road users who must ride in single file"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 3.12: a group of cyclists in a pre-planned event (marathon, competition, outing, training) on a planned route, escorted by a motor vehicle with orange flashing lights, is an organised group of cyclists.",
+    "rule": "KET - organised group of cyclists",
+    "ketRef": "3.12",
+    "tags": [
+      "definitions",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "L8-173",
+    "category": 8,
+    "type": "single",
+    "question": "A teacher leads twenty pupils along a planned route on the road. What does the KET call such a group?",
+    "options": [
+      "A group of special road users",
+      "An organised group of pedestrians",
+      "An unorganised group of pedestrians",
+      "A school excursion convoy"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 3.13 defines an organised group of pedestrians as a group moving on the road along a planned route with accompanying persons.",
+    "rule": "KET - organised group of pedestrians",
+    "ketRef": "3.13",
+    "tags": [
+      "definitions",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "L8-174",
+    "category": 8,
+    "type": "single",
+    "question": "A road marked with a \"Stop\" sign meets a crossing road. In respect of the road with the \"Stop\" sign, what is the crossing road?",
+    "options": [
+      "A road without priority because it has no sign",
+      "The main road",
+      "A side road",
+      "An equal road"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A road is the main road in respect of another road marked with \"Give way\", \"Stop\" or \"End of residential area\" (3.14).",
+    "rule": "KET - main road",
+    "ketRef": "3.14",
+    "tags": [
+      "definitions",
+      "main-road"
+    ]
+  },
+  {
+    "id": "L8-175",
+    "category": 8,
+    "type": "single",
+    "question": "A sign applies only to goods vehicles. You drive a passenger car. Must you obey it?",
+    "options": [
+      "Yes, every traffic sign applies to every road user",
+      "Yes, but only if the sign is on the right side",
+      "No, road users obey only the signs that are intended for them",
+      "Yes, if the road is narrow, to avoid blocking it"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 8 says road users must obey the traffic signs intended for them.",
+    "rule": "KET - obeying signs",
+    "ketRef": "8",
+    "tags": [
+      "general-duties",
+      "signs"
+    ]
+  },
+  {
+    "id": "L8-176",
+    "category": 8,
+    "type": "single",
+    "question": "Is it enough for a driver to check the condition of the vehicle only before the trip?",
+    "options": [
+      "Yes, a check before the trip is all that is required",
+      "No, the driver must also monitor it during the journey",
+      "Yes, if the vehicle passed its inspection recently",
+      "No, but only on journeys of more than 100 km in length"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver must make sure before starting that the vehicle is in good condition and must also monitor its technical condition during the travel (point 15).",
+    "rule": "KET - vehicle condition",
+    "ketRef": "15",
+    "tags": [
+      "driver-duties",
+      "vehicle"
+    ]
+  },
+  {
+    "id": "L8-177",
+    "category": 8,
+    "type": "single",
+    "question": "What must road users do to avoid or reduce harmful effects of a dangerous situation?",
+    "options": [
+      "Take all necessary measures, unless this would endanger lives or health",
+      "Take measures only if they caused the danger themselves",
+      "Take all measures, even if this endangers their own health",
+      "Wait for the police and take no measures themselves"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 9 requires all necessary measures to avoid or reduce detrimental effects, unless this would endanger lives or health, or do even more damage than it avoids.",
+    "rule": "KET - precautions",
+    "ketRef": "9",
+    "tags": [
+      "general-duties"
+    ]
+  },
+  {
+    "id": "L8-178",
+    "category": 8,
+    "type": "single",
+    "question": "A neighbour wants to put up his own \"No parking\" sign on a public road. Does the KET allow this?",
+    "options": [
+      "Yes, if the sign looks exactly like an official sign",
+      "No, road users must not arbitrarily install traffic control measures",
+      "Yes, if it is put up on his own side of the road only",
+      "Yes, if he informs the police about the sign afterwards"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 10 forbids road users to arbitrarily relocate, cover, remove or install technical measures that determine traffic order.",
+    "rule": "KET - road users must not",
+    "ketRef": "10",
+    "tags": [
+      "general-duties",
+      "signs"
+    ]
+  },
+  {
+    "id": "L8-181",
+    "category": 8,
+    "type": "single",
+    "question": "An ambulance with blue lights and a siren approaches from ahead on a road with one lane in each direction and no central reservation. What must you do?",
+    "options": [
+      "Stop at the right side of the road or at the right edge of the carriageway",
+      "Keep driving in the middle of your lane so that it can pass on the left",
+      "Move over to the left edge of the carriageway and stop there",
+      "Speed up and leave the road at the next turning on the right"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Road users must immediately give way to approaching special vehicles. On a road with one lane in each direction drivers stop on the right-hand side of the road, or at the right edge of the carriageway (points 12, 12.1).",
+    "rule": "KET - special vehicles",
+    "ketRef": "12, 12.1",
+    "tags": [
+      "special-vehicles"
+    ]
+  },
+  {
+    "id": "L8-182",
+    "category": 8,
+    "type": "multi",
+    "question": "What must you do when an inspecting officer stops you? Select all that apply.",
+    "options": [
+      "Leave the vehicle only with the officer's permission",
+      "Stop the vehicle",
+      "Hand over your documents without leaving the vehicle",
+      "Drive on to the next parking lot before you stop",
+      "Get out at once and open the bonnet for the officer"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The driver must stop, must hand over the documents without leaving the vehicle and may leave it only with the permission of the inspecting officer (point 16).",
+    "rule": "KET - stopped by an officer",
+    "ketRef": "16",
+    "tags": [
+      "driver-duties",
+      "documents"
+    ]
+  },
+  {
+    "id": "L8-183",
+    "category": 8,
+    "type": "multi",
+    "question": "Which duties does the KET place on a driver regarding equipment fitted to the vehicle? Select all that apply.",
+    "options": [
+      "Extra work lights must be switched off in traffic",
+      "Equipment may cover the reflectors if it is work equipment",
+      "Equipment must not cover the registration plate",
+      "Extra work lights may stay on when it is dark",
+      "Equipment must not cover the external lights"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "In public traffic the driver must ensure that equipment does not cover external lights, reflectors, the registration plate, distinguishing signs and signals, and that additional work-place lights are switched off (point 25).",
+    "rule": "KET - equipment on vehicle",
+    "ketRef": "25",
+    "tags": [
+      "driver-duties",
+      "vehicle"
+    ]
+  }
+]
