@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowRight, ChevronRight, CircleCheck, Clock, Flame, HelpCircle, Library, Sparkles, Target, TriangleAlert, X } from 'lucide-react'
+import { ArrowRight, ChevronRight, CircleCheck, Star, Clock, Flame, HelpCircle, Library, Sparkles, Target, TriangleAlert, X } from 'lucide-react'
 import { CATEGORIES, QUESTION_BY_ID, QUESTIONS, type Question } from '../content'
 import { checkAnswer, emptyAnswer, isAnswerComplete, shuffleSession, toggleOption, type Answer } from '../lib/quiz'
 import { dueIds, formatInterval, mastery, type SrsStore } from '../lib/srs'
@@ -10,8 +10,8 @@ import QuestionCard, { Explanation } from '../components/QuestionCard'
 import FeedbackBanner from '../components/FeedbackBanner'
 import { ConfirmSheet } from '../components/Sheet'
 import { CaughtUpArt, KeepGoingArt, TrophyArt } from '../components/Illustrations'
-import { DAILY_GOAL, dayKey, streak, type Activity } from '../lib/activity'
-import { TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
+import { dailyGoal, dayKey, streak, type Activity } from '../lib/activity'
+import { TOPIC_FILL, TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
 
 interface Props {
   store: SrsStore
@@ -106,7 +106,14 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
     : c.mistakes
       ? { f: 'mistakes', title: 'Fix your mistakes', text: `${c.mistakes} question${c.mistakes === 1 ? '' : 's'} you got wrong. Get them right while they are fresh.` }
       : { f: 'new', title: Object.keys(store).length ? 'Learn something new' : 'Start learning', text: `${Math.min(SESSION_SIZE, c.fresh)} new questions, about 5 minutes.` }
-  const caughtUp = !c.due && !c.mistakes
+  const started = Object.keys(store).length > 0
+  const caughtUp = started && !c.due && !c.mistakes
+  const tiles: { tint: string; icon: ReactNode; title: string; text: string; onClick?: () => void }[] = []
+  if (caughtUp) tiles.push({ tint: 'bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright', icon: <CircleCheck size={22} />, title: 'All caught up', text: 'Nothing due, no mistakes' })
+  if (c.due) tiles.push({ tint: TOPIC_TINT[3], icon: <Clock size={22} />, title: 'Review', text: `${c.due} due now`, onClick: () => onStart('due') })
+  if (c.mistakes) tiles.push({ tint: TOPIC_TINT[6], icon: <TriangleAlert size={22} />, title: 'Mistakes', text: `${c.mistakes} to fix`, onClick: () => onStart('mistakes') })
+  if (drillIds.length) tiles.push({ tint: TOPIC_TINT[4], icon: <Target size={22} />, title: 'Exam drill', text: `${drillIds.length} from your exam`, onClick: () => onStart('drill') })
+  if (c.fresh) tiles.push({ tint: TOPIC_TINT[8], icon: <Sparkles size={22} />, title: 'New', text: started ? `${c.fresh} not seen yet` : `${c.fresh} questions to discover`, onClick: () => onStart('new') })
 
   return (
     <div className="space-y-8">
@@ -120,42 +127,45 @@ function Hub({ store, drillIds, onStart }: { store: SrsStore; drillIds: string[]
       </section>
 
       <section className="grid grid-cols-2 gap-3">
-        {caughtUp ? (
-          <QuickTile tint="bg-brand-greenSoft text-brand-green dark:bg-brand-green/15 dark:text-brand-greenBright" icon={<CircleCheck size={22} />} title="All caught up" text="Nothing due, no mistakes" wide />
-        ) : (
-          <>
-            <QuickTile tint={TOPIC_TINT[3]} icon={<Clock size={22} />} title="Review" text={c.due ? `${c.due} due now` : 'Nothing due'} onClick={c.due ? () => onStart('due') : undefined} />
-            <QuickTile tint={TOPIC_TINT[6]} icon={<TriangleAlert size={22} />} title="Mistakes" text={c.mistakes ? `${c.mistakes} to fix` : 'None to fix'} onClick={c.mistakes ? () => onStart('mistakes') : undefined} />
-          </>
-        )}
-        {drillIds.length > 0 && <QuickTile tint={TOPIC_TINT[4]} icon={<Target size={22} />} title="Exam drill" text={`${drillIds.length} from your exam`} onClick={() => onStart('drill')} />}
-        <QuickTile tint={TOPIC_TINT[8]} icon={<Sparkles size={22} />} title="New" text={c.fresh ? `${c.fresh} not seen yet` : 'All seen'} onClick={c.fresh ? () => onStart('new') : undefined} />
+        {tiles.map((t, i) => (
+          <QuickTile key={t.title} {...t} wide={tiles.length % 2 === 1 && i === tiles.length - 1} />
+        ))}
       </section>
 
       <section>
         <h2 className="mb-1 text-title3 font-black">Your path</h2>
         <p className="mb-4 text-callout text-slate-500 dark:text-slate-400">Nine topics, the same as the Regitra exam.</p>
-        <ol className="relative">
+        <ol className="relative mx-auto flex max-w-xs flex-col items-center gap-2">
           {topics.map((t, i) => {
             const Icon = TOPIC_ICON[t.cat.id]
             const isCurrent = t.cat.id === current
             const done = t.seen === t.total
-            const side = i % 2 === 0 ? 'justify-start' : 'justify-end'
+            const lit = isCurrent || done || t.seen > 0
+            // a gentle sine zigzag around the centre, like a game map
+            const shift = Math.round(Math.sin((i * Math.PI) / 2) * 64)
             return (
-              <li key={t.cat.id} className={`stagger-item relative flex ${side}`} style={{ animationDelay: `${i * 45}ms` }}>
-                {i < topics.length - 1 && <PathConnector flip={i % 2 === 1} />}
-                <button type="button" onClick={() => onStart(t.cat.id)} className={`relative z-10 flex w-[62%] items-center gap-3 rounded-2xl p-2 text-left transition active:scale-[0.97] ${i % 2 === 1 ? 'flex-row-reverse text-right' : ''}`}>
-                  <span className="relative shrink-0">
+              <li key={t.cat.id} className="flex flex-col items-center" style={{ transform: `translateX(${shift}px)` }}>
+                {isCurrent && <span className="mb-1 animate-bounce rounded-full bg-brand-yellow px-3 py-1 text-micro font-black uppercase text-amber-950 shadow-e1">Start here</span>}
+                <button type="button" onClick={() => onStart(t.cat.id)} className="group flex flex-col items-center gap-1.5 rounded-2xl p-1 transition active:scale-[0.95]" aria-label={`${t.cat.name}: ${t.seen} of ${t.total} seen`}>
+                  <span className="relative">
                     <TopicRing value={t.seen / t.total} mastered={t.mastered / t.total} tint={TOPIC_TINT[t.cat.id]} />
-                    <span className={`absolute inset-[7px] flex items-center justify-center rounded-full ${TOPIC_TINT[t.cat.id]} ${isCurrent ? 'node-pulse' : ''}`}>
-                      {done ? <CircleCheck size={28} strokeWidth={2.5} /> : <Icon size={28} strokeWidth={2.25} />}
+                    <span
+                      className={`absolute inset-[7px] flex items-center justify-center rounded-full ${
+                        lit ? `${TOPIC_FILL[t.cat.id]} text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.18)]` : 'bg-slate-200 text-slate-500 dark:bg-cockpit-raised dark:text-slate-400'
+                      } ${isCurrent ? 'node-pulse' : ''}`}
+                    >
+                      {done ? <CircleCheck size={28} strokeWidth={2.75} /> : <Icon size={28} strokeWidth={2.4} />}
                     </span>
+                    {t.mastered > 0 && t.mastered === t.total && (
+                      <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-brand-yellow text-amber-950 shadow-e1" aria-label="Mastered">
+                        <Star size={16} className="fill-current" />
+                      </span>
+                    )}
                   </span>
-                  <span className="min-w-0">
-                    {isCurrent && <span className="mb-1 inline-block rounded-full bg-brand-yellow px-2 py-0.5 text-micro font-black uppercase text-amber-950">Start here</span>}
-                    <span className="block font-extrabold leading-tight">{t.cat.short}</span>
+                  <span className="w-32 text-center">
+                    <span className="block text-callout font-extrabold leading-tight">{t.cat.short}</span>
                     <span className="block text-caption font-semibold tabular-nums text-slate-500 dark:text-slate-400">
-                      {t.seen}/{t.total} seen
+                      {t.seen}/{t.total}
                     </span>
                   </span>
                 </button>
@@ -205,15 +215,6 @@ function TopicRing({ value, mastered, tint }: { value: number; mastered: number;
   )
 }
 
-/** Dotted curve linking one path node to the next. */
-function PathConnector({ flip }: { flip: boolean }) {
-  return (
-    <svg viewBox="0 0 100 60" preserveAspectRatio="none" className="pointer-events-none absolute left-[12%] right-[12%] top-[58px] h-[60px] w-[76%]" aria-hidden="true">
-      <path d={flip ? 'M 88 0 C 88 34, 12 26, 12 60' : 'M 12 0 C 12 34, 88 26, 88 60'} fill="none" strokeWidth="3" strokeDasharray="1 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="stroke-slate-300 dark:stroke-slate-600" />
-    </svg>
-  )
-}
-
 /* ------------------------------------------------------------------ */
 /*  Full-screen session                                                */
 /* ------------------------------------------------------------------ */
@@ -250,6 +251,7 @@ function Session({
   const answer: Answer = answerState ?? (q ? emptyAnswer(q) : { kind: 'choice', selected: [] })
   const complete = !!q && isAnswerComplete(q, answer)
   const correct = revealed && q ? checkAnswer(q, answer) : false
+  const partial = revealed && q && !correct ? partialResult(q, answer) : null
   let streak = 0
   for (let i = results.length - 1; i >= 0 && results[i]; i--) streak++
 
@@ -259,6 +261,8 @@ function Session({
     if (ok) feedback.correct()
     else feedback.wrong()
     setRevealed(true)
+    // Bring the correct option into view above the banner.
+    if (!ok) window.setTimeout(() => document.querySelector('[data-correct="true"]')?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250)
     setResults((r) => [...r, ok])
     onAnswer(q.id, ok, guessed)
   }
@@ -363,15 +367,9 @@ function Session({
             <FeedbackBanner
               key={q.id}
               correct={correct}
-              title={correct ? (guessed ? 'Correct — lucky guess?' : streak >= 3 ? `${streak} in a row!` : praise(index)) : partialText(q, answer) ?? 'Not quite'}
-              detail={
-                !correct && q.type === 'order' ? (
-                  <>
-                    <span className="text-slate-500 dark:text-slate-400">Correct order: </span>
-                    {correctAnswerText(q)}
-                  </>
-                ) : undefined
-              }
+              title={correct ? (guessed ? 'Correct — lucky guess?' : streak >= 3 ? `${streak} in a row!` : praise(index)) : (partial?.title ?? 'Not quite')}
+              partial={!correct && !!partial?.isPartial}
+              detail={correct ? undefined : wrongDetail(q, answer, partial?.detail)}
               why={
                 <>
                   <Explanation question={q} />
@@ -390,26 +388,45 @@ function Session({
 
       <ConfirmSheet
         open={quitting}
-        title="End this session?"
-        text={`You have answered ${results.length} of ${ids.length}. Your answers so far are saved.`}
-        confirmLabel="End session"
-        cancelLabel="Keep going"
-        onConfirm={onClose}
-        onCancel={() => setQuitting(false)}
+        title="Quit now?"
+        text={`You'll keep the ${results.length} answer${results.length === 1 ? '' : 's'} you've given.`}
+        confirmLabel="Keep going"
+        cancelLabel="End session"
+        cancelDanger
+        onConfirm={() => setQuitting(false)}
+        onCancel={onClose}
       />
     </div>
   )
 }
 
-/** For multi-select: "2 of 3 right — you missed one" instead of a bare "Not quite". */
-function partialText(q: Question, a: Answer): string | null {
+/** For multi-select: "2 of 3 right" (yellow, partial credit) or "1 wrong pick" instead of a bare "Not quite". */
+function partialResult(q: Question, a: Answer): { title: string; detail?: string; isPartial: boolean } | null {
   if (q.type !== 'multi' || a.kind !== 'choice') return null
   const right = a.selected.filter((i) => q.correct.includes(i)).length
   const wrong = a.selected.length - right
   const missed = q.correct.length - right
-  if (wrong > 0) return `${wrong} wrong pick${wrong === 1 ? '' : 's'}`
-  if (missed > 0) return `${right} of ${q.correct.length} right — you missed ${missed === 1 ? 'one' : missed}`
+  if (wrong > 0) return { title: `${wrong} wrong pick${wrong === 1 ? '' : 's'}`, isPartial: false }
+  if (missed > 0) return { title: `${right} of ${q.correct.length} right`, detail: `You missed ${missed === 1 ? 'one' : missed}.`, isPartial: true }
   return null
+}
+
+/** The correct answer, always visible in the banner (on tall questions the options are under it). */
+function wrongDetail(q: Question, a: Answer, lead?: string) {
+  const label = (t: string, v: string) => (
+    <>
+      {lead && <span className="mr-1">{lead}</span>}
+      <span className="text-slate-500 dark:text-slate-400">{t} </span>
+      <span className="font-extrabold">{v}</span>
+    </>
+  )
+  if (q.type === 'single') return label('Correct:', q.options[q.correct[0]])
+  if (q.type === 'multi' && a.kind === 'choice') {
+    const missed = q.correct.filter((i) => !a.selected.includes(i)).map((i) => q.options[i])
+    return missed.length ? label(missed.length === 1 ? 'Also correct:' : 'Also correct:', missed.join(' · ')) : label('Correct:', correctAnswerText(q))
+  }
+  if (q.type === 'numeric') return label('Correct:', `${q.answer} ${q.unit}`)
+  return label('Correct order:', correctAnswerText(q))
 }
 
 function TopicChip({ category }: { category: number }) {
@@ -437,6 +454,7 @@ function Summary({ ids, results, title, activity, onClose, onAgain }: { ids: str
   let run = 0
   for (const r of results) best = Math.max(best, (run = r ? run + 1 : 0))
   const today = activity[dayKey()] ?? 0
+  const goal = dailyGoal()
   const before = Math.max(0, today - results.length)
   const days = streak(activity)
   const missed = ids.filter((_, i) => results[i] === false)
@@ -459,19 +477,21 @@ function Summary({ ids, results, title, activity, onClose, onAgain }: { ids: str
       <div className="animate-pop flex flex-1 flex-col items-center pt-8 text-center">
         <Art size={140} />
         <h2 className="mt-3 text-display font-black">{pct >= 80 ? 'Great session!' : pct >= 50 ? 'Good work!' : 'Keep going!'}</h2>
-        <p className="mt-1 text-callout font-semibold text-slate-500 dark:text-slate-400">{title}</p>
+        <p className="mt-1 text-callout font-semibold text-slate-600 dark:text-slate-300">
+          {pct >= 80 ? `${title}: you know this well.` : pct >= 50 ? `${title}: getting there — mistakes come back soon.` : `${title}: plenty to learn — that's what practice is for.`}
+        </p>
 
         <div className="mt-6 grid w-full max-w-sm grid-cols-3 gap-3">
-          <Stat value={`${shown}/${results.length}`} label="correct" tone={pct >= 80 ? 'good' : pct >= 50 ? 'ok' : 'low'} />
           <Stat value={`${pct}%`} label="accuracy" tone={pct >= 80 ? 'good' : pct >= 50 ? 'ok' : 'low'} />
           <Stat value={String(best)} label="best streak" icon={<Flame size={18} className="fill-brand-yellow text-amber-500" />} />
+          <Stat value={`+${shown}`} label="learnt" />
         </div>
 
         {/* progress rewards: today's goal filling up, the streak, what you covered */}
         <div className="card mt-4 flex w-full max-w-sm items-center gap-4 p-4 text-left">
-          <GoalRing before={before / DAILY_GOAL} after={today / DAILY_GOAL} label={today >= DAILY_GOAL ? '✓' : String(Math.min(today, DAILY_GOAL))} />
+          <GoalRing before={before / goal} after={today / goal} label={today >= goal ? '✓' : String(Math.min(today, goal))} />
           <div className="min-w-0 flex-1">
-            <p className="font-extrabold">{today >= DAILY_GOAL ? 'Daily goal done!' : `${DAILY_GOAL - today} more for today's goal`}</p>
+            <p className="font-extrabold">{today >= goal ? 'Daily goal done!' : `${goal - today} more for today's goal`}</p>
             <p className="mt-0.5 flex items-center gap-1 text-callout font-semibold text-slate-600 dark:text-slate-300">
               <Flame size={16} className={`fill-brand-yellow text-amber-500 ${days ? 'flame-live' : ''}`} />
               {days ? `Day ${days} streak` : 'Start a streak today'} · +{results.length} answered
@@ -481,12 +501,17 @@ function Summary({ ids, results, title, activity, onClose, onAgain }: { ids: str
 
         {missed.length > 0 && (
           <div className="mt-4 w-full max-w-sm text-left">
-            <button type="button" onClick={() => setShowMissed((v) => !v)} aria-expanded={showMissed} className="flex min-h-[48px] w-full items-center justify-between rounded-lg px-1 font-bold text-brand-red dark:text-rose-300">
-              Review your {missed.length} mistake{missed.length === 1 ? '' : 's'}
-              <ChevronRight size={20} className={`transition-transform ${showMissed ? 'rotate-90' : ''}`} />
+            <button type="button" onClick={() => setShowMissed((v) => !v)} aria-expanded={showMissed} className="card flex min-h-[56px] w-full items-center gap-3 px-4 text-left font-extrabold">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${TOPIC_TINT[6]}`}>
+                <TriangleAlert size={18} />
+              </span>
+              <span className="flex-1">
+                Review your {missed.length} mistake{missed.length === 1 ? '' : 's'}
+              </span>
+              <ChevronRight size={20} className={`text-slate-400 transition-transform ${showMissed ? 'rotate-90' : ''}`} />
             </button>
             {showMissed && (
-              <ul className="card divide-y divide-slate-100 dark:divide-cockpit-line">
+              <ul className="card mt-2 divide-y divide-slate-100 dark:divide-cockpit-line">
                 {missed.map((id) => {
                   const q = QUESTION_BY_ID[id]
                   return (
@@ -501,7 +526,7 @@ function Summary({ ids, results, title, activity, onClose, onAgain }: { ids: str
           </div>
         )}
       </div>
-      <div className="grid gap-3 py-4">
+      <div className="sticky bottom-0 -mx-4 grid gap-3 bg-app/95 px-4 py-4 backdrop-blur dark:bg-cockpit-bg/95">
         <button type="button" onClick={onAgain} className="btn-primary btn-lg w-full">
           Next session <ArrowRight size={20} />
         </button>

@@ -124,7 +124,7 @@ export default {
       },
       // Type scale (16 px root). 14 px is the floor for text; micro (12 px) is for badges only.
       fontSize: {
-        micro: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.02em' }],
+        micro: ['0.8125rem', { lineHeight: '1.125rem', letterSpacing: '0.02em' }],
         caption: ['0.875rem', { lineHeight: '1.25rem' }],
         callout: ['0.9375rem', { lineHeight: '1.375rem' }],
         body: ['1rem', { lineHeight: '1.5rem' }],

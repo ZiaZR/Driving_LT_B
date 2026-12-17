@@ -180,7 +180,7 @@ export default function HazardPerception({ onFocusChange }: { onFocusChange?: (f
         </div>
       </div>
 
-      <div className={`flex-1 pt-2 ${done ? 'pb-64' : 'pb-8'}`}>
+      <div className={`flex-1 pt-2 ${done ? 'pb-64' : phase === 'playing' ? 'pb-32' : 'pb-8'}`}>
         <div className="relative select-none">
           <div
             className={`aspect-square overflow-hidden rounded-2xl border-2 bg-[#0d1320] ${phase === 'playing' ? 'cursor-crosshair border-brand-green' : 'border-transparent'}`}
@@ -213,11 +213,6 @@ export default function HazardPerception({ onFocusChange }: { onFocusChange?: (f
         <section className="card mt-4 p-4">
           <p className="label-caps mb-2">Timeline</p>
           <Timeline clip={clip} t={t} clicks={clicks} showWindow={done} />
-          {phase === 'playing' && (
-            <button type="button" className="btn btn-lg mt-4 w-full border-2 border-amber-500 bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" onClick={register}>
-              <TriangleAlert size={20} /> Hazard!
-            </button>
-          )}
         </section>
 
         {done && (
@@ -231,6 +226,23 @@ export default function HazardPerception({ onFocusChange }: { onFocusChange?: (f
           </div>
         )}
       </div>
+
+      {phase === 'playing' && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-app/95 pb-safe backdrop-blur dark:border-cockpit-line dark:bg-cockpit-bg/95">
+          <div className="mx-auto max-w-xl px-4 py-3">
+            <button
+              type="button"
+              onPointerDown={(e) => {
+                e.preventDefault()
+                register()
+              }}
+              className="btn btn-lg w-full bg-brand-yellow text-title2 font-black text-amber-950 shadow-[0_5px_0_#B7860B] active:translate-y-[3px] active:scale-[0.98] active:shadow-[0_2px_0_#B7860B]"
+            >
+              <TriangleAlert size={24} strokeWidth={2.5} /> Hazard!
+            </button>
+          </div>
+        </div>
+      )}
 
       {done && (
         <FeedbackBanner

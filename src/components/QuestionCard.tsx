@@ -171,7 +171,7 @@ const OPTION_STYLE: Record<OptionState, string> = {
   selected: '-translate-y-px border-brand-green bg-brand-greenSoft shadow-[0_3px_0_#0A7D4F] dark:border-brand-greenBright dark:bg-brand-green/15 dark:shadow-[0_3px_0_#34C486]',
   correct: 'border-brand-green bg-brand-greenSoft dark:border-brand-greenBright dark:bg-brand-green/20',
   wrong: 'animate-shake border-brand-red bg-brand-redSoft dark:border-rose-400 dark:bg-rose-500/10',
-  missed: 'border-brand-green bg-white dark:border-brand-greenBright dark:bg-cockpit-surface',
+  missed: 'border-dashed border-brand-green bg-brand-greenSoft/50 dark:border-brand-greenBright dark:bg-brand-green/10',
 }
 const OPTION_BADGE: Record<OptionState, string> = {
   idle: 'border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400',
@@ -210,6 +210,7 @@ function ChoiceList({ question, selected, onToggle, revealed }: { question: Choi
               type="button"
               role={multi ? 'checkbox' : 'radio'}
               aria-checked={isSel}
+              data-correct={revealed && correct.has(i) ? 'true' : undefined}
               disabled={revealed}
               onClick={() => {
                 feedback.tap()
@@ -253,11 +254,19 @@ const QUICK_PICKS: Record<string, number[]> = {
 function NumericInput({ question, answer, onChange, revealed }: { question: NumericQuestion; answer: Answer; onChange: (a: Answer) => void; revealed: boolean }) {
   const value = answer.kind === 'numeric' ? answer.value : ''
   const ok = revealed && checkAnswer(question, answer)
-  const tone = !revealed ? 'border-slate-300 focus-within:border-brand-green dark:border-cockpit-line' : ok ? 'border-brand-green bg-brand-greenSoft dark:bg-brand-green/15' : 'animate-shake border-brand-red bg-brand-redSoft dark:bg-rose-500/10'
+  const tone = !revealed
+    ? 'border-slate-300 bg-white focus-within:border-brand-green dark:border-cockpit-line dark:bg-cockpit-surface'
+    : ok
+      ? 'border-brand-green bg-brand-greenSoft dark:bg-brand-green/15'
+      : 'animate-shake border-brand-red bg-brand-redSoft dark:bg-rose-500/10'
   const picks = QUICK_PICKS[question.unit] ?? []
   return (
     <div className="mt-5">
-      <label className={`flex w-full items-center gap-3 rounded-lg border-2 bg-white px-4 transition-colors dark:bg-cockpit-surface ${tone}`}>
+      <label data-correct={revealed ? 'true' : undefined} className={`flex w-full items-center gap-3 rounded-lg border-2 px-4 transition-colors ${tone}`}>
+        {/* invisible twin of the unit pill, so the number is truly centred */}
+        <span aria-hidden="true" className="invisible shrink-0 rounded-full px-4 py-2 text-title3 font-extrabold">
+          {question.unit}
+        </span>
         <span className="sr-only">Your answer in {question.unit}</span>
         <input
           type="text"
@@ -272,11 +281,6 @@ function NumericInput({ question, answer, onChange, revealed }: { question: Nume
         />
         <span className="shrink-0 rounded-full bg-slate-100 px-4 py-2 text-title3 font-extrabold text-slate-700 dark:bg-cockpit-raised dark:text-slate-200">{question.unit}</span>
       </label>
-      {revealed && !ok && (
-        <p className="mt-3 text-center text-callout font-semibold text-slate-600 dark:text-slate-300">
-          Correct answer: <span className="text-title2 font-black text-brand-green dark:text-brand-greenBright">{question.answer} {question.unit}</span>
-        </p>
-      )}
       {!revealed && picks.length > 0 && (
         <div className="mt-4 flex flex-wrap justify-center gap-2" aria-label="Quick picks">
           {picks.map((n) => {
@@ -324,7 +328,7 @@ function OrderStrip({ question, sequence, revealed, onUndo }: { question: OrderQ
           </button>
         )}
       </div>
-      {revealed && (
+      {revealed && !checkAnswer(question, { kind: 'order', sequence }) && (
         <p className="mt-3 text-callout text-slate-700 dark:text-slate-300">
           Correct order: <span className="font-mono font-bold">{question.answer.map((s) => s.join(' + ')).join('  →  ')}</span>
         </p>

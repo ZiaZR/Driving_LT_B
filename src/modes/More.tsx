@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react'
-import { CalendarDays, ChevronRight, Download, Eye, Info, Keyboard, Languages, Layers, Moon, Split, Trash2, Volume2 } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { CalendarDays, ChevronRight, Target, Download, Eye, Info, Keyboard, Languages, Layers, Moon, Split, Trash2, Volume2 } from 'lucide-react'
 import type { Mode } from '../lib/types'
 import { useLocalStorage } from '../hooks/useLocalStorage'
+import { DAILY_GOAL, GOAL_CHOICES } from '../lib/activity'
+import { Sheet } from '../components/Sheet'
 import { LogoMark } from '../components/Logo'
 import { TOPIC_TINT } from '../components/topicIcons'
 
@@ -26,6 +28,8 @@ const PRACTICE: { id: Mode; title: string; text: string; icon: typeof Eye; tint:
 export default function More({ onOpen, theme, onTheme, termHints, onTermHints, install, onReset }: Props) {
   const [sound, setSound] = useLocalStorage<boolean>('sound', true)
   const [examDate, setExamDate] = useLocalStorage<string>('examDate', '')
+  const [goal, setGoal] = useLocalStorage<number>('dailyGoal', DAILY_GOAL)
+  const [dateOpen, setDateOpen] = useState(false)
   return (
     <div className="stagger space-y-7">
       <section>
@@ -52,21 +56,36 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
       <section>
         <h2 className="mb-3 text-title3 font-bold">Settings</h2>
         <div className="card divide-y divide-slate-100 dark:divide-cockpit-line">
-          <label className="flex min-h-[64px] cursor-pointer items-center gap-4 px-4 py-3">
-            <IconTile tint={TOPIC_TINT[1]}>
-              <CalendarDays size={20} />
+          <Row
+            tint={TOPIC_TINT[1]}
+            icon={<CalendarDays size={20} />}
+            title="Exam date"
+            text={examDate ? `${new Date(`${examDate}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} — countdown on Home` : 'Not set'}
+            onClick={() => setDateOpen(true)}
+          />
+          <div className="flex min-h-[64px] items-center gap-4 px-4 py-3">
+            <IconTile tint={TOPIC_TINT[2]}>
+              <Target size={20} />
             </IconTile>
             <span className="flex-1">
-              <span className="block font-bold">Exam date</span>
-              <span className="block text-caption text-slate-500 dark:text-slate-400">Shows a countdown on Home.</span>
+              <span className="block font-bold">Daily goal</span>
+              <span className="block text-caption text-slate-500 dark:text-slate-400">Answers per day</span>
             </span>
-            <input
-              type="date"
-              value={examDate}
-              onChange={(e) => setExamDate(e.target.value)}
-              className="min-h-[44px] rounded-md border border-slate-200 bg-white px-2 text-callout font-bold dark:border-cockpit-line dark:bg-cockpit-raised"
-            />
-          </label>
+            <div className="flex gap-1 rounded-full bg-slate-100 p-1 dark:bg-cockpit-raised" role="radiogroup" aria-label="Daily goal">
+              {GOAL_CHOICES.map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  role="radio"
+                  aria-checked={goal === g}
+                  onClick={() => setGoal(g)}
+                  className={`min-h-[44px] min-w-[44px] rounded-full px-2 text-callout font-black tabular-nums ${goal === g ? 'bg-white text-ink shadow-e1 dark:bg-cockpit-surface dark:text-white' : 'text-slate-500 dark:text-slate-400'}`}
+                >
+                  {g}
+                </button>
+              ))}
+            </div>
+          </div>
           <Toggle tint={TOPIC_TINT[3]} icon={<Moon size={20} />} title="Dark theme" checked={theme === 'dark'} onChange={(v) => onTheme(v ? 'dark' : 'light')} />
           <Toggle tint={TOPIC_TINT[4]} icon={<Volume2 size={20} />} title="Sounds" text="A short sound for right and wrong answers." checked={sound} onChange={setSound} />
           <Toggle
@@ -99,7 +118,7 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
       </section>
 
       <section>
-        <h2 className="mb-3 text-title3 font-bold">Danger zone</h2>
+        <h2 className="mb-3 text-title3 font-bold">Data</h2>
         <div className="card overflow-hidden">
           <button type="button" onClick={onReset} className="flex min-h-[64px] w-full items-center gap-4 px-4 text-left text-brand-red hover:bg-brand-redSoft dark:text-rose-300 dark:hover:bg-rose-500/10">
             <Trash2 size={20} />
@@ -117,6 +136,32 @@ export default function More({ onOpen, theme, onTheme, termHints, onTermHints, i
           Independent study aid, not affiliated with Regitra. Questions are checked against the Lithuanian Road Traffic Rules (KET), consolidated version from 1 January 2026.
         </p>
       </section>
+      <Sheet open={dateOpen} onClose={() => setDateOpen(false)} title="When is your theory exam?">
+        <p className="text-callout text-slate-600 dark:text-slate-300">Home shows a countdown, so you can pace your practice.</p>
+        <input
+          type="date"
+          value={examDate}
+          onChange={(e) => setExamDate(e.target.value)}
+          className="mt-4 min-h-[56px] w-full rounded-md border-2 border-slate-200 bg-white px-4 text-title3 font-bold focus:border-brand-green focus:outline-none dark:border-cockpit-line dark:bg-cockpit-surface"
+        />
+        <div className="mt-5 grid gap-3">
+          <button type="button" className="btn-primary btn-lg w-full" onClick={() => setDateOpen(false)}>
+            Save
+          </button>
+          {examDate && (
+            <button
+              type="button"
+              className="btn btn-lg w-full text-brand-red hover:bg-brand-redSoft dark:text-rose-300"
+              onClick={() => {
+                setExamDate('')
+                setDateOpen(false)
+              }}
+            >
+              Clear date
+            </button>
+          )}
+        </div>
+      </Sheet>
     </div>
   )
 }

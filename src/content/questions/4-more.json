@@ -1,0 +1,1582 @@
+[
+  {
+    "id": "P4-100",
+    "category": 4,
+    "type": "single",
+    "question": "You drive on a side road and reach an intersection with a main road. A car is approaching on the main road. What must you do?",
+    "options": [
+      "Go first if your car is bigger than the other car",
+      "Go first if you reach the intersection before the car does",
+      "Give way to the car on the main road",
+      "Go first if you are only turning right"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A driver on a side road must give way to vehicles approaching on the main road (point 154). Arriving first, turning right or vehicle size make no difference.",
+    "rule": "KET 154 — side road gives way",
+    "ketRef": "154",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-102",
+    "category": 4,
+    "type": "single",
+    "question": "A gravel road crosses a dirt track in the countryside. There are no signs. Who has priority?",
+    "options": [
+      "The driver on the dirt track",
+      "The driver on the gravel road",
+      "The driver coming from the right",
+      "Nobody, because both roads are equivalent"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A road with a loose surface (gravel) is the main road in respect of an earth track (dirt road), so the dirt-track driver gives way (point 3.14).",
+    "rule": "KET 3.14 — gravel beats dirt track",
+    "ketRef": "3.14, 154",
+    "tags": [
+      "priority",
+      "main-road"
+    ]
+  },
+  {
+    "id": "P4-103",
+    "category": 4,
+    "type": "single",
+    "question": "You drive on a gravel side road. The last 20 m before it meets an asphalt road are paved. There are no signs. What is your position?",
+    "options": [
+      "The roads are equivalent, so you give way to the right",
+      "You have priority because you drive on asphalt",
+      "You still give way to the asphalt road",
+      "You may go first if you arrive first"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A short hard-surface or loose-surface section on a side road just before the intersection does not make it equivalent to the crossing road (point 3.14). You remain on the side road.",
+    "rule": "KET 3.14 — short paved end does not count",
+    "ketRef": "3.14",
+    "tags": [
+      "priority",
+      "main-road"
+    ]
+  },
+  {
+    "id": "P4-104",
+    "category": 4,
+    "type": "single",
+    "question": "You leave a residential area and, right after the 'End of residential area' sign, reach an intersection. How do you treat the crossing road?",
+    "options": [
+      "As an equivalent road, so you give way only to the right",
+      "As a road without priority, so its traffic gives way to you",
+      "As a main road, so you give way to its traffic",
+      "As a road on which only pedestrians have priority"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The road is the main road in respect of another road marked with the signs 'Give way', 'Stop' or 'End of residential area' (point 3.14). The driver leaving the residential area gives way.",
+    "rule": "KET 3.14 — End of residential area",
+    "ketRef": "3.14, 154",
+    "tags": [
+      "priority",
+      "main-road",
+      "residential-area"
+    ]
+  },
+  {
+    "id": "P4-105",
+    "category": 4,
+    "type": "single",
+    "question": "Which road is the main road at an intersection controlled by working traffic lights?",
+    "options": [
+      "The widest road at the whole intersection",
+      "The road that carries the most traffic",
+      "The road with the better surface quality",
+      "None; a controlled intersection has no main road"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The KET states that there is no main road at controlled intersections (point 3.14). Drivers follow the traffic light signals instead.",
+    "rule": "KET 3.14 — no main road at lights",
+    "ketRef": "3.14, 167",
+    "tags": [
+      "priority",
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "P4-106",
+    "category": 4,
+    "type": "multi",
+    "question": "Which of these is a main road in relation to the road it crosses? Select all that apply.",
+    "options": [
+      "An asphalt road crossed by a gravel road",
+      "A road marked with the 'Main road' sign",
+      "A road marked with the 'Motorway' sign",
+      "The wider of two roads that have no signs",
+      "The road from which the vehicle comes from the right"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Roads marked with 'Main road' or 'Motorway' signs, and hard-surface roads in respect of loose-surface roads, are main roads (point 3.14). Width or direction of approach does not decide it.",
+    "rule": "KET 3.14 — what is a main road",
+    "ketRef": "3.14",
+    "tags": [
+      "priority",
+      "main-road"
+    ]
+  },
+  {
+    "id": "P4-108",
+    "category": 4,
+    "type": "single",
+    "question": "You are on a road marked with the sign 'Side road on the left' (shown). A car waits on that side road. Who must give way at the junction?",
+    "options": [
+      "Whoever arrives first",
+      "You, because the side road is on your left",
+      "The driver on the side road",
+      "The driver on the side road only if you signal"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A road marked with this sign is a main road in respect of the road joining it (point 3.14), so the side-road driver gives way (point 154).",
+    "rule": "KET 3.14 — side road signs",
+    "ketRef": "3.14, 154",
+    "tags": [
+      "priority",
+      "signs"
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n110"
+      ]
+    }
+  },
+  {
+    "id": "P4-109",
+    "category": 4,
+    "type": "single",
+    "question": "Snow hides the road surface at an intersection. Just before it you passed the sign 'Side road on the right' for this junction. How do you treat your road?",
+    "options": [
+      "As an equivalent road",
+      "As a side road",
+      "As whatever the other driver decides",
+      "As a main road"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Roads marked with the sign 'Side road on the right' are main roads in respect of the road joining them (point 3.14). Point 159 applies only when there are no such signs.",
+    "rule": "KET 3.14, 159",
+    "ketRef": "3.14, 159",
+    "tags": [
+      "priority",
+      "main-road"
+    ]
+  },
+  {
+    "id": "P4-111",
+    "category": 4,
+    "type": "single",
+    "question": "You want to drive straight through an intersection of equivalent roads. A car comes from your right and its path crosses yours. What must you do?",
+    "options": [
+      "Go first, because you are driving straight",
+      "Give way to the car from the right",
+      "Go first if you arrived before the car",
+      "Give way only if the car is signalling"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "At an intersection of equivalent roads you give way to vehicles approaching from the right if the driving paths cross (point 155).",
+    "rule": "KET 155 — priority to the right",
+    "ketRef": "155",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-112",
+    "category": 4,
+    "type": "single",
+    "question": "At an intersection of equivalent roads you drive straight. A car approaches from your left and its path crosses yours. Nobody comes from the right. What applies?",
+    "options": [
+      "The larger of the two vehicles goes first on the road",
+      "The car from the left goes first, because it is on the left",
+      "You go first; the left car must give way to you",
+      "The faster of the two vehicles goes first, as it arrives first"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "On equivalent roads each driver gives way to vehicles from the right (point 155). The car on your left has you on its right, so it must give way.",
+    "rule": "KET 155 — priority to the right",
+    "ketRef": "155",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-113",
+    "category": 4,
+    "type": "single",
+    "question": "When must you give way to a vehicle approaching from the right at an intersection of equivalent roads?",
+    "options": [
+      "Only when it is signalling a turn",
+      "Only when it has its headlights switched on",
+      "When the driving paths of the two vehicles cross",
+      "Only when it is larger than your vehicle"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 155 requires you to give way to vehicles approaching from the right if the driving paths intersect. Size, signals and lights do not matter.",
+    "rule": "KET 155 — paths intersect",
+    "ketRef": "155",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-116",
+    "category": 4,
+    "type": "single",
+    "question": "You follow the main road as it turns left at an intersection. Another driver also follows the main road, coming the other way. Which rule applies between you?",
+    "options": [
+      "Both drivers must stop and wait for each other",
+      "The driver who turns has priority over the one going straight",
+      "The rules for intersections of equivalent roads",
+      "Whoever arrived first has priority"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "If the direction of the main road changes, drivers on the main road follow the rules for equivalent roads in respect of each other (point 156).",
+    "rule": "KET 156 — main road changes direction",
+    "ketRef": "156",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-117",
+    "category": 4,
+    "type": "single",
+    "question": "Two drivers approach the same intersection from two different side roads. Which rule applies between them?",
+    "options": [
+      "Equivalent-road rules: give way to vehicles from the right",
+      "The driver who arrives first has to stop and wait",
+      "The driver on the narrower road has to give way",
+      "The faster driver has priority over the slower one"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Drivers on side roads must follow the equivalent-road rules in respect of each other (point 156). Both of them give way to the main road.",
+    "rule": "KET 156 — side roads between themselves",
+    "ketRef": "156, 155",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-118",
+    "category": 4,
+    "type": "multi",
+    "question": "Between which drivers do the equivalent-road rules apply at an intersection? Select all that apply.",
+    "options": [
+      "Two drivers on a main road that changes direction",
+      "A driver with a 'Give way' sign and one on the road being crossed",
+      "Two drivers coming from different side roads",
+      "A side-road driver and a main-road driver"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "Equivalent-road rules apply between drivers on a main road that changes direction, and between drivers on side roads (point 156). A side-road driver always gives way to the main road (point 154).",
+    "rule": "KET 156",
+    "ketRef": "156, 154",
+    "tags": [
+      "priority",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-119",
+    "category": 4,
+    "type": "single",
+    "question": "You turn left at an intersection of equivalent roads. An oncoming car is turning right. What must you do?",
+    "options": [
+      "Go first, because a left turn has priority",
+      "Go first, because the car turning right must give way to you",
+      "Wait for the oncoming driver's signal to wave you on",
+      "Give way to the oncoming car"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A driver turning left gives way to vehicles on an equivalent road coming from the opposite direction straight or to the right (point 157).",
+    "rule": "KET 157 — left turn gives way",
+    "ketRef": "157",
+    "tags": [
+      "priority",
+      "turning"
+    ]
+  },
+  {
+    "id": "P4-120",
+    "category": 4,
+    "type": "single",
+    "question": "You make a U-turn at an intersection of equivalent roads. An oncoming car drives straight. What must you do?",
+    "options": [
+      "Give way only if the oncoming car signals",
+      "Give way to the oncoming car",
+      "Go first, because you are already turning",
+      "Go first, because a U-turn has priority"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A driver turning left or turning around must give way to oncoming vehicles going straight or turning right (point 157).",
+    "rule": "KET 157 — turning around",
+    "ketRef": "157",
+    "tags": [
+      "priority",
+      "turning"
+    ]
+  },
+  {
+    "id": "P4-121",
+    "category": 4,
+    "type": "multi",
+    "question": "You turn left at an intersection of equivalent roads where overtaking is allowed. To whom must you give way? Select all that apply.",
+    "options": [
+      "Vehicles overtaking in the oncoming lane",
+      "Vehicles behind you in your own lane that are not overtaking",
+      "Oncoming vehicles going straight",
+      "Oncoming vehicles turning right"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A driver turning left gives way to oncoming vehicles going straight or turning right and, where overtaking is allowed, to overtaking vehicles (point 157).",
+    "rule": "KET 157",
+    "ketRef": "157",
+    "tags": [
+      "priority",
+      "turning"
+    ]
+  },
+  {
+    "id": "P4-122",
+    "category": 4,
+    "type": "single",
+    "question": "You turn right into a road with one lane in each direction. A cyclist is crossing the lane meant for oncoming traffic. What must you do?",
+    "options": [
+      "Go ahead if you signal early enough in advance",
+      "Go ahead, because the cyclist is not in your lane",
+      "Go ahead if the cyclist is slower than your car",
+      "Give way; you yield to anyone crossing any lane"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "When turning into a road with one lane in each direction, you must give way to road users crossing any lane of that carriageway (point 158).",
+    "rule": "KET 158 — turning, crossing road users",
+    "ketRef": "158",
+    "tags": [
+      "priority",
+      "turning",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "P4-124",
+    "category": 4,
+    "type": "single",
+    "question": "You drive on a main road toward an intersection without traffic lights. Beyond it traffic is queuing and there is no room for you. May you enter?",
+    "options": [
+      "Yes, if you stop before the middle of the crossing",
+      "Yes, because you are on the main road here",
+      "Yes, if you switch on your hazard lights first",
+      "No, because you would have to stop in the intersection"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Entering an intersection is prohibited if there is an obstacle beyond it that would force you to stop in it and obstruct other traffic (point 160). Priority does not change this.",
+    "rule": "KET 160 — no blocking the intersection",
+    "ketRef": "160",
+    "tags": [
+      "intersections",
+      "priority"
+    ]
+  },
+  {
+    "id": "P4-125",
+    "category": 4,
+    "type": "single",
+    "question": "Your traffic light turns green, but a pedestrian who started crossing on their green signal is still walking in front of you. What must you do?",
+    "options": [
+      "Drive on, because your light is green",
+      "Let the pedestrian finish crossing before you drive on",
+      "Flash your headlights to hurry the pedestrian",
+      "Drive behind the pedestrian as soon as they pass your bumper"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When the traffic light allows you to go, you must let pedestrians finishing the crossing pass (points 161 and 28).",
+    "rule": "KET 161 — pedestrians finishing",
+    "ketRef": "161, 28",
+    "tags": [
+      "traffic-lights",
+      "pedestrians",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-126",
+    "category": 4,
+    "type": "multi",
+    "question": "Your light has just turned green. Whom must you let pass? Select all that apply.",
+    "options": [
+      "Pedestrians who are still waiting on the kerb for green",
+      "Vehicles on the cross street waiting at their red light",
+      "Vehicles leaving the intersection that started on their green",
+      "Pedestrians who are finishing their crossing"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "When the signal allows you to go, give way to vehicles clearing the crossing and to pedestrians finishing their crossing (point 161). Road users waiting at their own red light do not move.",
+    "rule": "KET 161",
+    "ketRef": "161",
+    "tags": [
+      "traffic-lights",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-127",
+    "category": 4,
+    "type": "single",
+    "question": "You entered an intersection on a green light, and it turned red while you were in the crossing. What may you do?",
+    "options": [
+      "Drive on in your intended direction",
+      "Stop and wait until the cross traffic has passed",
+      "Reverse to the stop line",
+      "Stop where you are until the light turns green again"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Whatever the signal at the moment of exiting, a driver who entered the crossing on a permissible signal may drive in the intended direction (point 162).",
+    "rule": "KET 162 — leaving on red",
+    "ketRef": "162",
+    "tags": [
+      "traffic-lights",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-128",
+    "category": 4,
+    "type": "single",
+    "question": "Past an intersection there is a second traffic light with its own stop line. You passed the first light on green, but the second shows red. What must you do?",
+    "options": [
+      "Stop at the second stop line and follow its signal",
+      "Drive on at reduced speed past the second light",
+      "Drive on, because you entered the intersection on green",
+      "Drive on, because the intersection is empty now"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Where a stop line precedes traffic lights further along the way, the driver must follow each traffic light signal (point 162).",
+    "rule": "KET 162 — second set of lights",
+    "ketRef": "162",
+    "tags": [
+      "traffic-lights",
+      "intersections"
+    ]
+  },
+  {
+    "id": "P4-129",
+    "category": 4,
+    "type": "single",
+    "question": "You turn around at an intersection controlled by traffic lights. Whom must you give way to?",
+    "options": [
+      "Only vehicles coming from your left side",
+      "Nobody, because you have a green signal",
+      "Road users from other directions on their green",
+      "Only pedestrians who are crossing the road"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When turning around at a light-controlled intersection, you give way to road users moving from other directions on a permissible signal (point 163¹).",
+    "rule": "KET 163¹ — U-turn at lights",
+    "ketRef": "163¹",
+    "tags": [
+      "traffic-lights",
+      "turning"
+    ]
+  },
+  {
+    "id": "P4-131",
+    "category": 4,
+    "type": "single",
+    "question": "The traffic light is red. A stop line is marked before the pedestrian crossing and the light. Where must you stop?",
+    "options": [
+      "On the pedestrian crossing, to see the light better",
+      "In front of the stop line",
+      "Just before the traffic light, beyond the stop line",
+      "On the crossing, if your lane ahead is clear"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "At a prohibitory signal you stop in front of the 'Stop line' marking; only where there is none do you stop in front of the light or crossing (point 165).",
+    "rule": "KET 165 — stop at the stop line",
+    "ketRef": "165",
+    "tags": [
+      "traffic-lights",
+      "stopping"
+    ]
+  },
+  {
+    "id": "P4-132",
+    "category": 4,
+    "type": "single",
+    "question": "The light is red. There is no stop line, and a pedestrian crossing lies just before the traffic light. How must you stop?",
+    "options": [
+      "On the crossing, to see the light better",
+      "Beyond the crossing, directly under the light",
+      "Wherever it is easiest, if you stay in your lane",
+      "Before the pedestrian crossing, so as not to block it"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Without a stop line you stop in front of the light, the crossing or the carriageway being crossed, in a way that does not obstruct traffic and pedestrians (point 165).",
+    "rule": "KET 165 — where to stop on red",
+    "ketRef": "165",
+    "tags": [
+      "traffic-lights",
+      "stopping"
+    ]
+  },
+  {
+    "id": "P4-133",
+    "category": 4,
+    "type": "single",
+    "question": "A traffic controller shows a prohibitory signal at an intersection with a stop line. Where must you stop?",
+    "options": [
+      "Beyond the stop line, so you can see the controller",
+      "Next to the controller",
+      "In the middle of the intersection",
+      "In front of the stop line"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The same stopping rule applies as for a red light: stop in front of the stop line (point 165).",
+    "rule": "KET 165 — controller's signal",
+    "ketRef": "165",
+    "tags": [
+      "controller",
+      "stopping"
+    ]
+  },
+  {
+    "id": "P4-134",
+    "category": 4,
+    "type": "single",
+    "question": "The controller raises an arm just as you approach, and you could stop at the right place only by sudden braking. What may you do?",
+    "options": [
+      "Reverse to the stop line",
+      "Stop where you are, even on the crossing",
+      "Continue driving",
+      "Continue only after sounding the horn"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A driver who could stop at the proper place only by sudden braking after the controller raises an arm may continue (points 29 and 166). Stopping on the crossing or reversing is not what the rule asks.",
+    "rule": "KET 166 — raised arm, close to the line",
+    "ketRef": "166, 29",
+    "tags": [
+      "controller",
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "P4-135",
+    "category": 4,
+    "type": "single",
+    "question": "The light turns yellow while you are still far from the stop line and can stop smoothly. What must you do?",
+    "options": [
+      "Continue, because yellow allows traffic",
+      "Continue if no vehicle is coming from the right",
+      "Speed up to cross before it turns red",
+      "Stop in front of the stop line"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A yellow signal prohibits traffic. You may continue only if you could stop at the proper place by sudden braking alone (points 73.7 and 166).",
+    "rule": "KET 73.7, 166",
+    "ketRef": "73.7, 166",
+    "tags": [
+      "traffic-lights",
+      "stopping"
+    ]
+  },
+  {
+    "id": "P4-136",
+    "category": 4,
+    "type": "single",
+    "question": "The traffic light at an intersection is switched off. On your road there is a 'Give way' sign. What do you follow?",
+    "options": [
+      "The traffic signs, so you give way",
+      "The priority-to-the-right rule only",
+      "Nothing; the intersection becomes equivalent",
+      "Only the signs on the crossing road"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "If the traffic light is off or flashing yellow, the driver must follow the traffic signs (point 167).",
+    "rule": "KET 167 — lights off",
+    "ketRef": "167",
+    "tags": [
+      "traffic-lights",
+      "priority",
+      "signs"
+    ]
+  },
+  {
+    "id": "P4-137",
+    "category": 4,
+    "type": "multi",
+    "question": "When must you follow the priority signs at an intersection that has traffic lights? Select all that apply.",
+    "options": [
+      "The traffic light is switched off",
+      "The traffic light flashes yellow",
+      "The traffic light is showing red",
+      "The traffic light is showing green"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Traffic light signals override priority signs while the lights work; only when they are off or flashing yellow do the signs apply (point 167).",
+    "rule": "KET 167",
+    "ketRef": "167",
+    "tags": [
+      "traffic-lights",
+      "priority",
+      "signs"
+    ]
+  },
+  {
+    "id": "P4-141",
+    "category": 4,
+    "type": "single",
+    "question": "A 'Give way' sign has an additional panel 'Direction of the main road'. To whom must you give way?",
+    "options": [
+      "To vehicles on the main road shown on the panel",
+      "To pedestrians who want to cross the road",
+      "To any vehicle coming from your right side",
+      "Only to vehicles coming from your left side"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "With the additional panel No 843 the driver gives way to vehicles travelling on the main road, whose direction the panel shows (Annex 1, signs 203 and 843).",
+    "rule": "KET Annex 1 No 843",
+    "ketRef": "Annex 1 No 203, 843",
+    "tags": [
+      "signs",
+      "give-way"
+    ]
+  },
+  {
+    "id": "P4-143",
+    "category": 4,
+    "type": "single",
+    "question": "You see a road narrowing with the sign 'Priority for oncoming traffic'. When may you NOT enter the narrow section?",
+    "options": [
+      "When it is raining or the road is wet",
+      "When entering would complicate oncoming traffic",
+      "When you are driving a goods vehicle",
+      "When it is dark or visibility is poor"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "With sign 205 entering the narrow section is prohibited if it would complicate oncoming traffic. You give way to vehicles in the section or approaching from the other end.",
+    "rule": "KET Annex 1 No 205",
+    "ketRef": "Annex 1 No 205",
+    "tags": [
+      "signs",
+      "priority",
+      "narrow-road"
+    ]
+  },
+  {
+    "id": "P4-144",
+    "category": 4,
+    "type": "single",
+    "question": "The sign 'Priority over oncoming traffic' (No 206) stands at a narrow road section. What does it give you?",
+    "options": [
+      "The right to overtake in the narrow section",
+      "The right to stop and park in the narrow section",
+      "Priority over traffic from the right at the next junction",
+      "Priority over approaching oncoming traffic there"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Sign 206 marks a narrow section where you have priority over approaching oncoming traffic.",
+    "rule": "KET Annex 1 No 206",
+    "ketRef": "Annex 1 No 206",
+    "tags": [
+      "signs",
+      "priority",
+      "narrow-road"
+    ]
+  },
+  {
+    "id": "P4-145",
+    "category": 4,
+    "type": "single",
+    "question": "What does the additional panel 'Direction of the main road' show?",
+    "options": [
+      "The distance to the next intersection",
+      "The direction in which you must turn",
+      "The roads that lead to the nearest town",
+      "The direction of the main road"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The panel 'Direction of the main road' shows the direction of the main road at the intersection. Panel 842 is used with 'Main road', panel 843 with 'Give way' or 'Stop'.",
+    "rule": "KET Annex 1 No 842, 843",
+    "ketRef": "Annex 1 No 842, 843",
+    "tags": [
+      "signs",
+      "priority"
+    ]
+  },
+  {
+    "id": "P4-148",
+    "category": 4,
+    "type": "single",
+    "question": "You want to leave a roundabout. When must you use a turn signal?",
+    "options": [
+      "Only when entering the roundabout",
+      "Before exiting, with the right turn signal",
+      "Not at all, because roundabouts need no signals",
+      "After you have left the roundabout"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Drivers must warn with the turn signal before exiting a roundabout (point 82.2). The signal is not required when entering (point 86).",
+    "rule": "KET 82.2 — exit signal",
+    "ketRef": "82.2",
+    "tags": [
+      "roundabout",
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "P4-149",
+    "category": 4,
+    "type": "single",
+    "question": "You are about to enter a roundabout. Do you need to use a turn signal?",
+    "options": [
+      "Yes, signal in the direction of your exit when you enter",
+      "Yes, use the hazard lights when you enter",
+      "No; signals need not be used when entering",
+      "Yes, signal right when you enter"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 86 says turn light signals do not need to be displayed when entering a roundabout. You signal before you exit (point 82.2).",
+    "rule": "KET 86 — entering a roundabout",
+    "ketRef": "86, 82.2",
+    "tags": [
+      "roundabout",
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "P4-150",
+    "category": 4,
+    "type": "single",
+    "question": "Before a right turn you normally move your car close to the right edge of the carriageway. Does this apply when you turn into a roundabout?",
+    "options": [
+      "Yes, but only on roads with a single lane",
+      "Yes, you must first move to the right edge",
+      "No; this does not apply to turning into a roundabout",
+      "Yes, but only outside built-up areas"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 106 requires moving close to the edge before turning, except for the turn into a roundabout.",
+    "rule": "KET 106 — roundabout exception",
+    "ketRef": "106",
+    "tags": [
+      "roundabout",
+      "turning"
+    ]
+  },
+  {
+    "id": "P4-151",
+    "category": 4,
+    "type": "single",
+    "question": "At the entrance to a roundabout there is a 'Give way' sign. Whom must you give way to?",
+    "options": [
+      "Only vehicles entering from your right",
+      "Only vehicles that are leaving the roundabout",
+      "Nobody, because entering vehicles have priority",
+      "Vehicles on the roundabout carriageway you join"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Sign 203 requires you to give way to vehicles on the road you are joining. At a roundabout this is the roundabout carriageway.",
+    "rule": "KET Annex 1 No 203",
+    "ketRef": "Annex 1 No 203",
+    "tags": [
+      "roundabout",
+      "give-way"
+    ]
+  },
+  {
+    "id": "P4-153",
+    "category": 4,
+    "type": "single",
+    "question": "The barrier at a level crossing is raised and no warning lights are on. What must you still do?",
+    "options": [
+      "Nothing; a raised barrier guarantees that it is safe",
+      "Check yourself that no rail vehicle approaches",
+      "Wait for the controller's permission",
+      "Cross at the lowest speed possible"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A raised barrier is not enough: in all cases you must make sure that no rail vehicle approaches (point 168).",
+    "rule": "KET 168",
+    "ketRef": "168",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-154",
+    "category": 4,
+    "type": "multi",
+    "question": "Before and at a level crossing, what must a road user obey? Select all that apply.",
+    "options": [
+      "The speed of the vehicle in front",
+      "The traffic signs and road markings",
+      "The position of the barrier",
+      "The signals of the crossing controller",
+      "The advice of a navigation device"
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A road user must obey signs, markings, the position of the barrier, traffic lights, sound signals and the signals of level crossing controllers (point 168).",
+    "rule": "KET 168",
+    "ketRef": "168",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-155",
+    "category": 4,
+    "type": "numeric",
+    "question": "Children under what age are recommended to be accompanied by an accompanying person when crossing a level crossing?",
+    "answer": 12,
+    "unit": "years",
+    "explanation": "Point 168 recommends that children under 12 years of age be accompanied when crossing a level crossing.",
+    "rule": "KET 168 — children",
+    "ketRef": "168",
+    "tags": [
+      "level-crossing",
+      "children"
+    ]
+  },
+  {
+    "id": "P4-156",
+    "category": 4,
+    "type": "single",
+    "question": "You approach an unprotected level crossing on a road marked 'Main road'. A train is approaching. Who has priority?",
+    "options": [
+      "The train only if you can see it",
+      "Whoever reaches the crossing first",
+      "You, because you are on the main road",
+      "The train; you must give way to it"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "At a level crossing the road user must give way to the approaching rail vehicle (point 169), whatever the priority of the road.",
+    "rule": "KET 169 — train has priority",
+    "ketRef": "169",
+    "tags": [
+      "level-crossing",
+      "priority"
+    ]
+  },
+  {
+    "id": "P4-157",
+    "category": 4,
+    "type": "numeric",
+    "question": "A level crossing has no Stop line, no Stop sign, no traffic light and no barrier. A train is coming. At least how far from the first rail must you stop?",
+    "answer": 10,
+    "unit": "m",
+    "explanation": "Where there is no Stop line, sign, light or barrier, the driver must stop not less than 10 m from the first rail (point 170).",
+    "rule": "KET 170 — 10 m from the first rail",
+    "ketRef": "170",
+    "tags": [
+      "level-crossing",
+      "distances"
+    ]
+  },
+  {
+    "id": "P4-158",
+    "category": 4,
+    "type": "single",
+    "question": "At a level crossing there is a 'Stop' sign with a Stop line, and the white light is flashing. What must you do?",
+    "options": [
+      "Stop only if you can see a train",
+      "Drive on without stopping, because the white light allows traffic",
+      "Stop in front of the Stop line before you proceed",
+      "Slow down and cross if no train is visible"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The driver must stop in front of the Stop line used with the 'Stop' sign even when the white light is flashing (point 170).",
+    "rule": "KET 170 — Stop sign and white light",
+    "ketRef": "170, 73.10",
+    "tags": [
+      "level-crossing",
+      "signs"
+    ]
+  },
+  {
+    "id": "P4-159",
+    "category": 4,
+    "type": "single",
+    "question": "Your car stalls on a level crossing by day and a train is approaching. How do you signal to the train driver?",
+    "options": [
+      "Rotate a bright object in a circle",
+      "Place a warning triangle on the rails",
+      "Wave both arms above your head",
+      "Switch on the hazard lights and wait"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "During daylight, a hand rotated in a circle while holding a brightly coloured, clearly visible object signals a request to stop (point 171).",
+    "rule": "KET 171 — signalling a train by day",
+    "ketRef": "171",
+    "tags": [
+      "level-crossing",
+      "breakdown"
+    ]
+  },
+  {
+    "id": "P4-160",
+    "category": 4,
+    "type": "single",
+    "question": "Your car stalls on a level crossing at night and a train is approaching. How do you signal to the train driver?",
+    "options": [
+      "Flash the headlights of the car",
+      "Wave a brightly coloured object",
+      "Rotate a torch in a circle by hand",
+      "Stand in the track with your hand raised"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "In the dark hours a hand holding a torch or flashlight and rotated in a circle signals a request to stop (point 171).",
+    "rule": "KET 171 — signalling a train at night",
+    "ketRef": "171",
+    "tags": [
+      "level-crossing",
+      "breakdown"
+    ]
+  },
+  {
+    "id": "P4-161",
+    "category": 4,
+    "type": "numeric",
+    "question": "A vehicle wider than how many metres may cross a level crossing only with the permission of the railway infrastructure manager?",
+    "answer": 5,
+    "unit": "m",
+    "explanation": "Vehicles wider than 5 m, higher than 4.5 m, or slow machines under 8 km/h need the manager's permission (point 172).",
+    "rule": "KET 172 — width limit",
+    "ketRef": "172",
+    "tags": [
+      "level-crossing",
+      "distances"
+    ]
+  },
+  {
+    "id": "P4-164",
+    "category": 4,
+    "type": "single",
+    "question": "Your loaded lorry is 4.7 m high. May you cross a level crossing like any other vehicle?",
+    "options": [
+      "Yes, if you cross the crossing very slowly",
+      "Yes, if the barrier is raised at that time",
+      "No; you need the railway manager's permission",
+      "Yes, if no train is in sight at the crossing"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Vehicles with a height above 4.5 m (with or without the load) may cross only with the permission of the railway infrastructure manager (point 172).",
+    "rule": "KET 172",
+    "ketRef": "172",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-165",
+    "category": 4,
+    "type": "single",
+    "question": "A farm machine moving at 6 km/h must cross a level crossing. What does the KET require?",
+    "options": [
+      "Only a flashing orange light on the machine",
+      "An escort vehicle with blue flashing lights",
+      "Nothing special, as long as it drives slowly",
+      "The railway infrastructure manager's permission"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Slow-moving machines moving at less than 8 km/h are allowed to cross a level crossing only with the manager's permission (point 172).",
+    "rule": "KET 172",
+    "ketRef": "172",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-166",
+    "category": 4,
+    "type": "single",
+    "question": "May you cross railway tracks anywhere, if there is no train in sight?",
+    "options": [
+      "Yes, if you can see far enough ahead",
+      "Yes, outside built-up areas only",
+      "No; only at places designated for crossing",
+      "Yes, if someone watches for trains"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A road user is prohibited from moving through the railway in places not designated for that purpose (point 173.1).",
+    "rule": "KET 173.1",
+    "ketRef": "173.1",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-167",
+    "category": 4,
+    "type": "single",
+    "question": "As you approach, the barrier at a level crossing starts to come down. What must you do?",
+    "options": [
+      "Pass round the end of the barrier",
+      "Stop; entering the crossing is prohibited",
+      "Drive on quickly if the crossing looks empty",
+      "Lift the barrier and cross"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Entering a level crossing when the barrier has come down or starts to come down, lifting it arbitrarily or bypassing it is prohibited (point 173.3).",
+    "rule": "KET 173.3 — barrier coming down",
+    "ketRef": "173.3",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-168",
+    "category": 4,
+    "type": "multi",
+    "question": "Which of these are prohibited at a level crossing? Select all that apply.",
+    "options": [
+      "Using dipped beam headlamps at the crossing",
+      "Entering when the barrier starts to lower",
+      "Driving over the crossing in the dark hours",
+      "Slowing down or stopping on the crossing",
+      "Bypassing vehicles stopped for a train"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A road user must not bypass stopped vehicles, enter when the barrier starts to come down, or slow down or stand on the crossing (point 173).",
+    "rule": "KET 173",
+    "ketRef": "173.2, 173.3, 173.7",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-169",
+    "category": 4,
+    "type": "single",
+    "question": "The road beyond a level crossing is jammed. There is a gap right behind the crossing, but it may close. May you enter the crossing?",
+    "options": [
+      "Yes, if you switch on the hazard lights",
+      "No, you could be forced to stop on the crossing",
+      "Yes, if the barrier is up and no train is seen",
+      "Yes, if you will stay for only a few seconds"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Entering the crossing is prohibited if an obstacle behind it would force the driver to stop at the crossing (point 173.4).",
+    "rule": "KET 173.4",
+    "ketRef": "173.4",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-170",
+    "category": 4,
+    "type": "single",
+    "question": "When is it prohibited to carry an agricultural or construction machine across a level crossing?",
+    "options": [
+      "When the crossing has a barrier",
+      "When the machine travels slower than 30 km/h",
+      "When it is unprepared and could damage the equipment",
+      "When the crossing is outside a built-up area"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 173.5 prohibits transporting machines not specially prepared for transport if this could damage level crossing equipment.",
+    "rule": "KET 173.5",
+    "ketRef": "173.5",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-171",
+    "category": 4,
+    "type": "single",
+    "question": "A person in a wheelchair wants to cross a level crossing alone. What does the KET say?",
+    "options": [
+      "It is allowed if the barrier is raised",
+      "It is allowed if the person crosses quickly",
+      "It is allowed only in the dark hours",
+      "It is prohibited without an accompanying person"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A person with a disability using a wheelchair is prohibited from using a level crossing without an accompanying person (point 173.6).",
+    "rule": "KET 173.6",
+    "ketRef": "173.6",
+    "tags": [
+      "level-crossing",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "P4-175",
+    "category": 4,
+    "type": "single",
+    "question": "In a built-up area you pass a danger warning sign without an additional panel. Where does the dangerous road section begin?",
+    "options": [
+      "150 to 300 m after the sign",
+      "Right at the sign",
+      "50 to 100 m after the sign",
+      "At the next intersection"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "In built-up areas the dangerous section begins 50 to 100 m from the danger warning sign (Annex 1, point 2).",
+    "rule": "KET Annex 1 point 2",
+    "ketRef": "Annex 1 point 2",
+    "tags": [
+      "signs",
+      "distances"
+    ]
+  },
+  {
+    "id": "P4-176",
+    "category": 4,
+    "type": "single",
+    "question": "A danger warning sign has an additional panel 'Distance to the object'. Where does the dangerous section begin?",
+    "options": [
+      "50 to 100 m after the sign",
+      "150 to 300 m after the sign",
+      "Right at the place of the sign",
+      "Beyond the distance on the panel"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "With the panel 'Distance to the object' the dangerous section begins beyond the distance shown on the panel (Annex 1, point 2).",
+    "rule": "KET Annex 1 point 2",
+    "ketRef": "Annex 1 point 2",
+    "tags": [
+      "signs",
+      "distances"
+    ]
+  },
+  {
+    "id": "P4-177",
+    "category": 4,
+    "type": "single",
+    "question": "Where does the validity of the 'No overtaking' sign (shown) end, if no other sign cancels it?",
+    "options": [
+      "At the nearest marked intersection of roads",
+      "After exactly 1 km from the sign",
+      "At the next junction of any kind, even unmarked",
+      "When you overtake the next vehicle"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The prohibition runs from the sign to the nearest intersection marked with priority signs or the signs 'Intersection of equivalent roads', 'Side road', 'Roundabout traffic' (Annex 1, point 5).",
+    "rule": "KET Annex 1 point 5",
+    "ketRef": "Annex 1 point 5",
+    "tags": [
+      "signs",
+      "overtaking"
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n325"
+      ]
+    }
+  },
+  {
+    "id": "P4-178",
+    "category": 4,
+    "type": "single",
+    "question": "In a built-up area you pass the 'No overtaking' sign. No marked intersection follows. Where does the sign's validity end?",
+    "options": [
+      "After 500 m from the sign",
+      "At the first side street",
+      "At the end of the built-up area",
+      "At the next pedestrian crossing"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When no intersection is specified in a built-up area, the prohibition holds until the end of the built-up area (Annex 1, point 5).",
+    "rule": "KET Annex 1 point 5",
+    "ketRef": "Annex 1 point 5",
+    "tags": [
+      "signs",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "P4-179",
+    "category": 4,
+    "type": "single",
+    "question": "A 'Speed limit' sign stands before the sign 'Beginning of built-up area'. Where does the limit of this sign end?",
+    "options": [
+      "At the next intersection",
+      "At the 'Beginning of built-up area' sign",
+      "200 m after the built-up area sign",
+      "At the end of the built-up area"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A speed limit sign erected before the built-up area sign is valid up to the 'Beginning of built-up area' sign (Annex 1, point 6).",
+    "rule": "KET Annex 1 point 6",
+    "ketRef": "Annex 1 point 6",
+    "tags": [
+      "signs",
+      "speed"
+    ]
+  },
+  {
+    "id": "P4-181",
+    "category": 4,
+    "type": "single",
+    "question": "A 'Parking prohibited' sign (No 333) with a zone of validity is followed later by a 'Parking' sign (No 528). What happens at the parking sign?",
+    "options": [
+      "The prohibition continues unchanged beyond the sign",
+      "The prohibition ends only at the next intersection",
+      "The parking sign has no effect on the prohibition",
+      "The prohibition zone ends at that sign"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The prohibitions of signs 332 to 335 are valid also up to other signs 332 to 335 or the indicative signs 528 to 532 (Annex 1, point 5¹).",
+    "rule": "KET Annex 1 point 5¹",
+    "ketRef": "Annex 1 point 5¹",
+    "tags": [
+      "signs",
+      "parking"
+    ]
+  },
+  {
+    "id": "P4-182",
+    "category": 4,
+    "type": "single",
+    "question": "A 'Parking' sign (No 528) has a zone of validity. Where does it end, unless another sign changes it?",
+    "options": [
+      "After exactly 100 m from the parking sign",
+      "At the next bus stop on that side of the road",
+      "At the next traffic light that you pass",
+      "At the nearest marked intersection"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Parking signs 528 to 532 are valid up to the nearest marked intersection or crossing, and up to other signs 528 to 532 or 332 to 335 (Annex 1, points 8¹ and 8²).",
+    "rule": "KET Annex 1 points 8¹, 8²",
+    "ketRef": "Annex 1 point 8¹, 8²",
+    "tags": [
+      "signs",
+      "parking"
+    ]
+  },
+  {
+    "id": "P4-185",
+    "category": 4,
+    "type": "single",
+    "question": "A large triangle is painted in your lane. What does it inform you about?",
+    "options": [
+      "An intersection with the main road is near",
+      "A bus stop is just ahead on the right",
+      "Your lane is about to end ahead of you",
+      "A pedestrian crossing is just ahead"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A triangle on the road informs the driver that an intersection with the main road is approaching (Annex 3, 1.18).",
+    "rule": "KET Annex 3 1.18",
+    "ketRef": "Annex 3 1.18",
+    "tags": [
+      "markings",
+      "give-way"
+    ]
+  },
+  {
+    "id": "P4-186",
+    "category": 4,
+    "type": "single",
+    "question": "The inscription 'STOP' is painted in your lane. What does it tell you?",
+    "options": [
+      "A Stop line is ahead, with the 'Stop' sign",
+      "A stopping place for buses is ahead",
+      "Stopping is prohibited from here",
+      "A speed bump is coming up ahead of you"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The inscription 'STOP' informs that the Stop line (1.11) is being approached, when used with the 'Stop' sign (Annex 3, 1.19).",
+    "rule": "KET Annex 3 1.19",
+    "ketRef": "Annex 3 1.19",
+    "tags": [
+      "markings",
+      "give-way"
+    ]
+  },
+  {
+    "id": "P4-187",
+    "category": 4,
+    "type": "multi",
+    "question": "Which signs require you to give way to vehicles on the road you are crossing or joining? Select all that apply.",
+    "options": [
+      "The 'Stop' sign",
+      "The 'Give way' sign",
+      "The 'Intersection of equivalent roads' sign",
+      "The 'Main road' sign"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Signs 203 'Give way' and 204 'Stop' both require the driver to give way to vehicles on the road being crossed or joined; 'Stop' also requires a stop first.",
+    "rule": "KET Annex 1 No 203, 204",
+    "ketRef": "Annex 1 No 203, 204",
+    "tags": [
+      "signs",
+      "give-way"
+    ]
+  },
+  {
+    "id": "P4-188",
+    "category": 4,
+    "type": "multi",
+    "question": "Which of these vehicles may cross a level crossing only with the permission of the railway infrastructure manager? Select all that apply.",
+    "options": [
+      "A vehicle wider than 5 m",
+      "A bus travelling at 30 km/h",
+      "A machine moving slower than 8 km/h",
+      "A vehicle higher than 4.5 m",
+      "A car pulling a small trailer"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Vehicles wider than 5 m or higher than 4.5 m, and machines moving at less than 8 km/h, need the manager's permission (point 172).",
+    "rule": "KET 172",
+    "ketRef": "172",
+    "tags": [
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "P4-189",
+    "category": 4,
+    "type": "multi",
+    "question": "Your car has stalled on a level crossing. What must you do? Select all that apply.",
+    "options": [
+      "Signal to the train driver if it is stuck",
+      "Let passengers get out at once",
+      "Take steps to remove the car",
+      "Stay in the car with your seat belt on",
+      "Wait until the barrier has come down"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "In a compulsory stop the driver must at once let passengers get off, try to remove the vehicle, and otherwise signal the approaching rail vehicle (point 171).",
+    "rule": "KET 171",
+    "ketRef": "171",
+    "tags": [
+      "level-crossing",
+      "breakdown"
+    ]
+  },
+  {
+    "id": "P4-190",
+    "category": 4,
+    "type": "multi",
+    "question": "When giving way to a train, in front of which of these must you stop? Select all that apply.",
+    "options": [
+      "The traffic light of the crossing",
+      "The first rail, with your bumper touching it",
+      "The barrier",
+      "The 'Stop' line",
+      "The nearest danger warning sign"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The driver must stop in front of the Stop line, the 'Stop' sign, the traffic light or the barrier; if none, at least 10 m from the first rail (point 170).",
+    "rule": "KET 170",
+    "ketRef": "170",
+    "tags": [
+      "level-crossing",
+      "stopping"
+    ]
+  },
+  {
+    "id": "P4-191",
+    "category": 4,
+    "type": "multi",
+    "question": "Which signs show that your road is a main road in relation to a road that joins it? Select all that apply.",
+    "options": [
+      "The 'Give way' sign at the junction",
+      "'Side road on the right' sign",
+      "'Side road on the left' sign",
+      "The 'Main road' sign",
+      "The 'End of the main road' sign"
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A road marked with 'Main road', 'Intersection with a side road', 'Side road on the right' or 'Side road on the left' is the main road in respect of the road it crosses or joins (point 3.14).",
+    "rule": "KET 3.14",
+    "ketRef": "3.14",
+    "tags": [
+      "signs",
+      "main-road",
+      "priority"
+    ]
+  },
+  {
+    "id": "P4-192",
+    "category": 4,
+    "type": "multi",
+    "question": "For which of these signs does the zone of validity end at the nearest marked intersection? Select all that apply.",
+    "options": [
+      "No sounding horn (No 331)",
+      "No entry (No 301)",
+      "Prohibition of turning right (No 322)",
+      "Speed limit (No 329)",
+      "No overtaking (No 325)"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Signs 319, 325, 327, 329 and 331 to 335 with a zone of validity run to the nearest marked intersection (Annex 1, point 5). Signs 301 and 322 do not have this rule.",
+    "rule": "KET Annex 1 point 5",
+    "ketRef": "Annex 1 point 5",
+    "tags": [
+      "signs"
+    ]
+  }
+]

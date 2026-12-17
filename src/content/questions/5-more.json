@@ -1,0 +1,2325 @@
+[
+  {
+    "id": "M5-100",
+    "category": 5,
+    "type": "single",
+    "question": "You turn right at an intersection. A pedestrian has already stepped onto the road you are turning into. What must you do?",
+    "options": [
+      "Pass behind the pedestrian without stopping",
+      "Sound the horn and continue slowly",
+      "Stop and let the pedestrian cross",
+      "Continue, because you are already turning"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When turning at an intersection you must stop for a pedestrian who has entered or is entering a lane in your direction of travel (KET 27).",
+    "rule": "KET 27 — turning and pedestrians",
+    "ketRef": "27",
+    "tags": [
+      "pedestrians",
+      "turning"
+    ]
+  },
+  {
+    "id": "M5-101",
+    "category": 5,
+    "type": "single",
+    "question": "You turn left at an intersection. A pedestrian stands at the edge of the road you are entering and is waiting for a chance to cross. What must you do?",
+    "options": [
+      "Continue, because the pedestrian has not stepped out yet",
+      "Speed up to clear the crossing first",
+      "Flash your headlights and drive on",
+      "Stop and let the pedestrian cross"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "You must stop for a pedestrian who is entering a lane, or who stands just in front of it and waits to enter (KET 27).",
+    "rule": "KET 27 — turning and pedestrians",
+    "ketRef": "27",
+    "tags": [
+      "pedestrians",
+      "turning"
+    ]
+  },
+  {
+    "id": "M5-102",
+    "category": 5,
+    "type": "single",
+    "question": "You leave a petrol station and cross the pavement to enter the road. A pedestrian is walking along the pavement. Who gives way?",
+    "options": [
+      "The pedestrian, because you are in a vehicle",
+      "You, because you cross the pedestrian's path",
+      "Whoever arrives first",
+      "The pedestrian, if you signal first"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When you enter the road from an adjacent area you must stop for the pedestrian whose direction of movement you cross (KET 27).",
+    "rule": "KET 27 — leaving adjacent areas",
+    "ketRef": "27",
+    "tags": [
+      "pedestrians",
+      "priority"
+    ]
+  },
+  {
+    "id": "M5-103",
+    "category": 5,
+    "type": "multi",
+    "question": "You are reversing out of a driveway onto a quiet street. Who must you give way to? Select all that apply.",
+    "options": [
+      "Only vehicles on a main road",
+      "Nobody, if your hazard lights are on",
+      "Pedestrians",
+      "Other road users",
+      "Only children"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "A driver must always give way to a pedestrian when reversing (KET 27) and must give way to other road users when driving in reverse (KET 114).",
+    "rule": "KET 27, 114 — reversing",
+    "ketRef": "27, 114",
+    "tags": [
+      "reversing",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-104",
+    "category": 5,
+    "type": "single",
+    "question": "Your traffic light turns green. Pedestrians who started crossing on their own green signal are still on the road. What do you do?",
+    "options": [
+      "Drive on slowly around the pedestrians",
+      "Wait until they have finished crossing",
+      "Sound the horn to hurry them along",
+      "Go, because your light is green and theirs is not"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "At a controlled junction or crossing you must give way to pedestrians who did not manage to finish crossing after entering on their signal (KET 28).",
+    "rule": "KET 28 — pedestrians finishing crossing",
+    "ketRef": "28",
+    "tags": [
+      "traffic-light",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-105",
+    "category": 5,
+    "type": "single",
+    "question": "The traffic light at a controlled pedestrian crossing is red and there is no stop line. Where must you stop?",
+    "options": [
+      "Just after the crossing",
+      "Anywhere in front of the crossing if there is no queue",
+      "In front of the traffic light",
+      "On the crossing, to see the light better"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When the signal prohibits driving you must stop before the stop line or the traffic light; if there is no traffic light, before the controlled crossing (KET 29).",
+    "rule": "KET 29 — stopping at a red signal",
+    "ketRef": "29",
+    "tags": [
+      "traffic-light",
+      "stopping"
+    ]
+  },
+  {
+    "id": "M5-106",
+    "category": 5,
+    "type": "single",
+    "question": "The traffic light turns yellow when you are very close to the stop line. When may you drive on?",
+    "options": [
+      "Whenever no pedestrians are visible nearby",
+      "Only when you are driving below 30 km/h",
+      "Only if you are driving on a main road",
+      "When you could stop only by braking sharply"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "On yellow, a driver who could stop at the indicated place only by sharp braking is permitted to proceed (KET 29).",
+    "rule": "KET 29 — yellow signal",
+    "ketRef": "29",
+    "tags": [
+      "traffic-light",
+      "yellow"
+    ]
+  },
+  {
+    "id": "M5-107",
+    "category": 5,
+    "type": "single",
+    "question": "On a road with one lane in each direction, a pedestrian steps onto an uncontrolled crossing in the oncoming lane. What must you do?",
+    "options": [
+      "Move to the right of your lane and pass",
+      "Slow down or stop and let the pedestrian cross",
+      "Continue if the pedestrian is far from your lane",
+      "Continue, because the pedestrian is in the other lane"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "On roads with one lane in each direction you must let pedestrians cross in any of the lanes of the crossing (KET 30).",
+    "rule": "KET 30 — uncontrolled crossing",
+    "ketRef": "30",
+    "tags": [
+      "crossing",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-108",
+    "category": 5,
+    "type": "single",
+    "question": "It is dark and raining, and a pedestrian crossing is hard to see. What does the KET require?",
+    "options": [
+      "Normal speed, because pedestrians must wear reflective vests",
+      "Stopping completely at every crossing for five seconds",
+      "Extra precautions to be sure no pedestrian is on the crossing",
+      "Using the horn to warn pedestrians"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "In the dark, in poor visibility, or when the crossing is not clearly visible, drivers must take extra precautions (KET 30).",
+    "rule": "KET 30 — crossings in poor visibility",
+    "ketRef": "30",
+    "tags": [
+      "crossing",
+      "visibility"
+    ]
+  },
+  {
+    "id": "M5-109",
+    "category": 5,
+    "type": "single",
+    "question": "A car ahead of you in your lane has stopped in front of a pedestrian crossing. What must you do?",
+    "options": [
+      "Overtake it and pass over the crossing",
+      "Pass it on the shoulder at low speed",
+      "Pass it slowly on the left side",
+      "Stop behind it and do not drive past it"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "If a vehicle has stopped before a crossing, a driver going the same way must also stop and move on only after making sure no pedestrian is endangered (KET 31).",
+    "rule": "KET 31 — vehicle stopped at crossing",
+    "ketRef": "31",
+    "tags": [
+      "crossing",
+      "stopped-vehicle"
+    ]
+  },
+  {
+    "id": "M5-110",
+    "category": 5,
+    "type": "single",
+    "question": "A car in the next lane slows down in front of a pedestrian crossing, and you cannot see the whole crossing. What do you do?",
+    "options": [
+      "Sound the horn and carry on through the crossing",
+      "Slow down or stop; continue only when it is clear",
+      "Speed up to pass before a pedestrian appears",
+      "Keep your speed, because the other car is slowing"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If a vehicle has slowed down before a crossing, you must slow down or stop and continue only after making sure that no pedestrian is at the crossing (KET 31).",
+    "rule": "KET 31 — vehicle slowed at crossing",
+    "ketRef": "31",
+    "tags": [
+      "crossing",
+      "slow-down"
+    ]
+  },
+  {
+    "id": "M5-111",
+    "category": 5,
+    "type": "single",
+    "question": "Traffic is jammed beyond a pedestrian crossing. There is room for your car on the crossing itself. What do you do?",
+    "options": [
+      "Stop with only the front wheels on the crossing",
+      "Move onto the crossing and wait there until it clears",
+      "Use the crossing if no pedestrian is on it right now",
+      "Wait in front of the crossing until the road beyond is clear"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "You may not enter the crossing if an obstacle behind it, such as a queue, would force you to stop on it (KET 32).",
+    "rule": "KET 32 — do not block crossings",
+    "ketRef": "32",
+    "tags": [
+      "crossing",
+      "congestion"
+    ]
+  },
+  {
+    "id": "M5-112",
+    "category": 5,
+    "type": "single",
+    "question": "A pedestrian you must give way to is still in the lane you are in. A queue is forming behind you. What do you do?",
+    "options": [
+      "Edge forward slowly to make the pedestrian hurry",
+      "Move on, because the queue behind you matters more",
+      "Stay in front of the crossing until the pedestrian leaves",
+      "Drive on, passing close behind the pedestrian"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "You may not enter the crossing until the pedestrians you must give way to have left the lane you are in (KET 32).",
+    "rule": "KET 32 — wait for pedestrians",
+    "ketRef": "32",
+    "tags": [
+      "crossing",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-113",
+    "category": 5,
+    "type": "single",
+    "question": "A van with children-transport signs has stopped at the roadside with its hazard lights on. Children are getting out. What must you do?",
+    "options": [
+      "Pass at normal speed, keeping to the far side",
+      "Sound the horn to warn the children to wait",
+      "Slow down, and stop if necessary, to let them pass",
+      "Drive on, because the van is not a school bus"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Approaching a stationary vehicle with children-transport signs and hazard lights on, you must slow down and stop if necessary so that the children and their escort can pass (KET 34).",
+    "rule": "KET 34 — vehicle carrying children",
+    "ketRef": "34",
+    "tags": [
+      "children",
+      "vehicles"
+    ]
+  },
+  {
+    "id": "M5-114",
+    "category": 5,
+    "type": "single",
+    "question": "A person in a wheelchair starts to cross the road where there is no crossing. What must you do?",
+    "options": [
+      "Continue, because there is no pedestrian crossing",
+      "Give way only if the person raises a hand",
+      "Give way only on a pedestrian crossing",
+      "Give way, because this applies everywhere"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A driver must give way to a person in a wheelchair crossing the road, even outside a pedestrian crossing (KET 35).",
+    "rule": "KET 35 — people with disabilities",
+    "ketRef": "35",
+    "tags": [
+      "disabilities",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-115",
+    "category": 5,
+    "type": "single",
+    "question": "There is no pavement or shoulder on a rural road. How may pedestrians walk there?",
+    "options": [
+      "In one row on the edge of the carriageway",
+      "In the middle of the carriageway, in two rows",
+      "In two rows on the right edge of the road",
+      "Along the dividing line between the lanes"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Where there is no sidewalk, footpath or shoulder, pedestrians may move in one row on the edge of the carriageway (KET 36).",
+    "rule": "KET 36 — where pedestrians walk",
+    "ketRef": "36",
+    "tags": [
+      "pedestrians",
+      "rural"
+    ]
+  },
+  {
+    "id": "M5-116",
+    "category": 5,
+    "type": "single",
+    "question": "You drive along a rural road with no pavement. In which direction should pedestrians on the shoulder be walking?",
+    "options": [
+      "Against the direction of the vehicles",
+      "Along the middle of the shoulder only",
+      "In the same direction as the vehicles",
+      "In either direction"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Pedestrians on the shoulder or on the edge of the carriageway must move against the direction of vehicle traffic (KET 37).",
+    "rule": "KET 37 — pedestrian direction",
+    "ketRef": "37",
+    "tags": [
+      "pedestrians",
+      "rural"
+    ]
+  },
+  {
+    "id": "M5-117",
+    "category": 5,
+    "type": "multi",
+    "question": "Who moves on the shoulder in the same direction as the vehicles? Select all that apply.",
+    "options": [
+      "A person walking alone",
+      "A person on roller skates",
+      "A person pushing a bicycle",
+      "A person pushing a pushchair",
+      "A person walking a dog",
+      "A wheelchair user"
+    ],
+    "correct": [
+      2,
+      3,
+      5
+    ],
+    "explanation": "Wheelchair users and people pushing a cycle, moped or pushchair move in the direction of the vehicles; ordinary pedestrians and roller skaters walk against it (KET 37, 38).",
+    "rule": "KET 37, 38 — direction on the shoulder",
+    "ketRef": "37, 38",
+    "tags": [
+      "pedestrians",
+      "shoulder"
+    ]
+  },
+  {
+    "id": "M5-118",
+    "category": 5,
+    "type": "single",
+    "question": "You see an organised group of adults walking on the carriageway in daylight. How may such a group walk?",
+    "options": [
+      "Against the direction of the vehicles, in 2 rows",
+      "In any formation, spread across the whole lane",
+      "In up to 6 rows if guides walk with the group",
+      "In up to 4 rows, at the right edge, with the traffic"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "An organised pedestrian group may walk on the carriageway in no more than 4 rows, as close as possible to the right edge and in the direction of the vehicles (KET 39).",
+    "rule": "KET 39 — organised groups",
+    "ketRef": "39",
+    "tags": [
+      "pedestrians",
+      "groups"
+    ]
+  },
+  {
+    "id": "M5-119",
+    "category": 5,
+    "type": "single",
+    "question": "When is an organised group of pedestrians prohibited from walking on the carriageway?",
+    "options": [
+      "In the dark hours or in poor visibility",
+      "On roads that have no shoulder at all",
+      "When it is raining or the road is wet",
+      "On weekends and public holidays"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An organised group of pedestrians may not walk on the carriageway during the dark hours or in poor visibility (KET 39).",
+    "rule": "KET 39 — organised groups",
+    "ketRef": "39",
+    "tags": [
+      "pedestrians",
+      "groups",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-120",
+    "category": 5,
+    "type": "multi",
+    "question": "A school group of children under 16 walks along a road with no pavement. Which statements are correct? Select all that apply.",
+    "options": [
+      "It needs only one accompanying adult with a vest",
+      "It walks on the shoulder against the vehicles' direction",
+      "It may walk there in the dark if the children carry torches",
+      "It has at least 2 accompanying persons",
+      "It walks on the shoulder in the vehicles' direction",
+      "It walks in no more than 2 rows"
+    ],
+    "correct": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "A group of children under 16 needs at least 2 accompanying persons, walks on the shoulder (if there is no pavement) against the traffic, in no more than 2 rows, and only in daylight with good visibility (KET 40).",
+    "rule": "KET 40 — groups of children",
+    "ketRef": "40",
+    "tags": [
+      "children",
+      "groups"
+    ]
+  },
+  {
+    "id": "M5-121",
+    "category": 5,
+    "type": "multi",
+    "question": "It is dark on an unlit country road. Which of these meets the KET rule for a pedestrian on the shoulder? Select all that apply.",
+    "options": [
+      "With a reflector fixed to the clothing",
+      "With dark clothing that does not show dirt",
+      "With a mobile phone kept in the pocket",
+      "With no means, because drivers must see them",
+      "With a bright vest with reflective elements",
+      "With a lit torch"
+    ],
+    "correct": [
+      0,
+      4,
+      5
+    ],
+    "explanation": "On an unlit shoulder or carriageway edge in the dark, a pedestrian must have a visible lit torch, or a bright vest with reflective elements, or a reflector on the clothing. Any one of them meets the rule (KET 41).",
+    "rule": "KET 41 — visibility of pedestrians",
+    "ketRef": "41",
+    "tags": [
+      "pedestrians",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-122",
+    "category": 5,
+    "type": "single",
+    "question": "A pushchair wider than 1 m is pushed along the road at night. Which reflectors must it have?",
+    "options": [
+      "None, if the person who pushes it wears a vest",
+      "Orange on both sides and at the rear",
+      "On the right side: red at the front, white at the rear",
+      "On the left side: white at the front, red at the rear"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A child's carriage wider than 1 m must have, on its left side, a white reflector at the front and a red one at the rear (KET 41).",
+    "rule": "KET 41 — pushchairs",
+    "ketRef": "41",
+    "tags": [
+      "pedestrians",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-123",
+    "category": 5,
+    "type": "single",
+    "question": "Where must pedestrians cross the road?",
+    "options": [
+      "At crossings and, if there are none, at intersections",
+      "At any place where there is a gap in the traffic",
+      "Anywhere in a built-up area if the road looks empty",
+      "Only where there is a traffic light or a controller"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Pedestrians must cross at pedestrian crossings (including underpasses and overpasses) and, where there are none, at intersections (KET 42).",
+    "rule": "KET 42 — crossing places",
+    "ketRef": "42",
+    "tags": [
+      "pedestrians",
+      "crossing"
+    ]
+  },
+  {
+    "id": "M5-124",
+    "category": 5,
+    "type": "single",
+    "question": "There is no crossing or intersection in sight, and the road is clearly visible in both directions. May a pedestrian cross?",
+    "options": [
+      "Yes, at right angles, after making sure it is safe",
+      "No, pedestrians must walk to the nearest crossing",
+      "Yes, diagonally, to shorten the time on the road",
+      "Yes, but only if drivers stop"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Where there is no crossing or intersection within sight, crossing at right angles in a clearly visible place is allowed once it is safe (KET 42).",
+    "rule": "KET 42 — crossing without a crossing",
+    "ketRef": "42",
+    "tags": [
+      "pedestrians",
+      "crossing"
+    ]
+  },
+  {
+    "id": "M5-125",
+    "category": 5,
+    "type": "single",
+    "question": "A pedestrian is on the carriageway when the traffic light turns yellow. What must the pedestrian do?",
+    "options": [
+      "Stand still on the carriageway and wait",
+      "Go back to the kerb where they started",
+      "Wait for the signal to turn green again",
+      "Finish crossing, or stop on the traffic island"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "When yellow comes on or the controller raises a hand, pedestrians must finish crossing or stop on the traffic island (KET 46).",
+    "rule": "KET 46 — yellow signal",
+    "ketRef": "46",
+    "tags": [
+      "pedestrians",
+      "traffic-light"
+    ]
+  },
+  {
+    "id": "M5-126",
+    "category": 5,
+    "type": "single",
+    "question": "A special vehicle with blue flashing lights and siren approaches. What must pedestrians already on the carriageway do?",
+    "options": [
+      "Stop where they are and wait for it",
+      "Leave the carriageway immediately",
+      "Wave to the driver to ask it to stop",
+      "Cross at a normal pace to clear the lane"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Pedestrians must not start crossing when such a vehicle approaches, and those on the carriageway must withdraw from it immediately (KET 47).",
+    "rule": "KET 47 — special vehicles",
+    "ketRef": "47",
+    "tags": [
+      "pedestrians",
+      "special-vehicles"
+    ]
+  },
+  {
+    "id": "M5-127",
+    "category": 5,
+    "type": "multi",
+    "question": "Which actions are prohibited for pedestrians? Select all that apply.",
+    "options": [
+      "Waiting at the kerb for traffic to pass",
+      "Walking on the pavement along a road",
+      "Moving out from behind a vehicle without looking",
+      "Using a pedestrian crossing at a green signal",
+      "Crossing where there are pedestrian barriers",
+      "Using a motorway"
+    ],
+    "correct": [
+      2,
+      4,
+      5
+    ],
+    "explanation": "Pedestrians may not use motorways, cross where there are barriers, or step out from behind a vehicle that blocks the view without checking for traffic (KET 48.1, 48.2, 48.4).",
+    "rule": "KET 48 — pedestrian prohibitions",
+    "ketRef": "48.1, 48.2, 48.4",
+    "tags": [
+      "pedestrians",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "M5-128",
+    "category": 5,
+    "type": "single",
+    "question": "A pedestrian steps out from behind a parked lorry into your lane. Which KET rule did the pedestrian break?",
+    "options": [
+      "Pedestrians must hold hands with a child when crossing",
+      "Pedestrians must cross only at right angles to the lane",
+      "Pedestrians may not step out from behind an obstacle without checking",
+      "Pedestrians must wait for a green signal before crossing"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Pedestrians are prohibited from moving out from behind a stationary vehicle that blocks the view without making sure no vehicles approach (KET 48.4).",
+    "rule": "KET 48.4 — hidden pedestrians",
+    "ketRef": "48.4",
+    "tags": [
+      "pedestrians",
+      "risk"
+    ]
+  },
+  {
+    "id": "M5-129",
+    "category": 5,
+    "type": "single",
+    "question": "Which statement about pedestrians and cycle tracks is correct?",
+    "options": [
+      "They may walk along it whenever they wish to",
+      "They may use it only after dark or in rain",
+      "They may cross it, but normally may not walk along it",
+      "They have priority over cyclists while on it"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Pedestrians may not move along a cycle track except to cross it, or where there is no pavement or footpath and cyclists are not obstructed (KET 48.5).",
+    "rule": "KET 48.5 — cycle tracks",
+    "ketRef": "48.5",
+    "tags": [
+      "pedestrians",
+      "cycle-track"
+    ]
+  },
+  {
+    "id": "M5-130",
+    "category": 5,
+    "type": "single",
+    "question": "Where may a person use roller skates or a non-motor scooter on the carriageway?",
+    "options": [
+      "On any road without a pavement",
+      "On roads with a 30 km/h limit",
+      "In a residential area",
+      "On roads with one lane in each direction"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Using roller skates, skateboards or non-motor scooters on the carriageway is prohibited except in a residential area (KET 48.8).",
+    "rule": "KET 48.8 — skates and scooters",
+    "ketRef": "48.8",
+    "tags": [
+      "pedestrians",
+      "residential"
+    ]
+  },
+  {
+    "id": "M5-131",
+    "category": 5,
+    "type": "single",
+    "question": "What must pedestrians do while they are on the carriageway?",
+    "options": [
+      "Walk slowly to look both ways",
+      "Wait in the lane until a car stops for them",
+      "Not walk slowly or stand in one place",
+      "Wave at cars to make them stop"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "On the carriageway, pedestrians must not be slow or stand in one place. Those who could not finish crossing wait on a traffic island or on the line separating opposite traffic flows (KET 45).",
+    "rule": "KET 45 — on the carriageway",
+    "ketRef": "45",
+    "tags": [
+      "pedestrians",
+      "crossing"
+    ]
+  },
+  {
+    "id": "M5-132",
+    "category": 5,
+    "type": "single",
+    "question": "Which behaviour of a pedestrian does the KET prohibit before and while crossing?",
+    "options": [
+      "Distracting activities, such as using a mobile phone",
+      "Looking at the approaching traffic carefully",
+      "Estimating the speed of approaching vehicles",
+      "Waiting for a safe gap before stepping out"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Pedestrians must avoid actions such as mobile phone use that could stop them from monitoring the traffic situation (KET 44).",
+    "rule": "KET 44 — distraction",
+    "ketRef": "44",
+    "tags": [
+      "pedestrians",
+      "phone"
+    ]
+  },
+  {
+    "id": "M5-133",
+    "category": 5,
+    "type": "single",
+    "question": "A bus arrives at a bus stop beside your lane. What does the KET say road users must do?",
+    "options": [
+      "Overtake the bus at once",
+      "Stop until the bus leaves",
+      "Switch off the engine",
+      "Take all necessary precautions"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Road users must take all necessary precautions when a service vehicle arrives at a bus stop (KET 49).",
+    "rule": "KET 49 — bus stops",
+    "ketRef": "49",
+    "tags": [
+      "bus-stop",
+      "passengers"
+    ]
+  },
+  {
+    "id": "M5-134",
+    "category": 5,
+    "type": "single",
+    "question": "When may a passenger get on or off a vehicle?",
+    "options": [
+      "Only when the vehicle has fully stopped",
+      "When it is moving slower than 5 km/h",
+      "When it is slowing down for a stop",
+      "When the driver has signalled right"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Passengers may get on or off only when the vehicle has fully stopped (KET 50).",
+    "rule": "KET 50 — boarding",
+    "ketRef": "50",
+    "tags": [
+      "passengers",
+      "boarding"
+    ]
+  },
+  {
+    "id": "M5-135",
+    "category": 5,
+    "type": "single",
+    "question": "An inspecting officer stops your car. May the passengers get out?",
+    "options": [
+      "Only with the officer's permission",
+      "Yes, if they use the pavement side",
+      "Yes, if the hazard lights are on",
+      "Yes, immediately"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "If an inspecting officer stops the vehicle, passengers may get off only with the officer's permission (KET 51).",
+    "rule": "KET 51 — stopped by an officer",
+    "ketRef": "51",
+    "tags": [
+      "passengers",
+      "inspection"
+    ]
+  },
+  {
+    "id": "M5-136",
+    "category": 5,
+    "type": "single",
+    "question": "A passenger opens the door of your stopped car into a cycle lane without looking. What does the KET say?",
+    "options": [
+      "It is prohibited if it endangers other road users",
+      "It is allowed if the passenger signals first",
+      "It is allowed, because the car has already stopped",
+      "It is allowed if the cyclist has a bell"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Opening the door of a stopped vehicle is prohibited if this endangers or obstructs other road users (KET 148).",
+    "rule": "KET 148 — opening doors",
+    "ketRef": "148",
+    "tags": [
+      "doors",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "M5-137",
+    "category": 5,
+    "type": "multi",
+    "question": "Which equipment must a cycle used on the road have? Select all that apply.",
+    "options": [
+      "A mirror on each side of the handlebar",
+      "An audible signal",
+      "A speedometer showing the speed in km/h",
+      "A red reflector or red light at the rear",
+      "A white reflector at the rear of the cycle",
+      "A proper brake"
+    ],
+    "correct": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "A cycle must have a proper brake, an audible signal and a red rear reflector or light, plus orange spoke reflectors (KET 56).",
+    "rule": "KET 56 — cycle equipment",
+    "ketRef": "56",
+    "tags": [
+      "cyclists",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M5-138",
+    "category": 5,
+    "type": "single",
+    "question": "What colour are the reflectors that must be fixed to the spokes of a cycle's wheels?",
+    "options": [
+      "Yellow, on the rear wheel only",
+      "Orange, on both sides",
+      "Red, on both sides",
+      "White, on the front wheel only"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Orange reflectors must be attached to the wheel spokes on both sides (KET 56).",
+    "rule": "KET 56 — cycle equipment",
+    "ketRef": "56",
+    "tags": [
+      "cyclists",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M5-139",
+    "category": 5,
+    "type": "single",
+    "question": "Who must wear a cyclist's helmet when riding on the road?",
+    "options": [
+      "Only cyclists on the carriageway at night",
+      "Nobody, because it is only a recommendation for everyone",
+      "Only cyclists under 14",
+      "Cyclists and cycle passengers under 18"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A cyclist or passenger under 18 must wear a helmet on the road; for older cyclists it is only recommended (KET 56).",
+    "rule": "KET 56 — helmets",
+    "ketRef": "56",
+    "tags": [
+      "cyclists",
+      "helmets"
+    ]
+  },
+  {
+    "id": "M5-140",
+    "category": 5,
+    "type": "single",
+    "question": "What lights must a cyclist have on in the dark?",
+    "options": [
+      "A red light at the front and no light at the rear",
+      "A white light at the front and a red light at the rear",
+      "A white light at the rear and a red light at the front",
+      "No lights at all, if wearing a reflective vest"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In the dark or poor visibility a white light must be on at the front and a red light at the rear, and the cyclist must wear a reflective vest (KET 56).",
+    "rule": "KET 56 — cyclist lights",
+    "ketRef": "56",
+    "tags": [
+      "cyclists",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-141",
+    "category": 5,
+    "type": "single",
+    "question": "Where must a cyclist ride when there is a cycle track?",
+    "options": [
+      "On the cycle track, near its right edge",
+      "On the pavement beside the track",
+      "In the middle of the cycle track",
+      "On the carriageway next to the track"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cycling is permitted on cycle tracks, and on the track a cyclist rides as close as possible to the right edge (KET 57, 62).",
+    "rule": "KET 57, 62 — where to ride",
+    "ketRef": "57, 62",
+    "tags": [
+      "cyclists",
+      "track"
+    ]
+  },
+  {
+    "id": "M5-142",
+    "category": 5,
+    "type": "multi",
+    "question": "There is no cycle track or cycle lane. Where may a cyclist ride? Select all that apply.",
+    "options": [
+      "In one row near the right edge of the carriageway",
+      "Next to another cyclist, side by side",
+      "On a suitable asphalt or concrete shoulder",
+      "In the middle of the lane, to be seen well",
+      "On the motorway, if it is the shortest way"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "Without a cycle track or lane, a cyclist may use a suitable shoulder, or ride in one row at the right edge of the carriageway (KET 57).",
+    "rule": "KET 57 — where to ride",
+    "ketRef": "57",
+    "tags": [
+      "cyclists",
+      "road"
+    ]
+  },
+  {
+    "id": "M5-143",
+    "category": 5,
+    "type": "single",
+    "question": "A cyclist rides on a pavement and meets a pedestrian. What must the cyclist do?",
+    "options": [
+      "Give way and pass at about walking speed (3-7 km/h)",
+      "Ring the bell and pass at the usual cycling speed",
+      "Expect the pedestrian to give way to the cyclist",
+      "Leave the pavement and ride on the carriageway"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "On pavements, shoulders and footpaths, cyclists give way to pedestrians and pass them at a speed close to theirs (3-7 km/h) (KET 57).",
+    "rule": "KET 57 — cyclists and pedestrians",
+    "ketRef": "57",
+    "tags": [
+      "cyclists",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "M5-144",
+    "category": 5,
+    "type": "single",
+    "question": "A cyclist on the road wants to turn left in heavy traffic. What does the KET recommend?",
+    "options": [
+      "Get off and cross the carriageway pushing the cycle",
+      "Signal and speed up to cross before the cars",
+      "Cut diagonally across all lanes without stopping",
+      "Turn left from the right edge of the road at once"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A cyclist who needs to turn left, turn around or cross is recommended to dismount and cross while pushing the cycle, if traffic requires (KET 58).",
+    "rule": "KET 58 — left turns",
+    "ketRef": "58",
+    "tags": [
+      "cyclists",
+      "turning"
+    ]
+  },
+  {
+    "id": "M5-145",
+    "category": 5,
+    "type": "single",
+    "question": "What must a cyclist do when approaching a place where he must cross the carriageway?",
+    "options": [
+      "Keep speed to cross the road as quickly as possible",
+      "Stop only if cars are very close to the crossing",
+      "Ring the bell and ride across at the same speed",
+      "Slow down, and continue only when sure it is safe"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "When approaching a place where the carriageway must be crossed, a cyclist must always slow down and continue only after making sure it is safe (KET 59).",
+    "rule": "KET 59 — crossing the road",
+    "ketRef": "59",
+    "tags": [
+      "cyclists",
+      "crossing"
+    ]
+  },
+  {
+    "id": "M5-146",
+    "category": 5,
+    "type": "single",
+    "question": "A cyclist crosses an uncontrolled road with no priority signs. Who gives way?",
+    "options": [
+      "The vehicles, because cyclists are more vulnerable",
+      "The vehicles, if the cyclist gives a hand signal",
+      "Whoever comes from the right gives way",
+      "The cyclist gives way to vehicles on the carriageway"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A cyclist crossing in an uncontrolled place without priority signs must let vehicles on the carriageway pass (KET 60).",
+    "rule": "KET 60 — cyclist crossing",
+    "ketRef": "60",
+    "tags": [
+      "cyclists",
+      "crossing"
+    ]
+  },
+  {
+    "id": "M5-147",
+    "category": 5,
+    "type": "multi",
+    "question": "Which actions are prohibited for cyclists? Select all that apply.",
+    "options": [
+      "Riding on a motorway",
+      "Riding in an organised group on the carriageway",
+      "Riding with no hand on the handlebar",
+      "Slowing down before a crossing",
+      "Using a cycle lane on the right side",
+      "Holding onto another vehicle"
+    ],
+    "correct": [
+      0,
+      2,
+      5
+    ],
+    "explanation": "Cyclists may not ride on motorways, hold onto other vehicles or ride without at least one hand on the handlebar (KET 64.2, 64.3, 64.8). Organised groups may ride on the carriageway (KET 65).",
+    "rule": "KET 64 — cyclist prohibitions",
+    "ketRef": "64.2, 64.3, 64.8",
+    "tags": [
+      "cyclists",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "M5-148",
+    "category": 5,
+    "type": "single",
+    "question": "A cyclist wants to cross the road at a pedestrian crossing. What must the cyclist do?",
+    "options": [
+      "Ride across it slowly, looking both ways",
+      "Ride across it if the cars have stopped",
+      "Ride across it if the cyclist rings the bell",
+      "Not ride across it, but walk and push the cycle"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Cyclists are prohibited from crossing the carriageway on pedestrian crossings while riding (KET 64.9).",
+    "rule": "KET 64.9 — pedestrian crossings",
+    "ketRef": "64.9",
+    "tags": [
+      "cyclists",
+      "crossing"
+    ]
+  },
+  {
+    "id": "M5-149",
+    "category": 5,
+    "type": "single",
+    "question": "A cyclist carries a friend on the rear of an ordinary cycle that has no special seat. What does the KET say?",
+    "options": [
+      "It is allowed if both wear helmets and reflective vests",
+      "It is prohibited, because passengers need special seats",
+      "It is allowed on quiet streets with no traffic lights",
+      "It is allowed if the friend is under 18 and wears a helmet"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Cyclists are prohibited from transporting passengers if there are no special seats (KET 64.4).",
+    "rule": "KET 64.4 — passengers",
+    "ketRef": "64.4",
+    "tags": [
+      "cyclists",
+      "passengers"
+    ]
+  },
+  {
+    "id": "M5-150",
+    "category": 5,
+    "type": "single",
+    "question": "At a traffic light that has a cycle symbol, which signal does a cyclist follow?",
+    "options": [
+      "The signal for cars",
+      "The signal with the cycle symbol",
+      "Whichever shows green first",
+      "The signal for pedestrians"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Where traffic is controlled, cyclists follow the cycle-symbol signal, and where there is none, the ordinary traffic light (KET 63).",
+    "rule": "KET 63 — cyclists and lights",
+    "ketRef": "63",
+    "tags": [
+      "cyclists",
+      "traffic-light"
+    ]
+  },
+  {
+    "id": "M5-151",
+    "category": 5,
+    "type": "single",
+    "question": "Which rules apply to the rider of a powered cycle (e-bike) on the road?",
+    "options": [
+      "The rules that apply to mopeds on roads",
+      "The rules that apply to motorcycles",
+      "No special rules apply to them at all",
+      "The requirements that apply to cyclists"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The requirements for cyclists, traffic signs and road markings are also mandatory for powered cycle drivers (KET 66).",
+    "rule": "KET 66 — powered cycles",
+    "ketRef": "66",
+    "tags": [
+      "cyclists",
+      "powered-cycle"
+    ]
+  },
+  {
+    "id": "M5-152",
+    "category": 5,
+    "type": "single",
+    "question": "What does the KET say about an organised group of cyclists?",
+    "options": [
+      "It may ride on the carriageway",
+      "It may take the whole width of a junction",
+      "It may ride across a pedestrian crossing",
+      "It may ride on a motorway"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An organised group of cyclists can drive on the carriageway (KET 65).",
+    "rule": "KET 65 — organised groups",
+    "ketRef": "65",
+    "tags": [
+      "cyclists",
+      "groups"
+    ]
+  },
+  {
+    "id": "M5-153",
+    "category": 5,
+    "type": "single",
+    "question": "How are cyclists treated regarding age limits in a residential area?",
+    "options": [
+      "There are no age restrictions",
+      "They must be at least 14",
+      "They must hold a school certificate",
+      "They must be supervised by an adult"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "There are no age restrictions for cyclists in a residential area (KET 55).",
+    "rule": "KET 55 — age limits",
+    "ketRef": "55",
+    "tags": [
+      "cyclists",
+      "age",
+      "residential"
+    ]
+  },
+  {
+    "id": "M5-154",
+    "category": 5,
+    "type": "single",
+    "question": "What is the minimum age to ride an electric scooter on cycle tracks without completing a training course?",
+    "options": [
+      "12 years",
+      "14 years",
+      "16 years",
+      "18 years"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "People aged at least 16 may ride electric micromobility devices; those aged 14 only after approved training with a school certificate (KET 66¹).",
+    "rule": "KET 66¹ — age",
+    "ketRef": "66¹",
+    "tags": [
+      "e-scooters",
+      "age"
+    ]
+  },
+  {
+    "id": "M5-155",
+    "category": 5,
+    "type": "single",
+    "question": "A 14-year-old wants to ride an e-scooter on a cycle track. What does the KET require?",
+    "options": [
+      "Completed training and a school certificate",
+      "A moped licence from the road authority",
+      "An adult riding beside them at all times",
+      "Nothing, because 14 is old enough to ride"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "At 14 a person may ride an electric micromobility device only after completing the approved training and holding the school certificate (KET 66¹).",
+    "rule": "KET 66¹ — age",
+    "ketRef": "66¹",
+    "tags": [
+      "e-scooters",
+      "age"
+    ]
+  },
+  {
+    "id": "M5-156",
+    "category": 5,
+    "type": "multi",
+    "question": "Which equipment must an e-scooter have on the road? Select all that apply.",
+    "options": [
+      "White front and red rear lights",
+      "A rear-view mirror on each side",
+      "Turn indicators at the front and rear",
+      "A working brake and horn",
+      "Orange reflectors on both sides",
+      "A number plate on the rear"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Only devices with a working brake and horn, white front and red rear lights, and orange side reflectors are allowed on the road (KET 66²).",
+    "rule": "KET 66² — equipment",
+    "ketRef": "66²",
+    "tags": [
+      "e-scooters",
+      "equipment"
+    ]
+  },
+  {
+    "id": "M5-157",
+    "category": 5,
+    "type": "single",
+    "question": "Who must wear a helmet while riding an electric micromobility device?",
+    "options": [
+      "All riders",
+      "Only riders under 18",
+      "Only riders after dark",
+      "Only riders on the carriageway"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "All riders of electric micromobility devices must wear and fasten a helmet (KET 66²).",
+    "rule": "KET 66² — helmets",
+    "ketRef": "66²",
+    "tags": [
+      "e-scooters",
+      "helmets"
+    ]
+  },
+  {
+    "id": "M5-158",
+    "category": 5,
+    "type": "single",
+    "question": "You rent an e-scooter from a company. Who must provide the helmet?",
+    "options": [
+      "The city authority",
+      "The rental company",
+      "The rider's school",
+      "No helmet is needed for rented devices"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If the device is rented, the helmet must be provided by the rental company (KET 66²).",
+    "rule": "KET 66² — rented devices",
+    "ketRef": "66²",
+    "tags": [
+      "e-scooters",
+      "helmets"
+    ]
+  },
+  {
+    "id": "M5-159",
+    "category": 5,
+    "type": "single",
+    "question": "Where must an e-scooter normally be ridden?",
+    "options": [
+      "To the middle of the carriageway in each lane",
+      "To footpaths, pavements and shoulders of any quality",
+      "To the left side of the road, facing traffic",
+      "To cycle tracks and cycle lanes, or a suitable shoulder"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Use is restricted to cycle tracks, pedestrian and cycle tracks, cycle lanes or, if there are none, a suitable asphalt or concrete shoulder (KET 66³).",
+    "rule": "KET 66³ — where to ride",
+    "ketRef": "66³",
+    "tags": [
+      "e-scooters",
+      "road"
+    ]
+  },
+  {
+    "id": "M5-160",
+    "category": 5,
+    "type": "single",
+    "question": "An e-scooter rider needs to turn left on a busy road. What does the KET advise?",
+    "options": [
+      "Cross at full speed to clear the road",
+      "Dismount and cross while leading the scooter",
+      "Sound the horn and turn without stopping",
+      "Turn left from the right edge of the lane"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A rider who needs to turn left or turn around is advised to dismount and cross while leading the device if traffic requires (KET 66⁴).",
+    "rule": "KET 66⁴ — left turns",
+    "ketRef": "66⁴",
+    "tags": [
+      "e-scooters",
+      "turning"
+    ]
+  },
+  {
+    "id": "M5-161",
+    "category": 5,
+    "type": "single",
+    "question": "What is the maximum speed of an e-scooter on the road?",
+    "options": [
+      "15 km/h",
+      "20 km/h",
+      "30 km/h",
+      "25 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Riders may not exceed 20 km/h (KET 66⁹.13).",
+    "rule": "KET 66⁹.13 — speed limit",
+    "ketRef": "66⁹.13",
+    "tags": [
+      "e-scooters",
+      "speed"
+    ]
+  },
+  {
+    "id": "M5-162",
+    "category": 5,
+    "type": "single",
+    "question": "An e-scooter rider passes right next to a pedestrian on a footpath and cycle track. What is the maximum speed?",
+    "options": [
+      "7 km/h",
+      "10 km/h",
+      "20 km/h",
+      "15 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Immediately in front of a pedestrian on the pedestrian and cycle track, shoulder or pavement, the limit is 7 km/h (KET 66⁹.13).",
+    "rule": "KET 66⁹.13 — speed near pedestrians",
+    "ketRef": "66⁹.13",
+    "tags": [
+      "e-scooters",
+      "speed"
+    ]
+  },
+  {
+    "id": "M5-163",
+    "category": 5,
+    "type": "multi",
+    "question": "Which actions are prohibited for e-scooter riders? Select all that apply.",
+    "options": [
+      "Holding on to another vehicle",
+      "Using a cycle lane on the right",
+      "Slowing down before a crossing",
+      "Wearing a helmet while riding",
+      "Using a motorway",
+      "Carrying a passenger"
+    ],
+    "correct": [
+      0,
+      4,
+      5
+    ],
+    "explanation": "Carrying passengers, using motorways and holding on to another vehicle are prohibited (KET 66⁹.4, 66⁹.6, 66⁹.12).",
+    "rule": "KET 66⁹ — prohibitions",
+    "ketRef": "66⁹.4, 66⁹.6, 66⁹.12",
+    "tags": [
+      "e-scooters",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "M5-164",
+    "category": 5,
+    "type": "single",
+    "question": "A device like an e-scooter has a power of 2 kW. What applies to it?",
+    "options": [
+      "It needs nothing more than a helmet and lights",
+      "It needs registration, a technical test and insurance",
+      "It is treated as an ordinary bicycle on roads",
+      "It may use any cycle track like an e-scooter"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A similar device above 1 kW or 25 km/h may be used in traffic only if the motor-vehicle procedures are completed and the rider meets the driver requirements (KET 66¹⁰).",
+    "rule": "KET 66¹⁰ — powerful devices",
+    "ketRef": "66¹⁰",
+    "tags": [
+      "e-scooters",
+      "motor-vehicle"
+    ]
+  },
+  {
+    "id": "M5-165",
+    "category": 5,
+    "type": "single",
+    "question": "A rider at a signal with a cycle symbol is on an e-scooter. Which signal applies?",
+    "options": [
+      "The signal for cars only",
+      "The cycle symbol signal",
+      "No signal applies",
+      "The pedestrian signal"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In controlled areas, e-scooter riders obey traffic lights with a cycle symbol and, if there are none, ordinary traffic lights (KET 66⁸, 73.5).",
+    "rule": "KET 66⁸ — traffic lights",
+    "ketRef": "66⁸, 73.5",
+    "tags": [
+      "e-scooters",
+      "traffic-light"
+    ]
+  },
+  {
+    "id": "M5-166",
+    "category": 5,
+    "type": "numeric",
+    "question": "What is the minimum age to drive a horse, guide cattle or ride a horse on the roads?",
+    "answer": 14,
+    "unit": "years",
+    "explanation": "Persons at least 14 years old may drive a horse, guide cattle or birds, or ride on the roads (KET 67).",
+    "rule": "KET 67 — age",
+    "ketRef": "67",
+    "tags": [
+      "animals",
+      "age"
+    ]
+  },
+  {
+    "id": "M5-167",
+    "category": 5,
+    "type": "single",
+    "question": "A person rides a horse along a road that has a right shoulder. Where must the horse be?",
+    "options": [
+      "On the right shoulder",
+      "In the right lane, to keep a steady speed",
+      "On the left shoulder, facing traffic",
+      "In the middle of the carriageway"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Horse driving, guiding animals and riding are permitted only on the right shoulder and, if there is none, on the right edge of the carriageway (KET 68).",
+    "rule": "KET 68 — where animals go",
+    "ketRef": "68",
+    "tags": [
+      "animals",
+      "horses"
+    ]
+  },
+  {
+    "id": "M5-168",
+    "category": 5,
+    "type": "single",
+    "question": "What reflectors must a horse-drawn carriage have?",
+    "options": [
+      "Red at the front, white at the rear, orange on the sides",
+      "White at the front, orange on the sides, red at the rear",
+      "White reflectors on all four sides of the carriage",
+      "Orange at the front, red on the sides, white at the rear"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A horse-drawn carriage needs white reflectors at the front, orange on the sides and a red one at the rear (KET 69).",
+    "rule": "KET 69 — carriage reflectors",
+    "ketRef": "69",
+    "tags": [
+      "animals",
+      "reflectors"
+    ]
+  },
+  {
+    "id": "M5-169",
+    "category": 5,
+    "type": "single",
+    "question": "A herd of cattle is driven on the road in the dark. Where must the lights be, and what colour?",
+    "options": [
+      "In the middle: orange all around",
+      "On the left side: red at the front, white at the back",
+      "On the right side: white at the front, red at the back",
+      "On the left side: white at the front, red at the back"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In the dark, lit lights must be on the left side of the carriage or herd, white at the front and red at the back (KET 70).",
+    "rule": "KET 70 — lights in the dark",
+    "ketRef": "70",
+    "tags": [
+      "animals",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-170",
+    "category": 5,
+    "type": "single",
+    "question": "How should a herd of cattle be driven along a road?",
+    "options": [
+      "With no drovers on the road, only at the farm",
+      "As one long group, with a single drover at the front",
+      "In groups, with enough drovers to control them",
+      "Spread over the whole width of the road to move faster"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The herd must be divided into groups so that traffic is not impeded, and enough drovers must be present to control the animals (KET 71).",
+    "rule": "KET 71 — guiding cattle",
+    "ketRef": "71",
+    "tags": [
+      "animals",
+      "cattle"
+    ]
+  },
+  {
+    "id": "M5-171",
+    "category": 5,
+    "type": "multi",
+    "question": "Which actions are prohibited for people who guide cattle on the road? Select all that apply.",
+    "options": [
+      "Tying cattle where they can reach the road",
+      "Dividing the herd into groups on the road",
+      "Crossing a railway at a non-designated place",
+      "Wearing a vest with reflective elements",
+      "Leaving cattle unattended on or near the road",
+      "Guiding the cattle along the right shoulder"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Leaving cattle unattended, tying them where they can reach the road and crossing railways at non-designated places are prohibited (KET 72.1, 72.2, 72.4).",
+    "rule": "KET 72 — prohibitions",
+    "ketRef": "72.1, 72.2, 72.4",
+    "tags": [
+      "animals",
+      "cattle",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "M5-172",
+    "category": 5,
+    "type": "single",
+    "question": "Where is it prohibited to ride a horse or to drive cattle?",
+    "options": [
+      "On gravel roads",
+      "On the right shoulder",
+      "On roads in a rural area",
+      "On motorways"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Driving a horse, guiding cattle or birds, or riding on motorways or highways is prohibited (KET 72.6, 174.1).",
+    "rule": "KET 72.6 — motorways",
+    "ketRef": "72.6, 174.1",
+    "tags": [
+      "animals",
+      "motorway"
+    ]
+  },
+  {
+    "id": "M5-173",
+    "category": 5,
+    "type": "single",
+    "question": "May a person ride a horse on the carriageway during the dark hours?",
+    "options": [
+      "Yes, if there is a white light at the front",
+      "No, riding on the carriageway is prohibited at night",
+      "Yes, if the horse is calm and well trained",
+      "Yes, if the rider wears a reflective vest"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Riding on the carriageway during the dark hours of the day is prohibited (KET 72.5).",
+    "rule": "KET 72.5 — riding in the dark",
+    "ketRef": "72.5",
+    "tags": [
+      "animals",
+      "horses",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-174",
+    "category": 5,
+    "type": "single",
+    "question": "A person who drives a horse-drawn cart is in the dark or poor visibility. What must the driver wear?",
+    "options": [
+      "A helmet fitted with a red light at the back",
+      "A brightly coloured vest with reflective elements",
+      "Nothing special, if the cart has reflectors",
+      "Dark clothing, to be less visible to animals"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In the dark or poor visibility the horse driver, drover or rider must wear a brightly coloured vest with reflective elements (KET 70).",
+    "rule": "KET 70 — vest in the dark",
+    "ketRef": "70",
+    "tags": [
+      "animals",
+      "night"
+    ]
+  },
+  {
+    "id": "M5-175",
+    "category": 5,
+    "type": "multi",
+    "question": "Which road users may use a road with the sign 'Motorway'? Select all that apply.",
+    "options": [
+      "A motorcycle",
+      "A tractor with a trailer",
+      "A cyclist on the right shoulder",
+      "A car",
+      "A car with a trailer",
+      "A moped with a 50 cc engine"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Only cars, motorcycles and tricycles, and cars with trailers (with design speed at least 60 km/h) may use motorways (KET 174.1).",
+    "rule": "KET 174.1 — who may use a motorway",
+    "ketRef": "174.1",
+    "tags": [
+      "motorway",
+      "users"
+    ]
+  },
+  {
+    "id": "M5-177",
+    "category": 5,
+    "type": "single",
+    "question": "You are on a motorway and decide you want to rest. When may you stop?",
+    "options": [
+      "At the edge of the right lane, for a short time",
+      "On the shoulder, if the hazard lights are on",
+      "Only in the lots specially designated for it",
+      "Anywhere that is wide enough"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Stopping and parking on motorways are prohibited except in the specially designated lots (KET 174.2).",
+    "rule": "KET 174.2 — stopping",
+    "ketRef": "174.2",
+    "tags": [
+      "motorway",
+      "stopping"
+    ]
+  },
+  {
+    "id": "M5-180",
+    "category": 5,
+    "type": "single",
+    "question": "Where may you enter or leave a motorway?",
+    "options": [
+      "At any place where the shoulder is wide enough",
+      "At any gap in the guard rail",
+      "Only at places designated for that purpose",
+      "At any junction with a side track"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Entering or exiting the motorway in places not designated for that purpose is prohibited (KET 174.4).",
+    "rule": "KET 174.4 — entering and leaving",
+    "ketRef": "174.4",
+    "tags": [
+      "motorway",
+      "entering"
+    ]
+  },
+  {
+    "id": "M5-181",
+    "category": 5,
+    "type": "single",
+    "question": "Your car has broken down on a motorway and another driver offers to tow it with a rope. What does the KET say?",
+    "options": [
+      "It is allowed up to 30 km/h with hazard lights",
+      "It is allowed in the right lane at low speed",
+      "It is allowed if a warning triangle is placed",
+      "Towing with a flexible tow is prohibited on a motorway"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Towing with a flexible tow is prohibited on motorways and roads for motor vehicles (KET 174.5).",
+    "rule": "KET 174.5 — flexible tow",
+    "ketRef": "174.5",
+    "tags": [
+      "motorway",
+      "towing"
+    ]
+  },
+  {
+    "id": "M5-182",
+    "category": 5,
+    "type": "multi",
+    "question": "Which activities are prohibited on motorways and roads for motor vehicles? Select all that apply.",
+    "options": [
+      "Marches and other events",
+      "Overtaking a slower car",
+      "Pedestrians walking on it",
+      "Driving a car with a trailer",
+      "Sport competitions",
+      "Driving a motorcycle"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Pedestrians, sport competitions, marches and other events are prohibited (KET 174.1, 174.6). Cars with trailers and motorcycles may use these roads if they can reach at least 60 km/h, and overtaking is allowed.",
+    "rule": "KET 174 — prohibitions",
+    "ketRef": "174.1, 174.6",
+    "tags": [
+      "motorway",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "M5-183",
+    "category": 5,
+    "type": "single",
+    "question": "A road has the sign 'Road for motor vehicles'. Which vehicles are allowed?",
+    "options": [
+      "Cars and cyclists in the right-hand lane",
+      "Cars and motorcycles capable of 60 km/h",
+      "Mopeds and cars able to drive at 50 km/h",
+      "Any vehicle with an engine, at any speed"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The same restrictions as on a motorway apply on roads for motor vehicles: only cars, motorcycles and tricycles able to drive at least 60 km/h (KET 174.1).",
+    "rule": "KET 174.1 — road for motor vehicles",
+    "ketRef": "174.1",
+    "tags": [
+      "motorway",
+      "users"
+    ]
+  },
+  {
+    "id": "M5-185",
+    "category": 5,
+    "type": "multi",
+    "question": "Which vehicles may not be left (parked) in a residential area? Select all that apply.",
+    "options": [
+      "An ordinary passenger car",
+      "A tractor",
+      "A goods vehicle over 3.5 tonnes",
+      "A delivery van of 3 tonnes maximum mass",
+      "A bus with more than 12 seats",
+      "A minibus with exactly 12 seats"
+    ],
+    "correct": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Leaving goods vehicles over 3.5 tonnes, buses with more than 12 seats, tractors, self-propelled machinery and trailers over 3.5 tonnes is prohibited (KET 176.3).",
+    "rule": "KET 176.3 — leaving vehicles",
+    "ketRef": "176.3",
+    "tags": [
+      "residential",
+      "parking"
+    ]
+  },
+  {
+    "id": "M5-186",
+    "category": 5,
+    "type": "single",
+    "question": "A slow car is driving in front of you in a residential area. May you overtake?",
+    "options": [
+      "Yes, if the car ahead is slower than 10 km/h",
+      "Yes, if the road is straight and clear",
+      "Yes, if you do not exceed 20 km/h while doing so",
+      "No, overtaking is prohibited in a residential area"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Overtaking is prohibited in a residential area (KET 176.4).",
+    "rule": "KET 176.4 — overtaking",
+    "ketRef": "176.4",
+    "tags": [
+      "residential",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "M5-187",
+    "category": 5,
+    "type": "single",
+    "question": "You leave a residential area and enter a normal road. Who do you give way to?",
+    "options": [
+      "Nobody, because you are leaving your own street",
+      "Approaching vehicles, and pedestrians you cross",
+      "Only pedestrians who are on the pavement",
+      "Only vehicles approaching from your right side"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When entering a road from a residential area, a driver must give way to approaching vehicles and to pedestrians whose direction of travel they cross (KET 177).",
+    "rule": "KET 177 — leaving a residential area",
+    "ketRef": "177",
+    "tags": [
+      "residential",
+      "priority"
+    ]
+  },
+  {
+    "id": "M5-188",
+    "category": 5,
+    "type": "single",
+    "question": "Two cyclists ride side by side in a residential area. What does the KET say?",
+    "options": [
+      "It is allowed; single file is not required",
+      "It is allowed only for children and groups",
+      "It is allowed only on a marked cycle track",
+      "It is prohibited; cyclists must ride in single file"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In a residential area cyclists and riders of electric micromobility devices are exempt from the single-file, right-edge requirement (KET 177¹).",
+    "rule": "KET 177¹ — cyclists in residential areas",
+    "ketRef": "177¹",
+    "tags": [
+      "residential",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "M5-189",
+    "category": 5,
+    "type": "single",
+    "question": "Does the residential-area chapter also apply to the courtyard of an apartment building?",
+    "options": [
+      "Only for the speed limit",
+      "Only at night",
+      "Yes, it applies in the same way",
+      "No, only in streets with the residential-area sign"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The requirements of the residential-area chapter also apply to the courtyards of apartment buildings (KET 178).",
+    "rule": "KET 178 — courtyards",
+    "ketRef": "178",
+    "tags": [
+      "residential",
+      "courtyard"
+    ]
+  },
+  {
+    "id": "M5-190",
+    "category": 5,
+    "type": "multi",
+    "question": "Which residential-area rules apply in a car park? Select all that apply.",
+    "options": [
+      "Overtaking is prohibited",
+      "Pedestrians have priority over vehicles",
+      "The speed limit is 20 km/h in every case",
+      "Goods vehicles over 3.5 tonnes may not park",
+      "Engine idling is prohibited in every case"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "In a parking lot only the rules of KET 175 (pedestrian priority) and 176.4 (no overtaking) apply (KET 178).",
+    "rule": "KET 178 — parking lots",
+    "ketRef": "178, 175, 176.4",
+    "tags": [
+      "residential",
+      "parking-lot"
+    ]
+  },
+  {
+    "id": "M5-191",
+    "category": 5,
+    "type": "single",
+    "question": "What is a cycle street?",
+    "options": [
+      "A street reserved for cyclists and pedestrians",
+      "A street for mixed motor and non-motor traffic",
+      "A street where cyclists have no speed limit",
+      "A street closed to all motor vehicles at all times"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A cycle street is intended for mixed traffic of non-motor and motor vehicles (KET 178¹).",
+    "rule": "KET 178¹ — cycle street",
+    "ketRef": "178¹",
+    "tags": [
+      "cycle-street"
+    ]
+  },
+  {
+    "id": "M5-193",
+    "category": 5,
+    "type": "single",
+    "question": "You drive behind a cyclist on a cycle street. May you overtake?",
+    "options": [
+      "Yes, if the cyclist is slower than 15 km/h",
+      "Yes, if you keep 1.5 m of lateral gap",
+      "No, overtaking is prohibited on a cycle street",
+      "Yes, if the road is straight"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Overtaking is prohibited on a cycle street (KET 178³.2).",
+    "rule": "KET 178³ — overtaking",
+    "ketRef": "178³.2",
+    "tags": [
+      "cycle-street",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "M5-194",
+    "category": 5,
+    "type": "single",
+    "question": "Cyclists ride in the middle of the lane on a cycle street. What does the KET say?",
+    "options": [
+      "It is allowed only after dark with lights",
+      "It is allowed only for groups of cyclists",
+      "It is allowed; the single-file rule does not apply",
+      "It is prohibited; they must stay at the right edge"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "On a cycle street cyclists and e-scooter riders are exempt from riding in single file as close to the right edge as possible (KET 178²).",
+    "rule": "KET 178² — cyclists' position",
+    "ketRef": "178²",
+    "tags": [
+      "cycle-street",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "M5-196",
+    "category": 5,
+    "type": "single",
+    "question": "In a built-up area, a regular service bus is about to pull out of a marked stop. What must its driver do first?",
+    "options": [
+      "Make sure that other drivers are giving way",
+      "Rely on priority and move off at once",
+      "Move off only when the road is completely empty",
+      "Flash the lights and then move off"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Before starting from the stop, the driver of a regular service vehicle must make sure he is given way (KET 180).",
+    "rule": "KET 180 — bus driver's duty",
+    "ketRef": "180",
+    "tags": [
+      "bus",
+      "priority"
+    ]
+  },
+  {
+    "id": "M5-197",
+    "category": 5,
+    "type": "single",
+    "question": "A lane has the sign 'Lane for regular service vehicles' with the letter 'A'. Which vehicles may drive along it?",
+    "options": [
+      "Buses and taxis carrying passengers",
+      "Buses and all cyclists and e-scooters",
+      "All vehicles driving at less than 30 km/h",
+      "Only regular service vehicles"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In a lane with the sign and the letter 'A', non-scheduled vehicles are prohibited from driving (KET 181). Other drivers may enter it only to turn right where KET 182 allows.",
+    "rule": "KET 181 — A lane",
+    "ketRef": "181",
+    "tags": [
+      "bus-lane"
+    ]
+  },
+  {
+    "id": "M5-198",
+    "category": 5,
+    "type": "multi",
+    "question": "In a lane marked 'A+', which vehicles may drive besides regular service vehicles? Select all that apply.",
+    "options": [
+      "Lorries carrying goods to the area",
+      "Vans delivering goods to shops nearby",
+      "Cycles",
+      "Electric micromobility devices",
+      "Cars with 4 passengers, if there is no 4+ symbol",
+      "Mopeds"
+    ],
+    "correct": [
+      2,
+      3,
+      5
+    ],
+    "explanation": "In an A+ lane cycles, electric micromobility devices, mopeds and lightweight quadricycles are allowed; cars with 4+ passengers only if the 4+ symbol is shown (KET 181¹).",
+    "rule": "KET 181¹ — A+ lane",
+    "ketRef": "181¹.1, 181¹.4",
+    "tags": [
+      "bus-lane",
+      "exceptions"
+    ]
+  },
+  {
+    "id": "M5-199",
+    "category": 5,
+    "type": "single",
+    "question": "A bus lane is marked 'A+' and 4+. Who may use it besides regular service vehicles and cycles?",
+    "options": [
+      "Lorries delivering goods to the area",
+      "Cars that carry at least 4 road users",
+      "Vans that have only a driver in them",
+      "Any car, whatever the number of occupants"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Cars that carry 4 and more road users may use the lane if it is marked with a 4+ symbol (KET 181¹.4). Taxis need the word TAXI and electric cars the electric-car symbol.",
+    "rule": "KET 181¹ — 4+ symbol",
+    "ketRef": "181¹.4",
+    "tags": [
+      "bus-lane",
+      "exceptions"
+    ]
+  },
+  {
+    "id": "M5-200",
+    "category": 5,
+    "type": "single",
+    "question": "A lane is marked 'A+' with an electric-car symbol. May you use it in an electric car?",
+    "options": [
+      "No, A+ lanes are only for buses and cycles",
+      "Only if you are working as a taxi driver",
+      "Only if you also carry four passengers in it",
+      "Yes, electric cars are allowed in such a lane"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Electric cars may use an A+ lane marked with the electric-car symbol (KET 181¹.5).",
+    "rule": "KET 181¹ — electric cars",
+    "ketRef": "181¹.5",
+    "tags": [
+      "bus-lane",
+      "exceptions"
+    ]
+  },
+  {
+    "id": "M5-201",
+    "category": 5,
+    "type": "single",
+    "question": "A driver displays the 'Persons with disabilities' sign. Which closed zone may the driver enter?",
+    "options": [
+      "A zone closed to all vehicles in both directions",
+      "A motorway, in the right-hand lane only",
+      "A zone marked with a 'Speed limit 30' sign",
+      "A one-way street, driving against the traffic"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A driver of a vehicle with the disability sign or card may enter zones with 'Closed to all vehicles in both directions' and 'No entry for any power driven vehicles' (KET 183).",
+    "rule": "KET 183 — disability sign",
+    "ketRef": "183",
+    "tags": [
+      "disabilities",
+      "zones"
+    ]
+  },
+  {
+    "id": "M5-203",
+    "category": 5,
+    "type": "single",
+    "question": "A car with the disability sign is in a place with the 'Time-limited parking' sign. What does the KET say?",
+    "options": [
+      "It may ignore the limit, except at a charging point",
+      "It may ignore the limit, including at a charging point",
+      "It may park for twice as long as the limit",
+      "It must follow the time limit like everyone else"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The sign holder may disregard 'Time-limited parking', provided the parking time at the electric car charging point is not restricted (KET 184.1).",
+    "rule": "KET 184 — time limits",
+    "ketRef": "184.1",
+    "tags": [
+      "disabilities",
+      "parking"
+    ]
+  },
+  {
+    "id": "M5-204",
+    "category": 5,
+    "type": "single",
+    "question": "Where may a wheelchair user move along a road in the dark?",
+    "options": [
+      "Along the middle of the carriageway, with lights",
+      "On the right edge of the carriageway, with reflectors",
+      "Only on the cycle track, not on the road",
+      "Only along the left edge of the carriageway"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Wheelchair users may use the right-hand edge of the carriageway, and in the dark the wheelchair must have a white reflector on the left of the front and a red one on the back (KET 185).",
+    "rule": "KET 185 — wheelchair users",
+    "ketRef": "185",
+    "tags": [
+      "disabilities",
+      "wheelchair"
+    ]
+  },
+  {
+    "id": "M5-205",
+    "category": 5,
+    "type": "single",
+    "question": "What reflectors does a wheelchair need on the carriageway in the dark?",
+    "options": [
+      "Orange at the front and red at the back",
+      "White on both sides of the wheelchair only",
+      "White on the left of the front, red on the back",
+      "Red at the front and white at the back"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When using the right-hand edge of the carriageway in the dark or poor visibility, the wheelchair must have white reflectors on the left front and red on the back (KET 185).",
+    "rule": "KET 185 — wheelchair reflectors",
+    "ketRef": "185",
+    "tags": [
+      "disabilities",
+      "wheelchair"
+    ]
+  },
+  {
+    "id": "M5-206",
+    "category": 5,
+    "type": "single",
+    "question": "When may drivers of special vehicles use blue and red flashing lights and sound signals?",
+    "options": [
+      "Whenever they drive through a built-up area",
+      "Only when needed to save life, health or property",
+      "Whenever they want to reach the place faster",
+      "Whenever they leave the depot on duty"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Special-vehicle drivers may use blue and red lights and sirens only when necessary to save life, health or property, to ensure public order or traffic safety, to catch suspects or to escort delegations (KET 186).",
+    "rule": "KET 186 — use of special signals",
+    "ketRef": "186",
+    "tags": [
+      "special-vehicles",
+      "signals"
+    ]
+  },
+  {
+    "id": "M5-207",
+    "category": 5,
+    "type": "single",
+    "question": "A police car with blue lights and siren drives in front of a car of a protected delegation. Does the right of way apply to the second car?",
+    "options": [
+      "Only if the second car also has blue lights",
+      "Yes, to vehicles accompanied by special vehicles",
+      "Only if the police car stops to let it pass",
+      "No, it applies only to the special vehicle itself"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The right of way also applies to drivers of vehicles that are accompanied by special vehicles (KET 186).",
+    "rule": "KET 186 — accompanied vehicles",
+    "ketRef": "186",
+    "tags": [
+      "special-vehicles",
+      "escort"
+    ]
+  },
+  {
+    "id": "M5-208",
+    "category": 5,
+    "type": "multi",
+    "question": "When must the orange flashlight be switched on? Select all that apply.",
+    "options": [
+      "When the vehicle is following a police car",
+      "When driving through a long tunnel",
+      "When the driver is in a hurry on the road",
+      "When working on the road",
+      "When the vehicle is oversize",
+      "When driving at a low speed that obstructs traffic"
+    ],
+    "correct": [
+      3,
+      4,
+      5
+    ],
+    "explanation": "The orange flashlight must be switched on when traffic is obstructed, for example by oversize vehicles, road works, slow driving, or escorting a group of cyclists or dangerous goods (KET 188).",
+    "rule": "KET 188 — when to use it",
+    "ketRef": "188",
+    "tags": [
+      "special-vehicles",
+      "orange"
+    ]
+  },
+  {
+    "id": "M5-209",
+    "category": 5,
+    "type": "single",
+    "question": "A road-maintenance vehicle with its orange flashing light on has stopped on the pavement to work. Is this allowed?",
+    "options": [
+      "Yes, any vehicle with an orange light may do so",
+      "Yes, if the road owner agreed and the work requires it",
+      "Yes, but only on motorways and highways",
+      "No, a vehicle may not stop on a pavement for work"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "On the owner's conditions, a vehicle with orange flashing lights needed for work may drive on or stop on the lawn, pavement, cycle track and similar places (KET 188¹).",
+    "rule": "KET 188¹ — road works",
+    "ketRef": "188¹",
+    "tags": [
+      "special-vehicles",
+      "works"
+    ]
+  }
+]

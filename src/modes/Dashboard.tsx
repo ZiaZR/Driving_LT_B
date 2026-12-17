@@ -3,7 +3,7 @@ import { ArrowRight, Check, ChevronRight, ClipboardCheck, Eye, Flame, Layers, Lo
 import { CATEGORIES, FLASHCARDS, QUESTIONS } from '../content'
 import { examReadiness } from '../lib/readiness'
 import { dueIds, type SrsStore } from '../lib/srs'
-import { DAILY_GOAL, dayKey, streak, type Activity } from '../lib/activity'
+import { dailyGoal, dayKey, streak, type Activity } from '../lib/activity'
 import type { ExamSummary, LearnFilter, Mode } from '../lib/types'
 import { useLocalStorage, useNow } from '../hooks/useLocalStorage'
 import { TOPIC_FILL, TOPIC_ICON, TOPIC_TINT } from '../components/topicIcons'
@@ -43,7 +43,8 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
       ...r,
       due: dueIds(questionStore, Q_IDS, now).length,
       fresh: Q_IDS.filter((id) => !questionStore[id]).length,
-      cardsDue: dueIds(cardStore, C_IDS, now).length + C_IDS.filter((id) => !cardStore[id]).length,
+      cardsReview: dueIds(cardStore, C_IDS, now).length,
+      cardsNew: C_IDS.filter((id) => !cardStore[id]).length,
       seen: Q_IDS.filter((id) => questionStore[id]).length,
       today: activity[dayKey(now)] ?? 0,
       streak: streak(activity, now),
@@ -70,7 +71,10 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
   const daysToExam = examDate ? Math.ceil((new Date(`${examDate}T00:00:00`).getTime() - new Date(dayKey(new Date(nowMs)) + 'T00:00:00').getTime()) / 86_400_000) : null
   const hour = new Date(nowMs).getHours()
   const greeting = hour < 12 ? 'Labas rytas!' : hour < 18 ? 'Laba diena!' : 'Labas vakaras!'
-  const goalDone = d.today >= DAILY_GOAL
+  const goal = dailyGoal()
+  const goalDone = d.today >= goal
+  // A passed mock exam outranks a cautious model estimate, so the numbers never contradict each other.
+  const lastMockPassed = history[0]?.passed && d.passProbability < 0.5
   const weakest = unlocked ? [...d.categories].sort((a, b) => a.readiness - b.readiness)[0] : null
 
   return (
@@ -114,11 +118,20 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
             <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">day streak</p>
           </div>
           <div className="flex flex-col items-center gap-1 px-1 text-center">
-            <Ring value={Math.min(1, d.today / DAILY_GOAL)} label={`${Math.min(d.today, DAILY_GOAL)}`} done={goalDone} />
-            <p className={`text-caption font-semibold ${goalDone ? 'font-black text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'}`}>{goalDone ? 'Goal done!' : `of ${DAILY_GOAL} today`}</p>
+            <Ring value={Math.min(1, d.today / goal)} label={`${Math.min(d.today, goal)}`} done={goalDone} />
+            <p className={`text-caption font-semibold ${goalDone ? 'font-black text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400'}`}>
+              {Math.min(d.today, goal)}/{goal} today
+            </p>
           </div>
           <div className="flex flex-col items-center gap-1 px-1 text-center">
-            {unlocked ? (
+            {lastMockPassed ? (
+              <>
+                <span className="flex h-12 w-20 items-center justify-center rounded-full bg-brand-greenSoft text-title3 font-black tabular-nums text-brand-green dark:bg-brand-green/20 dark:text-brand-greenBright">
+                  {history[0].score}/30 ✓
+                </span>
+                <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">last mock</p>
+              </>
+            ) : unlocked ? (
               <>
                 <Gauge value={d.passProbability} />
                 <p className="text-caption font-semibold text-slate-500 dark:text-slate-400">pass chance</p>
@@ -151,7 +164,7 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
         </div>
         {weakest && (
           <button type="button" onClick={() => onLearn(weakest.category.id)} className="mt-3 flex min-h-[44px] w-full items-center gap-2 rounded-md bg-slate-50 px-3 text-left text-callout font-bold dark:bg-cockpit-raised">
-            <span className="text-slate-500 dark:text-slate-400">Next:</span> lift your weakest topic, {CATEGORIES.find((x) => x.id === weakest.category.id)?.short}
+            <span className="text-slate-500 dark:text-slate-400">Next:</span> {CATEGORIES.find((x) => x.id === weakest.category.id)?.short} ({Math.round(weakest.readiness * 100)}%)
             <ChevronRight size={18} className="ml-auto shrink-0 text-slate-400" />
           </button>
         )}
@@ -173,10 +186,10 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
       <section>
         <h2 className="mb-3 text-title3 font-bold">Practice tools</h2>
         <div className="grid grid-cols-2 gap-3">
-          <Tile tint={TOPIC_TINT[2]} icon={<ClipboardCheck size={24} />} title="Mock exam" text={history.length ? `Last ${history[0].score}/30` : '30 questions, 30 min'} onClick={onExam} />
+          <Tile tint={TOPIC_TINT[2]} icon={<ClipboardCheck size={24} />} title="Mock exam" text={history.length ? `Last ${history[0].score}/30` : '30 Qs · 30 min'} onClick={onExam} />
           <Tile tint={TOPIC_TINT[4]} icon={<Split size={24} />} title="Junctions" text="Who goes first?" onClick={() => onOpen('junctions')} />
           <Tile tint={TOPIC_TINT[1]} icon={<Eye size={24} />} title="Hazards" text="Spot danger early" onClick={() => onOpen('hazards')} />
-          <Tile tint={TOPIC_TINT[8]} icon={<Layers size={24} />} title="Flip cards" text={`${d.cardsDue} to review`} onClick={onCards} />
+          <Tile tint={TOPIC_TINT[8]} icon={<Layers size={24} />} title="Flip cards" text={d.cardsReview ? `${d.cardsReview} due` : `${d.cardsNew} new cards`} onClick={onCards} />
         </div>
       </section>
 
@@ -186,6 +199,25 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
           <h2 className="text-title3 font-bold">Your topics</h2>
           {unlocked && <span className="text-caption font-semibold text-slate-500 dark:text-slate-400">expected {d.expectedScore.toFixed(0)}/30 · need 24</span>}
         </div>
+        {d.seen === 0 ? (
+          // Day 0: one inviting card instead of nine empty bars.
+          <div className="card p-5">
+            <div className="grid grid-cols-3 gap-3">
+              {d.categories.map((c) => {
+                const Icon = TOPIC_ICON[c.category.id]
+                return (
+                  <button key={c.category.id} type="button" onClick={() => onLearn(c.category.id)} className="flex flex-col items-center gap-1.5 rounded-lg p-1 text-center active:scale-[0.97]">
+                    <span className={`flex h-12 w-12 items-center justify-center rounded-md ${TOPIC_TINT[c.category.id]}`}>
+                      <Icon size={24} strokeWidth={2.25} />
+                    </span>
+                    <span className="text-caption font-bold leading-tight">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <p className="mt-4 text-center text-callout font-semibold text-slate-600 dark:text-slate-300">9 topics · {QUESTIONS.length} questions — your bars fill up as you learn.</p>
+          </div>
+        ) : (
         <ul className="card divide-y divide-slate-100 overflow-hidden dark:divide-cockpit-line">
           {d.categories.map((c) => {
             const pct = Math.round(c.readiness * 100)
@@ -199,21 +231,22 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
                     <Icon size={22} strokeWidth={2.25} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2">
-                      <span className="truncate text-body font-bold">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
-                      {d.seen > 0 && <span className={`shrink-0 rounded-full px-2 py-0.5 text-micro font-black ${status[1]}`}>{status[0]}</span>}
-                    </span>
-                    <span className="mt-1.5 block h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
-                      <span className={`bar-grow block h-full rounded-full ${d.seen ? bar : ''}`} style={{ width: d.seen ? `${Math.max(3, pct)}%` : 0 }} />
+                    <span className="block text-body font-bold leading-tight">{CATEGORIES.find((x) => x.id === c.category.id)?.short}</span>
+                    <span className="mt-1.5 flex items-center gap-2">
+                      <span className="block h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-cockpit-line">
+                        <span className={`bar-grow block h-full rounded-full ${bar}`} style={{ width: `${Math.max(3, pct)}%` }} />
+                      </span>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-micro font-black ${status[1]}`}>{status[0]}</span>
                     </span>
                   </span>
-                  <span className="w-11 text-right text-callout font-bold tabular-nums text-slate-600 dark:text-slate-300">{d.seen ? `${pct}%` : ''}</span>
+                  <span className="w-11 text-right text-callout font-bold tabular-nums text-slate-600 dark:text-slate-300">{pct}%</span>
                   <ChevronRight size={18} className="shrink-0 text-slate-400" />
                 </button>
               </li>
             )
           })}
         </ul>
+        )}
       </section>
     </div>
   )
@@ -221,7 +254,7 @@ export default function Dashboard({ questionStore, cardStore, history, activity,
 
 function Tile({ icon, tint, title, text, onClick }: { icon: ReactNode; tint: string; title: string; text: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="card flex min-h-[112px] flex-col items-start justify-between gap-3 p-4 text-left transition active:scale-[0.98]">
+    <button type="button" onClick={onClick} className="card flex min-h-[128px] flex-col items-start justify-between gap-3 p-4 text-left transition active:scale-[0.98]">
       <span className={`flex h-12 w-12 items-center justify-center rounded-md ${tint}`}>{icon}</span>
       <span>
         <span className="block font-bold">{title}</span>

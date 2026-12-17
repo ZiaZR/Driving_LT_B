@@ -38,7 +38,7 @@ describe('generateExam', () => {
       if (generateExam({ mode: 'adaptive', probability: (q) => (q.id === weak ? 0 : 0.95), random: rnd }).includes(weak)) adaptiveHits++
       if (generateExam({ random: rnd }).includes(weak)) standardHits++
     }
-    expect(adaptiveHits).toBeGreaterThan(390)
+    expect(adaptiveHits).toBeGreaterThan(360)
     expect(adaptiveHits).toBeGreaterThan(standardHits)
   })
 

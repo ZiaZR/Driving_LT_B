@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "K3-001",
+    "category": 3,
+    "type": "single",
+    "question": "A circular green signal is lit on the traffic light. Which directions does it allow?",
+    "options": [
+      "Straight ahead only; turns need a separate arrow",
+      "Straight and left, but turning around is not allowed",
+      "Straight and right only; a left turn needs an arrow",
+      "All directions: straight, right, left and turning around"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A green circular signal allows traffic in all directions: straight, right, left and turning around (point 73.1).",
+    "rule": "KET 73.1 — green circle",
+    "ketRef": "73.1",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-002",
+    "category": 3,
+    "type": "single",
+    "question": "A green arrow pointing left is lit on a black background. What does it allow?",
+    "options": [
+      "Turning left and also turning around",
+      "Turning left and turning right",
+      "Turning left and driving straight ahead",
+      "Turning left only; turning around is prohibited"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A green arrow allows traffic in the indicated direction; when turning left is allowed, turning around is also allowed (point 73.2).",
+    "rule": "KET 73.2 — green arrow",
+    "ketRef": "73.2",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-003",
+    "category": 3,
+    "type": "single",
+    "question": "A green arrow is lit in the additional section of a traffic light. How does its meaning compare with a green arrow on a black background?",
+    "options": [
+      "The same: traffic is allowed in that direction",
+      "It is only a recommendation for drivers",
+      "It applies only to pedestrians crossing the road",
+      "It is valid only for drivers turning around"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A green arrow in the additional section of the traffic light has the same meaning as an arrow on the black background (point 73.2).",
+    "rule": "KET 73.2 — additional section",
+    "ketRef": "73.2",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-004",
+    "category": 3,
+    "type": "single",
+    "question": "A green signal with a pedestrian symbol is lit. What does it allow?",
+    "options": [
+      "Pedestrians may cross only after cars have passed",
+      "Pedestrians may walk across the carriageway",
+      "Drivers may turn across the pedestrian crossing",
+      "Cyclists may ride and pedestrians must wait"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A green signal with a pedestrian symbol allows pedestrians to walk (point 73.4).",
+    "rule": "KET 73.4 — pedestrian symbol",
+    "ketRef": "73.4",
+    "tags": [
+      "traffic-lights",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "K3-005",
+    "category": 3,
+    "type": "single",
+    "question": "A green signal with a bicycle symbol is lit. Who may go?",
+    "options": [
+      "Mopeds and motorcycles as well as cyclists",
+      "Cyclists and riders of electric micromobility devices",
+      "Cyclists only; e-scooter riders must wait",
+      "Pedestrians and cyclists on the pavement"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A green signal with a cycle symbol allows cycling on cycles and electric micromobility devices (point 73.5).",
+    "rule": "KET 73.5 — cycle symbol",
+    "ketRef": "73.5",
+    "tags": [
+      "traffic-lights",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "K3-006",
+    "category": 3,
+    "type": "single",
+    "question": "A green signal shows two black arrows: one straight and one to the right. What is allowed?",
+    "options": [
+      "Driving straight and turning left only",
+      "Turning right only, but not going straight",
+      "Driving straight and turning right",
+      "Driving straight, turning right and turning left"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A green signal with black arrows allows traffic in the directions the arrows indicate (point 73.6).",
+    "rule": "KET 73.6 — green with black arrows",
+    "ketRef": "73.6",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-007",
+    "category": 3,
+    "type": "single",
+    "question": "A steady yellow signal is lit on the traffic light. What does it mean?",
+    "options": [
+      "Traffic is allowed and the light will turn red",
+      "Drivers must speed up to clear the intersection",
+      "Traffic is prohibited and the signals will change soon",
+      "Traffic is allowed, but only at reduced speed"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A yellow signal prohibits traffic and informs that the signals will change, except where stopping would need sudden braking (points 73.7, 29 and 166).",
+    "rule": "KET 73.7 — yellow",
+    "ketRef": "73.7",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-008",
+    "category": 3,
+    "type": "single",
+    "question": "A yellow signal with a black arrow pointing left is lit. What does it tell you?",
+    "options": [
+      "A left turn is prohibited until a green arrow comes on",
+      "The signal is faulty and should be ignored",
+      "Left turns are allowed only at walking speed",
+      "Left turns are allowed, but you must give way"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A yellow signal with a black arrow prohibits traffic in that direction and informs which direction will be allowed when the green arrow comes on (point 73.7).",
+    "rule": "KET 73.7 — yellow with arrow",
+    "ketRef": "73.7",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-009",
+    "category": 3,
+    "type": "single",
+    "question": "A yellow signal with a bicycle symbol is lit. To whom does it apply?",
+    "options": [
+      "Cyclists and riders of electric micromobility devices",
+      "Drivers of all motor vehicles at the crossing",
+      "Pedestrians crossing the carriageway",
+      "Only cyclists, not electric micromobility riders"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A yellow signal with a cycle symbol is valid for cycles and electric micromobility devices (point 73.7).",
+    "rule": "KET 73.7 — yellow cycle",
+    "ketRef": "73.7",
+    "tags": [
+      "traffic-lights",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "K3-011",
+    "category": 3,
+    "type": "single",
+    "question": "At a level crossing a white signal is flashing. What does it mean?",
+    "options": [
+      "You may drive on, because the light shows no train comes",
+      "You must stop and wait until the train has passed",
+      "The barrier is about to come down at once",
+      "You may drive on after checking that no train approaches"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A flashing white signal at a level crossing allows traffic after making sure the rail vehicle is not approaching (point 73.10). You still check yourself (point 168).",
+    "rule": "KET 73.10 — white flashing",
+    "ketRef": "73.10, 168",
+    "tags": [
+      "traffic-lights",
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "K3-012",
+    "category": 3,
+    "type": "single",
+    "question": "Two red lights flash alternately at a level crossing. What do they mean?",
+    "options": [
+      "A train has just passed and you may drive on",
+      "Cross only if no train is visible",
+      "Driving across is prohibited; you must stop",
+      "Reduce speed and cross with caution"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A red signal or two alternately flashing red signals prohibit traffic (point 73.11).",
+    "rule": "KET 73.11 — flashing red",
+    "ketRef": "73.11",
+    "tags": [
+      "traffic-lights",
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "K3-013",
+    "category": 3,
+    "type": "single",
+    "question": "A red signal contains a black arrow pointing right. What does it mean?",
+    "options": [
+      "Turning right is prohibited until a green arrow comes on",
+      "Turning right is allowed, but give way to others",
+      "Everything except turning right is prohibited",
+      "Only cyclists may not turn right"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A red signal with a black arrow prohibits traffic in the arrow's direction and informs in which direction driving will be allowed after a green arrow comes on (point 73.11).",
+    "rule": "KET 73.11 — red with arrow",
+    "ketRef": "73.11",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-014",
+    "category": 3,
+    "type": "single",
+    "question": "A red signal with a pedestrian symbol is lit. What does it prohibit?",
+    "options": [
+      "Vehicles driving through the crossing",
+      "Pedestrians walking across the carriageway",
+      "Cyclists riding across the carriageway",
+      "Pedestrians walking along the pavement"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A red signal with a pedestrian symbol prohibits pedestrian traffic (point 73.12).",
+    "rule": "KET 73.12 — red pedestrian",
+    "ketRef": "73.12",
+    "tags": [
+      "traffic-lights",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "K3-015",
+    "category": 3,
+    "type": "single",
+    "question": "A red signal with a bicycle symbol is lit. What does it prohibit?",
+    "options": [
+      "Walking by pedestrians across the road",
+      "Driving of motor vehicles through the crossing",
+      "Only cycling; e-scooters may go on",
+      "Cycling and use of electric micromobility devices"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A red cycle signal prohibits the use of cycles and electric micromobility devices (point 73.13).",
+    "rule": "KET 73.13 — red cycle",
+    "ketRef": "73.13",
+    "tags": [
+      "traffic-lights",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "K3-016",
+    "category": 3,
+    "type": "single",
+    "question": "A green downward-pointing arrow is shown above your lane on a reversible traffic light. What does it mean?",
+    "options": [
+      "You must leave this lane at once",
+      "You may use this lane",
+      "The lane is for buses only",
+      "The lane is about to close"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A green arrow pointing down permits the use of the lane above which it is installed; the red X prohibits it (point 73.14).",
+    "rule": "KET 73.14 — reversible light",
+    "ketRef": "73.14",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-017",
+    "category": 3,
+    "type": "single",
+    "question": "A yellow arrow pointing right is lit above your lane on a reversible traffic light. What must you do?",
+    "options": [
+      "Stop in the lane and wait for a green arrow",
+      "Move into the adjacent lane on the left",
+      "Immediately move into the adjacent lane on the right",
+      "Stay in the lane until the signal turns red"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A yellow arrow to the right or left informs that driving in the lane will be prohibited and obliges road users to change at once to the adjacent lane in the arrow's direction (point 73.14).",
+    "rule": "KET 73.14 — yellow arrow",
+    "ketRef": "73.14",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-018",
+    "category": 3,
+    "type": "single",
+    "question": "The reversible traffic lights above a lane with a double dashed line are switched off. May you enter this lane?",
+    "options": [
+      "Yes, if the lane looks empty at the moment",
+      "Yes, but only when you are overtaking",
+      "No; entering is prohibited if lights are off or yellow",
+      "Yes, if cars are driving in your direction"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When the reversible lights are off or the yellow signal is on, entering the lane marked with a double dashed line is prohibited (point 73.14).",
+    "rule": "KET 73.14 — lights off",
+    "ketRef": "73.14",
+    "tags": [
+      "traffic-lights",
+      "markings"
+    ]
+  },
+  {
+    "id": "K3-019",
+    "category": 3,
+    "type": "single",
+    "question": "In which order are the signals of a vertical traffic light arranged, from top to bottom?",
+    "options": [
+      "Red, yellow, green",
+      "Red, green, yellow",
+      "Yellow, red, green",
+      "Green, yellow, red"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Traffic light signals are arranged vertically from top to bottom as red, yellow, green (point 74).",
+    "rule": "KET 74 — order of signals",
+    "ketRef": "74",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-020",
+    "category": 3,
+    "type": "single",
+    "question": "The signals of a traffic light are arranged horizontally. Where is the red signal?",
+    "options": [
+      "On the right",
+      "In the middle",
+      "At the very top",
+      "On the left"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In a horizontal arrangement the red signal is on the left, the yellow in the middle and the green on the right (point 74).",
+    "rule": "KET 74 — horizontal lights",
+    "ketRef": "74",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-021",
+    "category": 3,
+    "type": "single",
+    "question": "At an intersection you see your own traffic light ahead and, to the side, a light facing the cross street. Which do you follow?",
+    "options": [
+      "The one that most other drivers follow",
+      "The one that is showing green at the moment",
+      "The one meant for your direction of travel",
+      "The one nearest to your vehicle"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Road users follow the signals installed in the direction of their movement and intended for them, and the duplicate lights (point 74).",
+    "rule": "KET 74 — your own signal",
+    "ketRef": "74",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-022",
+    "category": 3,
+    "type": "single",
+    "question": "Some traffic lights also give a sound signal. What is it for?",
+    "options": [
+      "To tell drivers that the light will soon turn green",
+      "To warn drivers of an approaching emergency vehicle",
+      "To tell blind pedestrians that they may cross the carriageway",
+      "To tell pedestrians that the light is faulty"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Traffic light signals may be duplicated by audible signals informing blind pedestrians that they can cross (point 79).",
+    "rule": "KET 79 — audible signal",
+    "ketRef": "79",
+    "tags": [
+      "traffic-lights",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "K3-023",
+    "category": 3,
+    "type": "single",
+    "question": "The red light at a level crossing is accompanied by a sound signal. What does it mean?",
+    "options": [
+      "The sound repeats the red light: stop",
+      "It warns only the train driver",
+      "Drivers may cross if no train is visible",
+      "It means the barrier is out of order"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The red signal at level crossings may be duplicated by an audible signal (point 80). You must obey the lights and sound signals (point 168).",
+    "rule": "KET 80 — audible red",
+    "ketRef": "80, 168",
+    "tags": [
+      "traffic-lights",
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "K3-024",
+    "category": 3,
+    "type": "single",
+    "question": "A traffic light for regular service vehicles shows a white S-shaped signal. What does it mean?",
+    "options": [
+      "Traffic of regular service vehicles is prohibited",
+      "Only turning regular service vehicles must stop",
+      "Regular service vehicles may drive in any direction",
+      "Regular service vehicles may drive but must give way"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An S-shaped white signal prohibits the traffic of regular service vehicles (point 80¹.1).",
+    "rule": "KET 80¹.1 — S-shaped signal",
+    "ketRef": "80¹.1",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-025",
+    "category": 3,
+    "type": "single",
+    "question": "A traffic light for regular service vehicles shows a white horizontal bar. What does it mean?",
+    "options": [
+      "Traffic is prohibited and the signals will change soon",
+      "The traffic light is out of order",
+      "Traffic is allowed in the direction of the bar",
+      "Turning around is allowed for these vehicles"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A horizontal bar prohibits the traffic of regular service vehicles (except in the cases of points 29 and 166) and informs that the signals will change (point 80¹.2).",
+    "rule": "KET 80¹.2 — horizontal bar",
+    "ketRef": "80¹.2",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-026",
+    "category": 3,
+    "type": "single",
+    "question": "A white arrow is lit on the traffic light for regular service vehicles. What does it mean?",
+    "options": [
+      "These vehicles are prohibited from driving that way",
+      "Only these vehicles may drive, in any direction",
+      "These vehicles may drive in the direction of the arrow",
+      "All vehicles may drive in the direction of the arrow"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A white arrow-shaped signal allows the traffic of regular service vehicles in the indicated direction (point 80¹.4).",
+    "rule": "KET 80¹.4 — white arrow",
+    "ketRef": "80¹.4",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-028",
+    "category": 3,
+    "type": "single",
+    "question": "A green arrow pointing right is lit on a black background. May you also turn around?",
+    "options": [
+      "Yes, if you signal right first",
+      "Yes, a right arrow allows every turn",
+      "No; that comes only with a left arrow",
+      "Yes, if no pedestrians are crossing"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Only when turning left is allowed is turning around also allowed (point 73.2). A right arrow allows only the indicated direction.",
+    "rule": "KET 73.2 — right arrow",
+    "ketRef": "73.2",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-029",
+    "category": 3,
+    "type": "single",
+    "question": "A traffic controller has his arms outstretched to the sides. You approach from his right side. What may you do?",
+    "options": [
+      "Drive straight or turn right",
+      "Stop; only the chest and back sides may drive",
+      "Turn left or turn around only",
+      "Drive straight or turn left"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "With arms outstretched or lowered, driving straight and to the right is allowed from the right and left sides (point 77.1.1).",
+    "rule": "KET 77.1 — arms to the sides",
+    "ketRef": "77.1.1",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-031",
+    "category": 3,
+    "type": "single",
+    "question": "The controller's right arm is stretched forward. You approach from the side of his chest. Which way may you go?",
+    "options": [
+      "Straight ahead only",
+      "In all directions",
+      "Straight ahead and to the right",
+      "Only to the right"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "With the right arm outstretched forward, vehicles from the chest side may drive to the right only (point 77.2.2).",
+    "rule": "KET 77.2.2 — right arm forward",
+    "ketRef": "77.2.2",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-032",
+    "category": 3,
+    "type": "single",
+    "question": "The controller's right arm is stretched forward. You approach from his right side. What must you do?",
+    "options": [
+      "Drive straight ahead only",
+      "Turn right only",
+      "Drive on in all directions",
+      "Stop; you must not drive on"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "With the right arm forward, traffic from the back and from the right side is prohibited (point 77.2.3).",
+    "rule": "KET 77.2.3 — right side stops",
+    "ketRef": "77.2.3",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-033",
+    "category": 3,
+    "type": "single",
+    "question": "The controller's right arm is stretched forward. Where may pedestrians cross the carriageway?",
+    "options": [
+      "Anywhere on his left side",
+      "In front of the controller's chest",
+      "Behind the controller's back",
+      "Nowhere at the intersection"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "With the right arm forward, pedestrians may walk across the carriageway behind the back of the controller (point 77.2.4).",
+    "rule": "KET 77.2.4 — pedestrians",
+    "ketRef": "77.2.4",
+    "tags": [
+      "controller",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "K3-034",
+    "category": 3,
+    "type": "single",
+    "question": "You approach a traffic controller, who raises an arm. What must you do?",
+    "options": [
+      "Stop only if pedestrians are crossing",
+      "Stop without changing lanes",
+      "Change to a free lane, then stop",
+      "Slow down and drive on carefully"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When the controller's arm is raised, drivers must stop without changing lanes (point 77.3.2).",
+    "rule": "KET 77.3 — raised arm",
+    "ketRef": "77.3.2",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-035",
+    "category": 3,
+    "type": "multi",
+    "question": "Which signals from an officer or controller require you to stop? Select all that apply.",
+    "options": [
+      "A car overtaking you without any signals",
+      "A pedestrian waving at you from the pavement",
+      "A rod waved and pointed at you",
+      "A circle with a red reflector pointed at you",
+      "STOP shown on the display panel of a service vehicle"
+    ],
+    "correct": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "You must stop when the inspecting officer or controller waves a rod or a red-reflector circle at you, instructs by speaker, or shows STOP on a service vehicle's panel (point 78).",
+    "rule": "KET 78 — stop signals",
+    "ketRef": "78",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-037",
+    "category": 3,
+    "type": "single",
+    "question": "An officer blows a whistle. What is its purpose?",
+    "options": [
+      "To draw the attention of road users",
+      "It allows traffic to drive on",
+      "It is the signal that all traffic must stop",
+      "It signals the end of the stopping order"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The inspecting officer or controller may give a signal with a whistle to draw the attention of road users (point 78).",
+    "rule": "KET 78 — whistle",
+    "ketRef": "78",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-038",
+    "category": 3,
+    "type": "single",
+    "question": "A car with special colours and the service's sign shows STOP on its display panel. What must you do?",
+    "options": [
+      "Ignore it unless blue lights are also on",
+      "Stop immediately at the specified place",
+      "Slow down and stop at the next junction",
+      "Stop only outside built-up areas"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The stop signal may be indicated on the display panel of a car with the service's sign and special colours; the driver must stop immediately (point 78).",
+    "rule": "KET 78 — display panel",
+    "ketRef": "78",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-039",
+    "category": 3,
+    "type": "multi",
+    "question": "Which of these are warning signals under the KET? Select all that apply.",
+    "options": [
+      "Activating an audible signal",
+      "Switching on the interior light",
+      "Activating the emergency light alarm",
+      "Switching between headlamp beams",
+      "Switching on the rear window heating"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Warning signals include turn and brake lights, the audible signal, changing between headlamp lights and the emergency light alarm (point 81).",
+    "rule": "KET 81 — warning signals",
+    "ketRef": "81",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-040",
+    "category": 3,
+    "type": "multi",
+    "question": "When must you use the turn signal? Select all that apply.",
+    "options": [
+      "Before changing lanes",
+      "When entering a roundabout",
+      "When driving past a junction without turning",
+      "Before pulling away from the roadside",
+      "Before exiting a roundabout"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Turn signals are required before starting to drive and stopping, changing lanes, overtaking, turning and exiting a roundabout (point 82); not when entering one (point 86).",
+    "rule": "KET 82, 86",
+    "ketRef": "82.1, 82.2, 86",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-041",
+    "category": 3,
+    "type": "single",
+    "question": "Your left turn signal is faulty. How must you warn others of a left turn?",
+    "options": [
+      "By switching on the hazard lights",
+      "By flashing the headlights twice",
+      "By braking sharply and early",
+      "By hand, with the left arm out sideways"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "If there is no light signal or it is faulty, the driver warns by hand (point 82). The left arm outstretched is the left turn signal (point 83).",
+    "rule": "KET 82, 83 — hand signal",
+    "ketRef": "82, 83",
+    "tags": [
+      "warning-signals",
+      "hand-signals"
+    ]
+  },
+  {
+    "id": "K3-042",
+    "category": 3,
+    "type": "multi",
+    "question": "Which hand signals mean a right turn? Select all that apply.",
+    "options": [
+      "Left arm stretched out straight to the side",
+      "Left or right arm raised",
+      "Left arm stretched out and bent upwards at the elbow",
+      "Right arm stretched out to the side",
+      "Right arm stretched out and bent upwards at the elbow"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "A right turn is signalled by the right arm outstretched, or the left arm outstretched and bent perpendicularly upwards (point 84).",
+    "rule": "KET 84 — right turn by hand",
+    "ketRef": "84",
+    "tags": [
+      "warning-signals",
+      "hand-signals"
+    ]
+  },
+  {
+    "id": "K3-044",
+    "category": 3,
+    "type": "single",
+    "question": "How is braking signalled by hand?",
+    "options": [
+      "By pointing the arm downwards",
+      "By waving the arm at the side",
+      "With the arm stretched out forward",
+      "With the raised left or right arm"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The brake signal is displayed with the raised left or right arm (point 85).",
+    "rule": "KET 85 — brake by hand",
+    "ketRef": "85",
+    "tags": [
+      "warning-signals",
+      "hand-signals"
+    ]
+  },
+  {
+    "id": "K3-045",
+    "category": 3,
+    "type": "single",
+    "question": "When should you switch off your turn signal after the manoeuvre?",
+    "options": [
+      "Before you start the manoeuvre",
+      "Immediately after the manoeuvre",
+      "Only after the next intersection",
+      "After driving a further 100 m"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Warning signals must be ended immediately after the manoeuvre; hand signals may end just before it (point 86).",
+    "rule": "KET 86 — ending signals",
+    "ketRef": "86",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-046",
+    "category": 3,
+    "type": "single",
+    "question": "When must you start displaying a turn signal before a manoeuvre?",
+    "options": [
+      "After you have started the manoeuvre",
+      "Only if another vehicle is close",
+      "At the moment you turn the wheel",
+      "In advance, before the manoeuvre"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Warning signals must be started in advance, before the manoeuvre, and displayed so as not to mislead others (point 86).",
+    "rule": "KET 86 — signal in advance",
+    "ketRef": "86",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-047",
+    "category": 3,
+    "type": "single",
+    "question": "You signal a left turn on a side road before joining a main road. Does the signal give you priority over main road traffic?",
+    "options": [
+      "Yes, but only outside built-up areas",
+      "Yes, other drivers must then give way to you",
+      "Yes, if you also flash the headlights",
+      "No; signalling gives no right of way"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The driver displaying a signal does not acquire the right of way (point 87). Side-road drivers still give way (point 154).",
+    "rule": "KET 87 — signals give no priority",
+    "ketRef": "87, 154",
+    "tags": [
+      "warning-signals",
+      "priority"
+    ]
+  },
+  {
+    "id": "K3-049",
+    "category": 3,
+    "type": "single",
+    "question": "You are overtaking in a built-up area. How may you draw the attention of the driver ahead?",
+    "options": [
+      "By sounding the horn",
+      "By switching on the hazard lights",
+      "By switching between your headlamp beams",
+      "By switching on the front fog lights"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The driver being overtaken may be alerted by switching between lights; an audible signal may only be used outside built-up areas (point 89).",
+    "rule": "KET 89 — overtaking signals",
+    "ketRef": "89",
+    "tags": [
+      "warning-signals",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "K3-050",
+    "category": 3,
+    "type": "multi",
+    "question": "Outside a built-up area, how may you draw the attention of the driver you are overtaking? Select all that apply.",
+    "options": [
+      "By switching on the rear fog lamp",
+      "By switching between your headlamp beams",
+      "By switching on the hazard lights",
+      "By sounding the horn"
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "explanation": "To draw attention of the driver being overtaken, you may switch between lights, and outside built-up areas also use the horn (point 89).",
+    "rule": "KET 89",
+    "ketRef": "89",
+    "tags": [
+      "warning-signals",
+      "overtaking",
+      "horn"
+    ]
+  },
+  {
+    "id": "K3-051",
+    "category": 3,
+    "type": "single",
+    "question": "At night you want to warn a driver ahead by flashing your main beam. When is this prohibited?",
+    "options": [
+      "When there is a vehicle in front of you",
+      "When the road surface is wet",
+      "Outside built-up areas, on any road",
+      "When it may dazzle, even through a mirror"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Using main-beam headlamps as a warning is prohibited if they may dazzle other drivers, even through the rear-view mirror (point 90).",
+    "rule": "KET 90 — main beam warning",
+    "ketRef": "90",
+    "tags": [
+      "warning-signals",
+      "lights"
+    ]
+  },
+  {
+    "id": "K3-052",
+    "category": 3,
+    "type": "single",
+    "question": "You stop on an unlit road at night. Which light must you switch on?",
+    "options": [
+      "None, if the dipped beam stays on",
+      "The main-beam headlamps",
+      "The front fog lights",
+      "The emergency light alarm"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The emergency light alarm must be on after the driver has stopped on unlit sections of the road in the dark hours or poor visibility (point 91.4).",
+    "rule": "KET 91.4 — hazard lights",
+    "ketRef": "91.4",
+    "tags": [
+      "warning-signals",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "K3-053",
+    "category": 3,
+    "type": "single",
+    "question": "A broken-down car is being towed. What must be on in the towed car, if it has one?",
+    "options": [
+      "The emergency light alarm",
+      "The rear fog light",
+      "The main-beam headlamps",
+      "The flashing orange light"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The emergency light alarm must be on when the vehicle is towed or carried with its front or rear end on a support device (point 91.5).",
+    "rule": "KET 91.5 — towing",
+    "ketRef": "91.5",
+    "tags": [
+      "warning-signals",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "K3-054",
+    "category": 3,
+    "type": "single",
+    "question": "Your car carries the distinguishing signs for transporting children. When must the emergency light alarm be on?",
+    "options": [
+      "While the children board or get out",
+      "Whenever the vehicle is moving",
+      "Only when the vehicle is parked for an hour",
+      "Only when it is dark"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The emergency light alarm must be on during boarding and dropping off children from vehicles with the distinguishing signs (point 91.8).",
+    "rule": "KET 91.8 — children",
+    "ketRef": "91.8",
+    "tags": [
+      "warning-signals",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "K3-055",
+    "category": 3,
+    "type": "single",
+    "question": "A police officer has stopped your car. Which light must you switch on?",
+    "options": [
+      "The emergency light alarm",
+      "The interior light only",
+      "The main-beam headlamps",
+      "The flashing orange light"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "After the driver has stopped the vehicle on the inspecting officer's signal, the emergency light alarm must be on (point 91.3).",
+    "rule": "KET 91.3 — stopped by an officer",
+    "ketRef": "91.3",
+    "tags": [
+      "warning-signals",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "K3-058",
+    "category": 3,
+    "type": "numeric",
+    "question": "Your hazard lights do not work. After a forced stop you must place the emergency stop sign if your car would be visible to others from less than how many metres?",
+    "answer": 100,
+    "unit": "m",
+    "explanation": "The sign is needed after a forced stop where the vehicle would be visible less than 100 m away, if the emergency light signal does not work (point 92).",
+    "rule": "KET 92 — 100 m visibility",
+    "ketRef": "92",
+    "tags": [
+      "warning-signals",
+      "distances"
+    ]
+  },
+  {
+    "id": "K3-059",
+    "category": 3,
+    "type": "single",
+    "question": "Which driver is not required to place an emergency stop sign after a forced stop?",
+    "options": [
+      "A driver of a farm tractor",
+      "A driver of a heavy lorry",
+      "A driver of a passenger car",
+      "A motorcyclist without a trailer"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 92 requires the sign from drivers of motor vehicles, except mopeds and motorcycles without a trailer, and from tractor and self-propelled machine drivers.",
+    "rule": "KET 92 — who places the sign",
+    "ketRef": "92",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-060",
+    "category": 3,
+    "type": "multi",
+    "question": "When must a car driver place an emergency stop sign if the hazard lights fail? Select all that apply.",
+    "options": [
+      "After any stop longer than five minutes",
+      "After a forced stop with under 100 m visibility",
+      "After a forced stop in a no-stopping place",
+      "After a road accident",
+      "After parking in a marked parking space"
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "With a failed or missing emergency light, the sign is required after a forced stop where stopping is prohibited, after an accident, or where visibility is under 100 m (point 92).",
+    "rule": "KET 92",
+    "ketRef": "92",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-064",
+    "category": 3,
+    "type": "single",
+    "question": "You pull away from the roadside. When must you display the turn signal?",
+    "options": [
+      "Only if a vehicle is behind you",
+      "Only at night",
+      "Only if you are turning at a junction",
+      "Before you start to drive"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The turn signal must be displayed before starting to drive and before stopping (point 82.1).",
+    "rule": "KET 82.1 — starting to drive",
+    "ketRef": "82.1",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-065",
+    "category": 3,
+    "type": "single",
+    "question": "You bypass a parked obstacle on a straight road. When must you signal?",
+    "options": [
+      "Only after you have passed it",
+      "Only if the obstacle is a vehicle",
+      "Before bypassing and when it ends",
+      "Not at all, because you do not turn"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The driver must warn before bypassing an obstacle and when ending the bypass (point 82.2).",
+    "rule": "KET 82.2 — bypassing",
+    "ketRef": "82.2",
+    "tags": [
+      "warning-signals"
+    ]
+  },
+  {
+    "id": "K3-068",
+    "category": 3,
+    "type": "single",
+    "question": "An oncoming driver dazzles you with main beam. Which light signal does the KET require you to switch on?",
+    "options": [
+      "The rear fog lamp",
+      "The emergency light alarm",
+      "Your own main-beam headlamps",
+      "The flashing orange light"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The emergency light alarm must be on when the driver is being dazzled (point 91.6).",
+    "rule": "KET 91.6 — dazzled",
+    "ketRef": "91.6",
+    "tags": [
+      "warning-signals",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "K3-069",
+    "category": 3,
+    "type": "multi",
+    "question": "Which traffic light signals prohibit traffic? Select all that apply.",
+    "options": [
+      "Red and yellow lit together",
+      "A flashing yellow signal",
+      "Two flashing red signals",
+      "A flashing green signal",
+      "A red signal"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Red, two alternately flashing red signals, and red with yellow prohibit traffic (points 73.8 and 73.11). Flashing yellow and flashing green allow it (points 73.3 and 73.9).",
+    "rule": "KET 73.8, 73.11",
+    "ketRef": "73.3, 73.8, 73.9, 73.11",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-070",
+    "category": 3,
+    "type": "multi",
+    "question": "Which traffic light signals allow traffic? Select all that apply.",
+    "options": [
+      "A flashing green signal",
+      "A flashing yellow signal",
+      "A circular green signal",
+      "A red signal with a black arrow pointing right",
+      "Red and yellow lit together"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Green, flashing green and flashing yellow allow traffic (points 73.1, 73.3, 73.9). Red with yellow and a red signal with an arrow prohibit it (points 73.8 and 73.11).",
+    "rule": "KET 73",
+    "ketRef": "73.1, 73.3, 73.8, 73.9, 73.11",
+    "tags": [
+      "traffic-lights"
+    ]
+  },
+  {
+    "id": "K3-071",
+    "category": 3,
+    "type": "multi",
+    "question": "The controller stands with his arms outstretched to the sides. Who may move? Select all that apply.",
+    "options": [
+      "Vehicles coming from the side of his back",
+      "Pedestrians crossing the carriageway",
+      "Vehicles coming from the side of his chest",
+      "Vehicles from the right and left sides going straight",
+      "Vehicles from the right and left sides turning right"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "With arms to the sides, traffic straight and right from the right and left sides and pedestrian crossing are allowed; chest and back sides are stopped (point 77.1).",
+    "rule": "KET 77.1",
+    "ketRef": "77.1",
+    "tags": [
+      "controller"
+    ]
+  },
+  {
+    "id": "K3-072",
+    "category": 3,
+    "type": "multi",
+    "question": "A school bus stops to let students out. Which statements are correct? Select all that apply.",
+    "options": [
+      "The lights go off when the bus moves again",
+      "The lights are used only after dark",
+      "The lights stay on during the whole journey",
+      "The driver switches on the orange flashing lights"
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "The flashing orange warning lights are on during boarding and dropping off, and off while the school bus is moving (point 93).",
+    "rule": "KET 93",
+    "ketRef": "93",
+    "tags": [
+      "warning-signals",
+      "school-bus"
+    ]
+  }
+]

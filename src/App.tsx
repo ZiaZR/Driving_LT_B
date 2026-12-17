@@ -6,7 +6,7 @@ import { usePwa } from './hooks/usePwa'
 import { questionProbability } from './lib/readiness'
 import { gradeForAnswer, review, type Grade, type SrsStore } from './lib/srs'
 import type { ExamResult, ExamSummary, LearnFilter, Mode } from './lib/types'
-import { bump, DAILY_GOAL, dayKey, type Activity } from './lib/activity'
+import { bump, dailyGoal, dayKey, type Activity } from './lib/activity'
 import { feedback } from './lib/feedback'
 import Dashboard from './modes/Dashboard'
 import { TermHintsContext } from './components/termHints'
@@ -102,8 +102,8 @@ export default function App() {
       setQuestionStore((s) => ({ ...s, [id]: review(s[id], gradeForAnswer(correct, guessed)) }))
       setActivity((a) => bump(a))
       // Celebrate the moment the daily goal is reached.
-      if ((activity[dayKey()] ?? 0) + 1 === DAILY_GOAL) {
-        setToast(`Daily goal reached — ${DAILY_GOAL} answers today!`)
+      if ((activity[dayKey()] ?? 0) + 1 === dailyGoal()) {
+        setToast(`Daily goal reached — ${dailyGoal()} answers today!`)
         feedback.celebrate()
       }
     },
@@ -177,11 +177,11 @@ export default function App() {
                 <ChevronLeft size={26} />
               </button>
             ) : (
-              <button type="button" onClick={() => go('home')} aria-label="Šviesa home" className="flex h-12 w-12 shrink-0 items-center justify-center">
+              <button type="button" onClick={() => go('home')} aria-label="Šviesa home" className="flex h-12 w-12 shrink-0 items-center justify-center lg:hidden">
                 <LogoMark size={32} />
               </button>
             )}
-            <h1 className="flex-1 truncate pl-1 text-title3 font-extrabold">{TITLES[mode]}</h1>
+            <h1 className="flex-1 truncate pl-1 text-title3 font-extrabold lg:pl-4 lg:text-title2 lg:font-black">{TITLES[mode]}</h1>
             {!online && (
               <span className="chip mr-2 border-amber-500/60 bg-amber-50 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" title="You are offline. Everything still works and your progress is saved on this device.">
                 <WifiOff size={14} /> Offline

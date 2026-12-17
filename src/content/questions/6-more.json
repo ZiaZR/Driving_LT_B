@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "E6-100",
+    "category": 6,
+    "type": "single",
+    "question": "It is night and you are driving on an unlit country road with no other traffic. Which headlamps must you use?",
+    "options": [
+      "Main-beam or dipped-beam headlamps",
+      "Only the side (position) lamps at front and rear",
+      "Only the front fog lamps, to avoid dazzling anyone",
+      "Only the daytime running lamps of the car"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In the dark hours of the day drivers must drive with main-beam or dipped-beam headlamps on. Position lamps, fog lamps or daytime lamps alone are not enough.",
+    "rule": "KET — Lights in the dark",
+    "ketRef": "94",
+    "tags": [
+      "lights",
+      "night"
+    ]
+  },
+  {
+    "id": "E6-101",
+    "category": 6,
+    "type": "single",
+    "question": "At noon thick fog reduces your visibility to about 50 m. What must you do with your lights?",
+    "options": [
+      "No lights are needed, because it is daytime",
+      "Dipped-beam or main-beam headlamps on",
+      "Only the hazard lights must be switched on",
+      "Only the rear fog lamp must be switched on"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The rule applies in the dark hours and also in poor visibility conditions. Fog at noon is poor visibility, so headlamps must be on.",
+    "rule": "KET — Lights in poor visibility",
+    "ketRef": "94",
+    "tags": [
+      "lights",
+      "fog"
+    ]
+  },
+  {
+    "id": "E6-103",
+    "category": 6,
+    "type": "multi",
+    "question": "You are driving at night with main beam on. In which situations must you switch to dipped beam? Select all that apply.",
+    "options": [
+      "You enter a properly lit road",
+      "The road ahead is straight and completely empty",
+      "An oncoming vehicle is 150 m ahead",
+      "Main beam could dazzle a driver ahead of you",
+      "You are driving on a road that has a shoulder"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Main beam must be dipped on properly lit roads (95.1), at 150 m or less from an oncoming vehicle (95.2) and whenever it may dazzle others, even those driving in the same direction (95.3).",
+    "rule": "KET — Switching to dipped beam",
+    "ketRef": "95.1, 95.2, 95.3",
+    "tags": [
+      "lights",
+      "dazzle"
+    ]
+  },
+  {
+    "id": "E6-104",
+    "category": 6,
+    "type": "single",
+    "question": "At night you are on an unlit road using main beam. You are following a car 80 m ahead in your lane. What should you do?",
+    "options": [
+      "Switch to dipped beam, so you do not dazzle the driver ahead",
+      "Keep main beam, because only oncoming drivers can be dazzled",
+      "Keep main beam and flash it to show you are there",
+      "Switch off all lights briefly so the driver can see you"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Main beam must be switched to dipped beam whenever it may dazzle other drivers, even those travelling in the same direction. Your main beam can dazzle the driver ahead through the mirror (95.3).",
+    "rule": "KET — Switching to dipped beam",
+    "ketRef": "95.3",
+    "tags": [
+      "lights",
+      "dazzle"
+    ]
+  },
+  {
+    "id": "E6-105",
+    "category": 6,
+    "type": "single",
+    "question": "You drive in a town at night. Street lights make the road properly lit. Which beam do you use?",
+    "options": [
+      "Main beam, because it is dark",
+      "Dipped beam",
+      "Main beam, if there is no oncoming traffic",
+      "Either, it makes no difference"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "On properly lit roads main-beam headlamps must be switched to dipped-beam headlamps.",
+    "rule": "KET — Switching to dipped beam",
+    "ketRef": "95.1",
+    "tags": [
+      "lights",
+      "night"
+    ]
+  },
+  {
+    "id": "E6-108",
+    "category": 6,
+    "type": "single",
+    "question": "Bright light from a car behind you dazzles you through the mirror. What does the KET require of you?",
+    "options": [
+      "Hazard lights on, slow down, keep direction, stop if needed",
+      "Swerve to the shoulder to get away from the light",
+      "Brake as hard as possible and stop in your lane",
+      "Flash your main beam at the car behind you"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A dazzled driver must switch on the emergency light alarm, slow down without changing the direction of travel, and stop if necessary.",
+    "rule": "KET — Dazzled driver",
+    "ketRef": "96",
+    "tags": [
+      "dazzle",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "E6-113",
+    "category": 6,
+    "type": "single",
+    "question": "You want to warn the drivers behind you about a danger on the road ahead. Which signal is correct under the KET?",
+    "options": [
+      "Flash the main beam repeatedly",
+      "Switch on the hazard lights",
+      "Switch on the rear fog lamp",
+      "Switch on the front fog lamps"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The emergency light alarm is used when a driver wants to warn others of an obstacle or danger. Main beam must not be used as a warning if it may dazzle others.",
+    "rule": "KET — Hazard lights",
+    "ketRef": "91.7, 90",
+    "tags": [
+      "hazard-lights",
+      "warning"
+    ]
+  },
+  {
+    "id": "E6-114",
+    "category": 6,
+    "type": "single",
+    "question": "Is it permitted to flash main beam at a car in front as a warning?",
+    "options": [
+      "Yes, if it is dark and the road is empty",
+      "Yes, if you flash it only once, briefly",
+      "No, not if it may dazzle, even via the mirror",
+      "Yes, but only outside built-up areas"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Using main-beam headlamps as a warning sign is prohibited if they may dazzle other drivers, even through the rear-view mirror.",
+    "rule": "KET — Main beam as a warning",
+    "ketRef": "90",
+    "tags": [
+      "dazzle",
+      "lights"
+    ]
+  },
+  {
+    "id": "E6-115",
+    "category": 6,
+    "type": "single",
+    "question": "A police officer signals you to stop at the roadside. What must you switch on after stopping?",
+    "options": [
+      "The main-beam headlamps",
+      "The rear fog lamp",
+      "Nothing, if it is daytime",
+      "The hazard lights"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The emergency light alarm must be on after the vehicle has been stopped by an inspecting officer.",
+    "rule": "KET — Hazard lights",
+    "ketRef": "91.3",
+    "tags": [
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "E6-116",
+    "category": 6,
+    "type": "multi",
+    "question": "In which of these cases must the hazard lights be on? Select all that apply.",
+    "options": [
+      "Your car is being towed",
+      "You stopped on an unlit road in the dark",
+      "You are overtaking a slow lorry",
+      "You are dazzled by another driver",
+      "You are reversing into a parking space"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The emergency light alarm must be on when the vehicle is towed (91.5), after stopping on unlit road sections in the dark (91.4) and when the driver is being dazzled (91.6).",
+    "rule": "KET — Hazard lights",
+    "ketRef": "91.4, 91.5, 91.6",
+    "tags": [
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "E6-118",
+    "category": 6,
+    "type": "single",
+    "question": "A minibus carries children and has the 'children' distinguishing signs. What must its driver do while children get on and off?",
+    "options": [
+      "Switch on the main-beam headlamps",
+      "Switch off the engine and lights",
+      "Switch on the hazard lights",
+      "Use the rear fog lamp"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The emergency light alarm must be on during boarding and dropping out of children from vehicles with the distinguishing signs for the carriage of children.",
+    "rule": "KET — Hazard lights",
+    "ketRef": "91.8",
+    "tags": [
+      "children",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "E6-119",
+    "category": 6,
+    "type": "single",
+    "question": "The driver of a school bus lets students on and off. Which lights must be switched on?",
+    "options": [
+      "The blue flashing lights on the roof",
+      "The main-beam headlamps and the horn",
+      "Only the hazard lights at the rear",
+      "The flashing orange warning lights"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "During boarding and dropping out of students the driver must switch on the flashing orange warning lights. They must be off when the bus is moving.",
+    "rule": "KET — School bus lights",
+    "ketRef": "93",
+    "tags": [
+      "school-bus",
+      "lights"
+    ]
+  },
+  {
+    "id": "E6-120",
+    "category": 6,
+    "type": "single",
+    "question": "When must the flashing orange warning lights on a school bus be switched off?",
+    "options": [
+      "When the school bus is moving",
+      "When it is daylight",
+      "Only when the engine is switched off",
+      "When the students are on board"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The flashing orange warning lights are for boarding/dropping out of students. They must be switched off when the school bus is moving.",
+    "rule": "KET — School bus lights",
+    "ketRef": "93",
+    "tags": [
+      "school-bus",
+      "lights"
+    ]
+  },
+  {
+    "id": "E6-121",
+    "category": 6,
+    "type": "single",
+    "question": "Your hazard lights do not work and you must stop where other drivers would see your car only from less than 100 m. What must you do?",
+    "options": [
+      "Stay in the car with the dipped beam on",
+      "Place the emergency stop sign behind it at once",
+      "Stand by the road and wave at approaching drivers",
+      "Leave the bonnet open and wait in the car"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If the hazard lights fail or are missing and the stopped vehicle would be visible from less than 100 m, the driver must immediately place the emergency stop sign.",
+    "rule": "KET — Emergency stop sign",
+    "ketRef": "92",
+    "tags": [
+      "warning-triangle"
+    ]
+  },
+  {
+    "id": "E6-122",
+    "category": 6,
+    "type": "single",
+    "question": "Which road user does NOT have to place an emergency stop sign after a forced stop or accident?",
+    "options": [
+      "The driver of a passenger car or a van",
+      "The driver of a tractor on a public road",
+      "The rider of a motorcycle without a trailer",
+      "The driver of a truck in a built-up area"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The duty to place an emergency stop sign applies to motor vehicles except mopeds and motorcycles without a trailer, and to tractors and self-propelled machines.",
+    "rule": "KET — Emergency stop sign",
+    "ketRef": "92",
+    "tags": [
+      "warning-triangle"
+    ]
+  },
+  {
+    "id": "E6-123",
+    "category": 6,
+    "type": "single",
+    "question": "You are involved in a road accident. What is your first duty?",
+    "options": [
+      "Drive on to a safer place far from the scene",
+      "Phone your insurer before doing anything else",
+      "Take photos of the damage before you do anything",
+      "Stop at once without added risk and mark the scene"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Each road user involved must stop immediately without posing an additional risk to traffic, and mark the scene with the hazard lights and emergency stop sign.",
+    "rule": "KET — Duties after an accident",
+    "ketRef": "219.1",
+    "tags": [
+      "accident"
+    ]
+  },
+  {
+    "id": "E6-124",
+    "category": 6,
+    "type": "multi",
+    "question": "You were involved in an accident with no injured people. Which duties apply to you? Select all that apply.",
+    "options": [
+      "Pay the other driver for the damage on the spot",
+      "Mark the scene of the accident",
+      "Hand your car keys to the other driver as security",
+      "Show your ID or licence and insurer details on request",
+      "Take measures to keep traffic safe at the scene"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Under 219 you must stop and mark the scene, take measures for safe traffic, and present a valid ID or driving licence and insurance information on request.",
+    "rule": "KET — Duties after an accident",
+    "ketRef": "219.1, 219.2, 219.3",
+    "tags": [
+      "accident"
+    ]
+  },
+  {
+    "id": "E6-125",
+    "category": 6,
+    "type": "single",
+    "question": "After a minor collision the other driver asks for your details. What must you present?",
+    "options": [
+      "Only your vehicle registration number and the car make",
+      "A valid ID or driving licence and your insurer details",
+      "Only your phone number and your home address",
+      "Nothing at all until the police have arrived"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "If other road users involved require it, you must present a valid personal identity document or driving licence and the information needed to determine your insurance company.",
+    "rule": "KET — Duties after an accident",
+    "ketRef": "219.3",
+    "tags": [
+      "accident",
+      "insurance"
+    ]
+  },
+  {
+    "id": "E6-127",
+    "category": 6,
+    "type": "single",
+    "question": "Someone is injured in an accident and you had to leave the scene to call the police. What must you do afterwards?",
+    "options": [
+      "Wait at home for the police to contact you",
+      "Go on with your journey, since the police were informed",
+      "Ask a passer-by to wait for you and leave",
+      "Return to the scene and wait for the police to arrive"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "After informing the police you must return to the scene of the accident and wait for the police to arrive, unless they allow you to leave.",
+    "rule": "KET — Accident with injuries",
+    "ketRef": "219.4",
+    "tags": [
+      "accident",
+      "injury"
+    ]
+  },
+  {
+    "id": "E6-128",
+    "category": 6,
+    "type": "single",
+    "question": "An injured pedestrian needs help and you cannot call an ambulance. What must you do?",
+    "options": [
+      "Take them to the nearest healthcare facility if this is safe for them",
+      "Leave them by the road and drive to the hospital to report it",
+      "Wait for a passing ambulance and do nothing in the meantime",
+      "Only inform the police when you get home later that day"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "If an ambulance cannot be called, the road user must take the victim to the nearest personal healthcare facility by their own vehicle, unless this would endanger the victim's life or health.",
+    "rule": "KET — First aid and transport",
+    "ketRef": "219.5",
+    "tags": [
+      "accident",
+      "first-aid"
+    ]
+  },
+  {
+    "id": "E6-130",
+    "category": 6,
+    "type": "single",
+    "question": "Police have been called to an accident. What does the KET say about the scene?",
+    "options": [
+      "Clean up the debris and move the cars so the road looks normal",
+      "Remove all vehicles at once, whatever the traffic situation is",
+      "Keep the scene unchanged and protect traces, if traffic is safe",
+      "Do nothing, because the scene is the job of the police"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Where the police are called, road users must, as far as it does not endanger traffic, prevent the circumstances from changing and protect the traces of the accident.",
+    "rule": "KET — Duties after an accident",
+    "ketRef": "219.2",
+    "tags": [
+      "accident",
+      "police"
+    ]
+  },
+  {
+    "id": "E6-131",
+    "category": 6,
+    "type": "single",
+    "question": "Two cars collide, nobody is hurt and both drivers agree on what happened. What must they do if they do not call the police?",
+    "options": [
+      "Exchange phone numbers and each drive away from the scene",
+      "Take photos with phones and sign nothing at all",
+      "Wait at the scene for the insurers to come and visit",
+      "Draw the scheme in the accident statement and all sign it"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "With no injuries and an agreement on the circumstances, the road users must draw the scheme in the accident statement, describe the circumstances and have all involved sign.",
+    "rule": "KET — Accident statement",
+    "ketRef": "220",
+    "tags": [
+      "accident",
+      "statement"
+    ]
+  },
+  {
+    "id": "E6-132",
+    "category": 6,
+    "type": "single",
+    "question": "After a minor accident the drivers disagree about how it happened. What must they do?",
+    "options": [
+      "Call the police to the scene",
+      "Sign the statement anyway and argue later",
+      "Each write their own version and leave",
+      "Drive to the nearest garage and let it decide"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In the event of disagreement about the circumstances of the accident, the road users involved must call the police to the scene.",
+    "rule": "KET — Accident statement",
+    "ketRef": "220",
+    "tags": [
+      "accident",
+      "police"
+    ]
+  },
+  {
+    "id": "E6-133",
+    "category": 6,
+    "type": "multi",
+    "question": "You have no accident statement form after a damage-only collision. What must the sheet of paper you use contain? Select all that apply.",
+    "options": [
+      "The scheme of the accident",
+      "The stamp of an insurance company",
+      "The signatures of the road users involved",
+      "The vehicles, road users and any witnesses",
+      "The approval of a police officer"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "If there is no statement form, the circumstances and scheme can be drawn on clean paper, showing the road users, vehicles and witnesses, and confirmed by the signatures of the road users involved.",
+    "rule": "KET — Accident statement",
+    "ketRef": "220",
+    "tags": [
+      "accident",
+      "statement"
+    ]
+  },
+  {
+    "id": "E6-134",
+    "category": 6,
+    "type": "single",
+    "question": "While parking you scratch another car and its owner is not there. What does the KET require?",
+    "options": [
+      "Leave a note under the wiper and drive away",
+      "Drive away, because the damage is only minor",
+      "Report it at once to the owner, or else to the police",
+      "Report it to the police only if the owner calls you"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "If there is only property damage and the victim is not present, you must immediately report it to the victim and, if this is not possible, to the police.",
+    "rule": "KET — Damage-only accident",
+    "ketRef": "222",
+    "tags": [
+      "accident",
+      "parking"
+    ]
+  },
+  {
+    "id": "E6-135",
+    "category": 6,
+    "type": "single",
+    "question": "Right after an accident a friend offers you some alcohol to calm you down. What does the KET say?",
+    "options": [
+      "A small amount of alcohol is allowed after an accident",
+      "Alcohol is allowed if the police have not arrived yet",
+      "Only medicines are forbidden, while alcohol is allowed",
+      "Take no alcohol, medicines or drugs until tested or you refuse"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Road users involved in an accident must refrain from alcohol, medicines, drugs or other intoxicating substances immediately after the accident until tested for sobriety or intoxication, or until they have refused to be tested.",
+    "rule": "KET — After the accident",
+    "ketRef": "221",
+    "tags": [
+      "accident",
+      "alcohol"
+    ]
+  },
+  {
+    "id": "E6-136",
+    "category": 6,
+    "type": "single",
+    "question": "At the scene of an accident, which signals must the driver use?",
+    "options": [
+      "Hazard lights and the emergency stop sign",
+      "Main-beam headlamps and a long blast of the horn",
+      "Rear fog lamp and a long blast of the horn",
+      "Dipped-beam headlamps and the parking brake"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The emergency light alarm must be on in the event of an accident, and the emergency stop sign must be placed behind the vehicle.",
+    "rule": "KET — Marking the scene",
+    "ketRef": "91.2, 92",
+    "tags": [
+      "accident",
+      "warning-triangle"
+    ]
+  },
+  {
+    "id": "E6-137",
+    "category": 6,
+    "type": "single",
+    "question": "Who must stop and take action after a road accident?",
+    "options": [
+      "Only the driver who caused the accident",
+      "Each driver or other road user involved",
+      "Only the driver of the larger vehicle",
+      "Only the driver who was hit by the other"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 219 says each driver or other road user involved in the accident must stop immediately and carry out the listed duties.",
+    "rule": "KET — Duties after an accident",
+    "ketRef": "219",
+    "tags": [
+      "accident"
+    ]
+  },
+  {
+    "id": "E6-138",
+    "category": 6,
+    "type": "single",
+    "question": "Your car is towed on a rope. Who may sit at the wheel of the towed car?",
+    "options": [
+      "Any passenger, because the engine is off",
+      "Nobody, the towed car must be empty",
+      "A person who is entitled to drive that vehicle",
+      "Any adult passenger without a licence"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The towed vehicle can be driven only by a person entitled to drive it. A vehicle may not be towed without its driver.",
+    "rule": "KET — Towing",
+    "ketRef": "214, 217.3",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-139",
+    "category": 6,
+    "type": "single",
+    "question": "May you tow a broken-down car with a rigid tow if nobody sits in it?",
+    "options": [
+      "Yes, if the rigid tow is shorter than 4 m",
+      "Yes, if you drive slowly and keep the lights on",
+      "Yes, if the hazard lights of both cars are on",
+      "No, a vehicle must not be towed without a driver"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "It is prohibited to tow a vehicle, with a rigid or a flexible tow, without a driver in the vehicle that is being towed.",
+    "rule": "KET — Towing",
+    "ketRef": "217.3",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-140",
+    "category": 6,
+    "type": "multi",
+    "question": "A car has a defective steering mechanism. Which ways of transporting it does the KET allow? Select all that apply.",
+    "options": [
+      "On the platform of a towing vehicle",
+      "With a rigid tow of no more than 4 m",
+      "With its front or rear on a support device",
+      "With a flexible tow between 4 and 6 m"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "A vehicle with a defective steering mechanism may be transported on a platform or with its front or rear on a special support device. Towing it with a rigid or flexible tow is prohibited.",
+    "rule": "KET — Towing",
+    "ketRef": "214, 217.1",
+    "tags": [
+      "towing",
+      "steering"
+    ]
+  },
+  {
+    "id": "E6-141",
+    "category": 6,
+    "type": "numeric",
+    "question": "What is the maximum length of a rigid tow?",
+    "answer": 4,
+    "unit": "m",
+    "explanation": "A rigid tow must not be longer than 4 m.",
+    "rule": "KET — Towing",
+    "ketRef": "215",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-142",
+    "category": 6,
+    "type": "numeric",
+    "question": "What is the minimum length of a flexible tow?",
+    "answer": 4,
+    "unit": "m",
+    "explanation": "The length of a flexible tow must be between 4 m and 6 m.",
+    "rule": "KET — Towing",
+    "ketRef": "215",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-143",
+    "category": 6,
+    "type": "numeric",
+    "question": "What is the maximum length of a flexible tow?",
+    "answer": 6,
+    "unit": "m",
+    "explanation": "The length of a flexible tow must be between 4 m and 6 m.",
+    "rule": "KET — Towing",
+    "ketRef": "215",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-144",
+    "category": 6,
+    "type": "single",
+    "question": "How must a flexible tow be made visible?",
+    "options": [
+      "A reflective sticker stuck at each end of the tow",
+      "Bright flags or panels, or bright and at least 50 mm wide",
+      "A small warning triangle hung in the middle of it",
+      "No marking, if the hazard lights of the towing car are on"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A flexible tow must be marked with brightly coloured flags (panels), or must be brightly coloured and not narrower than 50 mm.",
+    "rule": "KET — Towing",
+    "ketRef": "215",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-146",
+    "category": 6,
+    "type": "single",
+    "question": "A road is partly covered with snow. Which kind of towing is prohibited?",
+    "options": [
+      "Towing with a rigid tow",
+      "Towing with any kind of tow",
+      "Towing with a flexible tow",
+      "Towing is allowed with both"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "It is prohibited to tow with a flexible tow if at least part of the carriageway is covered with snow or ice.",
+    "rule": "KET — Towing",
+    "ketRef": "217.2",
+    "tags": [
+      "towing",
+      "snow"
+    ]
+  },
+  {
+    "id": "E6-147",
+    "category": 6,
+    "type": "single",
+    "question": "You must tow a car whose main brakes do not work. Which is prohibited?",
+    "options": [
+      "Towing it at night",
+      "Towing it in the rain",
+      "Towing it on a downhill road",
+      "A flexible tow"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Towing a vehicle with faulty main brakes by a flexible tow is prohibited. With a rigid tow it is prohibited only when the towed vehicle's mass is more than half of the towing vehicle's mass.",
+    "rule": "KET — Towing",
+    "ketRef": "217.2, 217.5",
+    "tags": [
+      "towing",
+      "brakes"
+    ]
+  },
+  {
+    "id": "E6-148",
+    "category": 6,
+    "type": "single",
+    "question": "When is it prohibited to tow a car with faulty main brakes on a rigid tow?",
+    "options": [
+      "When its mass with load is over half the towing car's",
+      "When the road is wet or slippery for the tyres",
+      "Whenever the car's mass is over 1 tonne in total",
+      "Only when the tow is longer than 4 metres"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A rigid tow of a vehicle with faulty main brakes is prohibited if its mass with load is greater than half of the mass of the towing vehicle with load.",
+    "rule": "KET — Towing",
+    "ketRef": "217.5",
+    "tags": [
+      "towing",
+      "brakes"
+    ]
+  },
+  {
+    "id": "E6-149",
+    "category": 6,
+    "type": "single",
+    "question": "A flexible tow is prohibited on which roads?",
+    "options": [
+      "All roads outside built-up areas, whatever the signs",
+      "Roads with the 'Motorway' or 'Road for motor vehicles' sign",
+      "Roads with a solid centre line along the carriageway",
+      "Roads with a speed limit of more than 70 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Towing with a flexible tow is prohibited on roads marked with the signs 'Motorway' or 'Road for motor vehicles'.",
+    "rule": "KET — Towing",
+    "ketRef": "217.9",
+    "tags": [
+      "towing",
+      "motorway"
+    ]
+  },
+  {
+    "id": "E6-150",
+    "category": 6,
+    "type": "single",
+    "question": "May a car tow two broken-down cars, one behind the other?",
+    "options": [
+      "Yes, if both towed cars have their hazard lights on",
+      "Yes, if the speed stays below 30 km/h all the time",
+      "No, towing more than one motor vehicle is prohibited",
+      "Yes, but only when rigid tows are used for both"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "It is prohibited to tow more than one motor vehicle, tractor or self-propelled machine.",
+    "rule": "KET — Towing",
+    "ketRef": "217.6",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-151",
+    "category": 6,
+    "type": "single",
+    "question": "Your moped has broken down. A friend offers to tow it with his car. Is this allowed?",
+    "options": [
+      "Yes, with a rigid tow",
+      "Yes, if you steer the moped yourself and wear a helmet",
+      "Yes, if the speed is below 20 km/h",
+      "No, towing mopeds is prohibited"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "It is prohibited to tow mopeds and to tow with mopeds.",
+    "rule": "KET — Towing",
+    "ketRef": "217.8",
+    "tags": [
+      "towing",
+      "moped"
+    ]
+  },
+  {
+    "id": "E6-152",
+    "category": 6,
+    "type": "single",
+    "question": "May a motorcycle without a trailer tow a car?",
+    "options": [
+      "No, motorcycles without a trailer may not tow",
+      "Yes, if the car is lighter than the motorcycle",
+      "Yes, using a flexible tow of 5 metres length",
+      "Yes, but only in daylight and in dry weather"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "It is prohibited to tow with motorcycles without a trailer and to tow such motorcycles.",
+    "rule": "KET — Towing",
+    "ketRef": "217.7",
+    "tags": [
+      "towing",
+      "motorcycle"
+    ]
+  },
+  {
+    "id": "E6-153",
+    "category": 6,
+    "type": "single",
+    "question": "When must a towed vehicle have its hazard lights on?",
+    "options": [
+      "Only in the dark",
+      "At any time of the day",
+      "Only in poor visibility",
+      "Only outside built-up areas"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "At any time of the day, a vehicle that is being towed must run with the emergency light alarm on.",
+    "rule": "KET — Towing",
+    "ketRef": "216",
+    "tags": [
+      "towing",
+      "hazard-lights"
+    ]
+  },
+  {
+    "id": "E6-154",
+    "category": 6,
+    "type": "single",
+    "question": "The hazard lights of a towed car do not work. What must be done?",
+    "options": [
+      "Tow it with the headlamps of both cars on main beam",
+      "Nothing needs to be done if it is daytime outside towns",
+      "Fix an emergency stop sign at the rear of the towed car",
+      "Put a flag on the roof of the towing car"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "If the emergency light alarm is missing or faulty, an emergency stop sign must be affixed in a visible place at the rear of the vehicle being towed.",
+    "rule": "KET — Towing",
+    "ketRef": "216",
+    "tags": [
+      "towing",
+      "warning-triangle"
+    ]
+  },
+  {
+    "id": "E6-155",
+    "category": 6,
+    "type": "single",
+    "question": "Who is responsible for complying with the towing rules?",
+    "options": [
+      "The driver of the towed vehicle",
+      "The owner of the towed vehicle",
+      "Both drivers equally",
+      "The driver of the towing vehicle"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The driver of the towing vehicle is responsible for ensuring that the requirements of the towing chapter are complied with.",
+    "rule": "KET — Towing",
+    "ketRef": "218",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-156",
+    "category": 6,
+    "type": "single",
+    "question": "A truck transports a car with its front end on a special support device. When is this prohibited?",
+    "options": [
+      "When its mass with load is over half of the truck's",
+      "When the transported car has a manual gearbox",
+      "When the journey is longer than 50 km in total",
+      "When the hazard lights of the car are on"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Transport with a part of the vehicle on a support device is prohibited when the transported vehicle's mass with load is greater than half of the transporting vehicle's mass with load, unless the manufacturer specifies otherwise.",
+    "rule": "KET — Towing",
+    "ketRef": "217.4",
+    "tags": [
+      "towing"
+    ]
+  },
+  {
+    "id": "E6-157",
+    "category": 6,
+    "type": "single",
+    "question": "A car is transported with its front end on a special support device. What must it display at all times of the day?",
+    "options": [
+      "The rear fog lamp",
+      "The hazard lights",
+      "The main-beam headlamps",
+      "A flag on the roof"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A vehicle that is towed or transported with its front or rear part on a support device must run with the emergency light alarm on at any time of the day.",
+    "rule": "KET — Towing",
+    "ketRef": "216, 91.5",
+    "tags": [
+      "towing",
+      "hazard-lights"
+    ]
+  }
+]

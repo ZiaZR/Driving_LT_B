@@ -1,7 +1,16 @@
 /** Daily activity log: answers per local calendar day, for streaks and the daily goal. */
 export type Activity = Record<string, number>
 
+import { readStorage } from '../hooks/useLocalStorage'
+
+/** Default answers per day; the learner can pick 10, 20 or 30 in More. */
 export const DAILY_GOAL = 20
+export const GOAL_CHOICES = [10, 20, 30] as const
+/** The learner's daily goal (stored as ketm.dailyGoal). */
+export function dailyGoal(): number {
+  const g = readStorage<number>('dailyGoal', DAILY_GOAL)
+  return GOAL_CHOICES.includes(g as (typeof GOAL_CHOICES)[number]) ? g : DAILY_GOAL
+}
 
 export function dayKey(d: Date = new Date()): string {
   const m = String(d.getMonth() + 1).padStart(2, '0')

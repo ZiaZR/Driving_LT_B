@@ -62,6 +62,7 @@ export function ConfirmSheet({
   confirmLabel,
   cancelLabel = 'Cancel',
   danger = false,
+  cancelDanger = false,
   onConfirm,
   onCancel,
 }: {
@@ -71,6 +72,8 @@ export function ConfirmSheet({
   confirmLabel: string
   cancelLabel?: string
   danger?: boolean
+  /** The way out is the risky choice (e.g. "End session"): show it in red. */
+  cancelDanger?: boolean
   onConfirm: () => void
   onCancel: () => void
 }) {
@@ -85,7 +88,7 @@ export function ConfirmSheet({
         >
           {confirmLabel}
         </button>
-        <button type="button" onClick={onCancel} className="btn-ghost btn-lg w-full">
+        <button type="button" onClick={onCancel} className={cancelDanger ? 'btn btn-lg w-full text-brand-red hover:bg-brand-redSoft dark:text-rose-300 dark:hover:bg-rose-500/10' : 'btn-ghost btn-lg w-full'}>
           {cancelLabel}
         </button>
       </div>

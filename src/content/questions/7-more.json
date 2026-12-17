@@ -1,0 +1,525 @@
+[
+  {
+    "id": "G7-101",
+    "category": 7,
+    "type": "single",
+    "question": "May passengers ride in the body of a lorry?",
+    "options": [
+      "Yes, if the body is covered with a tarpaulin roof",
+      "Yes, on short journeys inside built-up areas",
+      "Yes, if the passengers sit down on the floor",
+      "No, apart from defence use, after adapting the body"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Transporting passengers in the body of a truck is prohibited, except for passengers carried for national defence purposes, after the body is adapted.",
+    "rule": "KET — Carrying passengers",
+    "ketRef": "189",
+    "tags": [
+      "passengers"
+    ]
+  },
+  {
+    "id": "G7-102",
+    "category": 7,
+    "type": "numeric",
+    "question": "A bus carries a group of children. Below what age must the children be for the bus to display the children's distinguishing signs?",
+    "answer": 16,
+    "unit": "years",
+    "explanation": "The distinguishing signs of Annex 4 must be attached to the front and rear of a bus transporting groups of children under 16 years of age.",
+    "rule": "KET — Carrying children",
+    "ketRef": "193",
+    "tags": [
+      "children",
+      "bus"
+    ]
+  },
+  {
+    "id": "G7-103",
+    "category": 7,
+    "type": "single",
+    "question": "A bus with the children's distinguishing signs carries a group of children aged 7–12. It is not a school bus. Who must also be in the passenger compartment?",
+    "options": [
+      "One accompanying person",
+      "Nobody, the driver can act as the companion",
+      "A police officer in uniform",
+      "A doctor or a qualified nurse"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "One accompanying person must be present in the passenger compartment of a school bus and of a vehicle with the distinguishing signs for carrying children. Only for school buses may the driver act as the accompanying person.",
+    "rule": "KET — Carrying children",
+    "ketRef": "193",
+    "tags": [
+      "children",
+      "bus"
+    ]
+  },
+  {
+    "id": "G7-104",
+    "category": 7,
+    "type": "single",
+    "question": "Students are carried by a school bus. May the driver act as the accompanying person?",
+    "options": [
+      "No, a teacher must always be present too",
+      "Yes, the driver may act as accompanying person",
+      "No, a police officer must always be present",
+      "Yes, but only outside built-up areas"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "When students are transported by a school bus, the driver may perform the functions of an accompanying person.",
+    "rule": "KET — Carrying children",
+    "ketRef": "193",
+    "tags": [
+      "children",
+      "school-bus"
+    ]
+  },
+  {
+    "id": "G7-105",
+    "category": 7,
+    "type": "single",
+    "question": "What are the colours of the distinguishing sign on a bus carrying groups of children?",
+    "options": [
+      "A white square with a green rim and a green leaf",
+      "A blue square with a white 'Children' symbol",
+      "A yellow square with a red rim and a black symbol",
+      "A red triangle with a white 'Children' symbol"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The sign is square with a reflective yellow background, a red rim and a black symbol of the traffic sign 'Children'.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 6",
+    "tags": [
+      "children",
+      "signs"
+    ]
+  },
+  {
+    "id": "G7-106",
+    "category": 7,
+    "type": "multi",
+    "question": "How is a school bus marked? Select all that apply.",
+    "options": [
+      "A blue stripe along both sides of the bus",
+      "The word 'SCHOOL' on both sides",
+      "A green flashing light fixed on the roof",
+      "A white stripe at the front, red at the rear",
+      "Orange flashing lights on the roof corners"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A school bus has the 'SCHOOL' inscription on both sides, a 50 mm reflective stripe (white front, yellow sides, red rear) and flashing orange lights on the roof at four corners.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 7",
+    "tags": [
+      "school-bus",
+      "signs"
+    ]
+  },
+  {
+    "id": "G7-107",
+    "category": 7,
+    "type": "multi",
+    "question": "Which duties does a school bus driver or accompanying person have? Select all that apply.",
+    "options": [
+      "Ensure children get on and off safely",
+      "Wait for the children on the carriageway side",
+      "Escort children under 10 across the road",
+      "Let children stay on without a seat",
+      "Wear a bright vest with reflective elements"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "They must ensure safe boarding and getting off, if possible use the bus stops, escort children under 10 years to the other side of the road and wear a bright vest with reflective elements on the road.",
+    "rule": "KET — Carrying children",
+    "ketRef": "194",
+    "tags": [
+      "children",
+      "school-bus"
+    ]
+  },
+  {
+    "id": "G7-109",
+    "category": 7,
+    "type": "single",
+    "question": "The school bus has every seat occupied. May another student travel in it without a seat?",
+    "options": [
+      "No, more students than seats is prohibited",
+      "Yes, for a short distance inside a town",
+      "Yes, if the student holds a handrail firmly",
+      "Yes, if the bus speed is below 30 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "It is prohibited to carry more students than there are seats in a school bus or in a vehicle with the children's distinguishing signs, and to carry students who have no seat (195.7, 195.8).",
+    "rule": "KET — Carrying children",
+    "ketRef": "195.7, 195.8",
+    "tags": [
+      "children",
+      "school-bus"
+    ]
+  },
+  {
+    "id": "G7-110",
+    "category": 7,
+    "type": "single",
+    "question": "Is it allowed to carry more passengers in a car than the technical characteristics allow, on a short journey?",
+    "options": [
+      "Yes, if the journey is shorter than 5 km",
+      "Yes, if the extra passengers are children",
+      "No, it exceeds the vehicle's technical limit",
+      "Yes, if you drive more slowly than usual"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Carrying more passengers than provided for in the technical characteristics of the vehicle is prohibited.",
+    "rule": "KET — Carrying passengers",
+    "ketRef": "195.1",
+    "tags": [
+      "passengers"
+    ]
+  },
+  {
+    "id": "G7-112",
+    "category": 7,
+    "type": "numeric",
+    "question": "Below what age may children not be carried on a moped or on a motorcycle without a trailer?",
+    "answer": 12,
+    "unit": "years",
+    "explanation": "It is prohibited to transport children under 12 years of age on mopeds, motorcycles (except those with trailers), tricycles and quadricycles.",
+    "rule": "KET — Carrying children",
+    "ketRef": "195.3",
+    "tags": [
+      "children",
+      "motorcycle"
+    ]
+  },
+  {
+    "id": "G7-113",
+    "category": 7,
+    "type": "single",
+    "question": "You are giving a driving lesson to a friend. May your 13-year-old cousin ride along?",
+    "options": [
+      "No, children under 14 may not ride along",
+      "Yes, if the child sits in the back with a belt",
+      "Yes, if the learner is an adult driver",
+      "Yes, if the lesson takes place on a quiet road"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "It is prohibited to transport children under 14 years of age when teaching another person to drive.",
+    "rule": "KET — Carrying children",
+    "ketRef": "195.6",
+    "tags": [
+      "children",
+      "instruction"
+    ]
+  },
+  {
+    "id": "G7-114",
+    "category": 7,
+    "type": "single",
+    "question": "Which passengers may be carried in a trailer?",
+    "options": [
+      "Anyone in a car trailer, on a quiet road",
+      "Passengers in a side-car or in a cycle trailer",
+      "Anyone in a caravan while it is towed",
+      "Children in a car trailer, with seat belts"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Carrying passengers in trailers is prohibited, except in the motorcycle side-car or in cycle trailers dedicated for that purpose.",
+    "rule": "KET — Carrying passengers",
+    "ketRef": "195.5",
+    "tags": [
+      "passengers",
+      "trailer"
+    ]
+  },
+  {
+    "id": "G7-115",
+    "category": 7,
+    "type": "single",
+    "question": "A bus is being towed. May there be passengers inside it?",
+    "options": [
+      "Yes, if they all wear their seat belts",
+      "Yes, if the hazard lights of the bus are on",
+      "No, passengers may not ride in a towed bus",
+      "Yes, but only for short distances"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "It is prohibited to carry passengers in a towed bus, trolleybus or in the body of a towed truck.",
+    "rule": "KET — Carrying passengers",
+    "ketRef": "195.4",
+    "tags": [
+      "passengers",
+      "towing"
+    ]
+  },
+  {
+    "id": "G7-116",
+    "category": 7,
+    "type": "single",
+    "question": "A bus has stopped. The driver lets passengers get off through a door on the carriageway (traffic) side. What does the KET say?",
+    "options": [
+      "It is allowed if the road is empty at the time",
+      "It is allowed during the night hours",
+      "It is allowed outside built-up areas only",
+      "It is prohibited on the carriageway side"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "It is prohibited to board the bus passengers to or from the side of the carriageway.",
+    "rule": "KET — Carrying passengers",
+    "ketRef": "195.9",
+    "tags": [
+      "passengers",
+      "bus"
+    ]
+  },
+  {
+    "id": "G7-118",
+    "category": 7,
+    "type": "single",
+    "question": "Your car has a normal three-point seat belt. How must it be worn?",
+    "options": [
+      "Under the arm and across the waist",
+      "Over the shoulder and the waist",
+      "Over the waist only, as a lap belt",
+      "Over the shoulder only, behind the back"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The seat belt must be fastened over the shoulder and the waist, or as specified by the vehicle manufacturer (197). A three-point belt is made to go over both.",
+    "rule": "KET — Seat belts",
+    "ketRef": "197",
+    "tags": [
+      "seat-belt"
+    ]
+  },
+  {
+    "id": "G7-120",
+    "category": 7,
+    "type": "single",
+    "question": "You reverse for 30 m on a country road outside a built-up area. Do you need your seat belt?",
+    "options": [
+      "No, reversing is always an exception",
+      "No, if the road is completely empty",
+      "No, if the car has a rear-view camera",
+      "Yes, the exception is only for built-up areas"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 198 lets the driver leave the belt unfastened when reversing only in built-up areas. On a country road outside a built-up area the belt must be worn.",
+    "rule": "KET — Seat belts",
+    "ketRef": "198",
+    "tags": [
+      "seat-belt"
+    ]
+  },
+  {
+    "id": "G7-121",
+    "category": 7,
+    "type": "numeric",
+    "question": "Children shorter than what height must use a child restraint system in a car?",
+    "answer": 135,
+    "unit": "cm",
+    "explanation": "Children less than 135 cm tall must be transported fastened with child restraint systems adapted to their height and weight.",
+    "rule": "KET — Child restraints",
+    "ketRef": "199",
+    "tags": [
+      "children",
+      "restraint"
+    ]
+  },
+  {
+    "id": "G7-123",
+    "category": 7,
+    "type": "single",
+    "question": "A child is 140 cm tall. How must the child be secured in the back seat of a car?",
+    "options": [
+      "Lap part of the belt only, shoulder strap behind",
+      "With the seat belt, as the child is over 135 cm",
+      "On an adult's lap, held by the adult's arms",
+      "No fastening is needed for a child that tall"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The child restraint requirement applies to children under 135 cm (199). A taller child uses the seat belt (196), worn over the shoulder and waist (197).",
+    "rule": "KET — Child restraints",
+    "ketRef": "199, 196",
+    "tags": [
+      "children",
+      "restraint"
+    ]
+  },
+  {
+    "id": "G7-124",
+    "category": 7,
+    "type": "single",
+    "question": "Which weight range is covered by restraint group I?",
+    "options": [
+      "Less than 10 kg",
+      "From 15 to 25 kg",
+      "From 9 to 18 kg",
+      "From 22 to 36 kg"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Group I is for children who weigh from 9 to 18 kg; group 0 under 10 kg, group 0+ under 13 kg, group II 15–25 kg and group III 22–36 kg.",
+    "rule": "KET — Child restraints",
+    "ketRef": "199.3",
+    "tags": [
+      "children",
+      "restraint"
+    ]
+  },
+  {
+    "id": "G7-125",
+    "category": 7,
+    "type": "single",
+    "question": "A child seat must be approved under which regulations?",
+    "options": [
+      "UNECE Regulation No 70 for long vehicles",
+      "ISO 9001 quality management only",
+      "Any national regulation of the seat maker",
+      "UNECE Regulations No 44/03 or No 129"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Child restraint systems must meet safety standards and be approved under Regulations No 44/03 or No 129 of the UNECE, or their later versions.",
+    "rule": "KET — Child restraints",
+    "ketRef": "200",
+    "tags": [
+      "children",
+      "restraint"
+    ]
+  },
+  {
+    "id": "G7-127",
+    "category": 7,
+    "type": "numeric",
+    "question": "Bus passengers older than how many years must use the equipped fastening systems?",
+    "answer": 3,
+    "unit": "years",
+    "explanation": "Bus passengers older than 3 years must use the equipped fastening systems.",
+    "rule": "KET — Seat belts",
+    "ketRef": "202",
+    "tags": [
+      "seat-belt",
+      "bus"
+    ]
+  },
+  {
+    "id": "G7-128",
+    "category": 7,
+    "type": "single",
+    "question": "A child in your car refuses to use the restraint. Who is responsible for making sure it is used?",
+    "options": [
+      "The child's parents who are not in the car",
+      "The driver",
+      "The car manufacturer",
+      "The child's school"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The driver must ensure that children transported in the vehicle use the equipped restraint systems that are adapted to them.",
+    "rule": "KET — Child restraints",
+    "ketRef": "203",
+    "tags": [
+      "children",
+      "restraint"
+    ]
+  },
+  {
+    "id": "G7-129",
+    "category": 7,
+    "type": "single",
+    "question": "You ride a motorcycle. What protective equipment must you and your passenger use?",
+    "options": [
+      "A helmet only on motorways",
+      "Gloves and a jacket",
+      "Helmets and eye protectors",
+      "Nothing in built-up areas"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "When riding a moped, motorcycle, tricycle or quadricycle, the driver and passengers must use protective equipment for motorcyclists (helmets, eye protectors).",
+    "rule": "KET — Helmets",
+    "ketRef": "204",
+    "tags": [
+      "helmet",
+      "motorcycle"
+    ]
+  },
+  {
+    "id": "G7-130",
+    "category": 7,
+    "type": "single",
+    "question": "When may a driver ride a tricycle without a helmet?",
+    "options": [
+      "When it is a warm and sunny day outside",
+      "When the speed stays under 30 km/h",
+      "When it is ridden in built-up areas only",
+      "When it has a cabin or roof arches, and seat belts"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Riding without protective equipment is allowed if the vehicle has a body (cabin) or built-in roof safety arches protecting the driver and passenger, and is equipped with seat belts.",
+    "rule": "KET — Helmets",
+    "ketRef": "204",
+    "tags": [
+      "helmet"
+    ]
+  },
+  {
+    "id": "G7-131",
+    "category": 7,
+    "type": "single",
+    "question": "A passenger has a special certificate from the authorities for serious medical reasons. What does it allow?",
+    "options": [
+      "Not fastening the seat belt while it is valid",
+      "Not wearing a helmet on a motorcycle",
+      "Driving without a valid driving licence",
+      "Sitting on the front seat with a small child"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A person who has a special certificate for serious medical reasons may not fasten the seat belt. The certificate must state its expiry date.",
+    "rule": "KET — Seat belts",
+    "ketRef": "205",
+    "tags": [
+      "seat-belt",
+      "medical"
+    ]
+  }
+]

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "R1-100",
+    "category": 1,
+    "type": "single",
+    "question": "A ball rolls onto the road from between parked cars. What is the safest reaction?",
+    "options": [
+      "Sound the horn and drive on without slowing",
+      "Slow down and be ready to stop, as a child may follow",
+      "Keep your speed, because the ball is not an obstacle",
+      "Speed up to pass the spot as quickly as possible"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Drivers must take extra precautions when there are children on the road (KET 24). A ball rolling out is a warning that a child may run after it.",
+    "rule": "KET 24 — children on the road",
+    "ketRef": "24",
+    "tags": [
+      "children",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-101",
+    "category": 1,
+    "type": "single",
+    "question": "You pass a stationary bus at a bus stop in a built-up area. Which risk should you expect?",
+    "options": [
+      "Only passengers on the near side will cross",
+      "Pedestrians cannot cross the road near a bus stop",
+      "Passengers may step out from in front of the bus",
+      "The bus may reverse into your lane unexpectedly"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Road users must take all necessary precautions at bus stops (KET 49), and pedestrians may not step out from behind obstructing vehicles without checking (KET 48.4), yet some will.",
+    "rule": "KET 49, 48.4 — bus stops",
+    "ketRef": "49, 48.4",
+    "tags": [
+      "bus-stop",
+      "pedestrians",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-103",
+    "category": 1,
+    "type": "single",
+    "question": "You approach an organised group of children walking on the shoulder in daylight. What do you expect and do?",
+    "options": [
+      "They walk against traffic; slow down and leave extra space",
+      "They always walk in single file; pass closely",
+      "They keep to the left lane",
+      "They walk in the vehicles' direction; keep your speed"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Organised groups of children walk on the shoulder against the traffic, in at most 2 rows with accompanying persons (KET 40). Keep a safe gap.",
+    "rule": "KET 40 — groups of children",
+    "ketRef": "40",
+    "tags": [
+      "children",
+      "groups",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-107",
+    "category": 1,
+    "type": "single",
+    "question": "You approach a pedestrian crossing in heavy rain. What is the main risk?",
+    "options": [
+      "Longer braking distance and less visible pedestrians",
+      "The crossing is closed to traffic when it rains",
+      "Pedestrians will not use the crossing in the rain",
+      "Pedestrians have priority only in dry weather"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In poor visibility drivers must take extra precautions at crossings (KET 30). Wet roads also extend braking distance.",
+    "rule": "KET 30 — poor visibility",
+    "ketRef": "30",
+    "tags": [
+      "crossing",
+      "weather",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-108",
+    "category": 1,
+    "type": "single",
+    "question": "In a residential area you see a child on a scooter near the road. What is the correct approach?",
+    "options": [
+      "Drive at 30 km/h, because it is a quiet area",
+      "Overtake the child to get past quickly",
+      "Use the horn continuously to move the child away",
+      "Drive at no more than 20 km/h and be ready to stop"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In residential areas the maximum speed is 20 km/h, pedestrians have priority (KET 175, 176.1), and overtaking is prohibited (KET 176.4).",
+    "rule": "KET 175, 176 — residential area",
+    "ketRef": "175, 176.1",
+    "tags": [
+      "residential",
+      "children",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-109",
+    "category": 1,
+    "type": "single",
+    "question": "You see a lorry parked beside a cycle lane in front of you. A cyclist rides in the lane. What do you expect?",
+    "options": [
+      "The cyclist will use the pavement",
+      "The cyclist will stop and wait behind it",
+      "The cyclist will turn left across traffic",
+      "The cyclist may need to move out around the lorry"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A cyclist may leave the lane to bypass an obstacle (KET 57), so you should be ready to leave space.",
+    "rule": "KET 57 — cyclists and obstacles",
+    "ketRef": "57",
+    "tags": [
+      "cyclists",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-111",
+    "category": 1,
+    "type": "single",
+    "question": "You approach a pedestrian crossing at 50 km/h and a pedestrian stands at the kerb, looking at a phone. What do you do?",
+    "options": [
+      "Speed up to pass before the pedestrian moves",
+      "Keep speed, because the pedestrian is distracted and will wait",
+      "Slow down and be ready to stop",
+      "Sound the horn only"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "You must slow down or stop for a pedestrian waiting to cross (KET 30). Pedestrians may be distracted by phones (KET 44).",
+    "rule": "KET 30, 44 — distracted pedestrians",
+    "ketRef": "30, 44",
+    "tags": [
+      "pedestrians",
+      "phone",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-113",
+    "category": 1,
+    "type": "single",
+    "question": "You see cattle on the road ahead at dusk. What should you expect?",
+    "options": [
+      "The animals may spread across the road, so slow down",
+      "The herd will stay on the verge by itself",
+      "The drovers will stop all the traffic for you",
+      "The animals will move away as soon as you sound the horn"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Cattle should be driven in groups with enough drovers (KET 71), but animals can be unpredictable, so drivers must adapt speed.",
+    "rule": "KET 71 — cattle on the road",
+    "ketRef": "71",
+    "tags": [
+      "animals",
+      "cattle",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-115",
+    "category": 1,
+    "type": "single",
+    "question": "A pedestrian in a wheelchair uses the right edge of the carriageway at night. How must you drive?",
+    "options": [
+      "Pass close to them to get by quickly",
+      "Slowly, as they may be hard to see and are allowed there",
+      "At normal speed, because they must stay on the pavement",
+      "Sound the horn constantly to warn the wheelchair user"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Wheelchair users may use the right-hand edge of the carriageway, with reflectors in the dark (KET 185). Drivers must take extra precautions near persons with disabilities (KET 24).",
+    "rule": "KET 185 — wheelchair users",
+    "ketRef": "185, 24",
+    "tags": [
+      "disabilities",
+      "wheelchair",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-117",
+    "category": 1,
+    "type": "single",
+    "question": "In a residential area, a pedestrian walks along the carriageway in front of you. What must you do?",
+    "options": [
+      "Sound the horn so the pedestrian moves aside",
+      "Drive on at 20 km/h; they must step aside",
+      "Slow down and give way; pedestrians have priority",
+      "Keep speed, because they must not obstruct traffic"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Pedestrians may walk on the whole carriageway in a residential area and have priority over vehicles (KET 175).",
+    "rule": "KET 175 — pedestrian priority",
+    "ketRef": "175",
+    "tags": [
+      "residential",
+      "pedestrians",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-118",
+    "category": 1,
+    "type": "single",
+    "question": "You approach an uncontrolled crossing, and a lorry is blocking your view of the left side. What do you do?",
+    "options": [
+      "Accelerate to pass before the lorry moves off",
+      "Sound the horn and drive on over the crossing",
+      "Keep your speed, because the lorry is ahead of you",
+      "Slow down or stop until you are sure it is clear"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "You must slow down or stop for pedestrians and take extra care when the crossing is not clearly visible (KET 30).",
+    "rule": "KET 30 — limited view",
+    "ketRef": "30",
+    "tags": [
+      "crossing",
+      "visibility",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-121",
+    "category": 1,
+    "type": "single",
+    "question": "You are on a motorway and see a pedestrian walking on the shoulder. What do you expect?",
+    "options": [
+      "A pedestrian who is allowed to walk there",
+      "A pedestrian who will stand perfectly still",
+      "A pedestrian who has priority over your car",
+      "Someone who should not be there; be ready to slow"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Pedestrians may not use motorways (KET 48.2, 174.1), so one on the shoulder is an unexpected hazard. Slow down and be ready for sudden moves.",
+    "rule": "KET 174.1, 48.2 — pedestrians on motorways",
+    "ketRef": "174.1, 48.2",
+    "tags": [
+      "motorway",
+      "pedestrians",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-124",
+    "category": 1,
+    "type": "single",
+    "question": "You approach cyclists riding in a group on a rural road. What should you do?",
+    "options": [
+      "Slow down, leave enough side space, pass when safe",
+      "Sound the horn so that they move to the side",
+      "Overtake even if oncoming traffic is near",
+      "Pass them closely to save time on the road"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Organised groups of cyclists may ride on the carriageway (KET 65). When overtaking or passing cyclists you must keep a safe lateral distance (KET 126), and overtaking needs a free lane (KET 136).",
+    "rule": "KET 65, 126 — passing a cyclist group",
+    "ketRef": "65, 126, 136",
+    "tags": [
+      "cyclists",
+      "groups",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-125",
+    "category": 1,
+    "type": "single",
+    "question": "A cyclist ahead wants to turn left but is not signalling. What do you expect?",
+    "options": [
+      "The cyclist may dismount or turn suddenly, so keep a gap",
+      "The cyclist will stop and wait for you to pass",
+      "The cyclist will keep riding in a straight line",
+      "The cyclist has priority over all other vehicles"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A cyclist who needs to turn left is recommended to dismount and cross (KET 58), but signals are required (KET 82). Some cyclists turn without warning.",
+    "rule": "KET 58, 82 — cyclists turning left",
+    "ketRef": "58, 82",
+    "tags": [
+      "cyclists",
+      "turning",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-128",
+    "category": 1,
+    "type": "single",
+    "question": "You see an e-scooter rider at night on the road. What must the rider have?",
+    "options": [
+      "Only a helmet, because the scooter is slow",
+      "Only reflectors on the wheels, not lights",
+      "Only a horn and a brake on a small scooter",
+      "A white front light, a red rear light and a vest"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In the dark an e-scooter rider shall have a white light in front, a red light at the rear and a brightly coloured vest with reflectors (KET 66²). Be careful when this is not the case.",
+    "rule": "KET 66² — lights at night",
+    "ketRef": "66²",
+    "tags": [
+      "e-scooters",
+      "night",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-131",
+    "category": 1,
+    "type": "single",
+    "question": "A group of children under 16 with two adults in vests walks on the shoulder at dusk, in poor light. What does the KET say?",
+    "options": [
+      "Not allowed: such groups walk only in good daylight",
+      "It is allowed, because the adults wear vests",
+      "It is allowed if the children walk with the traffic",
+      "It is allowed if the group walks in one row"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An organised group of children under 16 may be led on the shoulder only during daylight hours, when visibility is good (KET 40).",
+    "rule": "KET 40 — groups of children",
+    "ketRef": "40",
+    "tags": [
+      "children",
+      "groups",
+      "night",
+      "risk"
+    ]
+  },
+  {
+    "id": "R1-133",
+    "category": 1,
+    "type": "multi",
+    "question": "Which actions are prohibited for a driver at a pedestrian crossing? Select all that apply.",
+    "options": [
+      "Slowing down for a pedestrian waiting at the kerb",
+      "Entering a crossing when there is a queue beyond it",
+      "Stopping before the stop line at a red light",
+      "Waiting behind a vehicle stopped at a crossing",
+      "Starting off before a slow pedestrian has finished crossing",
+      "Driving past a car stopped at a crossing without stopping"
+    ],
+    "correct": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "Entering a crossing when a queue beyond it would make you stop on it is prohibited (KET 32). You must stop too when a car has stopped before a crossing (KET 31), and give way to pedestrians still finishing crossing (KET 28).",
+    "rule": "KET 28, 31, 32 — crossing behaviour",
+    "ketRef": "28, 31, 32",
+    "tags": [
+      "crossing",
+      "pedestrians",
+      "risk"
+    ]
+  }
+]

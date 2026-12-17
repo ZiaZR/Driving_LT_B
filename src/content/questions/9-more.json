@@ -1,0 +1,1088 @@
+[
+  {
+    "id": "V9-100",
+    "category": 9,
+    "type": "single",
+    "question": "Which technical requirements must a vehicle in traffic meet?",
+    "options": [
+      "Those applied in the Lithuanian roadworthiness test",
+      "Only those set by the vehicle manufacturer itself",
+      "Only those of the country where it was built",
+      "Those that are set by the insurance company"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A vehicle involved in traffic must meet the technical requirements that apply in Lithuania when performing the mandatory roadworthiness test.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "223",
+    "tags": [
+      "technical",
+      "roadworthiness"
+    ]
+  },
+  {
+    "id": "V9-101",
+    "category": 9,
+    "type": "single",
+    "question": "Which motor vehicles and trailers may be used on public roads in Lithuania?",
+    "options": [
+      "Any vehicle at all, if it is driven slowly enough",
+      "Only technically sound ones, apart from cases in the Rules",
+      "Any vehicle, if the driver holds a valid licence",
+      "Any vehicle, if it has valid insurance cover"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Only technically sound motor vehicles and trailers are allowed on public roads in Lithuania, except for the cases specified in the Rules.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "224",
+    "tags": [
+      "technical"
+    ]
+  },
+  {
+    "id": "V9-102",
+    "category": 9,
+    "type": "numeric",
+    "question": "For how many hours may a vehicle with temporary registration plates be used on public roads?",
+    "answer": 24,
+    "unit": "h",
+    "explanation": "Vehicles with temporary plates, whose owners have compulsory insurance and have paid the state charges, can be used for one day (24 hours).",
+    "rule": "KET — Temporary plates",
+    "ketRef": "224",
+    "tags": [
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-103",
+    "category": 9,
+    "type": "single",
+    "question": "A car has temporary registration plates, valid insurance and fees paid. Where may it be driven?",
+    "options": [
+      "In all EU countries",
+      "In neighbouring countries for one day",
+      "Only in the territory of Lithuania",
+      "Anywhere, if the driver has a licence"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Vehicles with temporary plates can be used for one day on public roads only in the territory of the Republic of Lithuania.",
+    "rule": "KET — Temporary plates",
+    "ketRef": "224",
+    "tags": [
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-104",
+    "category": 9,
+    "type": "single",
+    "question": "How must the vehicle registration plates be fixed to a car?",
+    "options": [
+      "Anywhere on the front and rear, tilted slightly upwards",
+      "Behind the windscreen and behind the rear window",
+      "On the bumper, at whatever angle is convenient",
+      "In the place intended for them, in a vertical plane"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Registration plates assigned at registration must be affixed in the place provided for that purpose, in the vertical plane.",
+    "rule": "KET — Registration plates",
+    "ketRef": "225",
+    "tags": [
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-105",
+    "category": 9,
+    "type": "multi",
+    "question": "Which of these must be present for a car to be used on Lithuanian public roads? Select all that apply.",
+    "options": [
+      "A valid roadworthiness test",
+      "A vehicle age below 10 years",
+      "Compulsory insurance of the keeper",
+      "A garage owned by the keeper",
+      "Registration in the prescribed way"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Registered vehicles with an unexpired roadworthiness test, whose keepers have compulsory insurance and have paid the state charges, may be used on public roads.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "226",
+    "tags": [
+      "roadworthiness",
+      "insurance"
+    ]
+  },
+  {
+    "id": "V9-106",
+    "category": 9,
+    "type": "single",
+    "question": "The roadworthiness test of a car has expired. When may it still be driven on a public road?",
+    "options": [
+      "When the owner promises to renew it within a month",
+      "When it is authorised to drive to the inspection company",
+      "When the journey is shorter than 50 km in total",
+      "When it is driven outside built-up areas only"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The KET includes vehicles authorised to go to a vehicle inspection company for the compulsory roadworthiness test among those allowed to be used on public roads.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "226",
+    "tags": [
+      "roadworthiness"
+    ]
+  },
+  {
+    "id": "V9-107",
+    "category": 9,
+    "type": "single",
+    "question": "Who must ensure the required technical condition, registration and compulsory insurance of a car?",
+    "options": [
+      "The vehicle manufacturer",
+      "The insurance company",
+      "The vehicle keeper",
+      "The mechanic who last repaired it"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The vehicle keeper shall ensure the required technical condition, registration and compulsory insurance of motor vehicles and trailers used on public roads.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "227",
+    "tags": [
+      "technical",
+      "insurance"
+    ]
+  },
+  {
+    "id": "V9-108",
+    "category": 9,
+    "type": "single",
+    "question": "Which crawler vehicle may drive on an asphalt road?",
+    "options": [
+      "One with steel tracks if driven slowly enough",
+      "One with steel tracks outside built-up areas",
+      "One with steel tracks, but only driven at night",
+      "One with rubber tracks that cause no damage"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Riding crawler vehicles on asphalt or concrete roads is prohibited, except for vehicles with tracks covered with protective cushions or with rubber tracks that cause no damage.",
+    "rule": "KET — Crawler vehicles",
+    "ketRef": "228",
+    "tags": [
+      "tracks"
+    ]
+  },
+  {
+    "id": "V9-109",
+    "category": 9,
+    "type": "single",
+    "question": "It is 20 October and the roads are dry. May you drive with studded tyres?",
+    "options": [
+      "No, studded tyres are banned from 10 April to 31 October",
+      "Yes, studded tyres are allowed from 1 October",
+      "Yes, but only on rural roads outside towns",
+      "Yes, if you display the stud sign at the rear"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Operating vehicles with studded tyres is prohibited from April 10 to October 31, even if the road is dry.",
+    "rule": "KET — Studded tyres",
+    "ketRef": "229",
+    "tags": [
+      "tyres",
+      "studs"
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "studs"
+      ]
+    }
+  },
+  {
+    "id": "V9-110",
+    "category": 9,
+    "type": "single",
+    "question": "Winter conditions last longer than usual. Can the period for using studded tyres be extended?",
+    "options": [
+      "Yes, each driver may decide this for themselves",
+      "Yes, by order of the Minister of Transport",
+      "Yes, a traffic police officer may do so at the roadside",
+      "No, the dates of the period can never change"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In case of prolonged winter conditions, the period of use of studded tyres may be extended by the order of the Minister of Transport and Communications.",
+    "rule": "KET — Studded tyres",
+    "ketRef": "229",
+    "tags": [
+      "tyres",
+      "studs"
+    ]
+  },
+  {
+    "id": "V9-111",
+    "category": 9,
+    "type": "single",
+    "question": "What does the KET recommend for the warm season?",
+    "options": [
+      "Using studded tyres",
+      "Using winter tyres without studs",
+      "Using summer tyres",
+      "Using the same tyres all year round"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "It is recommended to operate vehicles with summer tyres during the warm season.",
+    "rule": "KET — Tyres",
+    "ketRef": "229",
+    "tags": [
+      "tyres"
+    ]
+  },
+  {
+    "id": "V9-112",
+    "category": 9,
+    "type": "single",
+    "question": "It is 15 March and the road is dry. May you drive a car with summer tyres?",
+    "options": [
+      "Yes, only snow or ice on the road makes them banned",
+      "Yes, summer tyres are allowed again from 1 March",
+      "Yes, if the air temperature is above 0 °C",
+      "No, summer tyres are banned from 10 November to 31 March"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "It is prohibited to operate motor vehicles (except mopeds, motorcycles, tricycles and quadricycles) and trailers with summer tyres from November 10 to March 31.",
+    "rule": "KET — Summer tyres",
+    "ketRef": "230",
+    "tags": [
+      "tyres"
+    ]
+  },
+  {
+    "id": "V9-114",
+    "category": 9,
+    "type": "single",
+    "question": "It is January and the road is dry. May you ride a motorcycle with summer tyres?",
+    "options": [
+      "Yes, the road is dry, so summer tyres are fine",
+      "No, motorcycles may not use them from December to February",
+      "Yes, the winter ban applies to cars and vans only",
+      "Yes, if you ride more slowly than normal"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Mopeds, motorcycles, tricycles and quadricycles may not be operated with summer tyres in December–February, and also in other months if part of the carriageway is covered with snow or ice.",
+    "rule": "KET — Summer tyres",
+    "ketRef": "230",
+    "tags": [
+      "tyres",
+      "motorcycle"
+    ]
+  },
+  {
+    "id": "V9-115",
+    "category": 9,
+    "type": "single",
+    "question": "It is April and part of the road is covered with ice. Your motorcycle has summer tyres. Is it allowed?",
+    "options": [
+      "Yes, April is a summer month, so they are fine",
+      "Yes, if you ride more slowly than 30 km/h",
+      "No, it is banned if part of the road is snowy or icy",
+      "Yes, if you wear a helmet and protective gear"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Between March and November, motorcycles may not be operated with summer tyres if at least part of the carriageway is covered with snow or ice.",
+    "rule": "KET — Summer tyres",
+    "ketRef": "230",
+    "tags": [
+      "tyres",
+      "motorcycle"
+    ]
+  },
+  {
+    "id": "V9-116",
+    "category": 9,
+    "type": "multi",
+    "question": "According to the KET, which items must a car used on public roads carry? Select all that apply.",
+    "options": [
+      "An emergency stop sign",
+      "A reflective high-visibility vest",
+      "A spare set of lamp bulbs and fuses",
+      "A first-aid kit",
+      "A tow rope for rescue towing"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The KET requires an emergency stop sign, fire extinguishers and first-aid kits as established by the technical requirements, and a high-visibility vest in each motor vehicle.",
+    "rule": "KET — Equipment",
+    "ketRef": "231",
+    "tags": [
+      "equipment"
+    ]
+  },
+  {
+    "id": "V9-118",
+    "category": 9,
+    "type": "single",
+    "question": "How many fire extinguishers and first-aid kits must a car carry?",
+    "options": [
+      "Exactly one of each for any kind of car",
+      "As many as the vehicle's technical requirements say",
+      "One extinguisher and two first-aid kits per car",
+      "None, if the driver has been trained in first aid"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The KET requires as many fire extinguishers and first-aid kits as established by the technical requirements for motor vehicles and their trailers.",
+    "rule": "KET — Equipment",
+    "ketRef": "231",
+    "tags": [
+      "equipment"
+    ]
+  },
+  {
+    "id": "V9-119",
+    "category": 9,
+    "type": "single",
+    "question": "What is the minimum side length of the emergency stop sign (triangle)?",
+    "options": [
+      "300 mm",
+      "350 mm",
+      "450 mm",
+      "600 mm"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The emergency stop sign is an equilateral triangle with sides of 450 to 500 mm made of 50 mm wide reflective material.",
+    "rule": "KET — Emergency stop sign",
+    "ketRef": "Annex 4 16",
+    "tags": [
+      "equipment",
+      "warning-triangle"
+    ]
+  },
+  {
+    "id": "V9-120",
+    "category": 9,
+    "type": "single",
+    "question": "Which vehicles are not required to carry an emergency stop sign?",
+    "options": [
+      "Cars that have working hazard lights",
+      "Vans that are used in towns only",
+      "Buses that have only two doors",
+      "Mopeds and motorcycles without a trailer"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Motor vehicles, except mopeds and motorcycles without a trailer, must have an emergency stop sign (Annex 4 point 16); point 92 sets the same exception for placing it.",
+    "rule": "KET — Emergency stop sign",
+    "ketRef": "Annex 4 16, 92",
+    "tags": [
+      "equipment",
+      "warning-triangle"
+    ]
+  },
+  {
+    "id": "V9-121",
+    "category": 9,
+    "type": "single",
+    "question": "Is it allowed to install a device in your car that interferes with speed measurement?",
+    "options": [
+      "No, such tools and objects are prohibited",
+      "Yes, if it is switched off while in towns",
+      "Yes, if the car has a navigation system",
+      "Yes, if it is used outside built-up areas"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Installing tools and objects in vehicles that interfere with speed measurement is prohibited.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "233",
+    "tags": [
+      "technical"
+    ]
+  },
+  {
+    "id": "V9-122",
+    "category": 9,
+    "type": "single",
+    "question": "The main brake of your car does not work, you cannot stop with it. May you drive to a garage?",
+    "options": [
+      "Yes, using only the parking brake to stop",
+      "No, driving without a working main brake is banned",
+      "Yes, if you drive slowly, below 20 km/h",
+      "Yes, if it is daytime and the road is dry"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Riding a motor vehicle is prohibited if the main brake does not work, that is, if the driver cannot stop the vehicle with it.",
+    "rule": "KET — Faults that forbid driving",
+    "ketRef": "234.1",
+    "tags": [
+      "faults",
+      "brakes"
+    ]
+  },
+  {
+    "id": "V9-125",
+    "category": 9,
+    "type": "single",
+    "question": "It is raining hard and the windscreen wiper on the driver's side does not work. What does the KET say?",
+    "options": [
+      "Driving is prohibited",
+      "You may drive if you reduce speed",
+      "You may drive if the passenger's wiper works",
+      "You may drive if the hazard lights are on"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Riding is prohibited if the windscreen wiper on the driver's side does not work during rain, falling snow or fog.",
+    "rule": "KET — Faults that forbid driving",
+    "ketRef": "234.4",
+    "tags": [
+      "faults",
+      "wipers"
+    ]
+  },
+  {
+    "id": "V9-127",
+    "category": 9,
+    "type": "single",
+    "question": "At night neither your dipped beam nor your left front fog lamp can be switched on. What does the KET say?",
+    "options": [
+      "You may drive using main beam only",
+      "You may drive using position lamps only",
+      "Driving is prohibited",
+      "You may drive if the roads are lit"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Riding is prohibited if, in the dark or poor visibility, neither the dipped-beam headlamp nor the left front fog lamp can be switched on.",
+    "rule": "KET — Faults that forbid driving",
+    "ketRef": "234.5",
+    "tags": [
+      "faults",
+      "lights"
+    ]
+  },
+  {
+    "id": "V9-129",
+    "category": 9,
+    "type": "multi",
+    "question": "Which faults make it prohibited to drive a motor vehicle? Select all that apply.",
+    "options": [
+      "The radio and the speakers do not work",
+      "The main brake does not work",
+      "The air conditioning has stopped working",
+      "The steering does not work",
+      "The trailer coupling is in poor condition"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Point 234 prohibits riding if the main brake, the steering or the trailer coupling is faulty, among other cases. A radio or air conditioning is not on the list.",
+    "rule": "KET — Faults that forbid driving",
+    "ketRef": "234.1, 234.2, 234.3",
+    "tags": [
+      "faults"
+    ]
+  },
+  {
+    "id": "V9-130",
+    "category": 9,
+    "type": "single",
+    "question": "What must drivers ensure about the noise of their vehicles?",
+    "options": [
+      "That the noise is lower in the daytime",
+      "That the vehicle does not exceed the statutory noise level",
+      "That the noise stays below 80 dB only in towns",
+      "Nothing, noise is only the manufacturer's concern"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Drivers of motor vehicles, tractors and self-propelled machines must ensure that their vehicles do not exceed the statutory noise level.",
+    "rule": "KET — Vehicle requirements",
+    "ketRef": "235",
+    "tags": [
+      "technical",
+      "noise"
+    ]
+  },
+  {
+    "id": "V9-131",
+    "category": 9,
+    "type": "multi",
+    "question": "Which of these must have registration plates assigned at the time of registration? Select all that apply.",
+    "options": [
+      "A car",
+      "A trailer",
+      "A bicycle",
+      "A tractor",
+      "A horse-drawn carriage"
+    ],
+    "correct": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Every motor vehicle, tractor, self-propelled machine and trailer must have registration plates assigned to it at registration, affixed in the place provided.",
+    "rule": "KET — Registration plates",
+    "ketRef": "225",
+    "tags": [
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-132",
+    "category": 9,
+    "type": "single",
+    "question": "Who sets the limits for the mass of the load and the axle load of a vehicle?",
+    "options": [
+      "The driver, depending on the state of the road surface",
+      "The traffic police officer who checks the vehicle",
+      "The owner of the cargo that is being carried",
+      "The Minister of Transport and the vehicle manufacturer"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The mass of the load and the load on the axles must not exceed what is set by the Minister of Transport and Communications and by the manufacturer for that vehicle.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "207",
+    "tags": [
+      "load",
+      "mass"
+    ]
+  },
+  {
+    "id": "V9-134",
+    "category": 9,
+    "type": "single",
+    "question": "What may NOT be exceeded when you tow a trailer?",
+    "options": [
+      "A trailer load of 100 kg, whatever the trailer",
+      "The permitted maximum mass of the trailer",
+      "A trailer length of 4 m, as for a rigid tow"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The mass of the towed trailer (with or without load) must not exceed the permissible maximum mass set by the Minister and by the manufacturer.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "207",
+    "tags": [
+      "load",
+      "trailer"
+    ]
+  },
+  {
+    "id": "V9-135",
+    "category": 9,
+    "type": "single",
+    "question": "Which towing combination is prohibited by the KET?",
+    "options": [
+      "A car towing a trailer within its permitted maximum mass",
+      "A car towing a caravan within its manufacturer's limit",
+      "A cyclist towing a trailer designed for a motor vehicle",
+      "A van towing a loaded trailer within its limits"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "It is prohibited to tow trailers of motor vehicles by a non-motor vehicle, and trailers of non-motor vehicles by a motor vehicle.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "207",
+    "tags": [
+      "load",
+      "trailer"
+    ]
+  },
+  {
+    "id": "V9-136",
+    "category": 9,
+    "type": "single",
+    "question": "Your load hides the rear lights of your van. What does the KET say?",
+    "options": [
+      "It is allowed if the hazard lights are on",
+      "It is allowed in daylight",
+      "It is allowed if the load is secured",
+      "The load must not cover external light devices"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A load must be placed and secured so that it does not cover external light devices, light reflectors, registration plates, distinguishing signs and signals given.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "208.3",
+    "tags": [
+      "load",
+      "lights"
+    ]
+  },
+  {
+    "id": "V9-137",
+    "category": 9,
+    "type": "single",
+    "question": "Bicycles carried on a rear rack cover the registration plate. What must the vehicle have?",
+    "options": [
+      "A second plate with the number, fixed visibly at the rear",
+      "Nothing extra, since covering the plate is allowed",
+      "Only a warning triangle on the rear of the bicycles",
+      "A red flag tied to the end of the rear bicycle"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "If cycles are carried at the rear of a vehicle and cover the plate, a plate with the registration number issued by REGITRA must be affixed in a well visible place at the rear.",
+    "rule": "KET — Registration plates and loads",
+    "ketRef": "Annex 4 1",
+    "tags": [
+      "load",
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-138",
+    "category": 9,
+    "type": "single",
+    "question": "A strap is dragging on the road behind your trailer. Why must this be fixed?",
+    "options": [
+      "Nothing needs fixing if the strap is short",
+      "A load must not drag, fall, make noise or pollute the road",
+      "It is a problem only when driving in built-up areas",
+      "It is a problem only when you drive at night time"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The load must be placed and secured so that it would not fall, drag on the ground, cause noise, or pollute the road and the environment.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "208.4",
+    "tags": [
+      "load"
+    ]
+  },
+  {
+    "id": "V9-139",
+    "category": 9,
+    "type": "multi",
+    "question": "Which requirements must a load meet? Select all that apply.",
+    "options": [
+      "It must be fully hidden under a cover at all times",
+      "It must not impair the driver's visibility",
+      "It must weigh less than the people in the car",
+      "It must not impair the stability of the vehicle",
+      "It must not cover the plates or external lights"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A load must not impair visibility or stability and must not cover lights, reflectors, plates and signs (208.1–208.3). A cover is needed only when necessary.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "208.1, 208.2, 208.3",
+    "tags": [
+      "load"
+    ]
+  },
+  {
+    "id": "V9-140",
+    "category": 9,
+    "type": "single",
+    "question": "The load in your van has become loose during the journey. What must you do?",
+    "options": [
+      "Continue to your destination at a low speed",
+      "Continue to the next petrol station and check",
+      "Switch on the hazard lights and continue",
+      "Rectify it at once, or do not continue driving"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The driver must immediately rectify any deficiency in the arrangement or securing of the load, and if this is not possible, must not continue driving.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "209",
+    "tags": [
+      "load"
+    ]
+  },
+  {
+    "id": "V9-141",
+    "category": 9,
+    "type": "single",
+    "question": "A load protrudes 0.5 m at the rear of your vehicle and does not protrude to the side. Does point 210 require special marking?",
+    "options": [
+      "No, only when it sticks out over 1 m at the front or rear",
+      "Yes, any load that sticks out must be marked",
+      "Yes, but only when driving in the dark",
+      "No, a protruding load does not need any marking"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A load must be marked as specified in Annex 4 if it protrudes more than 1 m beyond the vehicle at the front or rear, or if its lateral edge protrudes at least slightly to the side.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "210",
+    "tags": [
+      "load",
+      "marking"
+    ]
+  },
+  {
+    "id": "V9-142",
+    "category": 9,
+    "type": "single",
+    "question": "Your load sticks out just a little to the side of the vehicle. What does the KET require?",
+    "options": [
+      "Nothing, if it sticks out less than 1 m",
+      "It must be marked as specified in Annex 4",
+      "Nothing, if it is daytime and dry",
+      "Only the hazard lights must be switched on"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A load whose lateral edge protrudes at least slightly beyond the lateral dimension of the vehicle must be marked as specified in Annex 4, whatever the distance.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "210",
+    "tags": [
+      "load",
+      "marking"
+    ]
+  },
+  {
+    "id": "V9-144",
+    "category": 9,
+    "type": "single",
+    "question": "Which rules must be observed when transporting dangerous goods?",
+    "options": [
+      "Only the internal rules of the load owner",
+      "Only the general rules for all other loads",
+      "The ADR, its annexes and the Law on dangerous goods",
+      "Only the rules of the driver's company"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Transport of dangerous goods must follow the Lithuanian Law on Carriage of Dangerous Goods, the ADR and its technical annexes A and B.",
+    "rule": "KET — Dangerous goods",
+    "ketRef": "212",
+    "tags": [
+      "load",
+      "adr"
+    ]
+  },
+  {
+    "id": "V9-145",
+    "category": 9,
+    "type": "single",
+    "question": "You discover violations in the carriage of a heavy load that endanger people. What does the KET say?",
+    "options": [
+      "Continue to the nearest town and fix it there",
+      "Continue if you drive carefully and slowly",
+      "Continue with the hazard lights switched on",
+      "Do not continue until the violations are rectified"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "It is prohibited to continue driving until violations of the requirements for the transport of heavy or large loads and dangerous goods, which endanger people and the environment, are rectified.",
+    "rule": "KET — Carrying loads",
+    "ketRef": "213",
+    "tags": [
+      "load"
+    ]
+  },
+  {
+    "id": "V9-146",
+    "category": 9,
+    "type": "single",
+    "question": "Which condition of the registration plate does the KET prohibit?",
+    "options": [
+      "Dirty, bent or covered with protective material",
+      "A plate with the letters 'LT' on the left",
+      "A plate fixed in a vertical position",
+      "A plate issued by the company REGITRA"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Registration plates must not be covered with protective materials or bent, and must not be damaged, dirty or rusty.",
+    "rule": "KET — Registration plates",
+    "ketRef": "Annex 4 1",
+    "tags": [
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-147",
+    "category": 9,
+    "type": "single",
+    "question": "Your car has a registration plate without the letters 'LT'. What must it show when it travels abroad?",
+    "options": [
+      "A blue square sign with the letters 'EU'",
+      "The white oval distinguishing sign 'LT'",
+      "Nothing, because the plate is enough",
+      "A triangle sign with the letters 'LT'"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A vehicle registered in Lithuania and leaving for other countries must have the distinguishing sign of Lithuania, a white ellipse with black 'LT' letters, if the plate has no 'LT' abbreviation.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 2",
+    "tags": [
+      "signs",
+      "plates"
+    ]
+  },
+  {
+    "id": "V9-148",
+    "category": 9,
+    "type": "single",
+    "question": "May a vehicle registered in Lithuania carry the distinguishing sign of another state?",
+    "options": [
+      "Yes, in the country shown by the sign",
+      "Yes, if it is a rental car",
+      "No, it is prohibited",
+      "Yes, if the owner lives in that state"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "It is prohibited to operate a vehicle registered in Lithuania with the distinguishing sign of another state.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 4",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-149",
+    "category": 9,
+    "type": "single",
+    "question": "A foreign car without a country sign on the plate comes to Lithuania. What must it carry?",
+    "options": [
+      "The sign 'LT' of the Republic of Lithuania",
+      "The sign of the European Union, in blue",
+      "No sign is needed in Lithuania at all",
+      "The sign of the state where it is registered"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A vehicle brought to Lithuania from another state must be marked with the distinguishing sign of the state in which it is registered, if the sign is not on the registration plate.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 3",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-152",
+    "category": 9,
+    "type": "single",
+    "question": "Which sign is used on a car for driving instruction?",
+    "options": [
+      "A white square with a green border and a leaf",
+      "A yellow circle with a black letter 'M' on it",
+      "A white triangle with a red border and a letter 'M'",
+      "A blue square with a white letter 'L' on it"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Motor vehicles used for driving instruction are marked at the front and rear with a white equilateral triangle with a red border and a black letter 'M'.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 10",
+    "tags": [
+      "signs",
+      "instruction"
+    ]
+  },
+  {
+    "id": "V9-153",
+    "category": 9,
+    "type": "single",
+    "question": "How is a vehicle driven by a person with a hearing disability allowed to be marked?",
+    "options": [
+      "A square sign of 100 mm with a black ear",
+      "A red triangle with a white circle inside",
+      "A blue square sign with a white ear symbol",
+      "A round sign of 160 mm with three black circles"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Vehicles driven by people with hearing disabilities can be marked at the front and rear with a circular sign, 160 mm in diameter, with three black circles in an imaginary downward-pointing triangle.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 8",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-154",
+    "category": 9,
+    "type": "single",
+    "question": "Which sign may a vehicle driven by a person with a disability display?",
+    "options": [
+      "A blue square with a white symbol and white border",
+      "A yellow square with a black wheelchair symbol",
+      "A green circle with a white cross inside",
+      "A red square with a white wheelchair symbol"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Vehicles driven by persons with disabilities may be marked at the front and rear with a blue square sign with a white border and the white symbol. Those entitled to use it must hold documents proving it.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 9",
+    "tags": [
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-156",
+    "category": 9,
+    "type": "multi",
+    "question": "What colours of lights must be on at a protruding load in the dark? Select all that apply.",
+    "options": [
+      "White at the front",
+      "Blue at the front",
+      "Orange on the sides",
+      "Green at the rear",
+      "Red at the rear"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "In the dark or poor visibility, lights must be switched on in the specified places of the vehicle: white at the front, orange on the sides and red at the rear.",
+    "rule": "KET — Marking of loads",
+    "ketRef": "Annex 4 12",
+    "tags": [
+      "load",
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-157",
+    "category": 9,
+    "type": "single",
+    "question": "What must a protruding load be marked with?",
+    "options": [
+      "A red flag of 100 mm on a stick of one metre",
+      "A white board with the word 'LOAD' in black",
+      "A blue triangle with a white border on top",
+      "400 mm squares with white and red diagonal stripes"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The farthest points of a protruding load must be marked with squares with sides of 400 mm and light-reflecting diagonal white and red stripes, 50 mm wide.",
+    "rule": "KET — Marking of loads",
+    "ketRef": "Annex 4 12",
+    "tags": [
+      "load",
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-158",
+    "category": 9,
+    "type": "numeric",
+    "question": "What is the minimum height above the ground at which a load marking square may be fixed?",
+    "answer": 0.4,
+    "unit": "m",
+    "explanation": "The load distinguishing signs must be affixed at a height of not less than 0.4 m and not more than 1.6 m above the ground.",
+    "rule": "KET — Marking of loads",
+    "ketRef": "Annex 4 12",
+    "tags": [
+      "load",
+      "signs"
+    ]
+  },
+  {
+    "id": "V9-159",
+    "category": 9,
+    "type": "single",
+    "question": "What does Annex 4 require for the sign on buses with seat belts?",
+    "options": [
+      "A 'Wear your seat belt' sign at or near each seat",
+      "One sign near the driver's seat only",
+      "A single sign fixed on the bus door only",
+      "A sign fixed on the roof of the bus only"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "On buses equipped with seat belts, an information sign 'Wear your seat belt' must be displayed in front of each seat, or on or near the seat in a visible place.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 17, 196",
+    "tags": [
+      "signs",
+      "bus"
+    ]
+  },
+  {
+    "id": "V9-160",
+    "category": 9,
+    "type": "single",
+    "question": "Long and heavy goods vehicles, buses and trailers under UN Regulation No 70 must have what?",
+    "options": [
+      "A yellow flashing lamp fixed to the roof",
+      "Certified signs for long and heavy vehicles",
+      "A blue square sign fixed at the rear",
+      "The word 'LONG' written on both sides"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Long and heavy goods vehicles, buses and trailers referred to in Regulation No 70 must be marked with certified distinguishing signs for long and heavy vehicles.",
+    "rule": "KET — Distinguishing signs",
+    "ketRef": "Annex 4 14",
+    "tags": [
+      "signs"
+    ]
+  }
+]

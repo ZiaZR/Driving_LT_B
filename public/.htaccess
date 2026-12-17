@@ -4,13 +4,24 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  RewriteRule ^ https://zrnordic.com%{REQUEST_URI} [R=301,L]
 </IfModule>
 
 # Correct type for the web app manifest
 AddType application/manifest+json .webmanifest
 
 <IfModule mod_headers.c>
+  # Security headers (security audit, December 2026)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set X-Frame-Options "DENY"
+  # Content Security Policy in report-only mode first: violations show in the browser console without
+  # breaking anything. Enforce it (rename to Content-Security-Policy) once a week of use shows no reports.
+  # The two hashes are the inline theme script in index.html with LF and CRLF line endings.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-bSNxCbNjhmcmvL+jkkwxz6Nx4qFmlnV9B++fIhgxGQY=' 'sha256-W30YvwpeAkjRykpYdDm+ZTWKe1jSIJj16cAWk72HiPk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
   # The page, service worker and manifest must always be revalidated so updates arrive at once
   <FilesMatch "^(index\.html|sw\.js|manifest\.webmanifest)$">
     Header set Cache-Control "no-cache"

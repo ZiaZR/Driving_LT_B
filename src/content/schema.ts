@@ -146,7 +146,7 @@ const questionBase = {
   /** Paragraph(s) of the official KET (consolidated version from 1 January 2026), e.g. "131.2". */
   ketRef: z
     .string()
-    .regex(/^(Annex \d+ (No |point )?)?\d+[¹²³⁴]?(\.\d+)*( ?[,–] ?\d+[¹²³⁴]?(\.\d+)*)*$/, 'ketRef must look like 131.2, 181¹.3, Annex 1 No 325 or Annex 1 point 5')
+    .regex(/^(Annex \d+ (No |point )?)?\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*(\.\d+)*( ?[,–] ?(Annex \d+ (No |point )?)?\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]*(\.\d+)*)*$/, 'ketRef must look like 131.2, 66¹⁰, 181¹.3, Annex 1 No 325, Annex 1 point 5 or 140.6, Annex 1 No 325')
     .optional(),
   /** For facts that are not in the KET (other laws, driving technique): where they come from. */
   source: z.string().optional(),

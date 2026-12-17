@@ -337,14 +337,14 @@ function Intro({ history, onStart }: { history: ExamSummary[]; onStart: (mode: '
 
       {history.length > 0 && (
         <section>
-          <h3 className="mb-3 text-title3 font-bold">Your attempts</h3>
+          <h3 className="mb-3 text-title3 font-black">Latest attempts</h3>
           <ul className="card divide-y divide-slate-100 dark:divide-cockpit-line">
-            {history.slice(0, 6).map((h) => (
+            {history.slice(0, 3).map((h) => (
               <li key={h.at} className="flex items-center gap-3 px-4 py-3">
                 {h.passed ? <CircleCheck size={22} className="text-brand-green" /> : <CircleX size={22} className="text-brand-red" />}
                 <span className="font-bold tabular-nums">{h.score}/30</span>
                 <span className="text-callout text-slate-500 dark:text-slate-400">{h.passed ? 'passed' : 'not passed'}</span>
-                <span className="ml-auto text-caption text-slate-500 dark:text-slate-400">{new Date(h.at).toLocaleDateString()}</span>
+                <span className="ml-auto text-caption font-semibold text-slate-500 dark:text-slate-400">{friendlyDate(h.at)}</span>
               </li>
             ))}
           </ul>
@@ -379,6 +379,7 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
   const toPass = EXAM_CONFIG.passMark - result.score
   const nearMiss = !result.passed && toPass <= 4
   const tone: 'pass' | 'near' | 'fail' = result.passed ? 'pass' : nearMiss ? 'near' : 'fail'
+  const weakest = [...result.byCategory].filter((b) => b.total > 0).sort((a, b) => a.correct / a.total - b.correct / b.total)[0]
 
   useEffect(() => {
     if (result.passed) {
@@ -434,13 +435,17 @@ function ExamResults({ result, previous, onRetry, onDrill }: { result: ExamResul
           </ScoreRing>
           <h2 className="mt-4 text-title1 font-black text-ink dark:text-white">{nearMiss ? 'So close!' : 'Not passed yet'}</h2>
           {nearMiss && (
-            <p className="mt-1 text-title3 font-extrabold text-amber-700 dark:text-amber-300">
+            <p className="mt-1 text-title2 font-black text-amber-700 dark:text-amber-300">
               {toPass} more correct to pass
             </p>
           )}
           <p className="mt-1 text-callout text-slate-600 dark:text-slate-300">{meta}</p>
           {deltaChip}
-          {!nearMiss && <p className="mt-4 text-callout text-slate-600 dark:text-slate-300">You need {EXAM_CONFIG.passMark}. Practise the questions you missed, then try again.</p>}
+          {!nearMiss && weakest && (
+            <p className="mt-4 text-callout font-semibold text-slate-700 dark:text-slate-200">
+              You need {EXAM_CONFIG.passMark}. Start with <span className="font-black">{CATEGORIES.find((c) => c.id === weakest.id)?.short}</span> — {weakest.correct}/{weakest.total} right.
+            </p>
+          )}
         </section>
       )}
 
@@ -538,14 +543,14 @@ function ScoreRing({ value, tone, children }: { value: number; tone: 'pass' | 'n
   const stroke = tone === 'pass' ? 'stroke-brand-green dark:stroke-brand-greenBright' : tone === 'near' ? 'stroke-brand-yellow' : 'stroke-brand-red dark:stroke-rose-400'
   return (
     <div className="relative mx-auto h-40 w-40">
-      <svg viewBox="-8 -8 144 144" className="absolute inset-0" aria-hidden="true">
+      <svg viewBox="-26 -26 180 180" className="absolute -inset-3" aria-hidden="true">
         <g transform="rotate(-90 64 64)">
           <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" className="stroke-slate-100 dark:stroke-cockpit-line" />
           <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" strokeLinecap="round" className={`ring-fill ${stroke}`} strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(value, 0.01))} style={{ '--c': c } as CSSProperties} />
         </g>
         {/* pass mark tick and label */}
         <line x1={64 + (r - 8) * Math.cos(a)} y1={64 + (r - 8) * Math.sin(a)} x2={64 + (r + 8) * Math.cos(a)} y2={64 + (r + 8) * Math.sin(a)} strokeWidth="3" strokeLinecap="round" className="stroke-ink dark:stroke-white" />
-        <text x={64 + (r + 17) * Math.cos(a)} y={64 + (r + 17) * Math.sin(a)} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="900" className="fill-ink dark:fill-white">
+        <text x={64 + (r + 22) * Math.cos(a)} y={64 + (r + 22) * Math.sin(a)} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="900" paintOrder="stroke" strokeWidth="4" className="fill-ink stroke-white dark:fill-white dark:stroke-cockpit-surface">
           {EXAM_CONFIG.passMark}
         </text>
       </svg>
@@ -557,22 +562,39 @@ function ScoreRing({ value, tone, children }: { value: number; tone: 'pass' | 'n
 /** Last attempts as a small bar chart with the pass line. */
 function Trend({ history }: { history: ExamSummary[] }) {
   const last = history.slice(0, 8).reverse()
-  const passY = (1 - EXAM_CONFIG.passMark / 30) * 100
+  const passPct = (EXAM_CONFIG.passMark / EXAM_CONFIG.totalQuestions) * 100
   return (
     <section className="card p-5">
-      <div className="flex items-baseline justify-between">
-        <h3 className="text-title3 font-black">Your last exams</h3>
-        <span className="text-caption font-bold text-slate-500 dark:text-slate-400">pass line {EXAM_CONFIG.passMark}</span>
-      </div>
-      <div className="relative mt-4 flex h-24 items-end gap-2">
-        <span className="absolute inset-x-0 border-t-2 border-dashed border-slate-300 dark:border-slate-600" style={{ top: `${passY}%` }} />
-        {last.map((h) => (
-          <span key={h.at} className="flex flex-1 flex-col items-center justify-end gap-1">
-            <span className="text-micro font-black tabular-nums text-slate-600 dark:text-slate-300">{h.score}</span>
-            <span className={`bar-grow-y w-full rounded-t-md ${h.passed ? 'bg-brand-green dark:bg-brand-greenBright' : h.score >= EXAM_CONFIG.passMark - 4 ? 'bg-brand-yellow' : 'bg-brand-red/80'}`} style={{ height: `${Math.max(6, (h.score / 30) * 72)}px` }} />
-          </span>
-        ))}
+      <h3 className="text-title3 font-black">Your last exams</h3>
+      {/* the plot has its own box, so bars and the pass line share one scale */}
+      <div className="relative mt-8 h-24">
+        <span className="absolute inset-x-0 border-t-2 border-dashed border-slate-400 dark:border-slate-500" style={{ bottom: `${passPct}%` }} />
+        <span className="absolute right-0 -translate-y-full bg-white px-1 text-caption font-bold text-slate-600 dark:bg-cockpit-surface dark:text-slate-300" style={{ bottom: `${passPct}%` }}>
+          {EXAM_CONFIG.passMark} to pass
+        </span>
+        <div className="absolute inset-0 flex items-end gap-2">
+          {last.map((h) => (
+            <span key={h.at} className="relative flex h-full flex-1 items-end">
+              <span
+                className={`bar-grow-y relative w-full rounded-t-md ${h.passed ? 'bg-brand-green dark:bg-brand-greenBright' : h.score >= EXAM_CONFIG.passMark - 4 ? 'bg-brand-yellow' : 'bg-brand-red/80'}`}
+                style={{ height: `${Math.max(4, (h.score / EXAM_CONFIG.totalQuestions) * 100)}%` }}
+              >
+                <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-caption font-black tabular-nums text-slate-700 dark:text-slate-200">{h.score}</span>
+              </span>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )
+}
+
+/** "Today", "Yesterday" or "16 Dec". */
+function friendlyDate(iso: string): string {
+  const d = new Date(iso)
+  const today = new Date()
+  const days = Math.round((new Date(today.toDateString()).getTime() - new Date(d.toDateString()).getTime()) / 86_400_000)
+  if (days === 0) return 'Today'
+  if (days === 1) return 'Yesterday'
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 }

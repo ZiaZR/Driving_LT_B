@@ -1,0 +1,3149 @@
+[
+  {
+    "id": "C2-100",
+    "category": 2,
+    "type": "single",
+    "question": "Before you change lanes, what must you do?",
+    "options": [
+      "Make sure the change is safe and do not obstruct other road users",
+      "Give a signal, after which the others must let you in",
+      "Speed up so that you can merge ahead of the traffic",
+      "Flash your headlights so that the other driver slows down"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Under point 101 you may change lanes only when it is safe, and you must give way to (not obstruct) other road users. A signal alone gives you no right of way.",
+    "rule": "KET — safety before changing lanes",
+    "ketRef": "101",
+    "tags": [
+      "manoeuvres"
+    ]
+  },
+  {
+    "id": "C2-101",
+    "category": 2,
+    "type": "multi",
+    "question": "What must a driver make sure of before starting to drive, changing lanes or changing direction? Select all that apply.",
+    "options": [
+      "That a pedestrian has confirmed he may go",
+      "That the manoeuvre is safe",
+      "That he does not obstruct other road users",
+      "That no vehicle is visible within 500 m",
+      "That all vehicles behind him have stopped"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "Point 101: before starting, changing lanes or changing direction, make sure it is safe and give way to (not obstruct) other road users. The KET sets no 500 m rule and does not require others to stop.",
+    "rule": "KET — start of driving and changing direction",
+    "ketRef": "101",
+    "tags": [
+      "manoeuvres"
+    ]
+  },
+  {
+    "id": "C2-102",
+    "category": 2,
+    "type": "single",
+    "question": "You drive out of a petrol station onto the road. A cyclist is riding along the road. What must you do?",
+    "options": [
+      "Give way only to motor vehicles, not to cyclists",
+      "Drive out first if you have your direction signal on",
+      "Give way to the cyclist, who is already on the road",
+      "Drive out first, because the cyclist is slower than you"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 102: when entering the road from adjacent areas you must give way to vehicles already on it, and the KET names cycles specifically.",
+    "rule": "KET — entering the road from adjacent areas",
+    "ketRef": "102",
+    "tags": [
+      "manoeuvres",
+      "giving-way"
+    ]
+  },
+  {
+    "id": "C2-103",
+    "category": 2,
+    "type": "multi",
+    "question": "Which statements about entering and leaving a road are correct? Select all that apply.",
+    "options": [
+      "Vehicles on the road must slow down for a car leaving a car park",
+      "When leaving the road, you give way to vehicles travelling on it",
+      "A driver leaving a yard has priority over cyclists",
+      "Cyclists on the road are included among the vehicles you give way to",
+      "When entering the road from a yard, you give way to vehicles on the road"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Points 102 and 103: when entering the road from adjacent areas or when exiting the road, you give way to the vehicles travelling on it (cycles included).",
+    "rule": "KET — entering and leaving the road",
+    "ketRef": "102, 103",
+    "tags": [
+      "manoeuvres",
+      "giving-way"
+    ]
+  },
+  {
+    "id": "C2-104",
+    "category": 2,
+    "type": "single",
+    "question": "You want to move from your lane into the adjacent lane in the same direction. Who gives way?",
+    "options": [
+      "The driver in the adjacent lane, because you are signalling",
+      "The faster of the two vehicles",
+      "You, to the vehicles travelling in the adjacent lane",
+      "Whoever is closer to the next intersection"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 104: when changing lanes, the driver must give way to vehicles travelling in the adjacent lane in the same direction.",
+    "rule": "KET — lane change",
+    "ketRef": "104",
+    "tags": [
+      "manoeuvres",
+      "lane-change"
+    ]
+  },
+  {
+    "id": "C2-106",
+    "category": 2,
+    "type": "multi",
+    "question": "Your lane is blocked and a row of vehicles has formed. Which statements are correct? Select all that apply.",
+    "options": [
+      "All vehicles in the row may change lanes at the same time",
+      "The first vehicle in the adjacent lane must stop for the whole row",
+      "The driver who changes lanes must make sure he is given way",
+      "The driver who changes lanes has priority and need not look",
+      "Adjacent-lane drivers must let the first vehicle of the row merge"
+    ],
+    "correct": [
+      2,
+      4
+    ],
+    "explanation": "Point 105: only one vehicle (the first in the row) must be let in, and the one changing lanes must make sure the other driver is actually giving way.",
+    "rule": "KET — merging from a blocked lane",
+    "ketRef": "105",
+    "tags": [
+      "manoeuvres",
+      "lane-change"
+    ]
+  },
+  {
+    "id": "C2-107",
+    "category": 2,
+    "type": "single",
+    "question": "You are going to turn right at an intersection with no signs or markings that say otherwise. Where must you drive before the turn?",
+    "options": [
+      "In the middle of the carriageway, then swing out and turn",
+      "In advance, close to the right edge of the carriageway",
+      "Close to the left edge, to make a wide turn",
+      "In any position, as long as you signal"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 106: before turning right or left, move in advance very close to the edge of the carriageway on the side of the turn, unless signs or markings say otherwise.",
+    "rule": "KET — position before turning",
+    "ketRef": "106",
+    "tags": [
+      "manoeuvres",
+      "turning"
+    ]
+  },
+  {
+    "id": "C2-108",
+    "category": 2,
+    "type": "single",
+    "question": "Does the rule to move close to the edge of the carriageway before turning apply when you turn into a roundabout?",
+    "options": [
+      "Yes, always, in the same way as for any other right turn",
+      "Yes, but only for vehicles longer than 7 m",
+      "Yes, but only at night",
+      "No, turning into a roundabout is an exception"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 106 requires moving close to the edge before turning right, left or around, except for the turn to the roundabout.",
+    "rule": "KET — exception for roundabouts",
+    "ketRef": "106",
+    "tags": [
+      "manoeuvres",
+      "turning",
+      "roundabout"
+    ]
+  },
+  {
+    "id": "C2-109",
+    "category": 2,
+    "type": "single",
+    "question": "Road markings show that you must turn right from the second lane. What takes priority?",
+    "options": [
+      "The speed of the vehicle behind you",
+      "The markings replace the edge rule",
+      "The width of your car",
+      "The rule to move to the right edge before every turn"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 106 says traffic signs and/or horizontal markings may replace the requirement to move to the edge before turning.",
+    "rule": "KET — markings replace the edge rule",
+    "ketRef": "106",
+    "tags": [
+      "manoeuvres",
+      "turning",
+      "markings"
+    ]
+  },
+  {
+    "id": "C2-110",
+    "category": 2,
+    "type": "single",
+    "question": "A long lorry cannot make a turn from the right edge of the carriageway. When may it turn from another position?",
+    "options": [
+      "Never; every vehicle must turn from the edge",
+      "When this hinders and endangers nobody else",
+      "Whenever its driver has switched on the hazard lights",
+      "Only after all other vehicles have left the intersection"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 107: if the vehicle cannot turn from the edge because of its dimensions or other reasons, it may turn from another point if this hinders nobody and endangers nobody.",
+    "rule": "KET — turning from a non-edge position",
+    "ketRef": "107",
+    "tags": [
+      "manoeuvres",
+      "turning"
+    ]
+  },
+  {
+    "id": "C2-111",
+    "category": 2,
+    "type": "single",
+    "question": "You turn at an intersection of carriageways. Where must your vehicle end up after the turn?",
+    "options": [
+      "Not in the oncoming lane",
+      "In the oncoming lane, if it is empty",
+      "In any lane, if you signal in advance",
+      "In the oncoming lane, if you are driving a long vehicle"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 108: the vehicle must be turned so that, when entering and leaving the intersection, it does not end up in the oncoming lane.",
+    "rule": "KET — lane after turning",
+    "ketRef": "108",
+    "tags": [
+      "manoeuvres",
+      "turning"
+    ]
+  },
+  {
+    "id": "C2-112",
+    "category": 2,
+    "type": "single",
+    "question": "Two lanes next to each other both allow a left turn. You are in one of them. What must you do?",
+    "options": [
+      "Turn without obstructing the driver in the next lane",
+      "Turn wide so that you take over the adjacent turning lane",
+      "Wait until the adjacent lane is completely empty",
+      "Turn first, because the left lane has priority"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 108: where turning is permitted in more than one lane, turn in such a way as not to obstruct the turning driver in the adjacent lane.",
+    "rule": "KET — turning from adjacent lanes",
+    "ketRef": "108",
+    "tags": [
+      "manoeuvres",
+      "turning"
+    ]
+  },
+  {
+    "id": "C2-113",
+    "category": 2,
+    "type": "multi",
+    "question": "You turn left in a place that is not an intersection, for example into a farm track. Overtaking is allowed on this section. Whom must you give way to? Select all that apply.",
+    "options": [
+      "Nobody, if you signalled in time",
+      "Oncoming vehicles going straight",
+      "Only vehicles that are in front of you",
+      "Vehicles that are overtaking you",
+      "Oncoming vehicles turning to their right"
+    ],
+    "correct": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Point 109: when turning left (or around) outside an intersection, give way to oncoming vehicles going straight or to the right and, where overtaking is allowed, to vehicles overtaking you.",
+    "rule": "KET — left turn outside an intersection",
+    "ketRef": "109",
+    "tags": [
+      "manoeuvres",
+      "turning",
+      "giving-way"
+    ]
+  },
+  {
+    "id": "C2-114",
+    "category": 2,
+    "type": "single",
+    "question": "You are turning left into a farm track on a rural road. A car behind you has already started to overtake you. What must you do?",
+    "options": [
+      "Give way and let it pass before you turn",
+      "Turn first if you have signalled left",
+      "Turn first, because you are turning left",
+      "Speed up to finish the turn before it passes"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 109: in places where overtaking is allowed, the driver turning left outside an intersection must give way also to vehicles that are overtaking.",
+    "rule": "KET — left turn outside an intersection",
+    "ketRef": "109",
+    "tags": [
+      "manoeuvres",
+      "turning",
+      "giving-way"
+    ]
+  },
+  {
+    "id": "C2-116",
+    "category": 2,
+    "type": "multi",
+    "question": "Traffic is very intense and every lane is busy. When is a lane change allowed? Select all that apply.",
+    "options": [
+      "When you have to turn at the next intersection",
+      "When the car in front brakes sharply",
+      "When the adjacent lane moves faster",
+      "When you have to stop at the roadside",
+      "When you want to get closer to the vehicle ahead"
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "Point 110 allows lane changes in such traffic only to turn, turn around or stop.",
+    "rule": "KET — lane changes in dense traffic",
+    "ketRef": "110",
+    "tags": [
+      "manoeuvres",
+      "lane-change"
+    ]
+  },
+  {
+    "id": "C2-117",
+    "category": 2,
+    "type": "single",
+    "question": "There is a deceleration lane before the exit you want to take. What must you do?",
+    "options": [
+      "Stay in the lane and brake only after the exit begins",
+      "Slow down on the main carriageway and enter the lane at the last moment",
+      "Change into it as early as possible and slow down in it",
+      "Enter it only after the exit sign has passed"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 111: a driver who intends to turn must change into the deceleration lane as early as possible and brake in it, not on the through lane.",
+    "rule": "KET — deceleration lane",
+    "ketRef": "111",
+    "tags": [
+      "manoeuvres",
+      "deceleration-lane"
+    ]
+  },
+  {
+    "id": "C2-118",
+    "category": 2,
+    "type": "single",
+    "question": "You enter a road along an acceleration lane. What must you do?",
+    "options": [
+      "Expect the vehicles in the flow to make room for you",
+      "Stop at the end of the lane and wait for a gap",
+      "Enter the through lane at once, because the lane has ended",
+      "Drive in it, then merge and give way to the flow"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 112: use the acceleration lane and merge into the traffic flow (change to the adjacent lane), giving way to the vehicles in the flow.",
+    "rule": "KET — acceleration lane",
+    "ketRef": "112",
+    "tags": [
+      "manoeuvres",
+      "acceleration-lane"
+    ]
+  },
+  {
+    "id": "C2-119",
+    "category": 2,
+    "type": "multi",
+    "question": "You merge from an acceleration lane. Whom must you give way to? Select all that apply.",
+    "options": [
+      "Only vehicles that are faster than you",
+      "Nobody, because you are already on the road",
+      "Vehicles in the traffic flow",
+      "Vehicles changing into the deceleration lane"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "Point 112: when merging, give way to the vehicles in the traffic flow and to the vehicles that are changing into the deceleration lane.",
+    "rule": "KET — acceleration lane",
+    "ketRef": "112",
+    "tags": [
+      "manoeuvres",
+      "acceleration-lane"
+    ]
+  },
+  {
+    "id": "C2-120",
+    "category": 2,
+    "type": "single",
+    "question": "You drive much slower than the speed limit and vehicles have caught up behind you. You are not turning left. What must you do?",
+    "options": [
+      "Stay in the middle of your lane to protect yourself",
+      "Move as far to the right as possible and let them pass",
+      "Switch on your hazard lights and keep your position",
+      "Speed up to the limit, then slow down again"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 113: a driver who drives much slower than the limit must give way to faster vehicles behind by moving as far to the right as possible.",
+    "rule": "KET — slow vehicles",
+    "ketRef": "113",
+    "tags": [
+      "manoeuvres",
+      "slow-vehicle"
+    ]
+  },
+  {
+    "id": "C2-121",
+    "category": 2,
+    "type": "single",
+    "question": "You drive a large, slow vehicle and a long queue has built up behind you. There is no place to pull over without stopping. What must you do?",
+    "options": [
+      "Speed up above the limit until the queue is gone",
+      "If necessary, stop and let the accumulated vehicles pass",
+      "Keep driving, because slow vehicles have priority",
+      "Drive in the middle of the road so that nobody overtakes"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 113: the driver of a slow-moving or large vehicle must, if necessary, stop and allow the vehicles that have accumulated behind to pass.",
+    "rule": "KET — slow and large vehicles",
+    "ketRef": "113",
+    "tags": [
+      "manoeuvres",
+      "slow-vehicle"
+    ]
+  },
+  {
+    "id": "C2-122",
+    "category": 2,
+    "type": "single",
+    "question": "You drive slowly and you are about to turn left. Vehicles behind you want to pass. Does the rule to move to the right apply to you?",
+    "options": [
+      "Yes, you must first move to the right edge and wait",
+      "Yes, unless you drive a car",
+      "Yes, but only outside built-up areas",
+      "No, turning left is an exception to that rule"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 113 excepts drivers who are turning to the left or turning around from the duty to move to the right for faster vehicles behind.",
+    "rule": "KET — exception for left turns",
+    "ketRef": "113",
+    "tags": [
+      "manoeuvres",
+      "slow-vehicle",
+      "turning"
+    ]
+  },
+  {
+    "id": "C2-123",
+    "category": 2,
+    "type": "single",
+    "question": "You reverse out of a parking space onto a road. How do you treat the other road users?",
+    "options": [
+      "Give way only to pedestrians",
+      "Give way to all of them",
+      "Give way only to vehicles that are faster than you",
+      "Expect them to wait because you were there first"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 114: when driving in reverse, the driver must give way to other road users.",
+    "rule": "KET — reversing",
+    "ketRef": "114",
+    "tags": [
+      "manoeuvres",
+      "reversing"
+    ]
+  },
+  {
+    "id": "C2-124",
+    "category": 2,
+    "type": "single",
+    "question": "The paths of two vehicles cross and no sign, light or rule decides who goes first. Who gives way?",
+    "options": [
+      "The driver of the faster vehicle, as it is harder to stop",
+      "The driver who has the other vehicle approaching from the right",
+      "The driver of the larger vehicle, as it is harder to manoeuvre",
+      "The driver who arrived second at the crossing point"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 115: if the paths cross and the order is not covered in the Rules, the driver who has a vehicle approaching from the right must give way.",
+    "rule": "KET — crossing paths",
+    "ketRef": "115",
+    "tags": [
+      "manoeuvres",
+      "giving-way"
+    ]
+  },
+  {
+    "id": "C2-125",
+    "category": 2,
+    "type": "multi",
+    "question": "Where is turning around (a U-turn) prohibited? Select all that apply.",
+    "options": [
+      "On a bridge",
+      "In a wide yard where nobody is walking",
+      "In a tunnel",
+      "On a quiet side street with good visibility",
+      "At a pedestrian crossing"
+    ],
+    "correct": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Point 116 prohibits turning around at pedestrian crossings, level crossings, in tunnels, on and under bridges, trestles and overpasses, and where visibility is under 100 m.",
+    "rule": "KET — U-turn prohibitions",
+    "ketRef": "116",
+    "tags": [
+      "manoeuvres",
+      "u-turn"
+    ]
+  },
+  {
+    "id": "C2-126",
+    "category": 2,
+    "type": "multi",
+    "question": "You want to turn around. Which of these places are prohibited for this? Select all that apply.",
+    "options": [
+      "Under an overpass",
+      "On a straight rural road with 300 m visibility and no other restrictions",
+      "At a level crossing",
+      "Where you can see the road less than 100 m in one direction",
+      "At a bus stop with no road markings"
+    ],
+    "correct": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Point 116 lists level crossings, places under overpasses and sections with visibility under 100 m in at least one direction.",
+    "rule": "KET — U-turn prohibitions",
+    "ketRef": "116",
+    "tags": [
+      "manoeuvres",
+      "u-turn"
+    ]
+  },
+  {
+    "id": "C2-127",
+    "category": 2,
+    "type": "numeric",
+    "question": "Turning around is prohibited where the road is visible in at least one direction for less than how many metres?",
+    "answer": 100,
+    "unit": "m",
+    "explanation": "Point 116.5: turning around is prohibited in places where visibility of the road in at least one direction is less than 100 m.",
+    "rule": "KET — U-turn visibility",
+    "ketRef": "116.5",
+    "tags": [
+      "manoeuvres",
+      "u-turn"
+    ]
+  },
+  {
+    "id": "C2-128",
+    "category": 2,
+    "type": "single",
+    "question": "You drive on a road with a central reservation, between intersections. Where may you turn around?",
+    "options": [
+      "At any gap in the central reservation",
+      "Anywhere outside built-up areas",
+      "Only at marked turnaround places",
+      "Anywhere, if no oncoming vehicle is visible"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 116.6 prohibits turning around on roads with a central reservation, except at turnaround places provided for it and marked with signs, or signs and markings.",
+    "rule": "KET — U-turn on divided roads",
+    "ketRef": "116.6",
+    "tags": [
+      "manoeuvres",
+      "u-turn"
+    ]
+  },
+  {
+    "id": "C2-129",
+    "category": 2,
+    "type": "single",
+    "question": "You missed your turn just before a bridge and want to turn around under it. Is this allowed?",
+    "options": [
+      "No, it is prohibited on and under bridges",
+      "Yes, but only inside a built-up area",
+      "Yes, if you switch on your hazard lights first",
+      "Yes, if there is no traffic around you"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 116.4: turning around is prohibited on and under bridges, trestles and overpasses.",
+    "rule": "KET — U-turn prohibitions",
+    "ketRef": "116.4",
+    "tags": [
+      "manoeuvres",
+      "u-turn"
+    ]
+  },
+  {
+    "id": "C2-130",
+    "category": 2,
+    "type": "single",
+    "question": "On a road with no signs or markings that say otherwise, what separates opposing traffic?",
+    "options": [
+      "Nothing; vehicles may use the whole carriageway",
+      "The outer edge of the right-hand shoulder",
+      "The imaginary line along the middle of the carriageway",
+      "The middle of the right-hand lane of each side"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 100: unless signs or markings provide otherwise, the imaginary longitudinal axis of the carriageway separates traffic in opposite directions.",
+    "rule": "KET — separation of opposing traffic",
+    "ketRef": "100",
+    "tags": [
+      "manoeuvres",
+      "position"
+    ]
+  },
+  {
+    "id": "C2-131",
+    "category": 2,
+    "type": "single",
+    "question": "Traffic in Lithuania drives on which side of the road?",
+    "options": [
+      "On the right side",
+      "On the left side",
+      "On the left in towns and on the right outside them",
+      "On whichever side is free"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 99: road traffic in the Republic of Lithuania is on the right side of the road.",
+    "rule": "KET — right-hand traffic",
+    "ketRef": "99",
+    "tags": [
+      "manoeuvres",
+      "position"
+    ]
+  },
+  {
+    "id": "C2-132",
+    "category": 2,
+    "type": "single",
+    "question": "You want to pull away from the side of the road. What must you do before you start to drive?",
+    "options": [
+      "Pull out slowly, so that others have time to stop",
+      "Signal, then pull away, because traffic must let you in",
+      "Wait for another driver to flash his lights",
+      "Make sure it is safe and give way to the traffic on the road"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 101: before starting to drive, the driver must make sure it is safe and give way to (not obstruct) other road users.",
+    "rule": "KET — starting to drive",
+    "ketRef": "101",
+    "tags": [
+      "manoeuvres",
+      "starting"
+    ]
+  },
+  {
+    "id": "C2-134",
+    "category": 2,
+    "type": "single",
+    "question": "Your acceleration lane is ending and traffic in the main lane is dense. What must you do?",
+    "options": [
+      "Give way to vehicles in the traffic flow",
+      "Stop on the carriageway until the flow stops",
+      "Push in, because the flow can see the lane ending",
+      "Use the shoulder to pass the flow"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 112: merge into the flow by giving way to vehicles in it; the one merging does not gain priority because the lane ends.",
+    "rule": "KET — acceleration lane",
+    "ketRef": "112",
+    "tags": [
+      "manoeuvres",
+      "acceleration-lane"
+    ]
+  },
+  {
+    "id": "C2-135",
+    "category": 2,
+    "type": "single",
+    "question": "May you choose any lane of the carriageway you are turning into, if turning is possible from a single lane?",
+    "options": [
+      "Yes, including the oncoming lane when it is empty",
+      "No, you must always enter the right-most lane",
+      "No, you must always enter the left-most lane",
+      "Yes, any lane, but never the oncoming lane"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 108: where turning is possible from a single lane, you may choose any lane of the carriageway you turn into, but you must not end up in the oncoming lane.",
+    "rule": "KET — lane after turning",
+    "ketRef": "108",
+    "tags": [
+      "manoeuvres",
+      "turning"
+    ]
+  },
+  {
+    "id": "C2-137",
+    "category": 2,
+    "type": "single",
+    "question": "A carriageway is divided into lanes by dashed lines. When may you drive over a dashed lane line?",
+    "options": [
+      "To cut a bend so that it is more comfortable",
+      "Whenever the lane is slower than the next one",
+      "Only when changing lanes",
+      "Whenever there is no vehicle in the next lane"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 117: driving over dashed marking lines is permitted only when changing lanes.",
+    "rule": "KET — crossing dashed lines",
+    "ketRef": "117",
+    "tags": [
+      "position",
+      "markings"
+    ]
+  },
+  {
+    "id": "C2-138",
+    "category": 2,
+    "type": "single",
+    "question": "A continuous line separates lanes of opposing traffic. Where must you keep?",
+    "options": [
+      "To the left of the line, if the road is empty",
+      "To the right of the line",
+      "On the line itself",
+      "Either side, if you do not overtake"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 117: if a continuous line (single or double) separates opposing traffic, the driver must keep to the right of it.",
+    "rule": "KET — continuous line",
+    "ketRef": "117",
+    "tags": [
+      "position",
+      "markings"
+    ]
+  },
+  {
+    "id": "C2-139",
+    "category": 2,
+    "type": "multi",
+    "question": "A fallen tree blocks your lane and you want to cross the continuous centre line to pass it. Which conditions must be met? Select all that apply.",
+    "options": [
+      "The oncoming lane must be marked with a dashed line",
+      "It is safe to do so",
+      "It is not possible to proceed without changing lanes",
+      "You must first stop and switch off the engine",
+      "You do not interfere with the safety of other road users"
+    ],
+    "correct": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Point 117 permits crossing continuous lines in exceptional cases when a stationary obstacle makes progress impossible, if it is safe and does not endanger others.",
+    "rule": "KET — crossing a continuous line in an exception",
+    "ketRef": "117",
+    "tags": [
+      "position",
+      "markings"
+    ]
+  },
+  {
+    "id": "C2-141",
+    "category": 2,
+    "type": "single",
+    "question": "You drive on a two-way road with four lanes. May you drive on the side meant for the opposite direction?",
+    "options": [
+      "Yes, if the oncoming side is empty",
+      "Yes, to overtake a slow vehicle",
+      "No, entering that side is prohibited",
+      "Yes, in the dark hours only"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 118: on a two-way road with four or more lanes, or a road with a central reservation, it is prohibited to enter the side meant for opposite traffic.",
+    "rule": "KET — four lanes and central reservations",
+    "ketRef": "118",
+    "tags": [
+      "position",
+      "central-reservation"
+    ]
+  },
+  {
+    "id": "C2-142",
+    "category": 2,
+    "type": "single",
+    "question": "May you drive on or across the central reservation of a road?",
+    "options": [
+      "Yes, to cut off a long detour",
+      "Yes, if no traffic is approaching",
+      "Yes, if the central reservation is flat",
+      "No, driving on or across it is prohibited"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 118 prohibits driving on the central reservation or across it.",
+    "rule": "KET — central reservation",
+    "ketRef": "118",
+    "tags": [
+      "position",
+      "central-reservation"
+    ]
+  },
+  {
+    "id": "C2-143",
+    "category": 2,
+    "type": "single",
+    "question": "Where should you drive on a carriageway, in general?",
+    "options": [
+      "Wherever the surface is best",
+      "As close as possible to the oncoming lane",
+      "As close as possible to the right edge",
+      "In the middle, to keep an equal distance from both sides"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 119: the driver must drive as close as possible to the right edge of the carriageway.",
+    "rule": "KET — keep right",
+    "ketRef": "119",
+    "tags": [
+      "position"
+    ]
+  },
+  {
+    "id": "C2-144",
+    "category": 2,
+    "type": "multi",
+    "question": "A goods vehicle with a permissible maximum mass of 7 t drives straight on a road with three lanes in its direction. It is not turning, bypassing an obstacle or stopping. In which lanes may it drive? Select all that apply.",
+    "options": [
+      "In the second lane from the right edge",
+      "In the first lane from the right edge",
+      "In any lane, if the speed is above 80 km/h",
+      "In the third lane from the right edge"
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "Point 120: goods vehicles over 3.5 t may not drive further from the right edge than the second lane, except when turning left, turning around, bypassing an obstacle or stopping on a one-way road.",
+    "rule": "KET — heavy goods vehicles",
+    "ketRef": "120",
+    "tags": [
+      "position",
+      "goods-vehicle"
+    ]
+  },
+  {
+    "id": "C2-146",
+    "category": 2,
+    "type": "single",
+    "question": "Why may a 12 t goods vehicle use the left lane before turning left?",
+    "options": [
+      "The limit applies only outside built-up areas",
+      "Turning left is an exception to that limit",
+      "The limit applies only to buses",
+      "Goods vehicles may always use the left lane at night"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 120 lets heavy goods vehicles leave the first two lanes to turn left, turn around, bypass an obstacle or stop on a one-way road.",
+    "rule": "KET — heavy goods vehicles",
+    "ketRef": "120",
+    "tags": [
+      "position",
+      "goods-vehicle"
+    ]
+  },
+  {
+    "id": "C2-147",
+    "category": 2,
+    "type": "single",
+    "question": "You drive a lorry longer than 7 m outside a built-up area. What distance to the vehicle ahead does the KET require?",
+    "options": [
+      "A gap that lets overtakers pull in ahead of you",
+      "None, because large vehicles have priority",
+      "Exactly 2 seconds at all times, whatever the road",
+      "At least 100 m behind, on every type of road"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 121: vehicles longer than 7 m (and vehicles limited to 40 km/h) must, outside built-up areas, leave a gap so overtaking vehicles can move back to the right lane.",
+    "rule": "KET — gap for overtakers",
+    "ketRef": "121",
+    "tags": [
+      "position",
+      "distance"
+    ]
+  },
+  {
+    "id": "C2-148",
+    "category": 2,
+    "type": "single",
+    "question": "You drive a long vehicle (over 7 m) outside a built-up area and you are preparing to overtake another car yourself. Must you leave a gap for others to pull in?",
+    "options": [
+      "Yes, but only inside built-up areas",
+      "Yes, always, on every road and in all cases",
+      "No, not when you are about to overtake",
+      "Yes, except when driving on a motorway"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 121 does not apply if the driver himself is preparing to overtake another car, nor when traffic is intense.",
+    "rule": "KET — exceptions to the gap rule",
+    "ketRef": "121",
+    "tags": [
+      "position",
+      "distance"
+    ]
+  },
+  {
+    "id": "C2-149",
+    "category": 2,
+    "type": "single",
+    "question": "A vehicle that cannot exceed 40 km/h drives on a road with several lanes in its direction. Which lane must it use?",
+    "options": [
+      "Any lane, if it signals",
+      "The left lane",
+      "The middle lane",
+      "The right edge lane"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 122: vehicles with a design speed not exceeding 40 km/h must drive in the edge right lane, unless overtaking, bypassing, changing lanes or stopping on a one-way road to load cargo.",
+    "rule": "KET — slow vehicles",
+    "ketRef": "122",
+    "tags": [
+      "position",
+      "slow-vehicle"
+    ]
+  },
+  {
+    "id": "C2-150",
+    "category": 2,
+    "type": "single",
+    "question": "On a road with three lanes in your direction you ride a moped. Which lane do you use?",
+    "options": [
+      "The left lane, because it is faster than a bike",
+      "Any lane that is free at the time",
+      "The first lane, close to the right edge",
+      "The middle lane, away from the kerb"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 123: drivers of mopeds and light quadricycles must drive only in the first lane from the right edge, as close as possible to its right edge.",
+    "rule": "KET — mopeds",
+    "ketRef": "123",
+    "tags": [
+      "position",
+      "moped"
+    ]
+  },
+  {
+    "id": "C2-151",
+    "category": 2,
+    "type": "multi",
+    "question": "You ride a moped on a multi-lane road. In which cases may you leave the first lane from the right edge? Select all that apply.",
+    "options": [
+      "To turn to the left",
+      "To turn around",
+      "To bypass an obstacle",
+      "To keep pace with faster cars",
+      "To avoid riding next to the kerb"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Point 123 lists left turns, turning around and bypassing an obstacle among the exceptions for mopeds and light quadricycles.",
+    "rule": "KET — mopeds",
+    "ketRef": "123",
+    "tags": [
+      "position",
+      "moped"
+    ]
+  },
+  {
+    "id": "C2-152",
+    "category": 2,
+    "type": "single",
+    "question": "You want to avoid a traffic jam. May you drive on the footpath or cycle track next to the road?",
+    "options": [
+      "Yes, if the cycle track is empty",
+      "Yes, if you drive slowly enough",
+      "Yes, if you use your hazard lights",
+      "No, not on footpaths or cycle tracks"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 124 prohibits drivers of motor vehicles from driving on the lawn, sidewalk, footpath and cycle track or driving onto them, except where the signs allow.",
+    "rule": "KET — no driving on sidewalks and cycle tracks",
+    "ketRef": "124",
+    "tags": [
+      "position",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "C2-153",
+    "category": 2,
+    "type": "multi",
+    "question": "Where is a driver of a motor vehicle prohibited from driving? Select all that apply.",
+    "options": [
+      "On the carriageway in the right lane",
+      "Onto the edge of a sidewalk where signs show how to park there",
+      "On the lawn",
+      "On the slopes of embankments",
+      "In ditches"
+    ],
+    "correct": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Point 124 prohibits driving on lawns, sidewalks, footpaths, cycle tracks, central reservations, slopes of embankments or excavations and in ditches. Driving onto the edge of a sidewalk is allowed where signs show how vehicles must be parked there.",
+    "rule": "KET — prohibited surfaces",
+    "ketRef": "124",
+    "tags": [
+      "position",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "C2-154",
+    "category": 2,
+    "type": "single",
+    "question": "You want to enter the road from a field. There is a gap in the roadside ditch, but nothing was built for entering. Is it allowed?",
+    "options": [
+      "Yes, if the road is very quiet",
+      "Yes, if the ditch is completely dry",
+      "No, only at specially equipped places",
+      "Yes, if you give way to the traffic"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 124: it is prohibited to enter or exit the road in places other than those specially equipped for that purpose.",
+    "rule": "KET — entering and leaving the road",
+    "ketRef": "124",
+    "tags": [
+      "position",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "C2-155",
+    "category": 2,
+    "type": "single",
+    "question": "A car in front of you is slow. May you overtake it on the right using the shoulder?",
+    "options": [
+      "No, not from the right on the shoulder",
+      "Yes, if you drive slowly past it",
+      "Yes, if you signal to the right first",
+      "Yes, on any road outside a built-up area"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 125 prohibits drivers (except cyclists and electric micromobility riders) from overtaking from the right on a shoulder, deceleration lane or acceleration lane.",
+    "rule": "KET — no overtaking on the shoulder",
+    "ketRef": "125",
+    "tags": [
+      "position",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-156",
+    "category": 2,
+    "type": "multi",
+    "question": "On which of these may a car driver not overtake a vehicle from the right? Select all that apply.",
+    "options": [
+      "In a deceleration lane",
+      "On the shoulder",
+      "In an acceleration lane",
+      "Past a car turning left, on the carriageway",
+      "Past a car turning around, on the carriageway"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Point 125: overtaking from the right on a shoulder, deceleration lane or acceleration lane is prohibited. Passing a vehicle that is turning left or turning around on its right is a permitted exception (see also point 137).",
+    "rule": "KET — no overtaking on the shoulder",
+    "ketRef": "125, 137",
+    "tags": [
+      "position",
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-157",
+    "category": 2,
+    "type": "numeric",
+    "question": "You drive at 90 km/h. What distance to the vehicle in front (in metres) does the KET recommend, using half the speedometer reading?",
+    "answer": 45,
+    "unit": "m",
+    "explanation": "Point 126 recommends at least the distance covered in two seconds, or half the speedometer reading in metres: half of 90 is 45 m.",
+    "rule": "KET — following distance",
+    "ketRef": "126",
+    "tags": [
+      "position",
+      "distance"
+    ]
+  },
+  {
+    "id": "C2-160",
+    "category": 2,
+    "type": "single",
+    "question": "What does the KET recommend as a following distance, expressed in time?",
+    "options": [
+      "The distance covered in ten seconds",
+      "At least the distance covered in two seconds",
+      "One car length for every 10 km/h",
+      "At least the distance covered in half a second"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 126: the recommended distance to the vehicle in front is at least the distance covered in two seconds, or half the speedometer reading in metres.",
+    "rule": "KET — following distance",
+    "ketRef": "126",
+    "tags": [
+      "position",
+      "distance"
+    ]
+  },
+  {
+    "id": "C2-161",
+    "category": 2,
+    "type": "single",
+    "question": "The car in front of you brakes. What must your distance allow?",
+    "options": [
+      "You can see the licence plate of the vehicle in front",
+      "You can overtake on the next section",
+      "You can stop if the car ahead brakes",
+      "You can stop in 10 m at any speed"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 126: the driver must keep a distance sufficient to avoid hitting the vehicle in front if it brakes, and leave a gap to the side so traffic moves safely.",
+    "rule": "KET — safe distance",
+    "ketRef": "126",
+    "tags": [
+      "position",
+      "distance"
+    ]
+  },
+  {
+    "id": "C2-163",
+    "category": 2,
+    "type": "single",
+    "question": "You pass a pedestrian walking along the edge of the carriageway, at a speed of 40 km/h. What lateral gap does the KET set as the minimum?",
+    "options": [
+      "At least 2.5 m",
+      "At least 1.5 m",
+      "At least 1.0 m",
+      "At least 0.5 m"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 126 sets the 1.0 m minimum for overtaking pedestrians as well as cyclists and electric micromobility riders at up to 50 km/h.",
+    "rule": "KET — lateral gap",
+    "ketRef": "126",
+    "tags": [
+      "position",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "C2-164",
+    "category": 2,
+    "type": "single",
+    "question": "You pass an electric scooter rider at 80 km/h. What minimum lateral gap must you leave?",
+    "options": [
+      "At least 1.0 m",
+      "At least 1.5 m",
+      "No gap is required for scooters",
+      "At least 0.5 m"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 126 includes electric micromobility riders; above 50 km/h at least 1.5 m is needed.",
+    "rule": "KET — lateral gap",
+    "ketRef": "126",
+    "tags": [
+      "position",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "C2-165",
+    "category": 2,
+    "type": "multi",
+    "question": "What must a driver take into account when choosing the driving speed? Select all that apply.",
+    "options": [
+      "Weather conditions",
+      "Only the speed limit sign",
+      "Only the speed of other drivers",
+      "The traffic intensity",
+      "The state of the road"
+    ],
+    "correct": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Point 127: take into account terrain, road and vehicle condition, load, weather and traffic intensity, so you can stop in front of any foreseeable obstacle.",
+    "rule": "KET — choosing speed",
+    "ketRef": "127",
+    "tags": [
+      "speed",
+      "conditions"
+    ]
+  },
+  {
+    "id": "C2-166",
+    "category": 2,
+    "type": "single",
+    "question": "It is foggy and the speed limit is 90 km/h. What speed may you choose?",
+    "options": [
+      "Any speed, if your fog lights are on",
+      "90 km/h, because you may always drive at the limit",
+      "50 km/h exactly, because of the fog",
+      "One that lets you stop before any obstacle"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 127: the limit is a maximum; the driver must choose a speed that allows stopping in front of foreseeable obstacles, especially in poor visibility.",
+    "rule": "KET — choosing speed",
+    "ketRef": "127",
+    "tags": [
+      "speed",
+      "conditions"
+    ]
+  },
+  {
+    "id": "C2-167",
+    "category": 2,
+    "type": "single",
+    "question": "Which of these is the correct approach to speed on a wet road with limited visibility?",
+    "options": [
+      "Follow the car ahead closely to see better",
+      "Speed up to leave the area quickly",
+      "Slow down and be ready to stop if needed",
+      "Keep the posted limit, because it was set for the road"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 127: the driver must slow down and, if necessary, stop when circumstances require, especially in poor visibility.",
+    "rule": "KET — poor visibility",
+    "ketRef": "127",
+    "tags": [
+      "speed",
+      "conditions"
+    ]
+  },
+  {
+    "id": "C2-168",
+    "category": 2,
+    "type": "single",
+    "question": "You notice an obstacle that threatens traffic safety ahead. What must you do?",
+    "options": [
+      "Slow down, stop or bypass it safely",
+      "Keep your speed and flash your lights",
+      "Overtake it from the right as fast as possible",
+      "Speed up to pass it before others arrive"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 128: slow down, even stop completely, or bypass the obstacle without endangering other road users.",
+    "rule": "KET — obstacle",
+    "ketRef": "128",
+    "tags": [
+      "speed",
+      "obstacle"
+    ]
+  },
+  {
+    "id": "C2-169",
+    "category": 2,
+    "type": "single",
+    "question": "What is the maximum speed of all vehicles in built-up areas, unless signs say otherwise?",
+    "options": [
+      "70 km/h",
+      "60 km/h",
+      "40 km/h",
+      "50 km/h"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 129: in built-up areas all vehicles may travel at a maximum speed of 50 km/h.",
+    "rule": "KET — built-up areas",
+    "ketRef": "129",
+    "tags": [
+      "speed",
+      "built-up"
+    ]
+  },
+  {
+    "id": "C2-171",
+    "category": 2,
+    "type": "single",
+    "question": "It is July and you drive a car on a highway (not a motorway) with no speed limit signs. What is your maximum speed?",
+    "options": [
+      "120 km/h",
+      "90 km/h",
+      "110 km/h",
+      "130 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 131.1: on highways, cars may drive up to 120 km/h in April-October and up to 110 km/h in November-March.",
+    "rule": "KET — car speeds on highways",
+    "ketRef": "131.1",
+    "tags": [
+      "speed",
+      "highway"
+    ]
+  },
+  {
+    "id": "C2-172",
+    "category": 2,
+    "type": "single",
+    "question": "It is February and you drive a car on a highway with no speed limit signs. What is your maximum speed?",
+    "options": [
+      "100 km/h",
+      "90 km/h",
+      "110 km/h",
+      "120 km/h"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 131.1: on highways, the limit is 120 km/h in April-October and 110 km/h in November-March.",
+    "rule": "KET — car speeds on highways",
+    "ketRef": "131.1",
+    "tags": [
+      "speed",
+      "highway"
+    ]
+  },
+  {
+    "id": "C2-173",
+    "category": 2,
+    "type": "numeric",
+    "question": "An experienced driver in a car drives outside a built-up area on a road with an asphalt coating and no signs. What is the maximum speed?",
+    "answer": 90,
+    "unit": "km/h",
+    "explanation": "Point 131.1: on roads with asphalt or concrete coating, cars may drive at up to 90 km/h.",
+    "rule": "KET — car speeds on asphalt",
+    "ketRef": "131.1",
+    "tags": [
+      "speed",
+      "asphalt"
+    ]
+  },
+  {
+    "id": "C2-174",
+    "category": 2,
+    "type": "single",
+    "question": "You drive a car on a gravel road outside a built-up area with no signs. What is your maximum speed?",
+    "options": [
+      "50 km/h",
+      "90 km/h",
+      "70 km/h",
+      "60 km/h"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 131.1: on roads other than motorways, highways and roads with asphalt or concrete coating, the limit is 70 km/h.",
+    "rule": "KET — car speeds on other roads",
+    "ketRef": "131.1",
+    "tags": [
+      "speed",
+      "gravel"
+    ]
+  },
+  {
+    "id": "C2-175",
+    "category": 2,
+    "type": "single",
+    "question": "You are a learner driver in a category B car on a motorway in summer, with no signs. What is your maximum speed?",
+    "options": [
+      "110 km/h",
+      "100 km/h",
+      "90 km/h",
+      "130 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 131.2: novice drivers and persons learning to drive or taking a driving test may drive up to 100 km/h on motorways, regardless of the season.",
+    "rule": "KET — novice and learner drivers",
+    "ketRef": "131.2",
+    "tags": [
+      "speed",
+      "novice"
+    ]
+  },
+  {
+    "id": "C2-176",
+    "category": 2,
+    "type": "single",
+    "question": "You are a novice driver in a car on a highway with no signs. What is your maximum speed?",
+    "options": [
+      "80 km/h",
+      "100 km/h",
+      "120 km/h",
+      "90 km/h"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 131.2: novice drivers may drive up to 90 km/h on highways.",
+    "rule": "KET — novice and learner drivers",
+    "ketRef": "131.2",
+    "tags": [
+      "speed",
+      "novice"
+    ]
+  },
+  {
+    "id": "C2-177",
+    "category": 2,
+    "type": "single",
+    "question": "You take your practical driving test and drive on an asphalt road outside a built-up area with no signs. What is the maximum speed?",
+    "options": [
+      "100 km/h",
+      "80 km/h",
+      "90 km/h",
+      "70 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 131.2 covers persons taking a practical driving test: 80 km/h on roads with asphalt or concrete coating.",
+    "rule": "KET — novice and learner drivers",
+    "ketRef": "131.2",
+    "tags": [
+      "speed",
+      "novice"
+    ]
+  },
+  {
+    "id": "C2-178",
+    "category": 2,
+    "type": "single",
+    "question": "A school bus drives on a motorway with no speed limit signs. What is its maximum speed?",
+    "options": [
+      "90 km/h",
+      "130 km/h",
+      "100 km/h",
+      "110 km/h"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 131.2 includes buses (school buses too): up to 100 km/h on motorways, 90 on highways, 80 on asphalt roads and 70 on other roads.",
+    "rule": "KET — buses",
+    "ketRef": "131.2",
+    "tags": [
+      "speed",
+      "bus"
+    ]
+  },
+  {
+    "id": "C2-179",
+    "category": 2,
+    "type": "numeric",
+    "question": "What is the maximum speed of a bus on an asphalt road outside a built-up area?",
+    "answer": 80,
+    "unit": "km/h",
+    "explanation": "Point 131.2: buses may drive at up to 80 km/h on roads with an asphalt or concrete coating.",
+    "rule": "KET — buses",
+    "ketRef": "131.2",
+    "tags": [
+      "speed",
+      "bus"
+    ]
+  },
+  {
+    "id": "C2-180",
+    "category": 2,
+    "type": "single",
+    "question": "A novice driver drives a car on a gravel road outside a built-up area. What is the maximum speed?",
+    "options": [
+      "80 km/h",
+      "70 km/h",
+      "90 km/h",
+      "60 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 131.2: on other roads (not motorways, highways or asphalt/concrete), the limit for novices and buses is 70 km/h.",
+    "rule": "KET — novice and learner drivers",
+    "ketRef": "131.2",
+    "tags": [
+      "speed",
+      "novice",
+      "gravel"
+    ]
+  },
+  {
+    "id": "C2-181",
+    "category": 2,
+    "type": "single",
+    "question": "A goods vehicle with a permissible maximum mass of 12 t drives on a motorway with no speed limit signs. What is its maximum speed?",
+    "options": [
+      "80 km/h",
+      "90 km/h",
+      "110 km/h",
+      "100 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 131.3: goods vehicles over 3.5 t may drive up to 90 km/h on motorways and highways.",
+    "rule": "KET — heavy goods vehicles",
+    "ketRef": "131.3",
+    "tags": [
+      "speed",
+      "goods-vehicle"
+    ]
+  },
+  {
+    "id": "C2-182",
+    "category": 2,
+    "type": "single",
+    "question": "A goods vehicle with a permissible maximum mass of 7.5 t drives on an asphalt road outside a built-up area. What is its maximum speed?",
+    "options": [
+      "90 km/h",
+      "80 km/h",
+      "70 km/h",
+      "100 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 131.3: goods vehicles over 3.5 t may drive up to 80 km/h on roads with asphalt or concrete coating.",
+    "rule": "KET — heavy goods vehicles",
+    "ketRef": "131.3",
+    "tags": [
+      "speed",
+      "goods-vehicle"
+    ]
+  },
+  {
+    "id": "C2-183",
+    "category": 2,
+    "type": "numeric",
+    "question": "What is the maximum speed of a 10 t goods vehicle on a gravel road outside a built-up area?",
+    "answer": 70,
+    "unit": "km/h",
+    "explanation": "Point 131.3: on other roads, goods vehicles over 3.5 t may drive up to 70 km/h.",
+    "rule": "KET — heavy goods vehicles",
+    "ketRef": "131.3",
+    "tags": [
+      "speed",
+      "goods-vehicle"
+    ]
+  },
+  {
+    "id": "C2-184",
+    "category": 2,
+    "type": "single",
+    "question": "A bus pulling a trailer drives on a highway. What is its maximum speed?",
+    "options": [
+      "90 km/h",
+      "100 km/h",
+      "120 km/h",
+      "70 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 131.3 covers buses with trailers: up to 90 km/h on motorways and highways.",
+    "rule": "KET — buses with trailers",
+    "ketRef": "131.3",
+    "tags": [
+      "speed",
+      "trailer"
+    ]
+  },
+  {
+    "id": "C2-185",
+    "category": 2,
+    "type": "single",
+    "question": "You drive a car with a trailer on a motorway in June. What is your maximum speed?",
+    "options": [
+      "100 km/h",
+      "80 km/h",
+      "90 km/h",
+      "130 km/h"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 131.4: cars with trailers may drive up to 90 km/h on motorways, highways and roads with asphalt or concrete coating.",
+    "rule": "KET — cars with trailers",
+    "ketRef": "131.4",
+    "tags": [
+      "speed",
+      "trailer"
+    ]
+  },
+  {
+    "id": "C2-186",
+    "category": 2,
+    "type": "single",
+    "question": "You drive a car with a trailer on a gravel road outside a built-up area. What is your maximum speed?",
+    "options": [
+      "90 km/h",
+      "60 km/h",
+      "50 km/h",
+      "70 km/h"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 131.4: cars with trailers may drive up to 70 km/h on other roads.",
+    "rule": "KET — cars with trailers",
+    "ketRef": "131.4",
+    "tags": [
+      "speed",
+      "trailer"
+    ]
+  },
+  {
+    "id": "C2-187",
+    "category": 2,
+    "type": "single",
+    "question": "A sign on a motorway allows 130 km/h. You drive a car with a trailer. What is the highest speed you may drive?",
+    "options": [
+      "110 km/h, because it is a motorway",
+      "100 km/h, as a compromise",
+      "90 km/h, the combination's maximum",
+      "130 km/h, as shown on the sign"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 132: even if signs increase the limit, the speed chosen cannot exceed the maximum set in point 131 for the vehicle or combination with a trailer.",
+    "rule": "KET — signs and vehicle limits",
+    "ketRef": "132",
+    "tags": [
+      "speed",
+      "signs",
+      "trailer"
+    ]
+  },
+  {
+    "id": "C2-188",
+    "category": 2,
+    "type": "single",
+    "question": "A sign allows a higher speed than the general limit for your vehicle. What does the KET say?",
+    "options": [
+      "You may not exceed your vehicle's point 131 maximum",
+      "The sign always replaces every other limit",
+      "The sign applies only to cars, not to other vehicles",
+      "You may exceed the sign by 10 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 132: signs may change the limit, but the chosen speed may not exceed the maximum set for the vehicle or combination in point 131.",
+    "rule": "KET — signs and vehicle limits",
+    "ketRef": "132",
+    "tags": [
+      "speed",
+      "signs"
+    ]
+  },
+  {
+    "id": "C2-189",
+    "category": 2,
+    "type": "single",
+    "question": "A sign sets a lower limit than the general one for your road. Which limit do you follow?",
+    "options": [
+      "The higher of the two limits",
+      "The general limit of point 131",
+      "The sign, which decreases the limit",
+      "The limit of the previous road"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 132: if the limit is decreased by appropriate signs, the driver must follow the signs.",
+    "rule": "KET — signs and vehicle limits",
+    "ketRef": "132",
+    "tags": [
+      "speed",
+      "signs"
+    ]
+  },
+  {
+    "id": "C2-190",
+    "category": 2,
+    "type": "single",
+    "question": "Who decides that the permissible speed may be increased on a section by signs?",
+    "options": [
+      "The owner of the road",
+      "The manufacturer of the vehicle",
+      "The police at the roadside",
+      "The driver on the day"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 133: where conditions allow safe driving at a higher speed, the road owner may increase the permissible speed with signs.",
+    "rule": "KET — raised speed limits",
+    "ketRef": "133",
+    "tags": [
+      "speed",
+      "signs"
+    ]
+  },
+  {
+    "id": "C2-191",
+    "category": 2,
+    "type": "single",
+    "question": "You tow a broken-down car with a rigid tow bar outside a built-up area. What is the maximum speed?",
+    "options": [
+      "70 km/h",
+      "90 km/h",
+      "50 km/h",
+      "60 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 131.5: when towing with a rigid tow the maximum is 70 km/h; with a flexible tow it is 50 km/h.",
+    "rule": "KET — towing",
+    "ketRef": "131.5",
+    "tags": [
+      "speed",
+      "towing"
+    ]
+  },
+  {
+    "id": "C2-192",
+    "category": 2,
+    "type": "single",
+    "question": "What is the maximum speed of quadricycles outside built-up areas?",
+    "options": [
+      "50 km/h",
+      "70 km/h",
+      "60 km/h",
+      "90 km/h"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 131.6: quadricycles and powerful quadricycles may drive at up to 70 km/h.",
+    "rule": "KET — quadricycles",
+    "ketRef": "131.6",
+    "tags": [
+      "speed",
+      "quadricycle"
+    ]
+  },
+  {
+    "id": "C2-193",
+    "category": 2,
+    "type": "single",
+    "question": "What is the maximum speed of a tractor outside a built-up area?",
+    "options": [
+      "60 km/h",
+      "70 km/h",
+      "40 km/h",
+      "50 km/h"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 131.7: tractors and self-propelled machines may not exceed 50 km/h.",
+    "rule": "KET — tractors",
+    "ketRef": "131.7",
+    "tags": [
+      "speed",
+      "tractor"
+    ]
+  },
+  {
+    "id": "C2-194",
+    "category": 2,
+    "type": "single",
+    "question": "Your car's manufacturer specifies a maximum speed lower than the limit shown on a sign. May you exceed the manufacturer's maximum?",
+    "options": [
+      "Yes, if the tyres are new and in good shape",
+      "No, even if the sign allows more",
+      "Yes, but only on a motorway or highway",
+      "Yes, if the road ahead is straight"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 135.1: the driver is prohibited from exceeding the maximum speed specified by the vehicle manufacturer, even if the sign sets a higher limit.",
+    "rule": "KET — manufacturer limit",
+    "ketRef": "135.1",
+    "tags": [
+      "speed",
+      "signs"
+    ]
+  },
+  {
+    "id": "C2-195",
+    "category": 2,
+    "type": "single",
+    "question": "A vehicle displays a speed limit sign on its rear. What does the driver have to do?",
+    "options": [
+      "Obey it only at night",
+      "Not exceed the speed shown on that sign",
+      "Treat it as advice that may be exceeded on motorways",
+      "Ignore it outside built-up areas"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 135.2: the driver is prohibited from exceeding the speed specified in the distinguishing speed limit sign of the vehicle.",
+    "rule": "KET — vehicle speed sign",
+    "ketRef": "135.2",
+    "tags": [
+      "speed",
+      "signs"
+    ]
+  },
+  {
+    "id": "C2-196",
+    "category": 2,
+    "type": "single",
+    "question": "Nothing on the road requires you to drive slowly. May you drive unnecessarily slowly?",
+    "options": [
+      "Yes, if you drive in the right lane",
+      "Yes, as long as you stay under the limit",
+      "Yes, to save fuel",
+      "No, if it interferes with other traffic"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 135.3 prohibits unnecessarily driving too slowly in a way that interferes with the normal traffic of other vehicles.",
+    "rule": "KET — driving too slowly",
+    "ketRef": "135.3",
+    "tags": [
+      "speed",
+      "slow-driving"
+    ]
+  },
+  {
+    "id": "C2-197",
+    "category": 2,
+    "type": "single",
+    "question": "There is no danger ahead, but you want to brake abruptly to show another driver you are annoyed. Is it allowed?",
+    "options": [
+      "Yes, if you switch on the hazard lights",
+      "No, braking without need is prohibited",
+      "Yes, in a built-up area",
+      "Yes, if the vehicle behind is too close"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 135.4 prohibits abrupt braking if it is not necessary for traffic safety.",
+    "rule": "KET — abrupt braking",
+    "ketRef": "135.4",
+    "tags": [
+      "speed",
+      "braking"
+    ]
+  },
+  {
+    "id": "C2-198",
+    "category": 2,
+    "type": "multi",
+    "question": "Which actions are prohibited for a driver? Select all that apply.",
+    "options": [
+      "Abrupt braking without a safety need",
+      "Exceeding the vehicle manufacturer's maximum speed",
+      "Driving slower than the limit in thick fog",
+      "Driving at 50 km/h in a built-up area",
+      "Unnecessarily driving too slowly"
+    ],
+    "correct": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Point 135 prohibits exceeding the manufacturer's speed, exceeding the vehicle sign speed, driving too slowly without need, and unnecessary abrupt braking.",
+    "rule": "KET — speed prohibitions",
+    "ketRef": "135",
+    "tags": [
+      "speed",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "C2-199",
+    "category": 2,
+    "type": "single",
+    "question": "What does the KET advise about overtaking?",
+    "options": [
+      "Overtake every vehicle that is slower than you",
+      "Avoid unnecessary overtaking manoeuvres",
+      "Overtake whenever the oncoming lane looks empty",
+      "Overtake only vehicles that are shorter than yours"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 136: drivers are advised to avoid unnecessary overtaking, and before starting they must take extra precautions.",
+    "rule": "KET — overtaking advice",
+    "ketRef": "136",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-200",
+    "category": 2,
+    "type": "multi",
+    "question": "Before you start overtaking, what must you make sure of? Select all that apply.",
+    "options": [
+      "The driver you overtake has flashed his lights to let you pass",
+      "You can keep a safe distance from it",
+      "You can return to your lane without obstructing it",
+      "The lane part you need is free of oncoming traffic",
+      "The vehicle behind you is at least 50 m away"
+    ],
+    "correct": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Point 136 lists the checks: nobody behind has begun overtaking, no left signal ahead, the lane part is free, safe distance, and a safe return.",
+    "rule": "KET — overtaking precautions",
+    "ketRef": "136",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-201",
+    "category": 2,
+    "type": "single",
+    "question": "You are about to overtake. In your mirror, you notice that the car behind has already started to overtake you. What do you do?",
+    "options": [
+      "Do not start; let the car behind pass first",
+      "Move to the centre line to block it",
+      "Speed up to overtake before it reaches you",
+      "Start at once, because you are ahead"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 136.1: before overtaking, make sure that none of the drivers behind has begun overtaking your car.",
+    "rule": "KET — nobody behind has started to overtake",
+    "ketRef": "136.1",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-202",
+    "category": 2,
+    "type": "single",
+    "question": "You want to overtake a car. Its driver shows a left turn signal. What must you do?",
+    "options": [
+      "Sound the horn and overtake on the left",
+      "Overtake at once, before it manages to turn",
+      "Do not overtake; it may turn left",
+      "Overtake it if it is slower than you"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 136.2: before overtaking, make sure the driver of the vehicle to be overtaken is not showing a left turn signal.",
+    "rule": "KET — left turn signal ahead",
+    "ketRef": "136.2",
+    "tags": [
+      "overtaking",
+      "signals"
+    ]
+  },
+  {
+    "id": "C2-203",
+    "category": 2,
+    "type": "single",
+    "question": "There are pedestrians walking on the carriageway on the section where you want to overtake. What is required?",
+    "options": [
+      "Pedestrians must step aside for overtaking drivers",
+      "You may overtake if you sound your horn",
+      "You may overtake if you drive slowly past them",
+      "Overtake only if they will not be obstructed"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 136.3: before overtaking, the part of the lane you need must be free and you must not obstruct oncoming vehicles or pedestrians walking on the carriageway. The horn gives you no right to pass.",
+    "rule": "KET — free lane for overtaking",
+    "ketRef": "136.3",
+    "tags": [
+      "overtaking",
+      "pedestrians"
+    ]
+  },
+  {
+    "id": "C2-204",
+    "category": 2,
+    "type": "single",
+    "question": "During overtaking, what must you ensure regarding the vehicle you are overtaking?",
+    "options": [
+      "A safe distance from it",
+      "That you accelerate only after you are level with it",
+      "That its driver agrees by flashing his lights",
+      "That you pass as close to it as possible"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 136.4: a safe distance from the overtaken vehicle must be ensured.",
+    "rule": "KET — safe distance when overtaking",
+    "ketRef": "136.4",
+    "tags": [
+      "overtaking",
+      "distance"
+    ]
+  },
+  {
+    "id": "C2-205",
+    "category": 2,
+    "type": "single",
+    "question": "How must you be able to return to your lane when finishing an overtaking manoeuvre?",
+    "options": [
+      "Without obstructing the overtaken vehicle",
+      "Before the overtaken vehicle has seen you",
+      "After the overtaken vehicle has braked",
+      "Only if the oncoming lane is occupied"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 136.5: when finishing the overtaking, the driver must be able to return to his lane without obstructing the vehicle that is being overtaken.",
+    "rule": "KET — returning to your lane",
+    "ketRef": "136.5",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-208",
+    "category": 2,
+    "type": "multi",
+    "question": "Another driver is overtaking you. Which of these actions are prohibited? Select all that apply.",
+    "options": [
+      "Moving to the left to block the lane",
+      "Increasing your speed",
+      "Keeping to the right of your lane",
+      "Slowing down so that he can pass sooner",
+      "Any other action that obstructs the overtaking"
+    ],
+    "correct": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Point 138 prohibits the driver being overtaken from obstructing the overtaking by speeding up or other actions.",
+    "rule": "KET — being overtaken",
+    "ketRef": "138",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-210",
+    "category": 2,
+    "type": "single",
+    "question": "On a slope marked with the appropriate signs, an obstacle makes it hard for two oncoming vehicles to pass each other. Who gives way?",
+    "options": [
+      "The driver of the slower vehicle",
+      "The driver who arrives first",
+      "The driver going up the slope",
+      "The driver going down the slope"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 139: when there is an obstacle on a slope marked with appropriate traffic signs, the vehicle going down the slope gives way.",
+    "rule": "KET — marked slopes",
+    "ketRef": "139",
+    "tags": [
+      "overtaking",
+      "slope"
+    ]
+  },
+  {
+    "id": "C2-212",
+    "category": 2,
+    "type": "single",
+    "question": "You drive on a side road and reach an intersection with a main road. May you overtake the vehicle ahead at the intersection?",
+    "options": [
+      "Yes, if the vehicle ahead is very slow",
+      "No, not at an intersection from a side road",
+      "Yes, if you use the horn first",
+      "Yes, if nobody is approaching at all"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 140.1 prohibits overtaking at intersections. The only exception in that point concerns overtaking on the main road, never on the side road.",
+    "rule": "KET — overtaking at intersections",
+    "ketRef": "140.1",
+    "tags": [
+      "overtaking",
+      "intersection"
+    ]
+  },
+  {
+    "id": "C2-214",
+    "category": 2,
+    "type": "single",
+    "question": "You are 80 m before a level crossing. May you overtake the car ahead?",
+    "options": [
+      "Yes, if the car ahead is very slow",
+      "No, it is prohibited within 100 m of it",
+      "Yes, if the barriers are open now",
+      "Yes, if no train is visible anywhere"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 140.2: overtaking is prohibited at level crossings and at the distance of 100 m to them.",
+    "rule": "KET — level crossings",
+    "ketRef": "140.2",
+    "tags": [
+      "overtaking",
+      "level-crossing"
+    ]
+  },
+  {
+    "id": "C2-215",
+    "category": 2,
+    "type": "single",
+    "question": "You approach the crest of a hill and cannot see the road beyond it. May you overtake?",
+    "options": [
+      "Yes, if nobody is behind you at all",
+      "No, poor visibility sections are prohibited",
+      "Yes, if you drive fast enough to pass quickly",
+      "Yes, if your headlights are switched on"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 140.3 prohibits overtaking on road sections with poor visibility.",
+    "rule": "KET — poor visibility",
+    "ketRef": "140.3",
+    "tags": [
+      "overtaking",
+      "visibility"
+    ]
+  },
+  {
+    "id": "C2-216",
+    "category": 2,
+    "type": "single",
+    "question": "You approach a pedestrian crossing and a slow vehicle is in front. May you overtake it at the crossing?",
+    "options": [
+      "Yes, if no pedestrians are waiting",
+      "No, it is prohibited at crossings",
+      "Yes, if you are in a built-up area",
+      "Yes, if the vehicle ahead signals right"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 140.4 prohibits overtaking at pedestrian crossings.",
+    "rule": "KET — pedestrian crossings",
+    "ketRef": "140.4",
+    "tags": [
+      "overtaking",
+      "pedestrian-crossing"
+    ]
+  },
+  {
+    "id": "C2-217",
+    "category": 2,
+    "type": "single",
+    "question": "There is more than one lane in your direction of travel. What does the KET say about overtaking there?",
+    "options": [
+      "Overtaking is allowed if you signal",
+      "Overtaking is allowed outside built-up areas only",
+      "Overtaking is allowed only in the left lane",
+      "Overtaking is prohibited there"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 140.5 prohibits overtaking where there is more than one lane in your direction. In the KET, overtaking means passing by entering the oncoming lane (point 3.9); on such roads you pass other vehicles by changing lanes instead.",
+    "rule": "KET — multiple lanes",
+    "ketRef": "140.5, 3.9",
+    "tags": [
+      "overtaking",
+      "lanes"
+    ]
+  },
+  {
+    "id": "C2-219",
+    "category": 2,
+    "type": "single",
+    "question": "A continuous line separates opposing traffic and you want to overtake. Is it allowed?",
+    "options": [
+      "No, not where such lines separate the flows",
+      "Yes, if you do not cross completely",
+      "Yes, if the road ahead is completely empty",
+      "Yes, if the vehicle ahead is slower than 30 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 140.7 prohibits overtaking where opposing flows are separated by horizontal markings such as 1.1, 1.3, 1.4, 1.10 (solid side) and 1.15.",
+    "rule": "KET — continuous lines",
+    "ketRef": "140.7",
+    "tags": [
+      "overtaking",
+      "markings"
+    ]
+  },
+  {
+    "id": "C2-220",
+    "category": 2,
+    "type": "multi",
+    "question": "Where is overtaking prohibited under the KET? Select all that apply.",
+    "options": [
+      "On a town street with a dashed centre line",
+      "On cycle streets",
+      "In residential areas",
+      "On a long straight rural road with good visibility",
+      "In courtyards of apartment buildings"
+    ],
+    "correct": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Point 140.8: overtaking is prohibited in residential areas, courtyards of apartment buildings, parking lots and cycle streets.",
+    "rule": "KET — prohibited areas",
+    "ketRef": "140.8",
+    "tags": [
+      "overtaking"
+    ]
+  },
+  {
+    "id": "C2-221",
+    "category": 2,
+    "type": "single",
+    "question": "You drive in a parking lot behind a very slow car. May you overtake it?",
+    "options": [
+      "No, it is prohibited in parking lots",
+      "Yes, if you signal in good time",
+      "Yes, if you drive below 20 km/h",
+      "Yes, if there is enough room for it"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 140.8 prohibits overtaking in residential areas, courtyards, parking lots and cycle streets.",
+    "rule": "KET — prohibited areas",
+    "ketRef": "140.8",
+    "tags": [
+      "overtaking",
+      "parking-lot"
+    ]
+  },
+  {
+    "id": "C2-223",
+    "category": 2,
+    "type": "single",
+    "question": "Where are vehicles allowed to stop and park on a road outside a built-up area?",
+    "options": [
+      "On the right, on the shoulder, far right",
+      "In the middle of the carriageway",
+      "On the left side, near the oncoming lane",
+      "On any side that is free"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 141: stopping and parking is allowed on the right side of the road, on the shoulder as far right as possible, or on the edge of the carriageway if there is no shoulder.",
+    "rule": "KET — where to stop and park",
+    "ketRef": "141",
+    "tags": [
+      "parking",
+      "position"
+    ]
+  },
+  {
+    "id": "C2-224",
+    "category": 2,
+    "type": "single",
+    "question": "The road has a cycle lane on the right side of the carriageway. May you stop and park next to it?",
+    "options": [
+      "Yes, on the cycle lane",
+      "Yes, but only if the lane is empty",
+      "Yes, next to the cycle lane, but not on it",
+      "No, parking next to a cycle lane is prohibited"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 141 allows stopping and parking next to a cycle lane on the right side; point 150.6 prohibits stopping or parking on the cycle lane itself.",
+    "rule": "KET — cycle lane",
+    "ketRef": "141",
+    "tags": [
+      "parking",
+      "position"
+    ]
+  },
+  {
+    "id": "C2-225",
+    "category": 2,
+    "type": "single",
+    "question": "You leave the shoulder and drive back onto the carriageway. What does the KET require?",
+    "options": [
+      "You must not endanger other road users",
+      "Other vehicles must stop for you",
+      "You have priority because you were stationary",
+      "You must first switch on the hazard lights, then drive"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 141: when entering or exiting the shoulder, the driver must not endanger other road users.",
+    "rule": "KET — entering the shoulder",
+    "ketRef": "141",
+    "tags": [
+      "parking",
+      "shoulder"
+    ]
+  },
+  {
+    "id": "C2-226",
+    "category": 2,
+    "type": "single",
+    "question": "In a built-up area, on which roads is stopping and parking also allowed on the left side?",
+    "options": [
+      "One-way roads and one-lane-each-way roads",
+      "Roads that have a central reservation",
+      "Every road with several lanes",
+      "Only roads with a speed limit of 30 km/h"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 142: in built-up areas, stopping and parking is also allowed on the left side on one-way roads and on roads with one lane for each direction.",
+    "rule": "KET — left-side parking",
+    "ketRef": "142",
+    "tags": [
+      "parking",
+      "built-up"
+    ]
+  },
+  {
+    "id": "C2-227",
+    "category": 2,
+    "type": "single",
+    "question": "You drive on an unlit road section at night. Where may you park?",
+    "options": [
+      "On the shoulder, if you switch off the lights",
+      "On the carriageway edge, if you leave the dipped beam on",
+      "Only in parking lots or outside the road",
+      "On the shoulder, if you switch on the hazard lights"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 143: on unlit sections during dark hours or in poor visibility, stopping is allowed after turning on the emergency stop signal, but parking only in parking lots or outside the road.",
+    "rule": "KET — parking in the dark",
+    "ketRef": "143",
+    "tags": [
+      "parking",
+      "night"
+    ]
+  },
+  {
+    "id": "C2-228",
+    "category": 2,
+    "type": "single",
+    "question": "You need to stop briefly on an unlit road section during the dark hours. What must you do?",
+    "options": [
+      "Switch on the hazard lights",
+      "Flash the headlights twice, then stop",
+      "Turn on the main-beam headlights",
+      "Switch off all lights to save energy"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 143: on unlit sections during dark hours or in poor visibility, stopping is allowed after you switch on the hazard lights (emergency light alarm, point 91.4). Parking there is allowed only in parking lots or off the road.",
+    "rule": "KET — stopping in the dark",
+    "ketRef": "143, 91.4",
+    "tags": [
+      "parking",
+      "night"
+    ]
+  },
+  {
+    "id": "C2-229",
+    "category": 2,
+    "type": "single",
+    "question": "How many rows may cars stop and park on the carriageway?",
+    "options": [
+      "Two rows, if the cars are small",
+      "Two rows, if the road is wide",
+      "One row",
+      "Any number, if traffic is light"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 144: vehicles are allowed to stop and park on the carriageway in one row.",
+    "rule": "KET — rows of vehicles",
+    "ketRef": "144",
+    "tags": [
+      "parking",
+      "rows"
+    ]
+  },
+  {
+    "id": "C2-230",
+    "category": 2,
+    "type": "single",
+    "question": "Which vehicles may park in two rows, if this does not obstruct traffic?",
+    "options": [
+      "Any vehicle whose hazard lights are on",
+      "All passenger cars shorter than 4 m in length",
+      "All vehicles at weekends and on holidays",
+      "Mopeds, cycles and electric micromobility devices"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 145: motorcycles without a trailer, mopeds, cycles and electric micromobility devices may be parked in two rows if traffic is not obstructed.",
+    "rule": "KET — two rows",
+    "ketRef": "145",
+    "tags": [
+      "parking",
+      "rows"
+    ]
+  },
+  {
+    "id": "C2-231",
+    "category": 2,
+    "type": "single",
+    "question": "May you park a car at an angle to the edge of the carriageway, instead of parallel to it?",
+    "options": [
+      "Yes, if the road is wide enough",
+      "No, never; only parallel parking is allowed anywhere",
+      "Only where signs or markings allow it",
+      "Yes, if you are in a built-up area"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 146: parking at an angle is allowed only where permitted by traffic signs and/or horizontal marking indicating the way vehicles must be parked.",
+    "rule": "KET — angled parking",
+    "ketRef": "146",
+    "tags": [
+      "parking",
+      "angle"
+    ]
+  },
+  {
+    "id": "C2-232",
+    "category": 2,
+    "type": "single",
+    "question": "Before you leave your parked vehicle, what must you make sure?",
+    "options": [
+      "That the hazard lights are on",
+      "That it cannot roll and nobody can use it",
+      "That the engine is running for the heating",
+      "That the windows are closed only"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 147: the driver may leave the seat or the vehicle only after making sure that it will not start rolling by itself and that other persons will not be able to use it.",
+    "rule": "KET — leaving the vehicle",
+    "ketRef": "147",
+    "tags": [
+      "parking",
+      "leaving-vehicle"
+    ]
+  },
+  {
+    "id": "C2-233",
+    "category": 2,
+    "type": "single",
+    "question": "You stopped at the roadside and you want to open the door. When is it prohibited?",
+    "options": [
+      "Whenever there are other cars on the road",
+      "Whenever it is dark",
+      "Whenever the engine is running",
+      "If it endangers or obstructs others"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 148: opening the door of a vehicle that has stopped is prohibited if this endangers or obstructs other road users.",
+    "rule": "KET — opening doors",
+    "ketRef": "148",
+    "tags": [
+      "parking",
+      "doors"
+    ]
+  },
+  {
+    "id": "C2-234",
+    "category": 2,
+    "type": "single",
+    "question": "You park in a zone with a sign limiting the duration of parking. What must you leave behind the windscreen?",
+    "options": [
+      "A note saying who owns the car",
+      "Your time of arrival, visible to others",
+      "Your phone number",
+      "A copy of your driving licence"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 149: when leaving a motor vehicle in a time-limited parking zone, leave information on the time of arrival behind the windscreen in a visible way.",
+    "rule": "KET — time-limited parking",
+    "ketRef": "149",
+    "tags": [
+      "parking",
+      "time-limit"
+    ]
+  },
+  {
+    "id": "C2-235",
+    "category": 2,
+    "type": "multi",
+    "question": "Where are stopping and parking prohibited? Select all that apply.",
+    "options": [
+      "In a tunnel",
+      "On a bridge, unless signs allow it",
+      "At a pedestrian crossing",
+      "On the right side of a quiet street in town",
+      "On the shoulder, as far to the right as possible"
+    ],
+    "correct": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Point 150 prohibits stopping and parking at pedestrian crossings, on and under bridges (unless signs allow stopping there) and in tunnels.",
+    "rule": "KET — prohibited places",
+    "ketRef": "150.3, 150.4",
+    "tags": [
+      "parking",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "C2-236",
+    "category": 2,
+    "type": "multi",
+    "question": "Where is stopping and parking prohibited? Select all that apply.",
+    "options": [
+      "In an acceleration lane",
+      "At a level crossing",
+      "In a parking lot marked for cars",
+      "On the shoulder of a straight road with good visibility",
+      "In a deceleration lane"
+    ],
+    "correct": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Point 150.1 prohibits stopping and parking at level crossings and within 50 m of them; 150.2 prohibits it in acceleration and deceleration lanes and on the central reservation.",
+    "rule": "KET — prohibited places",
+    "ketRef": "150.1, 150.2",
+    "tags": [
+      "parking",
+      "prohibitions"
+    ]
+  },
+  {
+    "id": "C2-237",
+    "category": 2,
+    "type": "single",
+    "question": "May you park your car on a sidewalk when there is no sign that allows it?",
+    "options": [
+      "Yes, for up to 15 minutes at most",
+      "Yes, if pedestrians can still pass",
+      "Yes, if you park with two wheels only",
+      "No, it is prohibited on a sidewalk"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 150.5 prohibits stopping and parking on the lawn and sidewalk unless a sign allows it, and in sports grounds and children's playgrounds.",
+    "rule": "KET — sidewalks",
+    "ketRef": "150.5",
+    "tags": [
+      "parking",
+      "sidewalk"
+    ]
+  },
+  {
+    "id": "C2-238",
+    "category": 2,
+    "type": "single",
+    "question": "May you park your car on a children's playground when nobody is using it?",
+    "options": [
+      "Yes, if you stay inside the car",
+      "Yes, when no children are playing",
+      "No, parking there is prohibited",
+      "Yes, outside school hours"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 150.5 prohibits stopping and parking in sports grounds, children's playgrounds and other territories not intended for the stopping of vehicles.",
+    "rule": "KET — playgrounds",
+    "ketRef": "150.5",
+    "tags": [
+      "parking",
+      "playground"
+    ]
+  },
+  {
+    "id": "C2-239",
+    "category": 2,
+    "type": "single",
+    "question": "Does the prohibition of stopping and parking on a sidewalk apply to cyclists and electric micromobility riders?",
+    "options": [
+      "Yes, but only in the dark",
+      "No, point 150.5 does not apply to them",
+      "Yes, it applies in the same way as to cars",
+      "Yes, but only outside built-up areas"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 150¹: the provisions of point 150.5 do not apply to riders of cycles and electric micromobility devices.",
+    "rule": "KET — cyclists on sidewalks",
+    "ketRef": "150¹",
+    "tags": [
+      "parking",
+      "cyclists"
+    ]
+  },
+  {
+    "id": "C2-240",
+    "category": 2,
+    "type": "single",
+    "question": "A cycle track crosses the carriageway of a road with one lane in each direction. How far from that crossing may you stop or park?",
+    "options": [
+      "At least 2 m before and 2 m after it",
+      "At least 15 m before and 15 m after it",
+      "At least 5 m before it; right after it is fine",
+      "At least 5 m before and 5 m after it"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 150.6: stopping and parking are prohibited less than 5 m from the intersection of the carriageway with a footpath or cycle track, and on one-lane-each-way roads also less than 5 m after it.",
+    "rule": "KET — cycle track crossings",
+    "ketRef": "150.6",
+    "tags": [
+      "parking",
+      "cycle-track"
+    ]
+  },
+  {
+    "id": "C2-242",
+    "category": 2,
+    "type": "single",
+    "question": "How close to an intersection may you stop or park, if no sign allows stopping there?",
+    "options": [
+      "Not closer than 15 m",
+      "Not closer than 2 m",
+      "Not closer than 5 m",
+      "Not closer than 10 m"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 150.8: stopping and parking are prohibited at an intersection and at a distance of less than 5 m from it, unless signs indicate a place where it is allowed.",
+    "rule": "KET — intersections",
+    "ketRef": "150.8",
+    "tags": [
+      "parking",
+      "intersection"
+    ]
+  },
+  {
+    "id": "C2-244",
+    "category": 2,
+    "type": "single",
+    "question": "May a private car park in a car-taxi parking space?",
+    "options": [
+      "No, only taxis may park there",
+      "Yes, if no taxi is waiting there",
+      "Yes, for up to 10 minutes only",
+      "Yes, if the driver stays in the car"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 150.9: it is prohibited for other vehicles to park in a car-taxi parking space.",
+    "rule": "KET — taxi spaces",
+    "ketRef": "150.9",
+    "tags": [
+      "parking",
+      "taxi"
+    ]
+  },
+  {
+    "id": "C2-245",
+    "category": 2,
+    "type": "single",
+    "question": "In front of which of these is stopping prohibited, because you would block it?",
+    "options": [
+      "The entrance to a garage or yard",
+      "A signed parking place for your vehicle type",
+      "A marked parking lot that has free spaces",
+      "A shoulder wide enough for your car"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 150.10 prohibits stopping and parking where the vehicle would obstruct traffic lights, signs, entering/exiting a parking lot, garage or yard, or access to another vehicle.",
+    "rule": "KET — blocking entrances",
+    "ketRef": "150.10",
+    "tags": [
+      "parking",
+      "obstruction"
+    ]
+  },
+  {
+    "id": "C2-246",
+    "category": 2,
+    "type": "single",
+    "question": "You want to stop in front of another vehicle in a way that blocks it in. Is it allowed?",
+    "options": [
+      "No, if it obstructs access to the other car",
+      "Yes, if you leave a note with a phone number",
+      "Yes, if you stay inside",
+      "Yes, if it is only for a few minutes"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 150.10 prohibits stopping where the vehicle would obstruct access to another vehicle or otherwise obstruct vehicle or pedestrian traffic.",
+    "rule": "KET — blocking vehicles",
+    "ketRef": "150.10",
+    "tags": [
+      "parking",
+      "obstruction"
+    ]
+  },
+  {
+    "id": "C2-248",
+    "category": 2,
+    "type": "single",
+    "question": "In a built-up area, what is the distance of visibility below which stopping and parking are prohibited?",
+    "options": [
+      "Less than 50 m in at least one direction",
+      "Less than 100 m in at least one direction",
+      "Less than 150 m in both directions",
+      "Less than 20 m in both directions"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 150.12: in built-up areas stopping and parking are prohibited where the road is visible in at least one direction for less than 50 m (100 m outside built-up areas).",
+    "rule": "KET — poor visibility in towns",
+    "ketRef": "150.12",
+    "tags": [
+      "parking",
+      "visibility"
+    ]
+  },
+  {
+    "id": "C2-249",
+    "category": 2,
+    "type": "single",
+    "question": "You want to stop in a bend that is marked with a warning sign. Is it allowed?",
+    "options": [
+      "Yes, on the inner side of the bend",
+      "Yes, if you use the hazard lights",
+      "No, marked bends and slopes are prohibited",
+      "Yes, if the road is wide enough"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Points 150.11 and 150.12 prohibit stopping and parking on uphill, downhill or in bends marked with the corresponding signs No 113 through 118.",
+    "rule": "KET — marked bends and slopes",
+    "ketRef": "150.11, 150.12",
+    "tags": [
+      "parking",
+      "bends"
+    ]
+  },
+  {
+    "id": "C2-250",
+    "category": 2,
+    "type": "single",
+    "question": "May you park on dashed areas that mark traffic diversion islands?",
+    "options": [
+      "Yes, for a short time",
+      "Yes, if you use the hazard lights",
+      "Yes, if no vehicle needs to pass",
+      "No, it is prohibited on them"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 150.13 prohibits stopping and parking on the dashed areas that mark the traffic diversion islands.",
+    "rule": "KET — diversion islands",
+    "ketRef": "150.13",
+    "tags": [
+      "parking",
+      "islands"
+    ]
+  },
+  {
+    "id": "C2-251",
+    "category": 2,
+    "type": "single",
+    "question": "There is a lane intended for regular service vehicles such as buses. May other vehicles stop in it?",
+    "options": [
+      "Yes, outside rush hours",
+      "Yes, if the driver stays in the car",
+      "No, it is prohibited for other vehicles",
+      "Yes, if the bus is not in sight"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 150.14 prohibits stopping and parking for other vehicles in the lane intended for regular service vehicles.",
+    "rule": "KET — service vehicle lane",
+    "ketRef": "150.14",
+    "tags": [
+      "parking",
+      "bus-lane"
+    ]
+  },
+  {
+    "id": "C2-252",
+    "category": 2,
+    "type": "single",
+    "question": "You want to park near the exit from a territory that is next to the road. How far must you stay from it, on the side where it is?",
+    "options": [
+      "At least 1 m, if you stay in the car",
+      "At least 5 m, unless a sign allows it",
+      "At least 15 m, as for bus stops",
+      "At least 3 m, as for a continuous line"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 150.15: stopping and parking are prohibited at the intersection of the carriageway with an entrance or exit of a nearby territory and less than 5 m from it, unless signs allow it.",
+    "rule": "KET — entrances and exits",
+    "ketRef": "150.15",
+    "tags": [
+      "parking",
+      "entrance"
+    ]
+  },
+  {
+    "id": "C2-253",
+    "category": 2,
+    "type": "single",
+    "question": "A parking space is reserved with a `Persons with disabilities` sign. Who may use it?",
+    "options": [
+      "Any vehicle, if it is only for a few minutes",
+      "Any vehicle, if the space is empty after 20:00",
+      "Only vehicles with the disability sign or parking card",
+      "Any vehicle with its hazard lights on"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 150.16 prohibits stopping and parking for other vehicles in a space reserved for vehicles with a distinctive sign or a parking card for persons with disabilities.",
+    "rule": "KET — disabled parking",
+    "ketRef": "150.16",
+    "tags": [
+      "parking",
+      "disability"
+    ]
+  },
+  {
+    "id": "C2-254",
+    "category": 2,
+    "type": "single",
+    "question": "You park next to a vehicle marked with the sign `Persons with disabilities`. What must you do?",
+    "options": [
+      "Park as close as possible to its door",
+      "Park so that you cannot open your own doors",
+      "Leave a gap only if its owner is in the car",
+      "Park so that you do not block entry or exit"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 152: park next to vehicles marked with the sign `Persons with disabilities` in such a way that you do not obstruct the entry or exit of the person.",
+    "rule": "KET — next to disabled parking",
+    "ketRef": "152",
+    "tags": [
+      "parking",
+      "disability"
+    ]
+  },
+  {
+    "id": "C2-255",
+    "category": 2,
+    "type": "single",
+    "question": "You were forced to stop in a place where stopping and parking are prohibited. What must you do?",
+    "options": [
+      "Switch off the lights and wait for help",
+      "Turn on the hazard lights only if it is dark",
+      "Use hazard lights and/or a triangle, then clear the road",
+      "Leave the vehicle and walk to the next village"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 151: after a compulsory stop in a prohibited place, turn on the emergency alarm and/or place the emergency stop sign (point 92), and remove the vehicle from the road as soon as possible.",
+    "rule": "KET — forced stop",
+    "ketRef": "151",
+    "tags": [
+      "parking",
+      "breakdown"
+    ]
+  },
+  {
+    "id": "C2-256",
+    "category": 2,
+    "type": "single",
+    "question": "You must stop on an unlit road section at night and your hazard lights are faulty. What must you do?",
+    "options": [
+      "Stop on the carriageway with your side lights on",
+      "Park off the road, or mark the place if that fails",
+      "Stop on the shoulder, with nothing else",
+      "Drive on until the next village without stopping"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 151: if there is no working emergency light alarm, the vehicle must be parked outside the road; if that is impossible, the place must be marked as specified in point 92.",
+    "rule": "KET — stopping at night without hazard lights",
+    "ketRef": "151",
+    "tags": [
+      "parking",
+      "breakdown",
+      "night"
+    ]
+  },
+  {
+    "id": "C2-257",
+    "category": 2,
+    "type": "single",
+    "question": "A parking space is marked with a narrow continuous line. Where must you park, if your vehicle fits?",
+    "options": [
+      "Half on the marking line",
+      "Next to the space, on the carriageway",
+      "Across two spaces",
+      "Within the marked space"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Point 153: if the dimensions allow, the vehicle must be parked within the parking space marked with a narrow continuous line.",
+    "rule": "KET — marked parking spaces",
+    "ketRef": "153",
+    "tags": [
+      "parking",
+      "markings"
+    ]
+  },
+  {
+    "id": "C2-258",
+    "category": 2,
+    "type": "single",
+    "question": "Your electric car has finished charging at a charging point. What must you do?",
+    "options": [
+      "Leave it, as long as the cable is unplugged",
+      "Move it at once, unless a sign says otherwise",
+      "Leave it there until the next morning",
+      "Leave it there until you finish shopping"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "Point 153¹: the driver of an electric car whose charging is complete must immediately remove it from the charging point, unless the `Time-limited parking` sign specifies otherwise.",
+    "rule": "KET — charging points",
+    "ketRef": "153¹",
+    "tags": [
+      "parking",
+      "electric"
+    ]
+  },
+  {
+    "id": "C2-259",
+    "category": 2,
+    "type": "single",
+    "question": "You stop 10 m before a bus stop and a bus would not be able to enter it because of your car. Is this allowed?",
+    "options": [
+      "No, it interferes with the bus",
+      "Yes, if the bus is not yet in sight",
+      "Yes, because 10 m is more than 5 m",
+      "Yes, if you stay in the car all the time"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 150.9: stopping and parking at service vehicle stops and within 15 m of them is prohibited if it would interfere with the service vehicle's traffic.",
+    "rule": "KET — near bus stops",
+    "ketRef": "150.9",
+    "tags": [
+      "parking",
+      "bus-stop"
+    ]
+  },
+  {
+    "id": "C2-261",
+    "category": 2,
+    "type": "single",
+    "question": "May you stop on a bridge to take a photo, if no sign allows it?",
+    "options": [
+      "No, unless a sign allows stopping there",
+      "Yes, if the hazard lights are on",
+      "Yes, if the bridge is wider than 8 m",
+      "Yes, for no longer than two minutes"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Point 150.3 prohibits stopping and parking on and under bridges, overpasses and trestles unless signs allow it, and in tunnels.",
+    "rule": "KET — bridges and tunnels",
+    "ketRef": "150.3",
+    "tags": [
+      "parking",
+      "bridge"
+    ]
+  },
+  {
+    "id": "C2-218",
+    "category": 2,
+    "type": "single",
+    "question": "You have just passed a `Prohibition of overtaking` sign. A car ahead of you drives at 60 km/h. May you overtake it on that section?",
+    "options": [
+      "Yes, if the oncoming lane is empty",
+      "Yes, the sign applies only to goods vehicles",
+      "No, not on that section",
+      "Yes, if you finish before the next intersection"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Point 140.6 and sign No 325: overtaking is prohibited on the marked section. The only exception is a single vehicle travelling slower than 30 km/h, which a car at 60 km/h is not.",
+    "rule": "KET — prohibiting signs",
+    "ketRef": "140.6, Annex 1 No 325",
+    "tags": [
+      "overtaking",
+      "signs"
+    ],
+    "scene": {
+      "type": "sign",
+      "signs": [
+        "n325"
+      ]
+    }
+  }
+]

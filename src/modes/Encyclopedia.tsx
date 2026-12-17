@@ -62,7 +62,13 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
     return [...m.entries()]
   }, [items])
 
-  const related = open ? ALL_ITEMS.filter((it) => it.kind === open.kind && it.group === open.group && it.id !== open.id).slice(0, 4) : []
+  // Similar = same group, closest sign numbers first (e.g. 333 → 332, 334, 335).
+  const num = (it: ReferenceItem) => (it.render.startsWith('n') ? Number(it.render.slice(1)) : NaN)
+  const related = open
+    ? ALL_ITEMS.filter((it) => it.kind === open.kind && it.group === open.group && it.id !== open.id)
+        .sort((a, b) => (Number.isNaN(num(open)) ? 0 : Math.abs(num(a) - num(open)) - Math.abs(num(b) - num(open))))
+        .slice(0, 4)
+    : []
   const practiceId = open?.kind === 'sign' && open.render.startsWith('n') ? `S3-${open.render.slice(1)}` : null
   const canPractise = !!practiceId && !!QUESTION_BY_ID[practiceId] && !!onPractise
 
@@ -103,7 +109,7 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
         {tab !== 'glossary' && groups.length > 1 && (
           <div className="no-scrollbar -mx-4 flex gap-1 overflow-x-auto px-4" aria-label="Jump to group">
             {groups.map(([title]) => (
-              <a key={title} href={`#${slug(title)}`} className="flex min-h-[44px] shrink-0 items-center rounded-full px-3 text-caption font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-cockpit-raised">
+              <a key={title} href={`#${slug(title)}`} className="chip-tap border-slate-200 bg-white text-slate-600 dark:border-cockpit-line dark:bg-cockpit-surface dark:text-slate-300">
                 {shortGroup(title)}
               </a>
             ))}
@@ -178,6 +184,7 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
                     <li key={r.id}>
                       <button type="button" onClick={() => setOpen(r)} className="flex w-full flex-col items-center gap-1 rounded-md p-1.5 text-center hover:bg-slate-50 dark:hover:bg-cockpit-surface" aria-label={r.name}>
                         {r.kind === 'sign' ? <RoadSign type={r.render} size={52} title={r.name} /> : <DashLight type={r.render} size={52} />}
+                        <span className="line-clamp-2 text-caption font-semibold leading-tight text-slate-600 dark:text-slate-300">{shortName(r.name)}</span>
                       </button>
                     </li>
                   ))}
@@ -194,8 +201,20 @@ export default function Encyclopedia({ termHints, onTermHints, onPractise }: { t
 function slug(title: string): string {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 }
+/** Short, unique labels for the jump index. */
 function shortGroup(title: string): string {
-  return title.replace('Signs · ', '').replace('Dashboard · ', '').replace(' (directional)', '').replace('Information and special regulation', 'Information').replace('Danger warning', 'Warning')
+  const map: Record<string, string> = {
+    'Signs · Danger warning': 'Warning',
+    'Signs · Priority': 'Priority',
+    'Signs · Prohibitory': 'Prohibitory',
+    'Signs · Mandatory (directional)': 'Mandatory',
+    'Signs · Information and special regulation': 'Info & rules',
+    'Signs · Information': 'Services',
+    'Dashboard · Red — stop': 'Dash red',
+    'Dashboard · Amber — check': 'Dash amber',
+    'Dashboard · Information': 'Dash info',
+  }
+  return map[title] ?? title.replace('Signs · ', '').replace('Dashboard · ', 'Dash ')
 }
 
 /** Grid labels drop the "(No 123)" suffix; the number is in the detail sheet. */

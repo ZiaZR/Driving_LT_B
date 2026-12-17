@@ -28,3 +28,11 @@ dist-ssr
 
 # Reference documents (official KET text, not redistributed)
 *.pdf
+
+# Environment files with keys
+.env
+.env.*
+!.env.example
+# Android signing keys
+*.jks
+*.keystore

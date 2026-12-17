@@ -18,6 +18,10 @@ import reference from './reference.json'
 import glossary from './glossary.json'
 import signCatalog from './signCatalog.json'
 
+/** Batches of new questions, one file per category (scripts/merge-batch.mjs writes them). */
+const more = import.meta.glob<{ default: unknown[] }>('./questions/*-more.json', { eager: true })
+const MORE = Object.values(more).flatMap((m) => m.default)
+
 export type { Approach, CatalogSign, ChoiceQuestion, Flashcard, GlossaryEntry, NumericQuestion, OrderQuestion, Question, ReferenceItem, Scene, SceneVehicle } from './schema'
 
 export interface Category {
@@ -56,7 +60,7 @@ export const FLASHCARD_DECKS = [
   'Vehicle Checks',
 ] as const
 
-export const QUESTIONS: Question[] = [q1, q2, q3, q3signs, q4, q5, q6, q7, q8, q9].flat() as Question[]
+export const QUESTIONS: Question[] = [q1, q2, q3, q3signs, q4, q5, q6, q7, q8, q9, MORE].flat() as Question[]
 export const FLASHCARDS = flashcards as Flashcard[]
 export const REFERENCE = reference as ReferenceItem[]
 export const GLOSSARY = glossary as GlossaryEntry[]

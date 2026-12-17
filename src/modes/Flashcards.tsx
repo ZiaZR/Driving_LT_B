@@ -41,6 +41,9 @@ function buildDeck(deck: string, store: SrsStore): Flashcard[] {
 export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrade: (id: string, grade: Grade) => void }) {
   const [deck, setDeck] = useState('Due')
   const [cards, setCards] = useState<Flashcard[]>(() => buildDeck('Due', store))
+  // Session progress: cards graded out of the deck size when it was opened.
+  const [graded, setGraded] = useState(0)
+  const [total, setTotal] = useState(() => buildDeck('Due', store).length)
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   // Swipe a flipped card: right = "Knew it", left = "Forgot".
@@ -59,7 +62,10 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
   }
   const chooseDeck = (d: string) => {
     setDeck(d)
-    setCards(buildDeck(d, store))
+    const next = buildDeck(d, store)
+    setCards(next)
+    setTotal(next.length)
+    setGraded(0)
     setIndex(0)
     setFlipped(false)
   }
@@ -67,6 +73,7 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
     if (!card || !flipped) return
     feedback.tap()
     onGrade(card.id, g)
+    setGraded((n) => Math.min(n + 1, total))
     if (deck === 'Due' && g !== 'again') {
       // graded cards leave the due queue; "again" ones stay in the session
       setCards((cs) => cs.filter((c) => c.id !== card.id))
@@ -129,9 +136,9 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
           )}
         </div>
       ) : (
-        <div className="mx-auto max-w-2xl">
-          <div className="mb-4 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={cards.length} aria-label="Cards">
-            <div className="h-full rounded-full bg-brand-green transition-[width] duration-700 ease-spring dark:bg-brand-greenBright" style={{ width: `${((i + 1) / cards.length) * 100}%` }} />
+        <div className="mx-auto max-w-2xl overflow-x-clip">
+          <div className="mb-4 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-cockpit-line" role="progressbar" aria-valuenow={graded} aria-valuemin={0} aria-valuemax={total} aria-label="Cards graded">
+            <div className="h-full rounded-full bg-brand-green transition-[width] duration-700 ease-spring dark:bg-brand-greenBright" style={{ width: `${Math.max(3, (graded / Math.max(total, 1)) * 100)}%` }} />
           </div>
           <div
             role="button"
@@ -171,7 +178,7 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
                 {dx > 0 ? 'Knew it' : 'Forgot'}
               </span>
             )}
-            <div className={`preserve-3d relative h-80 w-full transition-transform duration-500 ${flipped ? 'rotate-y-180' : ''}`}>
+            <div key={card.id} className={`animate-pop preserve-3d relative h-80 w-full transition-transform duration-500 ${flipped ? 'rotate-y-180' : ''}`}>
               <Face tint={DECK_TINT[card.deck]}>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2">
@@ -219,7 +226,7 @@ export default function Flashcards({ store, onGrade }: { store: SrsStore; onGrad
               <ChevronLeft size={24} />
             </button>
             <span className="text-callout font-bold tabular-nums text-slate-500 dark:text-slate-400">
-              {i + 1} / {cards.length}
+              {Math.min(graded + 1, total)} / {total}
             </span>
             <button
               type="button"
